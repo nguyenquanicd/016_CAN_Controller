@@ -1,0 +1,92 @@
+# Name-equivalent connections of the module interfaces (DEC-112): unique producer, same meaning, same domain.
+# Readiness of both domains from the reset unit.
+u_cdc.i_cdc_ready_can = u_rst.o_ready_can
+u_cdc.i_cdc_ready_bus = u_rst.o_ready_bus
+u_bsp.i_cdc_ready_can = u_rst.o_ready_can
+u_tt.i_cdc_ready_can = u_rst.o_ready_can
+u_rxh.i_cdc_ready_bus = u_rst.o_ready_bus
+u_txh.i_cdc_ready_bus = u_rst.o_ready_bus
+# Message RAM: Rx and Tx handlers on the arbiter of u_mram, Rx, Tx and trigger responses back.
+u_mram.i_rx_req = u_rxh.o_rx_ram_req
+u_mram.i_rx_we = u_rxh.o_rx_ram_we
+u_mram.i_rx_addr = u_rxh.o_rx_ram_addr
+u_mram.i_rx_wdata = u_rxh.o_rx_ram_wdata
+u_mram.i_tx_req = u_txh.o_tx_ram_req
+u_mram.i_tx_we = u_txh.o_tx_ram_we
+u_mram.i_tx_addr = u_txh.o_tx_ram_addr
+u_mram.i_tx_wdata = u_txh.o_tx_ram_wdata
+u_rxh.i_rx_ram_ack = u_mram.o_rx_ack
+u_rxh.i_rx_ram_rdata = u_mram.o_rx_rdata
+u_rxh.i_rx_ram_err = u_mram.o_rx_err
+u_txh.i_tx_ram_ack = u_mram.o_tx_ack
+u_txh.i_tx_ram_rdata = u_mram.o_tx_rdata
+u_txh.i_tx_ram_err = u_mram.o_tx_err
+u_mram.i_tt_req = u_cdc.o_tt_ram_req_bus
+u_mram.i_tt_addr = u_cdc.o_tt_ram_addr_bus
+u_cdc.i_tt_ram_ack_bus = u_mram.o_tt_ack
+u_cdc.i_tt_ram_rdata_bus = u_mram.o_tt_rdata
+u_cdc.i_tt_ram_err_bus = u_mram.o_tt_err
+u_cdc.i_tt_ram_err_cor_bus = u_mram.o_tt_err_cor
+u_cdc.i_tt_ram_err_unc_bus = u_mram.o_tt_err_unc
+u_mram.i_wdt_en = u_csr.o_cfd_mram_wdt_wdt_en
+u_mram.i_wdt_limit = u_csr.o_cfd_mram_wdt_limit
+# Time stamp and timeout events of the BUS-domain handlers; timestamps to the frame engine.
+u_ts.i_rx0_new = u_rxh.o_cfd_irq_rx0_new
+u_ts.i_rx1_new = u_rxh.o_cfd_irq_rx1_new
+u_ts.i_txe_new = u_txh.o_evt_txe_new
+u_bsp.i_tx_timestamp_can = u_ts.o_tx_timestamp
+u_bsp.i_rx_timestamp_can = u_ts.o_rx_timestamp
+u_bsp.i_rx_frame_full_can = u_cdc.o_rx_full_can
+# Software reset pulse of the reset unit (u_dma and u_ts also take it).
+u_dma.i_soft_reset = u_rst.o_soft_rst_pulse_bus
+u_ts.i_soft_reset = u_rst.o_soft_rst_pulse_bus
+# DMA: FIFO indices and fill levels of the handlers, watermarks and flush timeout from the CSR.
+u_dma.i_rx0_fill = u_rxh.o_cfd_rxf0_sts_fill
+u_dma.i_rx1_fill = u_rxh.o_cfd_rxf1_sts_fill
+u_dma.i_txe_fill = u_txh.o_cfd_txe_sts_fill
+u_dma.i_rx0_gidx = u_rxh.o_cfd_rxf0_sts_gidx
+u_dma.i_rx1_gidx = u_rxh.o_cfd_rxf1_sts_gidx
+u_dma.i_txe_gidx = u_txh.o_cfd_txe_sts_gidx
+u_dma.i_txf_pidx = u_txh.o_cfd_txf_sts_pidx
+u_dma.i_txf_free = u_txh.o_cfd_txf_sts_free
+u_dma.i_rx0_watermark = u_csr.o_cfd_rxf0_cfg_wm
+u_dma.i_rx1_watermark = u_csr.o_cfd_rxf1_cfg_wm
+u_dma.i_txe_watermark = u_csr.o_cfd_txe_cfg_wm
+u_dma.i_flush_timeout = u_csr.o_cfd_dma_cfg_dma_to
+# TT miss maps and the CAN-domain pairs of the leaves.
+u_tt_miss.i_miss_valid_bus = u_cdc.o_tt_miss_valid_bus
+u_tt_miss.i_ttb_miss_set_bus = u_cdc.o_ttb_miss_set_bus
+u_tt_miss.i_ttb_miss_local_set_bus = u_txh.o_ttb_miss_set_bus
+u_tt_miss.i_cfd_ttb_miss_csr = u_csr.o_cfd_ttb_miss_miss
+u_tt_miss.i_cfd_ttr_miss0_csr = u_csr.o_cfd_ttr_miss0_miss
+u_tt_miss.i_cfd_ttr_miss1_csr = u_csr.o_cfd_ttr_miss1_miss
+u_cdc.i_tt_miss_ready_bus = u_tt_miss.o_miss_ready_bus
+u_tt.i_tx_permit_power_can = u_pwr.o_tx_permit
+u_pn.i_sleep_active = u_pwr.o_sleep
+u_pn.i_rx_abort = u_bsp.o_rx_frame_abort
+u_pwr.i_wake_frame_event = u_pn.o_pn_wake_frame
+u_cdc.i_tdc_timeout_event_can = u_tdc.o_tdc_timeout
+u_irq.i_tt_event_bus = u_cdc.o_tt_irq_event_bus
+# Write protection: lock and key from the safety leaf, configuration change enable from the register.
+u_wprot.i_lock_en = u_safe.o_saf_lock_en
+u_wprot.i_key_valid = u_safe.o_saf_key_valid
+u_wprot.i_cce = u_csr.o_cfd_ctrl_cce
+# Rx frame words of the crossed frame (word 0 identifier, word 1 flags and DLC, word 2 timestamp, payload from word 4).
+u_rxh.i_rx_frame_word0 = EXPR:u_cdc.o_rx_frame_bus[31:0]
+u_rxh.i_rx_frame_flags_dlc = EXPR:u_cdc.o_rx_frame_bus[53:48]
+u_rxh.i_rx_frame_timestamp = EXPR:u_cdc.o_rx_frame_bus[95:64]
+u_rxh.i_rx_frame_payload = EXPR:u_cdc.o_rx_frame_bus[LPARA_CANFD_FRAME_W-1:128]
+# TTCAN trigger FIFO and window sequence between u_tt, u_cdc and u_bsp; wake request to the BUS.
+u_cdc.i_tt_trigger_valid_can = u_tt.o_tx_trigger_valid_can
+u_cdc.i_tt_trigger_buf_can = u_tt.o_tx_trigger_buf_can
+u_cdc.i_tt_trigger_merged_can = u_tt.o_tx_trigger_merged_can
+u_cdc.i_tt_trigger_window_seq_can = u_tt.o_tx_trigger_window_seq_can
+u_cdc.i_tt_window_seq_can = u_tt.o_tx_window_seq_can
+u_tt.i_tx_trigger_ready_can = u_cdc.o_tt_trigger_ready_can
+u_bsp.i_tt_window_seq_can = u_tt.o_tx_window_seq_can
+u_cdc.i_wake_can = u_pwr.o_wake_req
+# Constants of the design: the trigger RAM is read only, DMA handshake mode, TDC transmit bit.
+u_mram.i_tt_we = EXPR:1'b0
+u_mram.i_tt_wdata = EXPR:32'd0
+u_dma.i_level = EXPR:{LPARA_CANFD_DMA_CH_NUM{PARA_CANFD_DMA_HS[0]}}
+u_tdc.i_tx_bit = u_bsp.o_can_tx

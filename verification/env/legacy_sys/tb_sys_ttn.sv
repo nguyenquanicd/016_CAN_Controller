@@ -1,0 +1,170 @@
+`timescale 1ns/1ps
+`define BUS_D0 0
+`define BUS_D1 0
+`define BUS_D2 0
+`define CAN_HALF_N0 12.5
+`define CAN_HALF_N1 12.5
+`define CAN_HALF_N2 12.5
+// System test SYS-C-26 of section 15.5 (gap commands `nig` and `fgp` of `cfd_tt_gap`, REQ-TT-014, section 10.13.7).
+// Build with -DTT_EN_N=1. Same nodes and lists as tb_sys_ttg (N0 time master, tt_mode 3, `epe` clear: the event pin is not used).
+// Phase 1: software writes `nig` once: the next reference message carries Next_is_Gap = 1 (once only), the cycle completes, a gap of about 700 NTU
+//          follows (end at the Tx_Ref_Trigger_Gap) and the schedule goes on with references 402 NTU apart.
+// Phase 2: `nig` again, then `fgp` while the master is in the gap: the gap ends at once with a reference message that has Next_is_Gap = 0.
+module tb_sys_ttn;
+`include "sys_env.svh"
+`include "sys_err_env.svh"
+
+  localparam logic [15:0] R_TRIG = 16'h70, R_TT_CFG = 16'h200, R_TT_REF = 16'h204, R_TT_TURN = 16'h208, R_TT_TURD = 16'h20C,
+                          R_TT_MTX = 16'h210, R_TT_WD = 16'h214, R_TT_STS = 16'h218, R_TTB_PER = 16'h23C, R_TT_GAP = 16'h238,
+                          R_TTIRQ_RAW = 16'h250, R_TXB_REQ = 16'hA0;
+  localparam int TRIG_BASE = 16'h380;
+  localparam real NTU_NS = 2000.0;
+
+  function automatic logic [31:0] trig(input int typ, input int msg, input int code, input int mark);
+    return {3'(typ), 6'(msg), 7'(code), 16'(mark)};
+  endfunction
+
+  task automatic put_trig(input int n, input int idx, input logic [31:0] v);
+    case (n)
+      0: n0.mem[TRIG_BASE + idx] = v;
+      1: n1.mem[TRIG_BASE + idx] = v;
+      default: n2.mem[TRIG_BASE + idx] = v;
+    endcase
+  endtask
+
+  task automatic start_tt(input int n, input bit master, input int ett, input int num, input logic [31:0] per);
+    set_ctrl(n, OPTS | 32'h3);
+    n_apb_write(n, R_TRIG, (32'(num) << 16) | TRIG_BASE);
+    n_apb_write(n, R_TT_REF, 32'h0);
+    n_apb_write(n, R_TT_TURN, 32'h0000FFE0);
+    n_apb_write(n, R_TT_TURD, 32'd1638);
+    n_apb_write(n, R_TT_MTX, (32'd20 << 12) | (32'd1 << 8) | ett);
+    n_apb_write(n, R_TT_WD, 32'd0);
+    n_apb_write(n, R_TTB_PER, per);
+    n_apb_write(n, R_TT_GAP, 32'h0);                               // epe clear: only the software commands start and end a gap
+    n_apb_write(n, R_TT_CFG, (32'd4 << 14) | (32'd3 << 8) | (32'd1 << 3) | (master ? 32'd4 : 32'd0) | 32'd3);   // tt_mode 3
+    set_ctrl(n, OPTS | 32'h1);
+    set_ctrl(n, OPTS);
+  endtask
+
+  logic [31:0] v, w0, w1, w2;
+  logic [511:0] d;
+  logic got;
+  int ids [0:63];
+  int nig [0:63];
+  int cc [0:63];
+  int nid;
+  int base = 0;            // bus frames drained so far (frame k of the bus is element k of the Rx FIFO of N2)
+  real t_ref0, t_gap0, t_gap1;
+  int gtimeout;
+
+  // Drain N2 into ids[], nig[] (bit 7 of byte 0 of a reference), cc[] (cycle count of a reference)
+  task automatic drain2(input string tag);
+    nid = 0;
+    do begin
+      n_rx0_pop(2, got, w0, w1, w2, d);
+      if (got && nid < 64) begin
+        ids[nid] = int'(w0[28:18]);
+        nig[nid] = d[7];
+        cc[nid] = int'(d[5:0]);
+        if (ids[nid] == 11'h001)
+          $display("  %s %0d: reference, Next_is_Gap %0d, cycle count %0d, t = %0.1f NTU", tag, nid, d[7], d[5:0], (bus.frame_start[base + nid] - bus.frame_start[0]) / NTU_NS);
+        else
+          $display("  %s %0d: id %h, t = %0.1f NTU", tag, nid, ids[nid], (bus.frame_start[base + nid] - bus.frame_start[0]) / NTU_NS);
+        nid++;
+      end
+    end while (got);
+    base += nid;
+  endtask
+
+  int nref, np0, nnig;
+
+  initial begin
+    #2000;
+    fork
+      n_configure(0, OPTS, 2, 8'd0);
+      n_configure(1, OPTS, 2, 8'd0);
+      n_configure(2, OPTS, 2, 8'd0);
+    join
+    #40000;
+
+    case_begin("SYS-C-26", "gap commands nig and fgp");
+    put_trig(0, 0, trig(2, 0, 0, 100));
+    put_trig(0, 1, trig(0, 0, 0, 400));
+    put_trig(0, 2, trig(1, 0, 0, 700));
+    put_trig(1, 0, trig(4, 0, 0, 460));
+    put_trig(1, 1, trig(5, 0, 0, 760));
+    put_trig(2, 0, trig(4, 0, 0, 460));
+    put_trig(2, 1, trig(5, 0, 0, 760));
+    n0.put_tx(0, {11'h100, 18'd0}, 1'b0, 1'b0, 1'b0, 1'b0, 4'd2, 512'h5AA5, 16'h0100);
+    start_tt(0, 1'b1, 4, 3, 32'h1);
+    start_tt(1, 1'b0, 0, 2, 32'h0);
+    start_tt(2, 1'b0, 0, 2, 32'h0);
+    n_apb_write(0, R_TXB_REQ, 32'h1);
+
+    // Wait for the synchronisation and a few cycles without a gap
+    #(5 * 402 * NTU_NS);
+    drain2("A");
+    // Phase 1: one nig command in the middle of a cycle
+    n_apb_write(0, R_TT_GAP, 32'h1);
+    #(4 * 402 * NTU_NS);
+    drain2("1");
+    begin
+      int nnig1, ngap1, nbad1, tprev_i;
+      real tprev, tcur, dmax;
+      nnig1 = 0; ngap1 = 0; nbad1 = 0; tprev_i = -1; tprev = 0; dmax = 0;
+      for (int i = 0; i < nid; i++) if (ids[i] == 11'h001) begin
+        tcur = (bus.frame_start[base - nid + i] - bus.frame_start[0]) / NTU_NS;
+        if (nig[i]) nnig1++;
+        if (tprev_i >= 0) begin
+          if (tcur - tprev > dmax) dmax = tcur - tprev;
+          if (nig[tprev_i]) begin
+            int n100;
+            n100 = 0;
+            for (int k = tprev_i + 1; k < i; k++) if (ids[k] == 11'h100) n100++;
+            if (tcur - tprev >= 650.0 && tcur - tprev <= 720.0 && n100 == 1) ngap1++; else nbad1++;
+          end else if (tcur - tprev < 395.0 || tcur - tprev > 410.0) nbad1++;
+        end
+        tprev_i = i; tprev = tcur;
+      end
+      chk(nnig1 == 1, $sformatf("phase 1: %0d reference messages with Next_is_Gap, expected 1 (a command is one-shot)", nnig1));
+      chk(ngap1 == 1 && nbad1 == 0, $sformatf("phase 1: %0d correct gaps and %0d irregular reference periods, expected 1 and 0 (longest period %0.1f NTU)", ngap1, nbad1, dmax));
+    end
+    rd(2, R_TT_STS, v); $display("  N2 cfd_tt_sts %h", v);
+    chk(v[1:0] == 2'd2 && v[10] == 1'b0, $sformatf("phase 1: N2 tt state %h in schedule, no wtr", v));
+
+    // Phase 2: nig, wait until N0 is in the gap, then fgp
+    n_apb_write(0, R_TT_GAP, 32'h1);
+    gtimeout = 0;
+    do begin #(10 * NTU_NS); rd(0, R_TT_GAP, v); gtimeout++; end while (v[4] == 1'b0 && gtimeout < 200);
+    chk(v[4] == 1'b1, "phase 2: N0 reached the in-gap state after nig");
+    t_gap0 = $realtime;
+    #(50 * NTU_NS);
+    rd(0, R_TT_GAP, v);
+    chk(v[4] == 1'b1, "phase 2: N0 is still in the gap before fgp (no event pin, no time mark)");
+    n_apb_write(0, R_TT_GAP, 32'h2);
+    gtimeout = 0;
+    do begin #(10 * NTU_NS); rd(0, R_TT_GAP, v); gtimeout++; end while (v[4] == 1'b1 && gtimeout < 200);
+    t_gap1 = $realtime;
+    chk(v[4] == 1'b0, "phase 2: N0 left the gap after fgp");
+    $display("  phase 2: gap lasted %0.1f NTU from the first reading", (t_gap1 - t_gap0) / NTU_NS);
+    chk((t_gap1 - t_gap0) / NTU_NS < 250.0, "phase 2: the gap ended well before the Tx_Ref_Trigger_Gap");
+    #(3 * 402 * NTU_NS);
+    drain2("2");
+    begin
+      int last_nig;
+      last_nig = 0;
+      for (int i = 0; i < nid; i++) if (ids[i] == 11'h001) last_nig = nig[i];
+      chk(last_nig == 0, "phase 2: the last reference message has Next_is_Gap = 0");
+    end
+    rd(2, R_TT_STS, v); $display("  N2 cfd_tt_sts %h", v);
+    chk(v[1:0] == 2'd2 && v[10] == 1'b0, $sformatf("phase 2: N2 tt state %h in schedule, no wtr", v));
+    rd(2, R_TTIRQ_RAW, v); $display("  N2 ttirq_raw %h", v);
+    case_end();
+
+    if (errors == 0) $display("TB PASS: %0d checks, 0 errors", checks);
+    else $display("TB FAIL: %0d checks, %0d errors", checks, errors);
+    $finish;
+  end
+  initial begin #(40 * 402 * NTU_NS); $display("TB FAIL watchdog"); $finish; end
+endmodule

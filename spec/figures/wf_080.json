@@ -1,0 +1,59 @@
+{
+  "signal": [
+    {
+      "name": "i_clk_bus",
+      "wave": "p........"
+    },
+    [
+      "DMA Rx0",
+      {
+        "name": "o_dma_req_rx0",
+        "wave": "011000111"
+      },
+      {
+        "name": "i_dma_ack_rx0",
+        "wave": "001000000"
+      }
+    ],
+    [
+      "APB service",
+      {
+        "name": "cfd_rxf0_ack_ack_go",
+        "wave": "001000000",
+        "data": [
+          "APB write"
+        ]
+      }
+    ],
+    [
+      "Observed status",
+      {
+        "name": "o_cfd_rxf0_sts_gidx",
+        "wave": "=....=...",
+        "data": [
+          "5",
+          "6"
+        ]
+      },
+      {
+        "name": "o_cfd_rxf0_sts_fill",
+        "wave": "=....=...",
+        "data": [
+          "4",
+          "4 (arrival offsets dequeue)"
+        ]
+      }
+    ]
+  ],
+  "head": {
+    "text": "WF-080: Status-confirmed DMA re-arm (illustrative BUS-clock ordering)",
+    "tick": 0
+  },
+  "foot": {
+    "text": "The get index advances although fill stays at 4; status change proves service. No fixed service-latency claim.",
+    "tock": 0
+  },
+  "config": {
+    "hscale": 2
+  }
+}

@@ -1,0 +1,75 @@
+# DEC-110 and DEC-112: INIT, clock stop, commands and the status merge. Written by hand; every line has its reason.
+# INIT of the CAN domain is the synchronized level of u_cdc; INIT of the BUS domain is the register.
+u_bsp.i_cfd_ctrl_init = u_cdc.o_init_can
+u_cdc.i_init_bus = u_csr.o_cfd_ctrl_init
+u_wprot.i_init = u_csr.o_cfd_ctrl_init
+# Restart after bus-off is INIT cleared by software (REQ-ERR-003): u_eml takes the INIT level.
+u_eml.i_init = u_cdc.o_init_can
+# Hardware load of INIT: stop reactions of safety, bus-off and clock stop, each with its own enable.
+u_csr.i_hw_we_cfd_ctrl_init = u_safe.o_init_set_bus
+u_csr.i_hw_wdata_cfd_ctrl_init = EXPR:1'b1
+u_safe.i_init_bo_en_bus = u_csr.o_cfd_ctrl_init_bo_en
+u_safe.i_init_bo_event_bus = EXPR:u_cdc.o_event_bus[18]
+u_safe.i_init_stp_en_bus = u_csr.o_cfd_ctrl_init_stp_en
+u_safe.i_init_stp_event_bus = u_cdc.o_init_set_stop_bus
+# Clock stop: the pin crosses to CAN as a level, u_pwr asks for INIT, the acknowledge returns to the pin.
+u_cdc.i_clk_stop_req_bus = TOP.i_clk_stop_req
+u_pwr.i_clk_stop_req = u_cdc.o_clk_stop_req_can
+u_cdc.i_init_set_stop_can = u_pwr.o_init_set_clk
+u_cdc.i_clk_stop_ack_can = u_pwr.o_clk_stop_ack
+TOP.o_clk_stop_ack = u_cdc.o_clk_stop_ack_bus
+u_wprot.i_init_hold_bus = TOP.i_clk_stop_req
+# Command done pulses: bit 0 wake_ack and sleep_req, 1 kick, 2 nig, 3 fgp, 4 sgt, 5 ecs; they clear the CSR bits.
+u_cdc.i_cmd_done_can = EXPR:{u_tt.o_tt_ecs_clear_can, u_tt.o_tt_sgt_clear_can, u_tt.o_tt_cmd_done_can, u_pwr.o_wake_ack_done}
+u_csr.i_hw_we_cfd_wake_wake_ack = EXPR:u_cdc.o_cmd_done_bus[0]
+u_csr.i_hw_wdata_cfd_wake_wake_ack = EXPR:1'b0
+u_csr.i_hw_we_cfd_ctrl_sleep_req = EXPR:u_cdc.o_cmd_done_bus[0]
+u_csr.i_hw_wdata_cfd_ctrl_sleep_req = EXPR:1'b0
+u_csr.i_hw_we_cfd_tt_wd_kick = EXPR:u_cdc.o_cmd_done_bus[1]
+u_csr.i_hw_wdata_cfd_tt_wd_kick = EXPR:1'b0
+u_csr.i_hw_we_cfd_tt_gap_nig = EXPR:u_cdc.o_cmd_done_bus[2]
+u_csr.i_hw_wdata_cfd_tt_gap_nig = EXPR:1'b0
+u_csr.i_hw_we_cfd_tt_gap_fgp = EXPR:u_cdc.o_cmd_done_bus[3]
+u_csr.i_hw_wdata_cfd_tt_gap_fgp = EXPR:1'b0
+u_csr.i_hw_we_cfd_tt_clk_sgt = EXPR:u_cdc.o_cmd_done_bus[4]
+u_csr.i_hw_wdata_cfd_tt_clk_sgt = EXPR:1'b0
+u_csr.i_hw_we_cfd_tt_clk_ecs = EXPR:u_cdc.o_cmd_done_bus[5]
+u_csr.i_hw_wdata_cfd_tt_clk_ecs = EXPR:1'b0
+# Wake acknowledge and set-global-time command with its preset (own paths of u_cdc).
+u_cdc.i_wake_ack_bus = u_csr.o_cfd_wake_wake_ack
+u_cdc.i_tt_sgt_cmd_bus = u_csr.o_cfd_tt_clk_sgt
+u_cdc.i_tt_gpre_bus = u_csr.o_cfd_tt_gpre_gt_pre
+u_tt.i_tt_sgt_cmd_can = u_cdc.o_tt_sgt_cmd_can
+u_tt.i_gt_pre = u_cdc.o_tt_gpre_can
+# Timing correction flags: the bit-timing leaf also feeds u_bsp; both flags merge into cfd_sts.cfg_fix.
+u_bsp.i_btl_cfg_fix_event = u_btl.o_cfg_fix_event
+u_cfgfix.i_btl_cfg_fix = u_btl.o_cfg_fix_event
+u_cfgfix.i_eml_cfg_fix = u_eml.o_cfg_fix_event
+# PNF filter update: the bit is the valid of the bundle and is cleared when the copy is done.
+u_cdc.i_pnf_valid_bus = u_csr.o_cfd_pn_cfg_pnf_upd
+u_csr.i_hw_we_cfd_pn_cfg_pnf_upd = u_cdc.o_pnf_done_bus
+u_csr.i_hw_wdata_cfd_pn_cfg_pnf_upd = EXPR:1'b0
+# Write protection: the register block takes the filtered APB request of u_wprot, not the pins (DEC-114).
+u_csr.i_apb_psel = u_wprot.o_apb_psel
+u_csr.i_apb_penable = u_wprot.o_apb_penable
+u_csr.i_apb_pwrite = u_wprot.o_apb_pwrite
+u_csr.i_apb_paddr = u_wprot.o_apb_paddr
+u_csr.i_apb_pwdata = u_wprot.o_apb_pwdata
+u_csr.i_apb_pstrb = u_wprot.o_apb_pstrb
+u_csr.i_apb_pprot = u_wprot.o_apb_pprot
+# Tx result: the Tx handler takes the result that crossed by CDC-013, not the CAN-domain signals of u_bsp (DEC-114).
+u_txh.i_tx_result_valid = u_cdc.o_tx_result_valid_bus
+u_txh.i_tx_result_success = u_cdc.o_tx_result_success_bus
+u_txh.i_tx_result_cancel = u_cdc.o_tx_result_cancel_bus
+u_txh.i_tx_result_err = u_cdc.o_tx_result_err_bus
+u_txh.i_tx_result_arb_lost = u_cdc.o_tx_result_arb_lost_bus
+u_txh.i_tx_result_timestamp = u_cdc.o_tx_result_timestamp_bus
+u_txh.i_tx_result_trigger_valid = u_cdc.o_tx_result_trigger_valid_bus
+u_txh.i_tx_result_trigger_buf = u_cdc.o_tx_result_trigger_buf_bus
+u_txh.i_tx_result_trigger_started = u_cdc.o_tx_res_trig_started_bus
+u_txh.i_tx_result_trigger_expired = u_cdc.o_tx_res_trig_expired_bus
+# Receive pin of the selected bus pair (redundant bus select) to the bit-timing leaf (DEC-114).
+u_btl.i_can_rx = u_pwr.o_can_rx
+# Safety events of the CAN domain: counter mismatch of u_eml and the trigger RAM events of the TT; the input of u_safe
+# was driven by its own output (a loop). Bit order ram_cor 0, ram_unc 1, ..., cnt_cmp 5 (DEC-114, assumption).
+u_safe.i_fault_event_can = EXPR:{8'd0, u_eml.o_saf_fault, 3'd0, u_tt.o_evt_ram_flt_can, u_cdc.o_tt_ram_err_cor_can}

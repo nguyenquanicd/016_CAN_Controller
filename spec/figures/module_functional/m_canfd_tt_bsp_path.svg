@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="420" viewBox="0 0 1040 420" role="img" aria-labelledby="title desc">
+  <title id="title">CAN TTCAN and Tx result paths</title>
+  <desc id="desc">TTCAN reference frames connect directly to the CAN frame sequencer and return their result directly. Ordinary transmit-handler frames and results cross the CAN and BUS clock boundary through CDC.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#263238"/></marker>
+    <marker id="arrowblue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1565c0"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="418" rx="12" fill="#fff" stroke="#78909c"/>
+  <text x="520" y="32" text-anchor="middle" font-family="Arial" font-size="21" font-weight="bold">Tx frame ownership and completion paths</text>
+  <rect x="28" y="58" width="365" height="320" rx="10" fill="#e8f2ff" stroke="#5683aa" stroke-width="2"/>
+  <text x="210" y="84" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold">CLK-BUS</text>
+  <rect x="647" y="58" width="365" height="320" rx="10" fill="#fff5df" stroke="#b78637" stroke-width="2"/>
+  <text x="830" y="84" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold">CLK-CAN</text>
+  <rect x="58" y="130" width="170" height="86" rx="8" fill="#fff" stroke="#386fa4" stroke-width="2"/>
+  <text x="143" y="166" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold">m_canfd_txh</text>
+  <text x="143" y="190" text-anchor="middle" font-family="Arial" font-size="13">buffer Tx records</text>
+  <rect x="317" y="130" width="135" height="86" rx="8" fill="#fff" stroke="#386fa4" stroke-width="2"/>
+  <text x="384" y="164" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold">m_canfd_cdc</text>
+  <text x="384" y="190" text-anchor="middle" font-family="Arial" font-size="13">Tx frame + result</text>
+  <rect x="720" y="130" width="215" height="100" rx="8" fill="#fff" stroke="#9a6c20" stroke-width="2"/>
+  <text x="827" y="165" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold">m_canfd_bsp</text>
+  <text x="827" y="190" text-anchor="middle" font-family="Arial" font-size="13">one active frame owner</text>
+  <text x="827" y="211" text-anchor="middle" font-family="Arial" font-size="12">serializes, arbitrates, reports result</text>
+  <rect x="720" y="285" width="215" height="64" rx="8" fill="#fff" stroke="#9a6c20" stroke-width="2"/>
+  <text x="827" y="313" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold">m_canfd_tt</text>
+  <text x="827" y="336" text-anchor="middle" font-family="Arial" font-size="13">builds reference message</text>
+  <line x1="228" y1="154" x2="317" y2="154" stroke="#263238" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="272" y="143" text-anchor="middle" font-family="Arial" font-size="11">frame</text>
+  <line x1="317" y1="192" x2="228" y2="192" stroke="#263238" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="272" y="209" text-anchor="middle" font-family="Arial" font-size="11">result</text>
+  <line x1="452" y1="154" x2="720" y2="154" stroke="#263238" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="586" y="143" text-anchor="middle" font-family="Arial" font-size="12">ordinary Tx frame →</text>
+  <line x1="720" y1="197" x2="452" y2="197" stroke="#263238" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="586" y="216" text-anchor="middle" font-family="Arial" font-size="12">← ordinary result (CDC-013)</text>
+  <line x1="827" y1="285" x2="827" y2="230" stroke="#1565c0" stroke-width="3" marker-end="url(#arrowblue)"/>
+  <text x="841" y="260" font-family="Arial" font-size="12" fill="#1565c0">direct TT frame</text>
+  <line x1="790" y1="230" x2="790" y2="285" stroke="#1565c0" stroke-width="3" marker-end="url(#arrowblue)"/>
+  <text x="672" y="266" font-family="Arial" font-size="12" fill="#1565c0">direct TT result</text>
+  <text x="520" y="398" text-anchor="middle" font-family="Arial" font-size="13" fill="#455a64">Reference frames bypass TXH and the BUS-to-CAN frame CDC; BSP returns results to their source owner.</text>
+</svg>

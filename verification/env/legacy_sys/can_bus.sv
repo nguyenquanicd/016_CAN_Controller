@@ -1,0 +1,76 @@
+`timescale 1ns/1ps
+// CAN bus model of the system testbench (section 15.5): wired AND of the three transmit pins (dominant 0 wins), a
+// delay per node in each direction, a fault injector (force dominant, force recessive), and a bit monitor that
+// records the edges of every frame so that the test can check frame order, bit timing and the speed switch.
+module can_bus #(
+  parameter int D0 = 0,         // one-way delay of node 0 in ns (each direction)
+  parameter int D1 = 0,
+  parameter int D2 = 0
+) (
+  input  wire tx0, tx1, tx2,
+  output wire rx0, rx1, rx2,
+  input  logic inj_dom,         // force the bus dominant
+  input  logic inj_rec,         // force the bus recessive (masks the ACK slot, hides a dominant node)
+  input  logic rxd0, rxd1, rxd2, // force the receive pin of one node dominant (a fault seen by that node only)
+  output logic bus_level
+);
+  wire tx0_d, tx1_d, tx2_d;
+  assign #(D0) tx0_d = tx0;
+  assign #(D1) tx1_d = tx1;
+  assign #(D2) tx2_d = tx2;
+  wire bus = ((tx0_d & tx1_d & tx2_d) | inj_rec) & ~inj_dom;
+  assign bus_level = bus;
+  assign #(D0) rx0 = bus & ~rxd0;
+  assign #(D1) rx1 = bus & ~rxd1;
+  assign #(D2) rx2 = bus & ~rxd2;
+
+  // ---- edge recorder: frames are separated by at least 9 recessive nominal bits (18 us at 500 kbit/s)
+  localparam real FRAME_GAP_NS = 18000.0;
+  localparam int  MAX_EDGES = 4096, MAX_FRAMES = 256;
+  real  edge_t [0:MAX_FRAMES-1][0:MAX_EDGES-1];
+  logic edge_v [0:MAX_FRAMES-1][0:MAX_EDGES-1];     // level after the edge
+  int   edge_n [0:MAX_FRAMES-1];
+  real  frame_start [0:MAX_FRAMES-1];
+  real  frame_end [0:MAX_FRAMES-1];
+  int   frame_count = 0;
+  real  last_edge = -1.0e9;
+  logic prev_bus = 1'b1;
+  logic in_frame = 1'b0;
+
+  always @(bus) begin
+    real now;
+    now = $realtime;
+    // Ignore the time-zero dominant level before the nodes leave reset (now < 1 ns after start is not a frame).
+    if (prev_bus === 1'b1 && bus === 1'b0 && !in_frame && now > 1000.0) begin
+      // SOF of a new frame (or the first dominant edge after a long recessive gap)
+      in_frame = 1'b1;
+      frame_start[frame_count] = now;
+      edge_n[frame_count] = 0;
+    end
+    if (in_frame) begin
+      if (edge_n[frame_count] < MAX_EDGES) begin
+        edge_t[frame_count][edge_n[frame_count]] = now;
+        edge_v[frame_count][edge_n[frame_count]] = bus;
+        edge_n[frame_count] = edge_n[frame_count] + 1;
+      end
+    end
+    last_edge = now;
+    prev_bus = bus;
+  end
+
+  // close the frame when the bus has been recessive for the gap time
+  always @(posedge bus) begin
+    fork
+      begin
+        real t0;
+        t0 = $realtime;
+        #(FRAME_GAP_NS);
+        if (in_frame && bus === 1'b1 && ($realtime - last_edge) >= FRAME_GAP_NS - 1.0) begin
+          frame_end[frame_count] = last_edge;
+          in_frame = 1'b0;
+          if (frame_count < MAX_FRAMES - 1) frame_count = frame_count + 1;
+        end
+      end
+    join_none
+  end
+endmodule

@@ -1,0 +1,18 @@
+{
+  "signal": [
+    {"name": "i_ntu_tick", "wave": "p................."},
+    ["Tx attempt",
+      {"name": "o_tx_permit_can", "wave": "011111111000000000"},
+      {"name": "trigger_descriptor", "wave": "001000000000000000"},
+      {"name": "o_tx_sof_sample", "wave": "000000010000000000"},
+      {"name": "window_expired", "wave": "000000000100000000"},
+      {"name": "frame_active", "wave": "000000011111110000"},
+      {"name": "o_tx_result_err", "wave": "000000000000001000"},
+      {"name": "retry_sof", "wave": "000000000000000000"},
+      {"name": "cfd_ttb_miss", "wave": "000000000000000000"}
+    ]
+  ],
+  "head": {"text": "WF-079 Tx_Enable expires during an active frame"},
+  "foot": {"text": "Window 20-27 NTU; SOF 26 serves. Error result 31: attempt ends, no retry and no miss. Spacing is illustrative."},
+  "config": {"hscale": 1}
+}

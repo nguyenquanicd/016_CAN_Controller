@@ -1,0 +1,111 @@
+{
+  "page_name": "FSM_CAN_MODES",
+  "out_name": "canfd_modes_fsm.drawio",
+  "function": "controller modes (section 10.1)",
+  "initial": "RESET",
+  "state_pattern": "^[A-Z_]+$",
+  "states": [
+    {
+      "name": "RESET"
+    },
+    {
+      "name": "INIT"
+    },
+    {
+      "name": "INTEGRATING"
+    },
+    {
+      "name": "NORMAL"
+    },
+    {
+      "name": "RESTRICTED"
+    },
+    {
+      "name": "MONITOR"
+    },
+    {
+      "name": "LOOPBACK"
+    },
+    {
+      "name": "SLEEP"
+    },
+    {
+      "name": "BUS_OFF"
+    }
+  ],
+  "transitions": [
+    {
+      "src": "RESET",
+      "dst": "INIT",
+      "label": "both resets released, ready handshake done"
+    },
+    {
+      "src": "INIT",
+      "dst": "INTEGRATING",
+      "label": "software clears INIT"
+    },
+    {
+      "src": "INTEGRATING",
+      "dst": "NORMAL",
+      "label": "11 recessive bits"
+    },
+    {
+      "src": "NORMAL",
+      "dst": "RESTRICTED",
+      "label": "rest = 1"
+    },
+    {
+      "src": "RESTRICTED",
+      "dst": "NORMAL",
+      "label": "rest = 0"
+    },
+    {
+      "src": "NORMAL",
+      "dst": "MONITOR",
+      "label": "mon = 1"
+    },
+    {
+      "src": "MONITOR",
+      "dst": "NORMAL",
+      "label": "mon = 0"
+    },
+    {
+      "src": "NORMAL",
+      "dst": "LOOPBACK",
+      "label": "lbk_int or lbk_ext = 1"
+    },
+    {
+      "src": "LOOPBACK",
+      "dst": "NORMAL",
+      "label": "mode bit cleared"
+    },
+    {
+      "src": "NORMAL",
+      "dst": "SLEEP",
+      "label": "sleep_req accepted, bus idle"
+    },
+    {
+      "src": "SLEEP",
+      "dst": "INTEGRATING",
+      "label": "wake_ack, INIT clear, delay"
+    },
+    {
+      "src": "NORMAL",
+      "dst": "BUS_OFF",
+      "label": "TEC > 255"
+    },
+    {
+      "src": "BUS_OFF",
+      "dst": "INIT",
+      "label": "hardware sets INIT"
+    },
+    {
+      "src": "NORMAL",
+      "dst": "INIT",
+      "label": "software sets INIT, clock stop, safety stop"
+    }
+  ],
+  "layout": {
+    "margin": 40
+  }
+}

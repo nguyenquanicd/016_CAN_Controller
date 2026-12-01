@@ -1,0 +1,10 @@
+# CAN FD controller regression. Run from this folder with GNU make; the work is done by run_regression.py.
+PYTHON ?= python
+
+.PHONY: all clean
+
+all:
+	$(PYTHON) run_regression.py
+
+clean:
+	rm -rf build

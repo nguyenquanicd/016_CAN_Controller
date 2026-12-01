@@ -1,0 +1,4 @@
+// New instances of the top (DEC-112): one line per instance, "module instance".
+m_canfd_cfgfix u_cfgfix
+m_canfd_wake u_wake
+m_canfd_faddr u_faddr

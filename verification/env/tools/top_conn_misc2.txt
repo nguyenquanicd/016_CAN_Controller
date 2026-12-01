@@ -1,0 +1,21 @@
+# Connections built from the register block. Written by make_misc_overrides.py.
+u_wprot.i_cfg_word_ctrl_current = EXPR:{11'd0, u_csr.o_cfd_ctrl_init_stp_en, u_csr.o_cfd_ctrl_init_bo_en, 2'd0, u_csr.o_cfd_ctrl_ovl_en, u_csr.o_cfd_ctrl_tx_pause, u_csr.o_cfd_ctrl_bus_sel, u_csr.o_cfd_ctrl_sleep_req, u_csr.o_cfd_ctrl_efbi, u_csr.o_cfd_ctrl_tdc_ena, u_csr.o_cfd_ctrl_dar, u_csr.o_cfd_ctrl_pxd, u_csr.o_cfd_ctrl_niso, u_csr.o_cfd_ctrl_brse, u_csr.o_cfd_ctrl_fdoe, u_csr.o_cfd_ctrl_lbk_ext, u_csr.o_cfd_ctrl_lbk_int, u_csr.o_cfd_ctrl_rest, u_csr.o_cfd_ctrl_mon, u_csr.o_cfd_ctrl_cce, u_csr.o_cfd_ctrl_init}
+u_wprot.i_cfg_word_wake_current = EXPR:{4'd0, u_csr.o_cfd_wake_trcv_dly, u_csr.o_cfd_wake_wup_len, u_csr.o_cfd_wake_trcv_auto, u_csr.o_cfd_wake_trcv_on, u_csr.o_cfd_wake_wake_bus, u_csr.o_cfd_wake_wake_ack}
+u_wprot.i_cfg_word_tt_wd_current = EXPR:{23'd0, u_csr.o_cfd_tt_wd_kick, u_csr.o_cfd_tt_wd_appwd_lim}
+u_wprot.i_cfg_word_ttclk_current = EXPR:{28'd0, u_csr.o_cfd_tt_clk_sgt, u_csr.o_cfd_tt_clk_ecs, u_csr.o_cfd_tt_clk_sws}
+u_wprot.i_cfg_word_tt_gap_current = EXPR:{28'd0, u_csr.o_cfd_tt_gap_epe, u_csr.o_cfd_tt_gap_tmg, u_csr.o_cfd_tt_gap_fgp, u_csr.o_cfd_tt_gap_nig}
+u_wprot.i_cfg_word_saf_ctrl_current = EXPR:{u_csr.o_cfd_saf_ctrl_unlock_key, 3'd0, u_csr.o_cfd_saf_ctrl_san_chk_en, u_csr.o_cfd_saf_ctrl_auto_off, u_csr.o_cfd_saf_ctrl_dup_chk_en, u_csr.o_cfd_saf_ctrl_dma_chk_en, u_csr.o_cfd_saf_ctrl_trg_chk_en, u_csr.o_cfd_saf_ctrl_txc_chk_en, u_csr.o_cfd_saf_ctrl_fsm_chk_en, u_csr.o_cfd_saf_ctrl_ram_chk_en, u_csr.o_cfd_saf_ctrl_e2e_chk_en, u_csr.o_cfd_saf_ctrl_cnt_chk_en, u_csr.o_cfd_saf_ctrl_clk_chk_en, u_csr.o_cfd_saf_ctrl_par_chk_en, u_csr.o_cfd_saf_ctrl_lock_en}
+u_safe.i_saf_run_en_bus = EXPR:{u_csr.o_cfd_saf_ctrl_san_chk_en, u_csr.o_cfd_saf_ctrl_dup_chk_en, u_csr.o_cfd_saf_ctrl_dma_chk_en, u_csr.o_cfd_saf_ctrl_trg_chk_en, u_csr.o_cfd_saf_ctrl_txc_chk_en, u_csr.o_cfd_saf_ctrl_e2e_chk_en, u_csr.o_cfd_saf_ctrl_fsm_chk_en, u_csr.o_cfd_saf_ctrl_cnt_chk_en, u_csr.o_cfd_saf_ctrl_clk_chk_en, u_csr.o_cfd_saf_ctrl_lock_en, u_csr.o_cfd_saf_ctrl_par_chk_en, u_csr.o_cfd_mram_wdt_wdt_en, u_csr.o_cfd_saf_ctrl_ram_chk_en}
+u_safe.i_saf_auto_off_bus = u_csr.o_cfd_saf_ctrl_auto_off
+u_safe.i_saf_unlock_key = u_csr.o_cfd_saf_ctrl_unlock_key
+u_safe.i_saf_reaction_bus = EXPR:{u_csr.o_cfd_saf_rct_r_san_err, u_csr.o_cfd_saf_rct_r_dup_cmp, u_csr.o_cfd_saf_rct_r_dma_wdt, u_csr.o_cfd_saf_rct_r_trg_par, u_csr.o_cfd_saf_rct_r_txc_par, u_csr.o_cfd_saf_rct_r_lk_viol, u_csr.o_cfd_saf_rct_r_e2e_err, u_csr.o_cfd_saf_rct_r_st_cmp, u_csr.o_cfd_saf_rct_r_cnt_cmp, u_csr.o_cfd_saf_rct_r_clk_err, u_csr.o_cfd_saf_rct_r_reg_par, u_csr.o_cfd_saf_rct_r_ram_wdt, u_csr.o_cfd_saf_rct_r_ram_unc, u_csr.o_cfd_saf_rct_r_ram_cor}
+u_safe.i_saf_inj_field = EXPR:{u_csr.o_cfd_saf_inj_inj_san_err, u_csr.o_cfd_saf_inj_inj_dup_cmp, u_csr.o_cfd_saf_inj_inj_dma_wdt, u_csr.o_cfd_saf_inj_inj_trg_par, u_csr.o_cfd_saf_inj_inj_txc_par, u_csr.o_cfd_saf_inj_inj_lk_viol, u_csr.o_cfd_saf_inj_inj_e2e_err, u_csr.o_cfd_saf_inj_inj_st_cmp, u_csr.o_cfd_saf_inj_inj_cnt_cmp, u_csr.o_cfd_saf_inj_inj_clk_err, u_csr.o_cfd_saf_inj_inj_reg_par, u_csr.o_cfd_saf_inj_inj_ram_wdt, u_csr.o_cfd_saf_inj_inj_ram_unc, u_csr.o_cfd_saf_inj_inj_ram_cor}
+u_safe.i_saf_inj_pin = EXPR:i_saf_inj
+u_safe.i_saf_sts_bus = EXPR:{u_csr.o_cfd_saf_sts_san_err, u_csr.o_cfd_saf_sts_dup_cmp, u_csr.o_cfd_saf_sts_dma_wdt, u_csr.o_cfd_saf_sts_trg_par, u_csr.o_cfd_saf_sts_txc_par, u_csr.o_cfd_saf_sts_lk_viol, u_csr.o_cfd_saf_sts_e2e_err, u_csr.o_cfd_saf_sts_st_cmp, u_csr.o_cfd_saf_sts_cnt_cmp, u_csr.o_cfd_saf_sts_clk_err, u_csr.o_cfd_saf_sts_reg_par, u_csr.o_cfd_saf_sts_ram_wdt, u_csr.o_cfd_saf_sts_ram_unc, u_csr.o_cfd_saf_sts_ram_cor}
+u_dma.i_enable = EXPR:{u_csr.o_cfd_dma_cfg_txe_dma, u_csr.o_cfd_dma_cfg_tx_dma, u_csr.o_cfd_dma_cfg_rx1_dma, u_csr.o_cfd_dma_cfg_rx0_dma}
+u_dma.i_burst = EXPR:{u_csr.o_cfd_dma_cfg_txe_burst, 1'b0, u_csr.o_cfd_dma_cfg_rx1_burst, u_csr.o_cfd_dma_cfg_rx0_burst}
+u_dma.i_ack = EXPR:{i_dma_ack_txe, i_dma_ack_tx, i_dma_ack_rx1, i_dma_ack_rx0}
+u_ts.i_tout_on = u_csr.o_cfd_tout_cfg_tout_on
+u_ts.i_tout_sel = u_csr.o_cfd_tout_cfg_tout_sel
+u_ts.i_tout_period = u_csr.o_cfd_tout_cfg_tout_per
+u_ts.i_ts_enable = EXPR:PARA_CANFD_TS_EN[0]

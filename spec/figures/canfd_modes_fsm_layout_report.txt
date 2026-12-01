@@ -1,0 +1,11 @@
+FSM: controller modes (section 10.1)
+STATES: 9, TRANSITIONS: 14
+LAYOUT: flow-lr-3-g200
+CROSSINGS: 0
+LABEL CONFLICTS: 0
+BENDS: 10
+MINIMUM GAP: 165.0 px (minimum 140 px)
+TEXT FIT: PASS (worst fill ratio 0.52)
+DISTRIBUTION: PASS (3 x-centers, 6 y-centers)
+PAGE: 770 x 1360 px
+RESULT: PASS

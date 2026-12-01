@@ -1,0 +1,33 @@
+{
+  "signal": [
+    {"name": "i_clk_can", "wave": "p..............."},
+    {"name": "i_clk_bus", "wave": "p..p..p..p..p..p."},
+    ["Uncorrectable/range error: discard partial cache",
+      {"name": "i_tt_ram_req_can", "wave": "0001............"},
+      {"name": "o_tt_ram_req_bus", "wave": "00000011........"},
+      {"name": "i_tt_ram_ack_bus", "wave": "00000001........"},
+      {"name": "i_tt_ram_err_bus", "wave": "00000001........"},
+      {"name": "i_tt_ram_err_unc_bus", "wave": "00000001........"},
+      {"name": "o_evt_ram_flt", "wave": "000000010......."},
+      {"name": "o_tt_ram_rsp_valid_can", "wave": "000000000111...."},
+      {"name": "i_tt_ram_rsp_ready_can", "wave": "0000000000011111"},
+      {"name": "reg_tt_cache_ready", "wave": "0000000000000000"},
+      {"name": "o_tt_active", "wave": "0000000000000000"},
+      {"name": "o_cfd_tt_sts_tt_fail", "wave": "0000000000000000"},
+      {"name": "o_cfd_tt_irq_cfe", "wave": "0000000000000000"}
+    ],
+    {"name": "scenario gap", "wave": "|..............."},
+    ["Corrected ECC: accept repaired trigger word",
+      {"name": "i_tt_ram_err_cor_bus", "wave": "00000001........"},
+      {"name": "i_tt_ram_err_unc_bus", "wave": "00000000........"},
+      {"name": "o_tt_ram_rsp_valid_can", "wave": "000000000111...."},
+      {"name": "i_tt_ram_rsp_ready_can", "wave": "0000000000011111"},
+      {"name": "reg_tt_cache_load_idx", "wave": "x...........=....", "data": ["next word"]},
+      {"name": "reg_tt_cache_ready", "wave": "0000000000000000"},
+      {"name": "o_evt_ram_flt", "wave": "0000000000000000"}
+    ]
+  ],
+  "head": {"text": "WF-077 Trigger-cache error handling"},
+  "foot": {"text": "An error never exposes a partial trigger list and only reports the existing RAM fault. Corrected data advances the load index. CDC spacing is illustrative."},
+  "config": {"hscale": 1}
+}

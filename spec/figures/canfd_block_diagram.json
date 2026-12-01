@@ -1,0 +1,511 @@
+{
+ "page_name": "BLOCK_DIAGRAM",
+ "out_name": "canfd_block_diagram.drawio",
+ "table_suffix": "",
+ "layout": {
+  "gap_h": 100,
+  "gap_v": 90,
+  "margin": 40,
+  "block_h": 60
+ },
+ "top": {
+  "frame_label": [
+   "TOP",
+   "(m_canfd_top)"
+  ],
+  "block_label": [
+   "TOP",
+   "(m_canfd_top)"
+  ],
+  "block_row": [
+   "TOP (m_canfd_top)",
+   "Structural top.",
+   "Section 14.2"
+  ]
+ },
+ "frame_row": [
+  "TOP (m_canfd_top) frame",
+  "Structural top.",
+  "Section 14.2"
+ ],
+ "frame_interfaces": [
+  "APB",
+  "MRAM",
+  "DMA",
+  "IRQ",
+  "CAN",
+  "TRCV",
+  "CKSTP",
+  "TTP",
+  "TSX",
+  "SAF",
+  "CKRST"
+ ],
+ "blocks": [
+  {
+   "key": "U_CANFD_RST",
+   "label": [
+    "u_canfd_rst",
+    "(m_canfd_rst)"
+   ],
+   "width": 180,
+   "row": 0,
+   "col": 2,
+   "row_name": "u_canfd_rst (m_canfd_rst)",
+   "function": "Per-domain reset synchronizers, two-domain readiness handshake and BUS-side software-reset drain/pulse controller",
+   "source": "Section 14.2"
+  },
+  {
+   "key": "U_VLSIT_CSR_CANFD",
+   "label": [
+    "u_vlsit_csr_canfd",
+    "(m_vlsit_csr_canfd)"
+   ],
+   "width": 240,
+   "row": 0,
+   "col": 0,
+   "row_name": "u_vlsit_csr_canfd (m_vlsit_csr_canfd)",
+   "function": "Generated APB register block (APB-CSR-Generator, not hand-written)",
+   "source": "Section 14.2"
+  },
+  {
+   "key": "U_CANFD_WPROT",
+   "label": [
+    "u_canfd_wprot",
+    "(m_canfd_wprot)"
+   ],
+   "width": 200,
+   "row": 0,
+   "col": 1,
+   "row_name": "u_canfd_wprot (m_canfd_wprot)",
+   "function": "Workbook-derived APB field-mask filter for protected configuration and mixed control words",
+   "source": "Section 14.2"
+  },
+  {
+   "key": "U_CANFD_CDC",
+   "label": [
+    "u_canfd_cdc",
+    "(m_canfd_cdc)"
+   ],
+   "width": 180,
+   "row": 1,
+   "col": 0,
+   "row_name": "u_canfd_cdc (m_canfd_cdc)",
+   "function": "Clock-domain crossings CDC-003 to CDC-016 with readiness gating; exports FIFO-empty for the soft-reset drain gate",
+   "source": "Section 14.2"
+  },
+  {
+   "key": "U_CANFD_TT_MISS",
+   "label": [
+    "u_canfd_tt_miss",
+    "(m_canfd_tt_miss)"
+   ],
+   "width": 220,
+   "row": 4,
+   "col": 1,
+   "row_name": "u_canfd_tt_miss (m_canfd_tt_miss)",
+   "function": "Merge CDC miss masks with the current sticky CSR values; stall miss acceptance during APB access to preserve W1C ordering",
+   "source": "Section 14.2"
+  },
+  {
+   "key": "U_CANFD_BTL",
+   "label": [
+    "u_canfd_btl",
+    "(m_canfd_btl)"
+   ],
+   "width": 180,
+   "row": 1,
+   "col": 2,
+   "row_name": "u_canfd_btl (m_canfd_btl)",
+   "function": "Bit timing and synchronization",
+   "source": "Section 14.2"
+  },
+  {
+   "key": "U_CANFD_TDC",
+   "label": [
+    "u_canfd_tdc",
+    "(m_canfd_tdc)"
+   ],
+   "width": 180,
+   "row": 2,
+   "col": 1,
+   "row_name": "u_canfd_tdc (m_canfd_tdc)",
+   "function": "Transmitter delay compensation",
+   "source": "Section 14.2"
+  },
+  {
+   "key": "U_CANFD_BSP",
+   "label": [
+    "u_canfd_bsp",
+    "(m_canfd_bsp)"
+   ],
+   "width": 180,
+   "row": 1,
+   "col": 1,
+   "row_name": "u_canfd_bsp (m_canfd_bsp)",
+   "function": "Frame state machine and field control for Tx/Rx; packs complete Rx records, consumes CDC Tx records and accepts direct TT reference records",
+   "source": "Section 14.2"
+  },
+  {
+   "key": "U_CANFD_EML",
+   "label": [
+    "u_canfd_eml",
+    "(m_canfd_eml)"
+   ],
+   "width": 180,
+   "row": 2,
+   "col": 2,
+   "row_name": "u_canfd_eml (m_canfd_eml)",
+   "function": "TEC/REC counters, warning/passive/bus-off state, recovery counter and first-error-code capture",
+   "source": "Section 14.2"
+  },
+  {
+   "key": "U_CANFD_RXH",
+   "label": [
+    "u_canfd_rxh",
+    "(m_canfd_rxh)"
+   ],
+   "width": 180,
+   "row": 2,
+   "col": 0,
+   "row_name": "u_canfd_rxh (m_canfd_rxh)",
+   "function": "Rx handler: read CDC frame FIFO, filter, store, update Message-RAM FIFO indexes and new-data flags",
+   "source": "Section 14.2"
+  },
+  {
+   "key": "U_CANFD_TXH",
+   "label": [
+    "u_canfd_txh",
+    "(m_canfd_txh)"
+   ],
+   "width": 180,
+   "row": 3,
+   "col": 1,
+   "row_name": "u_canfd_txh (m_canfd_txh)",
+   "function": "Tx handler: scan, fetch, cancel, event",
+   "source": "Section 14.2"
+  },
+  {
+   "key": "U_CANFD_MRAM",
+   "label": [
+    "u_canfd_mram",
+    "(m_canfd_mram)"
+   ],
+   "width": 180,
+   "row": 3,
+   "col": 2,
+   "row_name": "u_canfd_mram (m_canfd_mram)",
+   "function": "Message RAM master port and access watchdog",
+   "source": "Section 14.2"
+  },
+  {
+   "key": "U_CANFD_TS",
+   "label": [
+    "u_canfd_ts",
+    "(m_canfd_ts)"
+   ],
+   "width": 160,
+   "row": 4,
+   "col": 0,
+   "row_name": "u_canfd_ts (m_canfd_ts)",
+   "function": "Timestamp and timeout counters",
+   "source": "Section 14.2"
+  },
+  {
+   "key": "U_CANFD_DMA",
+   "label": [
+    "u_canfd_dma",
+    "(m_canfd_dma)"
+   ],
+   "width": 180,
+   "row": 3,
+   "col": 0,
+   "row_name": "u_canfd_dma (m_canfd_dma)",
+   "function": "DMA request logic",
+   "source": "Section 14.2"
+  },
+  {
+   "key": "U_CANFD_IRQ",
+   "label": [
+    "u_canfd_irq",
+    "(m_canfd_irq)"
+   ],
+   "width": 180,
+   "row": 4,
+   "col": 2,
+   "row_name": "u_canfd_irq (m_canfd_irq)",
+   "function": "Interrupt flags, line routing, injection",
+   "source": "Section 14.2"
+  },
+  {
+   "key": "U_CANFD_PN",
+   "label": [
+    "u_canfd_pn",
+    "(m_canfd_pn)"
+   ],
+   "width": 160,
+   "row": 5,
+   "col": 1,
+   "row_name": "u_canfd_pn (m_canfd_pn)",
+   "function": "Partial networking wake-up frame filter",
+   "source": "Section 14.2"
+  },
+  {
+   "key": "U_CANFD_TT",
+   "label": [
+    "u_canfd_tt",
+    "(m_canfd_tt)"
+   ],
+   "width": 160,
+   "row": 5,
+   "col": 0,
+   "row_name": "u_canfd_tt (m_canfd_tt)",
+   "function": "TTCAN entity (level 1 and 2)",
+   "source": "Section 14.2"
+  },
+  {
+   "key": "U_CANFD_PWR",
+   "label": [
+    "u_canfd_pwr",
+    "(m_canfd_pwr)"
+   ],
+   "width": 180,
+   "row": 5,
+   "col": 2,
+   "row_name": "u_canfd_pwr (m_canfd_pwr)",
+   "function": "Power state, clock stop, wake-up, bus-pair selection and CAN pin mux, transceiver control",
+   "source": "Section 14.2"
+  },
+  {
+   "key": "U_CANFD_SAFE",
+   "label": [
+    "u_canfd_safe",
+    "(m_canfd_safe)"
+   ],
+   "width": 180,
+   "row": 6,
+   "col": 0,
+   "row_name": "u_canfd_safe (m_canfd_safe)",
+   "function": "Safety flags, reactions, injection and sanity checks; conditionally contains the independent, two-cycle-delayed SM-15 copies of `m_canfd_btl`, `m_canfd_tdc`, `m_canfd_bsp` (including its `m_canfd_stuf` and `m_canfd_crc` children) and `m_canfd_eml`",
+   "source": "Section 14.2"
+  },
+  {
+   "key": "U_CANFD_TXPAUSE",
+   "label": [
+    "u_txpause",
+    "(m_canfd_txpause)"
+   ],
+   "width": 180,
+   "row": 6,
+   "col": 1,
+   "row_name": "u_txpause (m_canfd_txpause)",
+   "function": "Transmit pause: two bit times after an own successful frame; withholds the start permission of the frame engine",
+   "source": "Section 10.7.9"
+  }
+ ],
+ "connectors": [],
+ "externals": [
+  {
+   "id": "APB",
+   "block": "U_VLSIT_CSR_CANFD",
+   "side": "L",
+   "dir": "in",
+   "pos": 0,
+   "text": [
+    "APB",
+    "APB4 register"
+   ]
+  },
+  {
+   "id": "MRAM",
+   "block": "U_CANFD_MRAM",
+   "side": "R",
+   "dir": "out",
+   "pos": 0,
+   "text": [
+    "MRAM",
+    "Message RAM"
+   ]
+  },
+  {
+   "id": "DMA",
+   "block": "U_CANFD_DMA",
+   "side": "L",
+   "dir": "out",
+   "pos": 0,
+   "text": [
+    "DMA",
+    "DMA request"
+   ]
+  },
+  {
+   "id": "IRQ",
+   "block": "U_CANFD_IRQ",
+   "side": "R",
+   "dir": "out",
+   "pos": 0,
+   "text": [
+    "IRQ",
+    "Interrupt lines"
+   ]
+  },
+  {
+   "id": "CAN",
+   "block": "U_CANFD_PWR",
+   "side": "R",
+   "dir": "out",
+   "pos": -20,
+   "text": [
+    "CAN",
+    "CAN bus"
+   ]
+  },
+  {
+   "id": "TRCV",
+   "block": "U_CANFD_PWR",
+   "side": "B",
+   "dir": "in",
+   "pos": 0,
+   "text": [
+    "TRCV",
+    "Transceiver control"
+   ]
+  },
+  {
+   "id": "CKSTP",
+   "block": "U_CANFD_PWR",
+   "side": "R",
+   "dir": "in",
+   "pos": 20,
+   "text": [
+    "CKSTP",
+    "Clock stop"
+   ]
+  },
+  {
+   "id": "TTP",
+   "block": "U_CANFD_TT",
+   "side": "L",
+   "dir": "in",
+   "pos": 0,
+   "text": [
+    "TTP",
+    "TTCAN trigger"
+   ]
+  },
+  {
+   "id": "TSX",
+   "block": "U_CANFD_TS",
+   "side": "L",
+   "dir": "in",
+   "pos": 0,
+   "text": [
+    "TSX",
+    "External timestamp"
+   ]
+  },
+  {
+   "id": "SAF",
+   "block": "U_CANFD_SAFE",
+   "side": "L",
+   "dir": "out",
+   "pos": 0,
+   "text": [
+    "SAF",
+    "Safety error"
+   ]
+  },
+  {
+   "id": "CKRST",
+   "block": "U_CANFD_RST",
+   "side": "R",
+   "dir": "in",
+   "pos": 0,
+   "text": [
+    "CKRST",
+    "Clocks and"
+   ]
+  }
+ ],
+ "nets": [],
+ "interfaces": [
+  {
+   "id": "APB",
+   "name": "APB4 register interface",
+   "category": "standard protocol (APB4)",
+   "active": "external completer -> IP",
+   "signals": "i_apb_psel, i_apb_penable, i_apb_pwrite, i_apb_paddr, i_apb_pwdata, i_apb_pstrb, i_apb_pprot; IP -> external: o_apb_prdata, o_apb_pready, o_apb_pslverr"
+  },
+  {
+   "id": "MRAM",
+   "name": "Message RAM master interface",
+   "category": "request / acknowledge, 32-bit words",
+   "active": "IP -> message RAM",
+   "signals": "o_mram_req, o_mram_we, o_mram_addr, o_mram_wdata, o_mram_be; RAM -> IP: i_mram_ack, i_mram_rdata, i_mram_err_cor, i_mram_err_unc"
+  },
+  {
+   "id": "DMA",
+   "name": "DMA request and acknowledge",
+   "category": "request / acknowledge",
+   "active": "IP -> DMA engine",
+   "signals": "o_dma_req_rx0, o_dma_req_rx1, o_dma_req_tx, o_dma_req_txe; DMA -> IP: i_dma_ack_rx0, i_dma_ack_rx1, i_dma_ack_tx, i_dma_ack_txe"
+  },
+  {
+   "id": "IRQ",
+   "name": "Interrupt lines",
+   "category": "level",
+   "active": "IP -> interrupt controller",
+   "signals": "o_irq_0, o_irq_1"
+  },
+  {
+   "id": "CAN",
+   "name": "CAN bus pins of both pairs",
+   "category": "CAN transceiver pins",
+   "active": "IP <-> transceiver",
+   "signals": "o_can_tx, o_can_tx_b; transceiver -> IP: i_can_rx, i_can_rx_b"
+  },
+  {
+   "id": "TRCV",
+   "name": "Transceiver control and wake-up",
+   "category": "level",
+   "active": "IP <-> transceiver",
+   "signals": "o_trcv_en, o_wake_req; transceiver -> IP: i_trcv_wake"
+  },
+  {
+   "id": "CKSTP",
+   "name": "Clock stop handshake",
+   "category": "request / acknowledge",
+   "active": "SoC power controller <-> IP",
+   "signals": "i_clk_stop_req; IP -> SoC: o_clk_stop_ack, o_clkc_stop_ack"
+  },
+  {
+   "id": "TTP",
+   "name": "TTCAN trigger and mark pins",
+   "category": "level / pulse",
+   "active": "SoC <-> IP",
+   "signals": "i_tt_evt_trig, i_tt_swatch_trig; IP -> SoC: o_tt_time_mark, o_tt_sync_mark"
+  },
+  {
+   "id": "TSX",
+   "name": "External timestamp vector",
+   "category": "static data",
+   "active": "SoC -> IP",
+   "signals": "i_ts_ext"
+  },
+  {
+   "id": "SAF",
+   "name": "Safety error output and fault injection",
+   "category": "level",
+   "active": "IP <-> SoC",
+   "signals": "o_saf_err; SoC -> IP: i_saf_inj"
+  },
+  {
+   "id": "CKRST",
+   "name": "Clocks and resets of the two domains",
+   "category": "clock / reset",
+   "active": "SoC -> IP",
+   "signals": "i_clk_can, i_clk_bus, i_rst_n_can, i_rst_n_bus"
+  }
+ ],
+ "legend_note": "The enclosing frame is the top module; blocks inside are its instances."
+}

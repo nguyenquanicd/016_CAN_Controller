@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="841.78" height="1420" viewBox="-1.78 10 841.78 1420" font-family="Arial, Helvetica, sans-serif" font-size="18">
+<rect x="-1.78" y="10" width="841.78" height="1420" fill="#FFFFFF"/>
+<ellipse cx="100" cy="70" rx="55" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="100" y="77" text-anchor="middle">RESET</text>
+<ellipse cx="390" cy="70" rx="45" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="390" y="77" text-anchor="middle">INIT</text>
+<ellipse cx="715" cy="70" rx="95" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="715" y="77" text-anchor="middle">INTEGRATING</text>
+<ellipse cx="100" cy="850" rx="60" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="100" y="857" text-anchor="middle">NORMAL</text>
+<ellipse cx="390" cy="1110" rx="90" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="390" y="1117" text-anchor="middle">RESTRICTED</text>
+<ellipse cx="390" cy="850" rx="65" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="390" y="857" text-anchor="middle">MONITOR</text>
+<ellipse cx="390" cy="590" rx="75" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="390" y="597" text-anchor="middle">LOOPBACK</text>
+<ellipse cx="390" cy="1370" rx="55" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="390" y="1377" text-anchor="middle">SLEEP</text>
+<ellipse cx="390" cy="330" rx="65" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="390" y="337" text-anchor="middle">BUS_OFF</text>
+<path d="M 155 70 L 345 70" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="345,70 333,76 333,64" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="38.1" y="59" width="423.8" height="22" fill="#FFFFFF" stroke="none"/>
+<text x="250" y="77" text-anchor="middle">both resets released, ready handshake done</text>
+<path d="M 435 70 L 620 70" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="620,70 608,76 608,64" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="424.5" y="59" width="206" height="22" fill="#FFFFFF" stroke="none"/>
+<text x="527.5" y="77" text-anchor="middle">software clears INIT</text>
+<path d="M 715 100 L 715 460 L 100 460 L 100 820" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="100,820 94,808 106,808" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="319.35" y="449" width="176.3" height="22" fill="#FFFFFF" stroke="none"/>
+<text x="407.5" y="467" text-anchor="middle">11 recessive bits</text>
+<path d="M 129.224 876.201 L 234.584 989.465 L 358.636 1081.88" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="358.636,1081.88 345.428,1079.52 352.597,1069.9" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="138.304" y="921.833" width="87.2" height="22" fill="#FFFFFF" stroke="none"/>
+<text x="181.904" y="939.833" text-anchor="middle">rest = 1</text>
+<path d="M 358.636 1081.88 L 253.276 968.617 L 129.224 876.201" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="129.224,876.201 142.432,878.558 135.263,888.182" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="147.65" y="911.409" width="87.2" height="22" fill="#FFFFFF" stroke="none"/>
+<text x="191.25" y="929.409" text-anchor="middle">rest = 0</text>
+<path d="M 160 850 L 242.5 864 L 325 850" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="325,850 314.173,857.923 312.165,846.092" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="162.6" y="846" width="77.3" height="22" fill="#FFFFFF" stroke="none"/>
+<text x="201.25" y="864" text-anchor="middle">mon = 1</text>
+<path d="M 325 850 L 242.5 836 L 160 850" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="160,850 170.827,842.077 172.835,853.908" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="245.1" y="832" width="77.3" height="22" fill="#FFFFFF" stroke="none"/>
+<text x="283.75" y="850" text-anchor="middle">mon = 0</text>
+<path d="M 129.224 823.799 L 253.679 731.022 L 359.442 617.397" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="359.442,617.397 355.658,630.269 346.874,622.093" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="78.5515" y="766.41" width="225.8" height="22" fill="#FFFFFF" stroke="none"/>
+<text x="191.452" y="784.41" text-anchor="middle">lbk_int or lbk_ext = 1</text>
+<path d="M 359.442 617.397 L 234.987 710.174 L 129.224 823.799" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="129.224,823.799 133.008,810.927 141.792,819.103" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="214.014" y="652.785" width="166.4" height="22" fill="#FFFFFF" stroke="none"/>
+<text x="297.214" y="670.785" text-anchor="middle">mode bit cleared</text>
+<path d="M 116.116 878.898 L 373.993 1341.3" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="373.993,1341.3 362.908,1333.74 373.388,1327.9" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="102.454" y="1099.1" width="285.2" height="22" fill="#FFFFFF" stroke="none"/>
+<text x="245.054" y="1117.1" text-anchor="middle">sleep_req accepted, bus idle</text>
+<path d="M 445 1370 L 552.5 1370 L 552.5 466 A 6 6 0 0 1 552.5 454 L 552.5 70 L 620 70" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="620,70 608,76 608,64" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="414.85" y="709" width="275.3" height="22" fill="#FFFFFF" stroke="none"/>
+<text x="552.5" y="727" text-anchor="middle">wake_ack, INIT clear, delay</text>
+<path d="M 116.116 821.102 L 373.797 359.053" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="373.797,359.053 373.192,372.456 362.712,366.611" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="196.406" y="579.077" width="97.1" height="22" fill="#FFFFFF" stroke="none"/>
+<text x="244.957" y="597.077" text-anchor="middle">TEC &gt; 255</text>
+<path d="M 390 300 L 390 100" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="390,100 396,112 384,112" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="296.9" y="189" width="186.2" height="22" fill="#FFFFFF" stroke="none"/>
+<text x="390" y="207" text-anchor="middle">hardware sets INIT</text>
+<path d="M 110.966 820.505 L 379.174 99.1189" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="379.174,99.1189 380.616,112.458 369.368,108.276" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="28.22" y="448.812" width="433.7" height="22" fill="#FFFFFF" stroke="none"/>
+<text x="245.07" y="466.812" text-anchor="middle">software sets INIT, clock stop, safety stop</text>
+</svg>

@@ -1,0 +1,21 @@
+# Family 1 (designer 2026-11-11): every child uses the synchronized reset of u_rst; u_rst keeps the raw resets.
+u_wprot.i_rst_n_bus = u_rst.o_rst_n_bus
+u_cdc.i_rst_n_can = u_rst.o_rst_n_can
+u_cdc.i_rst_n_bus = u_rst.o_rst_n_bus
+u_btl.i_rst_n_can = u_rst.o_rst_n_can
+u_tdc.i_rst_n_can = u_rst.o_rst_n_can
+u_bsp.i_rst_n_can = u_rst.o_rst_n_can
+u_eml.i_rst_n_can = u_rst.o_rst_n_can
+u_rxh.i_rst_n_bus = u_rst.o_rst_n_bus
+u_txh.i_rst_n_bus = u_rst.o_rst_n_bus
+u_mram.i_rst_n_bus = u_rst.o_rst_n_bus
+u_ts.i_rst_n_can = u_rst.o_rst_n_can
+u_ts.i_rst_n_bus = u_rst.o_rst_n_bus
+u_dma.i_rst_n_bus = u_rst.o_rst_n_bus
+u_irq.i_rst_n_bus = u_rst.o_rst_n_bus
+u_pn.i_rst_n_can = u_rst.o_rst_n_can
+u_tt.i_rst_n_can = u_rst.o_rst_n_can
+u_pwr.i_rst_n_can = u_rst.o_rst_n_can
+u_tt_miss.i_rst_n_bus = u_rst.o_rst_n_bus
+u_csr.i_rst_n_apb = u_rst.o_rst_n_bus
+u_csr.i_rst_n_reg = u_rst.o_rst_n_bus

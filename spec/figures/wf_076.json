@@ -1,0 +1,21 @@
+{
+  "signal": [
+    {"name": "i_clk_can", "wave": "p..............."},
+    {"name": "i_clk_bus", "wave": "p..p..p..p..p..p."},
+    ["Direct TTCAN reference frame",
+      {"name": "i_tt_ref_frame_valid_can", "wave": "0001............"},
+      {"name": "o_tt_ref_frame_ready_can", "wave": "0001000000000000"},
+      {"name": "i_tx_frame_valid_can", "wave": "0000000000000000"},
+      {"name": "o_tx_frame_ready_can", "wave": "1110000000000111"},
+      {"name": "o_tx_sof_sample", "wave": "0000001000000000"},
+      {"name": "o_tt_ref_result_valid", "wave": "0000000001111000"},
+      {"name": "o_tt_ref_result_success", "wave": "0000000001111000"},
+      {"name": "i_tt_ref_result_ready_can", "wave": "0000000000001111"},
+      {"name": "o_tx_result_valid", "wave": "0000000000000000"},
+      {"name": "o_tx_result_ready_can", "wave": "1111111111111111"}
+    ]
+  ],
+  "head": {"text": "WF-076 Direct reference-message ownership and result routing"},
+  "foot": {"text": "TT frames remain in CLK-CAN and bypass TXH and CDC-013. BSP holds their owner with the terminal result; normal TXH results remain on CDC-013. Timing is illustrative."},
+  "config": {"hscale": 1}
+}

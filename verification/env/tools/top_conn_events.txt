@@ -1,0 +1,45 @@
+# DEC-113: interrupt causes, wake-up, TT status, safety events, fault address, Rx new data and overrun.
+# Event vectors in the bit order of cfd_irq_raw (DEC-109). CAN vector: dom_to 30, ts_wrap 22, per_dat 20, per_arb 19,
+# bus_off 18, err_psv 17, err_wrn 16; the other bits have no CAN producer.
+u_cdc.i_event_can = EXPR:{1'b0, u_bsp.o_evt_dom_to, 7'd0, u_ts.o_ts_wrap_event, 1'b0, u_bsp.o_evt_err_dat, u_bsp.o_evt_err_arb, u_eml.o_evt_bus_off, u_eml.o_evt_err_psv, u_eml.o_evt_err_wrn, 16'd0}
+# BUS vector: hpm 31, saf_oth 29, wake 24, tout 23, ram_flt 21, txe 15..12, tx_can 10, tx_done 9, rx 7..0; tx_emp and rxb_new have no producer.
+u_irq.i_event_local_bus = EXPR:{u_rxh.o_cfd_irq_hpm, 1'b0, u_safe.o_saf_irq_event_bus, 4'd0, u_cdc.o_wake_bus, u_ts.o_tout_event, 1'b0, u_mram.o_ram_flt_event, 5'd0, u_txh.o_evt_txe_lost, u_txh.o_evt_txe_full, u_txh.o_evt_txe_watermark, u_txh.o_evt_txe_new, 1'b0, u_txh.o_evt_tx_can, u_txh.o_evt_tx_done, 1'b0, u_rxh.o_cfd_irq_rx1_lst, u_rxh.o_cfd_irq_rx1_ful, u_rxh.o_cfd_irq_rx1_wm, u_rxh.o_cfd_irq_rx1_new, u_rxh.o_cfd_irq_rx0_lst, u_rxh.o_cfd_irq_rx0_ful, u_rxh.o_cfd_irq_rx0_wm, u_rxh.o_cfd_irq_rx0_new}
+# Wake-up detector: pins, clock and reset, events to the power controller.
+u_wake.i_clk_can = TOP.i_clk_can
+u_wake.i_rst_n_can = u_rst.o_rst_n_can
+u_wake.i_can_rx = TOP.i_can_rx
+u_wake.i_trcv_wake = TOP.i_trcv_wake
+u_pwr.i_wake_bus_event = u_wake.o_wake_bus_event
+u_pwr.i_wake_trcv_event = u_wake.o_wake_trcv_event
+u_pwr.i_tx_pending = u_cdc.o_tx_frame_valid_can
+u_pwr.i_tt_active = u_tt.o_tt_active_can
+# Safety: BUS detectors that exist (message RAM, lock violation), CAN events crossed by CDC-008.
+u_safe.i_fault_event_bus = EXPR:{5'd0, u_wprot.o_lock_violation, 5'd0, u_mram.o_ram_wdt_event, u_mram.o_ecc_unc_event, u_mram.o_ecc_cor_event}
+u_safe.i_fault_event_can_bus = u_cdc.o_fault_event_can_bus
+u_cdc.i_fault_event_can = u_safe.o_fault_event_can
+# Fault address register.
+u_faddr.i_clk_bus = TOP.i_clk_bus
+u_faddr.i_rst_n_bus = u_rst.o_rst_n_bus
+u_faddr.i_mram_fault_event = u_mram.o_ram_flt_event
+u_faddr.i_mram_fault_addr = u_mram.o_fault_addr
+u_faddr.i_rxh_fault_event = u_rxh.o_cfd_rx_ram_flt_event
+u_faddr.i_rxh_fault_addr = u_rxh.o_cfd_rx_fault_addr
+u_faddr.i_txh_fault_event = u_txh.o_evt_ram_flt
+u_faddr.i_txh_fault_addr = u_txh.o_tx_fault_addr
+u_csr.i_cfd_saf_adr_err_addr = u_faddr.o_fault_addr
+# Rx buffer new data: load with the current value, and the handoff overrun.
+u_rxh.i_cfd_rxb_nd0_newd = u_csr.o_cfd_rxb_nd0_newd
+u_rxh.i_cfd_rxb_nd1_newd = u_csr.o_cfd_rxb_nd1_newd
+u_csr.i_hw_we_cfd_rxb_nd0_newd = u_rxh.o_rxb_nd0_hw_we
+u_csr.i_hw_wdata_cfd_rxb_nd0_newd = u_rxh.o_rxb_nd0_hw_wdata
+u_csr.i_hw_we_cfd_rxb_nd1_newd = u_rxh.o_rxb_nd1_hw_we
+u_csr.i_hw_wdata_cfd_rxb_nd1_newd = u_rxh.o_rxb_nd1_hw_wdata
+u_csr.i_hw_we_cfd_rx_sts_ovr = u_cdc.o_rx_overflow_bus
+u_csr.i_hw_wdata_cfd_rx_sts_ovr = EXPR:1'b1
+# Build constant: code of PARA_CANFD_DATA_MAX (the order of the list in the HDS; to be confirmed).
+u_csr.i_cfd_feat0_data_max = EXPR:LPARA_CANFD_DATA_MAX_CODE[2:0]
+# Trigger result flags of the frame engine to the Tx result crossing; Rx buffer new data from BUS to the TT.
+u_cdc.i_tx_res_trig_started_can = u_bsp.o_tx_result_trigger_started
+u_cdc.i_tx_res_trig_expired_can = u_bsp.o_tx_result_trigger_expired
+u_cdc.i_rxb_set_bus = EXPR:{u_rxh.o_cfd_rxb_nd1_set, u_rxh.o_cfd_rxb_nd0_set}
+u_tt.i_rx_new_data_can = EXPR:u_cdc.o_rxb_set_can[PARA_CANFD_RXBUF_MAX-1:0]
