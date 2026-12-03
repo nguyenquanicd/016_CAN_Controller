@@ -227,6 +227,8 @@ module m_canfd_tt #(
   logic reg_qcs;
   logic reg_disc_nxt;
   logic reg_ecs_clear;
+  logic reg_ecs_level_d;
+  logic w_ecs_rise;
   logic reg_sgt_clear;
   logic [15:0] reg_prev_ref_mark;
   logic [15:0] reg_prev_master_mark;
@@ -554,6 +556,9 @@ module m_canfd_tt #(
     o_tt_sync_mark_can = reg_evt_sync_mark;
   end
 
+  // Rising edge of the external clock-synchronization command (ECS), one CAN clock pulse.
+  assign w_ecs_rise = i_tt_ecs_cmd_can & ~reg_ecs_level_d;
+
   // Advance the NTU fractional accumulator and keep all TT state in one sequential owner.
   always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_tt_ctrl
     if (!i_rst_n_can) begin
@@ -580,6 +585,7 @@ module m_canfd_tt #(
       reg_disc_nxt <= 1'b0;
       reg_ecs_clear <= 1'b0;
       reg_sgt_clear <= 1'b0;
+      reg_ecs_level_d <= 1'b0;
       reg_prev_ref_mark <= '0;
       reg_prev_master_mark <= '0;
       reg_ref_history_valid <= 1'b0;
@@ -620,13 +626,17 @@ module m_canfd_tt #(
       reg_evt_time_mark <= 1'b0;
       reg_evt_sync_mark <= 1'b0;
       reg_tx_trigger_valid <= 1'b0;
-      reg_ecs_clear <= 1'b0;
-      reg_sgt_clear <= 1'b0;
       reg_tx_trigger_buf <= '0;
       reg_tx_trigger_merged <= 1'b0;
       reg_tx_trigger_window_seq <= '0;
     end else begin
       reg_init_d <= i_init;
+      // One-clock done pulses of the ECS and SGT commands: cleared in every clock and set below in the clock of a
+      // command. Without this default the registers were set-only: a latch in the build without
+      // PARA_CANFD_TT_EXTSYNC_EN (DC ELAB-395) and a done level stuck high after the first command with it.
+      reg_ecs_clear <= 1'b0;
+      reg_sgt_clear <= 1'b0;
+      reg_ecs_level_d <= i_tt_ecs_cmd_can;
       reg_irq_event <= '0;
       reg_ttb_miss <= '0;
       reg_ttr_miss <= '0;
@@ -720,7 +730,9 @@ module m_canfd_tt #(
         end
 
         // Apply the level-2 time-master commands and clear their sticky CSR request bits.
-        if ((PARA_CANFD_TT_EXTSYNC_EN == 32'd1) && i_tt_ecs_cmd_can) begin
+        // ECS is a CSR level that stays high until its done pulse has cleared it in the BUS domain: it is applied
+        // once, at its rising edge (as the commands of DEC-112), and gives one done pulse.
+        if ((PARA_CANFD_TT_EXTSYNC_EN == 32'd1) && w_ecs_rise) begin
           reg_num_act <= w_num_cfg;
           reg_ntu_acc <= '0;
           reg_ecs_clear <= 1'b1;

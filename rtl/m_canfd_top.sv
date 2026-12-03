@@ -116,6 +116,10 @@ module m_canfd_top #(
   // Parameter values: 0, 1; default is 1.
   // Parameter unit: none
   parameter logic [31:0] PARA_CANFD_TX_PREFETCH = 32'd1,
+  // Parameter Description: normal TXH arbitration pipeline boundaries.
+  // Parameter values: 0, 1, 2; default is 0.
+  // Parameter unit: BUS clock cycle
+  parameter logic [31:0] PARA_CANFD_TXH_PIPE_STAGES = 32'd0,
   // Parameter Description: Maximum number of elements of one Rx FIFO
   // Parameter values: 2 to 64; default is 64.
   // Parameter unit: count
@@ -486,6 +490,7 @@ module m_canfd_top #(
   logic w_no_resync;
   logic w_rate_data_candidate;
   logic w_rate_nom_candidate;
+  logic w_rate_err_nom;
   logic w_prev_sample_rec;
   logic w_tdc_frame_active;
   logic w_tdc_measure_start;
@@ -1387,6 +1392,7 @@ module m_canfd_top #(
     .i_no_resync           (w_no_resync),
     .i_rate_data_candidate (w_rate_data_candidate),
     .i_rate_nom_candidate  (w_rate_nom_candidate),
+    .i_rate_err_nom        (w_rate_err_nom),
     .i_prev_sample_rec     (w_prev_sample_rec),
     .o_sample              (w_sample),
     .o_sample_val          (w_sample_val),
@@ -1593,6 +1599,7 @@ module m_canfd_top #(
     .o_no_resync                 (w_no_resync),
     .o_rate_data_candidate       (w_rate_data_candidate),
     .o_rate_nom_candidate        (w_rate_nom_candidate),
+    .o_rate_err_nom              (w_rate_err_nom),
     .o_prev_sample_rec           (w_prev_sample_rec),
     .o_tdc_frame_active          (w_tdc_frame_active),
     .o_tdc_measure_start         (w_tdc_measure_start),
@@ -1782,6 +1789,7 @@ module m_canfd_top #(
         .i_m_w_no_resync (w_no_resync),
         .i_m_w_rate_data_candidate (w_rate_data_candidate),
         .i_m_w_rate_nom_candidate (w_rate_nom_candidate),
+        .i_m_w_rate_err_nom (w_rate_err_nom),
         .i_m_w_prev_sample_rec (w_prev_sample_rec),
         .i_m_w_tdc_frame_active (w_tdc_frame_active),
         .i_m_w_tdc_measure_start (w_tdc_measure_start),
@@ -1914,7 +1922,8 @@ module m_canfd_top #(
     .PARA_CANFD_TXEVT_EN (PARA_CANFD_TXEVT_EN),
     .PARA_CANFD_TRTX_EN (PARA_CANFD_TRTX_EN),
     .PARA_CANFD_TX_PREFETCH (PARA_CANFD_TX_PREFETCH),
-    .PARA_CANFD_SAF_TXC_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[8]})
+    .PARA_CANFD_SAF_TXC_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[8]}),
+    .PARA_CANFD_TXH_PIPE_STAGES (PARA_CANFD_TXH_PIPE_STAGES)
   ) u_txh (
     .i_clk_bus                   (i_clk_bus),
     .i_rst_n_bus                 (w_rst_n_bus),

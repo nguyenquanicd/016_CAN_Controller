@@ -202,7 +202,7 @@ def selftest():
             ok(fmeda({m})['SPFM'] >= base, 'single %s' % m)
     ok(fmeda({'CNT', 'INJ'})['LFM'] > fmeda({'CNT'})['LFM'], 'injection raises LFM')
     # order of the flags equals the order in the register file
-    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'regs_canfd.json')
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'spec', 'regs_canfd.json')
     if os.path.exists(p):
         doc = json.load(open(p, encoding='utf-8'))
         regs = {r['name']: r for r in doc.get('registers', doc.get('regs', []))}

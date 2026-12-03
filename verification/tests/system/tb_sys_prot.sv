@@ -5,11 +5,23 @@
 `define CAN_HALF_N0 12.5
 `define CAN_HALF_N1 12.5
 `define CAN_HALF_N2 12.5
-// System test SYS-C-20 of section 15.5 (reset and protection; REQ-RESET-003, REQ-SAFE-003): write protection of the
-// configuration registers (INIT = 0, CCE = 0, the mixed words, no PSLVERR), the software reset of the message
-// handling side during traffic (no disturbance of the bus, the error counters, the configuration and the free-running
-// timestamp counter are kept, the FIFOs and the Tx requests restart) and, in the build with -DSAF_LOCK_N=1 (wrapper
-// tb_sys_lock.sv), the configuration lock with its key and the violation flag.
+// Testcase  : tb_sys_prot (SYS-C-20 of section 15.5, TEST-096); wrapper tb_sys_lock.sv builds -DSAF_LOCK_N=1.
+// Purpose   : protected writes (REQ-SAFE-003) and the software reset of the message handling side during traffic
+//             (REQ-RESET-003).
+// Checks    : C1 protected registers keep their value with INIT = 0, and with INIT = 1 and CCE = 0; accepted in the
+//                configuration window; the mixed word cfd_ctrl takes INIT but not fdoe; no PSLVERR
+//             C2 registers writable at any time accept the write with INIT = 0
+//             C3 reset of the receiver N1 inside a frame: the frame completes, 1 frame on the bus, error counters of N1
+//                unchanged, N1 still acknowledges, configuration kept, timestamp counter keeps running, the next frame
+//                is stored and no element of the frame before the reset remains
+//             C4 reset of the transmitter N0 inside its own frame: one frame on the bus (no error, no repeat), counters
+//                unchanged, N1 receives one copy, and N0 sends and N1 receives a new frame after the reset
+//             C5 (lock build) the lock refuses writes and sets lk_viol, W1C clears it, a wrong key does not unlock,
+//                the key unlocks in one write, the lock can be set again
+// Not checked: a request that was pending at the reset (cleared or restarted): only a new request after the reset
+//             is sent (the clearing of pending requests is in tb_sys_srst); whether the frame on the bus during the
+//             receiver reset is stored is only printed; the parity mechanism of REQ-SAFE-003.
+// Replay    : python verification/env/run_system.py tb_sys_prot (tb_sys_lock)
 `ifndef PROT_NAME
 `define PROT_NAME tb_sys_prot
 `endif

@@ -5,14 +5,22 @@
 `define CAN_HALF_N0 12.5
 `define CAN_HALF_N1 12.5
 `define CAN_HALF_N2 12.5
-// System test SYS-C-18 of section 15.5: internal and external loopback on N0, bus monitoring on N2, restricted
-// operation on N1. Expected behavior (REF-007 6.6.19, 6.6.20; HDS 10.1 and SVA-015; REQ-FUNC-019):
-//  - internal loopback: the frame is stored in the Rx FIFO of the sender, the transmission completes without any
-//    ACK, the pins stay recessive and no other node sees a frame; external loopback: the same, with the frame on
-//    the bus; neither raises an ACK error;
-//  - bus monitoring: the node receives frames and drives no dominant bit at all (not the ACK, not an error flag);
-//  - restricted operation: the node receives frames and ACKs valid ones with a dominant bit, never transmits a frame,
-//    sends no dominant error or overload flag, and leaves its error counters unchanged.
+// Testcase  : tb_sys_mode (SYS-C-18 of section 15.5, TEST-087): bus monitoring on N2, restricted operation on N1,
+//             internal and external loopback on N0. Oracle: REF-007 6.6.19, 6.6.20; HDS 10.1, SVA-015; REQ-FUNC-019.
+// Checks    : C1 monitoring: with only the monitor present N0 gets an ACK error (lec 3) and retransmits; o_can_tx of
+//                N2 never falls (not for an ACK, not for an error flag); a good frame and a repeated frame after an
+//                injected error are received by N2 and N1
+//             C2 restricted: N1 acknowledges (N0 completes, o_can_tx falls), its counters do not change, it stores the
+//                frame; a request of N1 is never sent; around an error frame it falls at most once (the ACK), counters
+//                unchanged, lec, per_arb/per_dat and sts.pxe report the error; around an overload condition it sends
+//                no overload flag while N2 does; it acknowledges and stores again after the re-integration
+//             C3 internal loopback: completes without ACK, no frame on the bus, pins recessive, N0 stores its frame,
+//                N1 and N2 store nothing, TEC - 1, no ACK error; external loopback: the same with the frame on the bus
+//             C4 after each loopback N0 sends a normal frame that N1 and N2 store and N0 does not
+// Not checked: the number of copies N2 stores in the first monitoring case without any ACK (only printed; the
+//             expected value is 0) and the number of copies of the repeated frame in the restricted error case (only
+//             printed; each stored copy is checked for content).
+// Replay    : python verification/env/run_system.py tb_sys_mode (+LBK=int or +LBK=ext for one loopback case)
 module tb_sys_mode;
 `include "sys_env.svh"
 `include "sys_err_env.svh"
