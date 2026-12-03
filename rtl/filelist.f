@@ -2,6 +2,12 @@
 # Select the required top module and profile-specific defines at the tool invocation.
 # Paths are relative to this file; invoke the simulator from this directory.
 +incdir+.
+# Shared VLSIT CDC, reset and SRAM primitives (000_Common/rtl_lib); the cells VLSIT_CELL_* of
+# 000_Common/rtl_cells are given to the tool separately (simulation models of the library cells).
+../../000_Common/rtl_lib/m_vlsit_afifo_cell_sync.sv
+../../000_Common/rtl_lib/m_vlsit_rst_sync.sv
+../../000_Common/rtl_lib/m_vlsit_event_sync.sv
+../../000_Common/rtl_lib/m_vlsit_afifo_ram_macro.sv
 ../../001_AsyncGrayFIFO/rtl/m_vlsit_afifo_mem.sv
 ../../001_AsyncGrayFIFO/rtl/m_vlsit_afifo_sync.sv
 ../../001_AsyncGrayFIFO/rtl/m_vlsit_afifo_rd.sv

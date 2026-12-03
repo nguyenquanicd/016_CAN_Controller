@@ -9,6 +9,7 @@
  * HDS           : REQ-MSG-001, REQ-MSG-006..010, REQ-MSG-016, REQ-MSG-020..021,
  *                 REQ-TT-006/009; CDC-006/013/016/017, DEC-027..030, DEC-063, DEC-069,
  *                 DEC-022, DEC-073, DEC-086, DEC-089, DEC-091, DEC-101..103, DEC-125, DEC-141
+ *                 DEC-162
  */
 `timescale 1ns/1ps
 
@@ -45,6 +46,11 @@ module m_canfd_txh #(
   // Parameter values: 0 = not built, 1 = built; default is 0.
   // Parameter unit: none
   parameter logic [31:0] PARA_CANFD_SAF_TXC_BUILD = 32'd0,
+  // Parameter Description: normal arbitration pipeline boundaries before address checks.
+  // Parameter values: 0, 1, 2; default is 0; changes restart speculative selection.
+  // Parameter unit: BUS clock cycle
+  parameter logic [31:0] PARA_CANFD_TXH_PIPE_STAGES = 32'd0,
+  localparam logic [31:0] LPARA_SIG_W = 32'd168 + 32'd3 * PARA_CANFD_TXBUF_MAX,
   localparam logic [31:0] LPARA_FRAME_WORDS = 32'd4 + PARA_CANFD_DATA_MAX / 32'd4,
   localparam logic [31:0] LPARA_FRAME_W = LPARA_FRAME_WORDS * 32'd32,
   localparam logic [31:0] LPARA_TXBUF_IDX_W = (PARA_CANFD_TXBUF_MAX <= 32'd2) ? 32'd1 : $clog2(PARA_CANFD_TXBUF_MAX),
@@ -283,6 +289,7 @@ module m_canfd_txh #(
   logic w_event_push;
   logic w_event_space;
   logic w_txe_cfg_valid;
+  logic [5:0] w_normal_candidate;
   logic w_tx_gate;
   logic w_tt_desc_stale;
   logic w_tt_desc_current;
@@ -414,8 +421,10 @@ module m_canfd_txh #(
           w_used = w_used + 6'd1;
           if (!reg_req_prev[w_idx]) begin
             w_new_req = 1'b1;
-            w_nxt_put = 6'((w_idx - 32'(i_cfd_txb_cfg_ded_num) + 1) %
-                           ((i_cfd_txb_cfg_fifo_num == 6'd0) ? 32'd1 : 32'(i_cfd_txb_cfg_fifo_num)));
+            // Guard above bounds this offset to 1..FIFO_NUM; only one wrap is possible.
+            w_nxt_put = ((w_idx - 32'(i_cfd_txb_cfg_ded_num) + 32'd1) ==
+                         32'(i_cfd_txb_cfg_fifo_num)) ? 6'd0 :
+                         6'(w_idx - 32'(i_cfd_txb_cfg_ded_num) + 32'd1);
           end
         end
       end
@@ -423,24 +432,80 @@ module m_canfd_txh #(
     end
   endfunction
 
-  // Return the FIFO head by get index; an unconfirmed head blocks later entries.
-  function automatic logic [5:0] f_fifo_head;
-    logic [5:0] w_result;
-    logic [4:0] w_idx;
+  // Choose the earlier valid scan position; nodes carry valid/rank/buffer index.
+  function automatic logic [10:0] f_head_pair(input logic [10:0] i_a, i_b);
     begin
-      w_result = '0;
+      casez ({i_a[10], i_b[10], (i_a[9:5] < i_b[9:5])})
+        3'b0??: f_head_pair = i_b;
+        3'b10?: f_head_pair = i_a;
+        3'b111: f_head_pair = i_a;
+        3'b110: f_head_pair = i_b;
+        default: f_head_pair = '0;
+      endcase
+    end
+  endfunction
+
+  // Normalize the possibly stale pointer once, then merge head candidates in five tiers.
+  // Six fixed subtract steps cover every six-bit pointer; no replicated variable divider.
+  function automatic logic [5:0] f_fifo_head;
+    logic [10:0] w_rem, w_limit;
+    logic [5:0] w_base, w_residue;
+    logic [6:0] w_gstep, w_rstep;
+    logic [4:0] w_idx;
+    logic [10:0] w_node [62:0];
+    begin
+      w_rem = {5'd0, reg_fifo_gidx};
+      w_limit = '0;
+      w_base = '0;
+      w_residue = '0;
+      w_gstep = '0;
+      w_rstep = '0;
       w_idx = '0;
+      for (int unsigned w_i = 0; w_i < 63; w_i++) w_node[w_i] = '0;
       if (i_cfd_txb_cfg_fifo_num != 6'd0) begin
+        for (int unsigned w_bit = 0; w_bit < 6; w_bit++) begin
+          w_limit = 11'({5'd0, i_cfd_txb_cfg_fifo_num} << (32'd5 - w_bit));
+          if (w_rem >= w_limit)
+            w_rem = 11'(w_rem - w_limit);
+        end
+        w_base = 6'(w_rem);
         for (int unsigned w_step = 0; w_step < PARA_CANFD_TXBUF_MAX; w_step++) begin
-          if (w_step < i_cfd_txb_cfg_fifo_num) begin
-            w_idx = 5'(i_cfd_txb_cfg_ded_num +
-                       ((reg_fifo_gidx + 6'(w_step)) % i_cfd_txb_cfg_fifo_num));
-            if (i_cfd_txb_req_req[LPARA_TXBUF_IDX_W'(w_idx)] && !w_result[5])
-              w_result = {1'b1, 5'(w_idx)};
+          if (w_step < 32'(i_cfd_txb_cfg_fifo_num)) begin
+            w_gstep = 7'({1'b0, reg_fifo_gidx} + 7'(w_step));
+            w_rstep = 7'({1'b0, w_base} + 7'(w_step));
+            // Preserve the original six-bit sum wrap, even after FIFO depth changes.
+            casez ({w_gstep[6], (w_rstep >= {1'b0, i_cfd_txb_cfg_fifo_num})})
+              2'b1?: w_residue = w_gstep[5:0];
+              2'b01: w_residue = 6'(w_rstep - {1'b0, i_cfd_txb_cfg_fifo_num});
+              2'b00: w_residue = 6'(w_rstep);
+              default: w_residue = '0;
+            endcase
+            w_idx = 5'(i_cfd_txb_cfg_ded_num + w_residue);
+            if (i_cfd_txb_req_req[LPARA_TXBUF_IDX_W'(w_idx)])
+              w_node[31 + w_step] = {1'b1, 5'(w_step), w_idx};
           end
         end
       end
-      f_fifo_head = w_result;
+      for (int unsigned w_i = 31; w_i > 0; w_i--)
+        w_node[w_i - 1] = f_head_pair(w_node[2*w_i - 1], w_node[2*w_i]);
+      f_fifo_head = {w_node[0][10], w_node[0][4:0]};
+    end
+  endfunction
+
+  // Compare local metadata, avoiding a header-array lookup through the previous winner.
+  // Ascending rank is express first, then configured priority or CAN key, then index.
+  function automatic logic [41:0] f_win_pair(input logic [41:0] i_a, i_b);
+    logic [35:0] w_rank_a, w_rank_b;
+    begin
+      w_rank_a = {~i_a[40], (i_cfd_txp_cfg_prio_mode ? {25'd0, i_a[39:35]} : i_a[34:5]), i_a[4:0]};
+      w_rank_b = {~i_b[40], (i_cfd_txp_cfg_prio_mode ? {25'd0, i_b[39:35]} : i_b[34:5]), i_b[4:0]};
+      casez ({i_a[41], i_b[41], (w_rank_a < w_rank_b)})
+        3'b0??: f_win_pair = i_b;
+        3'b10?: f_win_pair = i_a;
+        3'b111: f_win_pair = i_a;
+        3'b110: f_win_pair = i_b;
+        default: f_win_pair = '0;
+      endcase
     end
   endfunction
 
@@ -458,79 +523,34 @@ module m_canfd_txh #(
     end
   endgenerate
 
-  // Select the eligible candidate with the lowest arbitration key.
+  // Thirty-two leaves preserve all legal builds; unused leaves are invalid, never winners.
   function automatic logic [5:0] f_select_candidate(input logic i_head_valid,
-                                                    input logic [4:0] i_head_idx);
-    logic [5:0] w_result;
+                                                   input logic [4:0] i_head_idx);
+    logic [41:0] w_node [62:0];
     logic w_candidate;
-    logic w_candidate_exp;
-    logic w_best_exp;
-    logic w_candidate_better;
-    logic [28:0] w_candidate_id;
-    logic [28:0] w_best_id;
-    logic w_candidate_xtd;
-    logic w_best_xtd;
-    logic [4:0] w_candidate_prio;
-    logic [4:0] w_best_prio;
-    logic [29:0] w_candidate_key;
-    logic [29:0] w_best_key;
     begin
-      w_result = '0;
       w_candidate = 1'b0;
-      w_candidate_exp = 1'b0;
-      w_best_exp = 1'b0;
-      w_candidate_better = 1'b0;
-      w_candidate_id = '0;
-      w_best_id = '0;
-      w_candidate_xtd = 1'b0;
-      w_best_xtd = 1'b0;
-      w_candidate_prio = '0;
-      w_best_prio = '0;
-      w_candidate_key = '0;
-      w_best_key = '0;
+      for (int unsigned w_i = 0; w_i < 63; w_i++) w_node[w_i] = '0;
       for (int unsigned w_idx = 0; w_idx < PARA_CANFD_TXBUF_MAX; w_idx++) begin
         w_candidate = 1'b0;
         if ((w_idx < 32'(w_txb_total_cfg)) && (w_txb_total_cfg <= 7'(PARA_CANFD_TXBUF_MAX)) &&
             i_cfd_txb_req_req[w_idx] && reg_cache_valid[w_idx] && !w_key_bad[w_idx] &&
             (!reg_header1[w_idx][22] || reg_confirmed[w_idx] || i_cfd_txb_trtx_conf[w_idx])) begin
-          if (w_idx < 32'(i_cfd_txb_cfg_ded_num))
-            w_candidate = 1'b1;
-          else if (i_cfd_txb_cfg_qmode)
-            w_candidate = 1'b1;
-          else
-            w_candidate = i_head_valid & (i_head_idx == 5'(w_idx));
+          casez ({(w_idx < 32'(i_cfd_txb_cfg_ded_num)), i_cfd_txb_cfg_qmode})
+            2'b1?: w_candidate = 1'b1;
+            2'b01: w_candidate = 1'b1;
+            2'b00: w_candidate = i_head_valid & (i_head_idx == 5'(w_idx));
+            default: w_candidate = 1'b0;
+          endcase
         end
-        if (w_candidate) begin
-          w_candidate_exp = i_cfd_txp_cfg_exp_en & (i_cfd_txb_cfg_ded_num != 6'd0) & (w_idx == 0);
-          w_candidate_id = reg_header0[w_idx][28:0];
-          w_candidate_xtd = reg_header0[w_idx][30];
-          w_candidate_prio = reg_header1[w_idx][31:27];
-          w_candidate_key = {w_candidate_id, w_candidate_xtd};
-          w_candidate_better = ~w_result[5];
-          if (w_result[5]) begin
-            w_best_exp = i_cfd_txp_cfg_exp_en & (i_cfd_txb_cfg_ded_num != 6'd0) & (w_result[4:0] == 5'd0);
-            w_best_id = reg_header0[w_result[4:0]][28:0];
-            w_best_xtd = reg_header0[w_result[4:0]][30];
-            w_best_prio = reg_header1[w_result[4:0]][31:27];
-            w_best_key = {w_best_id, w_best_xtd};
-            casez ({w_candidate_exp, w_best_exp, i_cfd_txp_cfg_prio_mode,
-                    (w_candidate_prio < w_best_prio), (w_candidate_prio == w_best_prio),
-                    (w_candidate_key < w_best_key), (w_candidate_key == w_best_key),
-                    (w_idx < 32'(w_result[4:0]))})
-              8'b10??????: w_candidate_better = 1'b1;
-              8'b01??????: w_candidate_better = 1'b0;
-              8'b0011????: w_candidate_better = 1'b1;
-              8'b00101???: w_candidate_better = (w_idx < 32'(w_result[4:0]));
-              8'b000??1??: w_candidate_better = 1'b1;
-              8'b000??01?: w_candidate_better = (w_idx < 32'(w_result[4:0]));
-              default:    w_candidate_better = 1'b0;
-            endcase
-          end
-          if (w_candidate_better)
-              w_result = {1'b1, 5'(w_idx)};
-        end
+        if (w_candidate)
+          w_node[31 + w_idx] = {1'b1, (i_cfd_txp_cfg_exp_en &
+            (i_cfd_txb_cfg_ded_num != 6'd0) & (w_idx == 0)), reg_header1[w_idx][31:27],
+            reg_header0[w_idx][28:0], reg_header0[w_idx][30], 5'(w_idx)};
       end
-      f_select_candidate = w_result;
+      for (int unsigned w_i = 31; w_i > 0; w_i--)
+        w_node[w_i - 1] = f_win_pair(w_node[2*w_i - 1], w_node[2*w_i]);
+      f_select_candidate = {w_node[0][41], w_node[0][4:0]};
     end
   endfunction
 
@@ -610,12 +630,69 @@ module m_canfd_txh #(
       w_req_scan_valid = 1'b0;
   end
 
+  // Optional speculative boundaries; unchanged TT overrides remain after normal admission.
+  generate
+    if (PARA_CANFD_TXH_PIPE_STAGES == 32'd0) begin : gen_pipe_none
+      // Derive this stage from the current coherent arbitration generation.
+      always_comb begin : p_com_normal_candidate
+        w_normal_candidate = f_select_candidate(w_fifo_head_valid, 5'(w_fifo_head_idx));
+      end
+    end else if (PARA_CANFD_TXH_PIPE_STAGES <= 32'd2) begin : gen_pipe
+      logic [LPARA_SIG_W-1:0] w_signature, reg_head_sig, reg_win_sig;
+      logic [5:0] reg_head, reg_winner, w_head, w_winner;
+      logic reg_head_valid, reg_win_valid, w_run;
+      // Headers only change outside IDLE, which flushes both validity bits.
+      assign w_signature = {i_cfd_txb_req_req, i_cfd_txb_cancel_creq, i_cfd_txb_trtx_conf,
+        i_cfd_ttb_per_per, reg_cache_valid, reg_confirmed, i_cfd_txb_cfg_ded_num,
+        i_cfd_txb_cfg_fifo_num, reg_fifo_gidx, i_cfd_esz_txb_dsz, i_cfd_txb_cfg_start,
+        i_cfd_txb_cfg_qmode, i_cfd_txp_cfg_exp_en, i_cfd_txp_cfg_prio_mode,
+        w_key_bad};   // SM-12: a parity error found after the selection also discards the selected winner
+      // Derive this stage from the current coherent arbitration generation.
+      assign w_run = (reg_state == ENUM_STATE_IDLE) & i_cdc_ready_bus & ~i_srst_req_bus &
+        ~i_srst_busy_bus & ~reg_srst_pend & ~i_cfd_ctrl_init & ~i_cfd_ctrl_mon &
+        ~i_cfd_ctrl_rest & ~i_cfd_sts_bus_off & i_tx_permit & ~reg_active_tt_trigger &
+        ~reg_tt_trigger_pending & ~i_tt_mode_act_bus & ~i_tt_trigger_valid_bus;
+      // Derive this stage from the current coherent arbitration generation.
+      assign w_head = (PARA_CANFD_TXH_PIPE_STAGES == 32'd2) ? reg_head :
+                     {w_fifo_head_valid, 5'(w_fifo_head_idx)};
+      // Derive this stage from the current coherent arbitration generation.
+      always_comb begin : p_com_pipeline_candidate
+        w_winner = f_select_candidate(w_head[5], w_head[4:0]);
+      end
+      // Admit a result only while its captured generation still matches.
+      assign w_normal_candidate = (w_run & reg_win_valid & (reg_win_sig == w_signature)) ?
+                                  reg_winner : 6'd0;
+      // No speculative stage can issue a RAM request or consume a software request.
+      always_ff @(posedge i_clk_bus, negedge i_rst_n_bus) begin : p_ff_normal_pipeline
+        if (!i_rst_n_bus) begin
+          reg_head <= '0;
+          reg_winner <= '0;
+          reg_head_sig <= '0;
+          reg_win_sig <= '0;
+          reg_head_valid <= 1'b0;
+          reg_win_valid <= 1'b0;
+        end else begin
+          reg_head <= {w_fifo_head_valid, 5'(w_fifo_head_idx)};
+          reg_head_sig <= w_signature;
+          reg_head_valid <= w_run;
+          reg_winner <= w_winner;
+          reg_win_sig <= w_signature;
+          reg_win_valid <= w_run & ((PARA_CANFD_TXH_PIPE_STAGES == 32'd1) |
+                           (reg_head_valid & (reg_head_sig == w_signature)));
+        end
+      end
+    end else begin : gen_pipe_invalid
+      // Derive this stage from the current coherent arbitration generation.
+      assign w_normal_candidate = '0;
+    end
+  endgenerate
+
   // Select the lowest arbitration key among eligible buffers.
   always_comb begin : p_com_tx_candidate_sel
     logic [5:0] w_candidate_result;
 
-    w_candidate_result = f_select_candidate(w_fifo_head_valid, 5'(w_fifo_head_idx));
-    // In a time-triggered mode only a trigger descriptor makes a buffer a candidate (section 10.13.5)
+    w_candidate_result = w_normal_candidate;
+    // In TT mode only a trigger descriptor makes a buffer a candidate (section 10.13.5).
     w_selected_valid = w_candidate_result[5] & ~i_tt_mode_act_bus;
     w_selected_idx = LPARA_TXBUF_IDX_W'(w_candidate_result[4:0]);
     if (reg_active_tt_trigger && (32'(reg_active_idx) < PARA_CANFD_TXBUF_MAX)) begin
@@ -903,6 +980,15 @@ module m_canfd_txh #(
       if (i_srst_req_bus)
         reg_srst_pend <= 1'b1;
       reg_ttb_miss_set <= '0;
+      // Without PARA_CANFD_TXEVT_EN the event record is never written: load the reset value in
+      // every clock so that the registers stay flip-flops with a constant input (no reset-only
+      // register, no latch at elaboration).
+      if (PARA_CANFD_TXEVT_EN != 32'd1) begin
+        reg_event_base <= '0;
+        reg_event_word0 <= '0;
+        reg_event_word1 <= '0;
+        reg_event_word2 <= '0;
+      end
 
       // Capture only descriptors whose sequence is current; stale ones become sticky misses.
       if (i_tt_trigger_valid_bus && o_tt_trigger_ready_bus) begin

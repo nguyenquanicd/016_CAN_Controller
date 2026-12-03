@@ -284,6 +284,49 @@ module m_canfd_pn #(
       assign o_pnf_cfg_ready = 1'b1;
       assign o_pn_wake_frame = 1'b0;
       assign o_pn_wake_idx = 4'd0;
+      // The filter registers of the enabled build are held at their reset value, loaded in every
+      // clock, so that no register of the disabled build is undriven or reset-only (synthesis
+      // removes the constant flip-flops).
+      always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_pn_off
+        if (!i_rst_n_can) begin
+          reg_pnf_on <= '0;
+          reg_pnf_xtd <= '0;
+          reg_pnf_id <= '0;
+          reg_pnf_idm <= '0;
+          reg_pnf_dlc_en <= '0;
+          reg_pnf_dlc <= '0;
+          reg_pnf_data <= '0;
+          reg_pnf_data_mask <= '0;
+          reg_pnf_match <= '0;
+          reg_frame_active <= 1'b0;
+          reg_frame_fd <= 1'b0;
+          reg_frame_rtr <= 1'b0;
+          reg_rx_dlc <= '0;
+          reg_pn_wake_frame <= 1'b0;
+          reg_pn_wake_idx <= '0;
+        end else begin
+          reg_pnf_on <= '0;
+          reg_pnf_xtd <= '0;
+          reg_pnf_id <= '0;
+          reg_pnf_idm <= '0;
+          reg_pnf_dlc_en <= '0;
+          reg_pnf_dlc <= '0;
+          reg_pnf_data <= '0;
+          reg_pnf_data_mask <= '0;
+          reg_pnf_match <= '0;
+          reg_frame_active <= 1'b0;
+          reg_frame_fd <= 1'b0;
+          reg_frame_rtr <= 1'b0;
+          reg_rx_dlc <= '0;
+          reg_pn_wake_frame <= 1'b0;
+          reg_pn_wake_idx <= '0;
+        end
+      end
+      // The priority chain of the enabled build has no source here.
+      assign w_pnf_match_chain = '0;
+      assign w_pnf_idx_chain = '0;
+      assign w_pnf_first_match = 1'b0;
+      assign w_pnf_first_idx = '0;
     end
   endgenerate
 

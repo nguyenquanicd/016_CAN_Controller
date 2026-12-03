@@ -116,6 +116,10 @@ module m_canfd_ts #(
       reg_ts_wrap_event <= 1'b0;
     end else begin
       reg_ts_wrap_event <= 1'b0;
+      // Without PARA_CANFD_TS_EN the counter never advances: load its reset value (no reset-only
+      // register, no latch).
+      if (PARA_CANFD_TS_EN != 32'd1)
+        reg_ts_count <= '0;
       if (i_rx_sof_sample)
         reg_rx_timestamp <= w_ts_selected;
       if (i_tx_sof_sample)

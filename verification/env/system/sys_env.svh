@@ -1,3 +1,12 @@
+`ifndef TXH_PIPE_N0
+`define TXH_PIPE_N0 0
+`endif
+`ifndef TXH_PIPE_N1
+`define TXH_PIPE_N1 0
+`endif
+`ifndef TXH_PIPE_N2
+`define TXH_PIPE_N2 0
+`endif
 // Common environment of the three system tests (section 15.5): three nodes, the bus model, the checks and the
 // node-indexed wrappers. Included inside the module of each test.
 // Half period of the CAN clock of each node in ns; the default offsets are +0.3 %, 0 and -0.3 % (section 15.5.1).
@@ -19,13 +28,13 @@
   logic stop_req0 = 0, stop_req1 = 0, stop_req2 = 0;        // clock stop requests, driven by a test
   logic trcv_wake0 = 0, trcv_wake1 = 0, trcv_wake2 = 0;     // transceiver wake-up inputs, driven by a test
 
-  can_node #(.NODE_ID(0), .CAN_HALF_NS(`CAN_HALF_N0), .CAN_RST_DLY(0))  n0 (
+  can_node #(.NODE_ID(0), .TXH_PIPE_STAGES(`TXH_PIPE_N0), .CAN_HALF_NS(`CAN_HALF_N0), .CAN_RST_DLY(0))  n0 (
     .o_can_tx(tx0), .i_can_rx(rx0), .o_irq_0(irq0_0), .o_irq_1(irq1_0), .i_clk_stop_req(stop_req0),
     .o_clk_stop_ack(stop_ack0), .i_trcv_wake(trcv_wake0));
-  can_node #(.NODE_ID(1), .CAN_HALF_NS(`CAN_HALF_N1),    .CAN_RST_DLY(37)) n1 (
+  can_node #(.NODE_ID(1), .TXH_PIPE_STAGES(`TXH_PIPE_N1), .CAN_HALF_NS(`CAN_HALF_N1),    .CAN_RST_DLY(37)) n1 (
     .o_can_tx(tx1), .i_can_rx(rx1), .o_irq_0(irq0_1), .o_irq_1(irq1_1), .i_clk_stop_req(stop_req1),
     .o_clk_stop_ack(stop_ack1), .i_trcv_wake(trcv_wake1));
-  can_node #(.NODE_ID(2), .CAN_HALF_NS(`CAN_HALF_N2), .CAN_RST_DLY(81)) n2 (
+  can_node #(.NODE_ID(2), .TXH_PIPE_STAGES(`TXH_PIPE_N2), .CAN_HALF_NS(`CAN_HALF_N2), .CAN_RST_DLY(81)) n2 (
     .o_can_tx(tx2), .i_can_rx(rx2), .o_irq_0(irq0_2), .o_irq_1(irq1_2), .i_clk_stop_req(stop_req2),
     .o_clk_stop_ack(stop_ack2), .i_trcv_wake(trcv_wake2));
 

@@ -5,10 +5,17 @@
 `define CAN_HALF_N0 12.5
 `define CAN_HALF_N1 12.5
 `define CAN_HALF_N2 12.5
-// System test SYS-C-14 of section 15.5: receive filtering. N1 holds a standard list (range, dual, mask, a rejecting
-// element, a disabled element, a range with the first identifier above the second) and an extended list; N0 and N2
-// send frames that match, miss, or match two elements. The target FIFO, the filter index and the ANMF flag of the
-// stored element are checked, and that a rejected frame is acknowledged (the sender completes) and not stored.
+// Testcase  : tb_sys_flt (SYS-C-14 of section 15.5): receive filtering of N1.
+// Config    : N1 holds a standard list (range, dual, mask, a rejecting element, a disabled element, a range with the
+//             first identifier above the second) and an extended list; N0 and N2 send frames in turn that match, miss
+//             or match two elements; then the no-match rule is changed to accept (ANMF).
+// Checks    : C1 fill of Rx FIFO 0 and FIFO 1 of N1 after each frame (1 in the expected FIFO, 0 in the other, 0 and 0 for
+//                a rejected frame)
+//             C2 content of the stored element (check_rx), filter index and ANMF flag
+// Not checked: that N1 acknowledges a frame it rejects. The other receiving node also acknowledges every frame, so the
+//             completion of the sender does not show the ACK of N1. Dedicated Rx buffers and FIFO overflow are not
+//             used.
+// Replay    : python verification/env/run_system.py tb_sys_flt
 module tb_sys_flt;
 `include "sys_env.svh"
 `include "sys_rx_env.svh"

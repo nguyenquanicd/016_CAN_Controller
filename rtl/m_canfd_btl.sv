@@ -60,6 +60,7 @@ module m_canfd_btl #(
   input  wire        i_no_resync,
   input  wire        i_rate_data_candidate,
   input  wire        i_rate_nom_candidate,
+  input  wire        i_rate_err_nom,
   input  wire        i_prev_sample_rec,
 
   // Timing events and state to the frame engine and TDC
@@ -128,6 +129,8 @@ module m_canfd_btl #(
   logic [8:0] w_sync_div;
   logic [10:0] w_seg2_err;
   logic [9:0] w_cell_end;
+  logic w_err_nom;
+  logic [7:0] w_len2_cur;
   logic [10:0] w_sjw_plus1;
   logic reg_sample;
   logic reg_sample_val;
@@ -238,7 +241,11 @@ module m_canfd_btl #(
     w_seg1_active = w_nseg1;
     w_seg2_active = w_nphs2_eff;
     w_sjw_active = w_nsjw_eff;
-    if ((PARA_CANFD_FD_EN == 32'd1) && reg_phase_data) begin
+    // ISO 11898-1:2024 6.6.21.3.1, Figure 31: an error detected in the data phase ends the
+    // data phase after the SP of that bit; the rest of the bit (IPT included) is the nominal
+    // Phase_Seg2 and the error flag starts in nominal timing. Equal prescalers keep the tq.
+    w_err_nom = (PARA_CANFD_FD_EN == 32'd1) & reg_phase_data & i_rate_err_nom;
+    if ((PARA_CANFD_FD_EN == 32'd1) && reg_phase_data && !w_err_nom) begin
       w_brp_active = w_dbrp_eff;
       w_seg1_active = w_dseg1;
       w_seg2_active = w_dphs2_eff;
@@ -256,9 +263,10 @@ module m_canfd_btl #(
     else
       w_seg = ENUM_SEG_2;
 
-    w_seg2_err = $bits(w_seg2_err)'(11'd1 + {1'b0, reg_len1} + {3'b000, reg_len2} -
+    w_len2_cur = w_err_nom ? w_nphs2_eff : reg_len2;
+    w_seg2_err = $bits(w_seg2_err)'(11'd1 + {1'b0, reg_len1} + {3'b000, w_len2_cur} -
                                     {1'b0, reg_t});
-    w_cell_end = $bits(w_cell_end)'(reg_len1 + {2'b00, reg_len2});
+    w_cell_end = $bits(w_cell_end)'(reg_len1 + {2'b00, w_len2_cur});
     w_raw_edge = (i_rx_sync == 1'b0) & (reg_rx_prev == 1'b1) &
                  (reg_sample_q == 1'b1) & (reg_synced == 1'b0);
     w_filtered_edge = i_bus_integrating & i_hard_sync_en & i_cfd_ctrl_efbi &
@@ -382,7 +390,7 @@ module m_canfd_btl #(
                   reg_len2 <= w_seg2_active;
                   reg_synced <= 1'b1;
                 end else begin
-                  reg_len2 <= $bits(reg_len2)'(reg_len2 - w_sjw_active[7:0]);
+                  reg_len2 <= $bits(reg_len2)'(w_len2_cur - w_sjw_active[7:0]);
                   reg_synced <= 1'b1;
                 end
               end
@@ -410,7 +418,9 @@ module m_canfd_btl #(
             end
           end
 
-          if (reg_t == w_cell_end) begin
+          // >= : after an error switch the nominal Phase_Seg2 may be shorter than the quanta
+          // counted
+          if (reg_t >= w_cell_end) begin
             reg_t <= '0;
             reg_len1 <= w_seg1_active;
             reg_len2 <= w_seg2_active;
@@ -420,6 +430,13 @@ module m_canfd_btl #(
           end
         end else begin
           reg_div <= $bits(reg_div)'(reg_div + 9'd1);
+        end
+        // Leave the data phase after the SP of the detected error (w_err_nom). A wrap or a
+        // synchronization in the same cycle loads the nominal lengths through w_seg*_active.
+        if (w_err_nom) begin
+          reg_phase_data <= 1'b0;
+          if (!(w_edge_accept && !w_edge_noop) && !(w_tick && (reg_t >= w_cell_end)))
+            reg_len2 <= w_nphs2_eff;
         end
       end
     end

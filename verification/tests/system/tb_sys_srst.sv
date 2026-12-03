@@ -5,9 +5,17 @@
 `define CAN_HALF_N0 12.5
 `define CAN_HALF_N1 12.5
 `define CAN_HALF_N2 12.5
-// System test of what the software reset clears (REQ-RESET-003, section 10.10): the Rx and Tx handler, the FIFO indexes
-// and fill levels, "all request, cancel and done flags" of the Tx handler, the interrupt raw flags and the new-data
-// flags. It fails today (TBD-056): the FIFO indexes are cleared, the request, done and raw flags are not.
+// Testcase  : tb_sys_srst (SYS-C-20, TEST-097)
+// Purpose   : flags that the software reset of the message handling side clears (REQ-RESET-003, section 10.10).
+// Checks    : C1 cfd_txb_done of N0 is 0 after the reset (it was set by a sent frame)
+//             C2 cfd_irq_raw.tx_done (bit 9) of N0 and cfd_irq_raw.rx0_new (bit 0) of N1 are 0 (both set before)
+//             C3 the Tx event FIFO of N0 and Rx FIFO 0 of N1 are empty (fill 0)
+//             C4 cfd_txb_req is 0 after a reset with two pending requests, and the second frame is never sent
+// Not checked: the new-data flags of the dedicated Rx buffers, the cancel flags, the other raw flags, the DMA logic,
+//             the timestamp capture registers and the timeout counter (REQ-RESET-003 lists them; no check here).
+//             Only the flags listed under Checks. The reset during a frame is in tb_sys_prot.
+// History   : the request, done and raw flags were not cleared before DEC-141 (TBD-056); the test passes since then.
+// Replay    : python verification/env/run_system.py tb_sys_srst
 module tb_sys_srst;
 `include "sys_env.svh"
 `include "sys_err_env.svh"
