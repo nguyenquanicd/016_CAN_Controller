@@ -158,8 +158,9 @@ module tb_sys_irq;
     n_apb_write(0, R_IRQ, 32'd1 << B_PER_ARB);
     expect_irq(0, "per_arb cleared", B_PER_ARB, 1'b0, 1'b0, 1'b0, 1'b0);
     // an FD frame with BRS: after a reference frame the bus is forced for 1.5 us 5 us before the ACK slot, in
-    // the CRC field, which is sent with the fast bit rate. N0 is in single shot (dar): the repeat of an FD frame
-    // after an error in the data phase is not accepted by the receivers (TBD-043) and would add a per_arb event.
+    // the CRC field, which is sent with the fast bit rate. N0 is in single shot (dar) so that exactly one error event
+    // is counted: a repeat would be a second frame on the bus. (The comment until 2026-12-03 said that the repeat is
+    // not accepted by the receivers (TBD-043); DEC-131 fixed that, and tb_sys_fdrep checks the accepted repeat.)
     fa = mk_fd(11'h413, 4'd8, 1'b1);
     fa.data = {64{8'h55}};
     reopen(0, OPTS | 32'hC0, OPTS | 32'hC0 | 32'h400);                 // dar

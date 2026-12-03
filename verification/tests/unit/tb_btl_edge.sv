@@ -1,6 +1,12 @@
 `timescale 1ns/1ps
-// Review probe: ideal transmitter with exactly N clocks per bit, alternating bits.
-// Measures, for every bit, clocks from the bit's falling/rising edge to the BTL sample pulse.
+// Testcase  : tb_btl_edge (unit, btl_sample_m1 / btl_sample_m2 / btl_sample_641 of run_regression.py)
+// Purpose   : with an ideal transmitter of exactly one bit time per bit and alternating bits, the sample point of
+//             m_canfd_btl stays a constant number of clocks after each synchronized edge (findings F1, F6).
+// Checks    : the testbench has no self-check and prints no PASS or FAIL. It prints, for every bit after bit 3,
+//             "sample N clocks after the last synchronized edge". The verdict comes only from check_offset() in
+//             run_regression.py: PASS when every printed N equals the expected value (13 for m = 1, 26 for m = 2,
+//             513 for the 641-tq bit) and at least one line was printed. Run alone, the simulation gives no verdict.
+// Not checked: resynchronization with a phase error (the transmitter is ideal), the data phase, the tx_point.
 module tb_btl_edge;
   parameter int NBRP = 0;     // prescaler code (m = NBRP+1)
   parameter int NPROP = 7;

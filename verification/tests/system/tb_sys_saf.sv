@@ -5,11 +5,16 @@
 `define CAN_HALF_N0 12.5
 `define CAN_HALF_N1 12.5
 `define CAN_HALF_N2 12.5
-// System test of the order of the safety flags (REQ-SAFE-003 to REQ-SAFE-005, DEC-141): every flag of cfd_saf_sts is forced
-// through cfd_saf_inj, one at a time, and must be set exactly when the mechanism that belongs to it is built. The build is
-// chosen with -DSAF_MASK_N (bits of the build mask of m_canfd_safe, bit 11 = injection must be on); a flag that follows
-// another mechanism (the shift that TBD-057 removed) shows up as a flag set for a mechanism that is not built, or as a
-// missing flag for one that is built. The wrappers tb_sys_saf_a.sv, _b.sv and _c.sv give three builds.
+// Testcase  : tb_sys_saf (SYS-C-20s), wrappers tb_sys_saf_a/_b/_c.sv give three builds (-DSAF_MASK_N)
+// Purpose   : each flag of cfd_saf_sts, forced through cfd_saf_inj one at a time, is set exactly when the mechanism that
+//             owns it is built, and no other flag is set (DEC-141; the shifted flag order removed by TBD-057).
+// Requirement: REQ-SAFE-004 (a mechanism that is not built leaves no register effect) and the injection part of
+//             REQ-SAFE-005 (i_saf_inj forces each built flag). Only these two.
+// Checks    : C1 for each of the 14 flags: cfd_saf_sts == only that flag when its owner is built, == 0 otherwise.
+// Not checked: the detection by any mechanism (only the injection path is used); REQ-SAFE-003 (protected writes,
+//             parity, lock: see tb_sys_prot, tb_sys_lock); the reaction of cfd_saf_rct (all set to report only);
+//             o_saf_err and the interrupt; the detection latency of REQ-SAFE-005.
+// Replay    : python verification/env/run_system.py tb_sys_saf_a (or _b, _c)
 `ifndef SAF_NAME
 `define SAF_NAME tb_sys_saf
 `endif

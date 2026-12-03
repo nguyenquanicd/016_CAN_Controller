@@ -32,6 +32,7 @@
 // name. All times are in ns.
 module can_node #(
   parameter int  NODE_ID      = 0,
+  parameter int  TXH_PIPE_STAGES = 0,     // pipeline stages of the Tx arbitration (PARA_CANFD_TXH_PIPE_STAGES)
   parameter real CAN_HALF_NS  = 12.5,    // half period of CLK_CAN (40 MHz nominal)
   parameter int  CAN_RST_DLY  = 0,       // CLK_CAN reset release delay in ns after the bus reset
   parameter int  MAX_WAIT     = 3        // random wait states of the message RAM: 0 to MAX_WAIT clocks
@@ -79,7 +80,7 @@ module can_node #(
   logic        dma_ack_rx0 = 1'b0;   // the acknowledge of the DMA request of Rx FIFO 0, driven by a test
   logic        mram_err_cor = 1'b0, mram_err_unc = 1'b0;   // the error inputs of the message RAM, driven by a test
 
-  m_canfd_top #(.PARA_CANFD_IRQ_INJ_EN(`IRQ_INJ_N), .PARA_CANFD_TT_EN(`TT_EN_N), .PARA_CANFD_TS_W(`TS_W_N), .PARA_CANFD_TS_EXT_EN(`TS_EXT_N),
+  m_canfd_top #(.PARA_CANFD_TXH_PIPE_STAGES(TXH_PIPE_STAGES), .PARA_CANFD_IRQ_INJ_EN(`IRQ_INJ_N), .PARA_CANFD_TT_EN(`TT_EN_N), .PARA_CANFD_TS_W(`TS_W_N), .PARA_CANFD_TS_EXT_EN(`TS_EXT_N),
                   .PARA_CANFD_SAF_LOCK_EN(`SAF_LOCK_N | ((`SAF_MASK_N >> 3) & 1)),
                   .PARA_CANFD_SAF_RAM_EN((`SAF_MASK_N >> 0) & 1), .PARA_CANFD_SAF_WDT_EN((`SAF_MASK_N >> 1) & 1),
                   .PARA_CANFD_SAF_REG_EN((`SAF_MASK_N >> 2) & 1), .PARA_CANFD_SAF_CLK_EN((`SAF_MASK_N >> 4) & 1),

@@ -5,10 +5,20 @@
 `define CAN_HALF_N0 12.5
 `define CAN_HALF_N1 12.5
 `define CAN_HALF_N2 12.5
-// Real safety events (REQ-SAFE-001, REQ-SAFE-007, WF-070): the counter compare (the mirror of TEC and REC differs from the
-// main counter) and the message RAM error inputs (corrected and uncorrectable) set their flag only when the mechanism is
-// enabled, and the reaction of cfd_saf_rct decides: report only (flag and o_saf_err) or stop (INIT set, bus recessive).
-// Build with -DSAF_MASK_N=33 (RAM and counter compare); the wrapper is tb_sys_safev.sv itself.
+// Testcase  : tb_sys_safev (SYS-C-20v). Build with -DSAF_MASK_N=33 (RAM and counter compare).
+// Purpose   : real safety events, not the injection path: the counter compare (TEC of N2 forced so that it differs
+//             from its mirror) and the message RAM error inputs (corrected, uncorrectable). REQ-SAFE-001, REQ-SAFE-007,
+//             reactions of REQ-SAFE-006, WF-070.
+// Checks    : C1 reset values of cfd_saf_rct: ram_cor report, ram_unc stop, cnt_cmp stop
+//             C2 counter compare: no flag with cnt_chk_en = 0; with it, cnt_cmp, o_saf_err and INIT set (stop reaction)
+//             C3 corrected RAM error: no flag with ram_chk_en = 0; with it, ram_cor only, o_saf_err, INIT not set, and
+//                the frame is stored and correct
+//             C4 uncorrectable RAM error: ram_unc and INIT set (stop reaction)
+// Not checked: o_saf_err for the uncorrectable error; the interrupt of any safety flag; the timing of the stop
+//             (REQ-SAFE-006: within one CLK-CAN edge). The check "o_can_tx recessive after the stop" is made on an
+//             idle bus, where o_can_tx is recessive anyway, so it cannot fail; a stop during a frame is not tested.
+//             The state compare (st_cmp) and the other mechanisms are not built here.
+// Replay    : python verification/env/run_system.py tb_sys_safev
 module tb_sys_safev;
 `include "sys_env.svh"
 `include "sys_err_env.svh"

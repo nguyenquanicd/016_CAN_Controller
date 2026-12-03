@@ -10,11 +10,14 @@ import re
 import shutil
 import subprocess
 import sys
+import json
+import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RTL = os.path.abspath(os.path.join(HERE, '..', 'rtl'))
-TB = os.path.join(HERE, 'tb')
-BUILD = os.path.join(HERE, 'build')
+IP = os.path.abspath(os.path.join(HERE, '..', '..'))
+RTL = os.path.join(IP, 'rtl')
+TB = os.path.join(IP, 'verification', 'tests', 'unit')
+BUILD = os.path.join(IP, 'verification', 'sim', 'regression')
 VERILATOR = os.environ.get('VERILATOR', r'C:/Tools/oss-cad-suite/bin/verilator_bin.exe')
 VROOT = os.environ.get('VERILATOR_ROOT', r'C:/Tools/oss-cad-suite/share/verilator')
 RUNTIME = [r'C:\Users\PC\Tools\msys64\ucrt64\bin', r'C:\Users\PC\Tools\msys64\usr\bin',
@@ -26,26 +29,40 @@ def env():
     e = dict(os.environ)
     e['VERILATOR_ROOT'] = VROOT
     e['PATH'] = os.pathsep.join([p for p in RUNTIME if os.path.isdir(p)] + [e.get('PATH', '')])
+    # Pin the shell across launchers; generated make recipes use POSIX quoting.
+    if os.name == 'nt':
+        shell = os.environ.get('VLSIT_BUILD_SHELL', r'C:/Users/PC/Tools/msys64/usr/bin/sh.exe')
+        if not os.path.isfile(shell):
+            raise RuntimeError('Missing MSYS2 build shell: ' + shell)
+        e['SHELL'] = shell
+        e['MAKESHELL'] = shell
+        e['CONFIG_SHELL'] = shell
     return e
 
 
 def build_and_run(name, top, sources, gparams=(), plusargs=()):
-    mdir = os.path.join(BUILD, name)
-    shutil.rmtree(mdir, ignore_errors=True)
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S_%fZ')
+    mdir = os.path.join(os.path.dirname(BUILD), 'regression_' + name + '_' + stamp)
     os.makedirs(mdir)
     cmd = [VERILATOR, '--binary', '--timing', '-Wno-fatal', '-Wno-lint', '-Wno-style', '--top-module', top,
            '--Mdir', mdir, '-MAKEFLAGS', 'PYTHON3=' + PYTHON3, '-CFLAGS', '-D_GLIBCXX_USE_CXX11_ABI=0']
     cmd += ['-G%s' % g for g in gparams] + sources
+    with open(os.path.join(mdir, 'command.json'), 'w', encoding='utf-8') as log:
+        json.dump(cmd, log, indent=2)
     b = subprocess.run(cmd, cwd=RTL, env=env(), capture_output=True, text=True)
+    with open(os.path.join(mdir, 'build.log'), 'w', encoding='utf-8') as log:
+        log.write(b.stdout + b.stderr)
     if b.returncode != 0:
         return False, 'build failed: ' + (b.stdout + b.stderr)[-300:]
     exe = os.path.join(mdir, 'V' + top + ('.exe' if os.name == 'nt' else ''))
     r = subprocess.run([exe] + list(plusargs), cwd=RTL, env=env(), capture_output=True, text=True)
-    return True, r.stdout + r.stderr
+    with open(os.path.join(mdir, 'run.log'), 'w', encoding='utf-8') as log:
+        log.write(r.stdout + r.stderr)
+    return r.returncode == 0, r.stdout + r.stderr
 
 
 def filelist(name):
-    return ['-f', name]
+    return ['-f', 'filelist.f']  # One authoritative RTL source list; top selects the test target.
 
 
 def t(name):
@@ -63,7 +80,9 @@ def check_offset(value):
     return f
 
 
-VEC = os.path.join(BUILD, 'vectors.txt')
+VEC = os.path.join(os.path.dirname(BUILD), 'vectors.txt')
+ISOVEC = os.path.join(os.path.dirname(BUILD), 'iso_vectors.txt')
+RANDVEC = os.path.join(os.path.dirname(BUILD), 'rand_vectors.txt')
 TESTS = [
     # name, top, sources, gparams, plusargs, checker, description
     ('btl_sample_m1', 'tb_btl_edge', filelist('filelist_btl.f') + [t('tb_btl_edge.sv')], ['NBRP=0'], [], check_offset(13),
@@ -130,6 +149,10 @@ TESTS = [
      check_pass(r'TB PASS'), 'PWR clock-stop INIT request and wake done; EML restart on INIT clear (DEC-112)'),
     ('tt_cmd_done', 'tb_tt_cmd_done', filelist('filelist_tt.f') + [t('tb_tt_cmd_done.sv')], [], [], check_pass(r'TB PASS'),
      'TT: one done pulse per command rising edge (DEC-112)'),
+    ('tt_extsync', 'tb_tt_extsync', filelist('filelist_tt.f') + [t('tb_tt_extsync.sv')], ['EXT=1'], [],
+     check_pass(r'TB PASS EXT=1'), 'TT: ECS and SGT one done pulse per command, global time preset (EXTSYNC build)'),
+    ('tt_extsync_off', 'tb_tt_extsync', filelist('filelist_tt.f') + [t('tb_tt_extsync.sv')], ['EXT=0'], [],
+     check_pass(r'TB PASS EXT=0'), 'TT: ECS and SGT without PARA_CANFD_TT_EXTSYNC_EN: no effect, no done pulse'),
     ('wprot_init_hold', 'tb_wprot_init_hold', ['m_canfd_wprot.sv', t('tb_wprot_init_hold.sv')], [], [],
      check_pass(r'TB PASS'), 'WPROT: INIT kept at 1 while the clock stop request is held (DEC-112)'),
     ('cdc_cmd_stop', 'tb_cdc_cmd_stop', filelist('filelist_cdc.f') + [t('tb_cdc_cmd_stop.sv')], [], [],
@@ -143,6 +166,10 @@ TESTS = [
      check_pass(r'TB PASS DATA_PH=1'), 'BSP: activity code and data-phase error pulses (DEC-113)'),
     ('rxh_nd_pair', 'tb_rxh_nd_pair', filelist('filelist_rxh.f') + [t('tb_rxh_nd_pair.sv')], [], [],
      check_pass(r'TB PASS'), 'RXH: hardware load pair of the Rx buffer new-data registers (DEC-113)'),
+    ('bsp_iso_rx', 'tb_bsp_iso_rx', filelist('filelist_bsp.f') + [t('tb_bsp_iso_rx.sv')], [], ['+VECTORS=' + ISOVEC],
+     check_pass(r'TB PASS'), 'BSP: ISO 11898-1 review probes (RRS, CRC error flag, FDF arbitration, bit error, suspend)'),
+    ('bsp_rand', 'tb_bsp_rand', filelist('filelist_bsp.f') + [t('tb_bsp_rand.sv')], [], ['+VECTORS=' + RANDVEC],
+     check_pass(r'TB PASS: \d+ cases'), 'BSP: combined constrained-random campaign of 924 cases (rx with one corrupted bit, tx against ACK patterns and forced bits, stress)'),
     ('bsp_frame_tx', 'tb_bsp_frame_cosim', filelist('filelist_bsp.f') + [t('tb_bsp_frame_cosim.sv')], ['MODE=0'],
      ['+VECTORS=' + VEC], check_pass(r'PASS MODE=0: \d+ frames'), 'BSP transmit wire bits against the frame model'),
     ('bsp_frame_rx', 'tb_bsp_frame_cosim', filelist('filelist_bsp.f') + [t('tb_bsp_frame_cosim.sv')], ['MODE=1'],
@@ -152,16 +179,28 @@ TESTS = [
 
 def main():
     wanted = set(sys.argv[1:])
-    os.makedirs(BUILD, exist_ok=True)
+    os.makedirs(os.path.dirname(BUILD), exist_ok=True)
     results = []
-    m = subprocess.run([sys.executable, os.path.join(HERE, 'model', 'can_frame_model.py'), 'selftest'], capture_output=True, text=True)
+    m = subprocess.run([sys.executable, os.path.join(IP, 'verification', 'models', 'can_frame_model.py'), 'selftest'], capture_output=True, text=True)
     results.append(('frame_model_selftest', m.returncode == 0 and 'PASS' in m.stdout, 'frame model self test'))
-    o = subprocess.run([sys.executable, os.path.join(HERE, '..', 'model', 'can_osc_tolerance.py'), 'selftest'], capture_output=True, text=True)
+    o = subprocess.run([sys.executable, os.path.join(IP, 'verification', 'models', 'can_osc_tolerance.py'), 'selftest'], capture_output=True, text=True)
     results.append(('osc_tolerance_selftest', o.returncode == 0 and 'SELFTEST PASS' in o.stdout, 'oscillator tolerance calculator and model sweep (ISO 7.3.6, TBD-030)'))
-    b = subprocess.run([sys.executable, os.path.join(HERE, '..', 'model', 'can_bit_timing_model.py'), 'selftest'], capture_output=True, text=True)
+    b = subprocess.run([sys.executable, os.path.join(IP, 'verification', 'models', 'can_bit_timing_model.py'), 'selftest'], capture_output=True, text=True)
     results.append(('bit_timing_model_selftest', b.returncode == 0 and 'SELFTEST PASS' in b.stdout, 'bit timing model self test (edge filter in quanta, TBD-031)'))
-    g = subprocess.run([sys.executable, os.path.join(HERE, 'model', 'can_frame_model.py'), 'vectors', VEC], capture_output=True, text=True)
+    g = subprocess.run([sys.executable, os.path.join(IP, 'verification', 'models', 'can_frame_model.py'), 'vectors', VEC], capture_output=True, text=True)
     results.append(('frame_model_vectors', g.returncode == 0, g.stdout.strip()))
+    g2 = subprocess.run([sys.executable, os.path.join(IP, 'verification', 'models', 'can_frame_model.py'), 'isovectors', ISOVEC], capture_output=True, text=True)
+    g3 = subprocess.run([sys.executable, os.path.join(IP, 'verification', 'models', 'can_frame_model.py'), 'randvectors', RANDVEC, '600', '300', '24', '1'], capture_output=True, text=True)
+    results.append(('frame_model_randvectors', g3.returncode == 0, g3.stdout.strip()))
+    results.append(('frame_model_isovectors', g2.returncode == 0, g2.stdout.strip()))
+    # Elaboration of every binary-enable configuration (DEC-167): no register may lack a load path in any build
+    # (Design Compiler ELAB-395). Needs yosys with the slang plugin (OSS CAD Suite).
+    if not wanted or 'param_elab' in wanted:
+        pe = subprocess.run([sys.executable, os.path.join(HERE, 'tools', 'dead_reg_check.py'), '--out',
+                             os.path.join(os.path.dirname(BUILD), 'param_elab')], cwd=RTL, capture_output=True, text=True)
+        last = (pe.stdout.strip().splitlines() or ['no output'])[-1]
+        results.append(('param_elab', pe.returncode == 0 and 'RESULT: 0 findings' in pe.stdout,
+                        'yosys-slang elaboration of 35 parameter configurations, never-loaded registers: ' + last))
     for name, top, src, gp, pa, chk, desc in TESTS:
         if wanted and name not in wanted:
             continue
