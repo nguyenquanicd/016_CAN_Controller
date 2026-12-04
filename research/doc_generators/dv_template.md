@@ -7,7 +7,7 @@
 | Version | 0.1 (first issue) |
 | Date | 2026-12-04 |
 | Status | Draft for engineering review. No part of this document is a sign-off. |
-| Companion documents | `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md` (design specification, "HDS"), `spec/VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md` (RTL bug history) |
+| Companion documents | `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md` (design specification, "HDS"), `spec/VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md` (RTL bug findings and verification of the fixes), `spec/VLSIT_CAN_FD_CONTROLLER_BUG_FIX_REPORT.md` (confirmation and fix of each bug) |
 | Diagram source | `spec/figures/dv_env/dv_env_diagram.drawio` (3 pages), written by `verification/env/tools/make_dv_env_diagram.py` |
 
 **How to read this document.** Every number in this document was read from a file of the IP tree on 2026-12-04. File references use the form `path:line`, with paths relative to the IP root `016_CAN_Controller/` (or to `verification/` where the context makes this clear). Where no file shows a fact, the document says "unknown" or "not measured". Sections 1 to 6 describe the environment and the method. Sections 7 to 9 give the test inventory, the latest results and the coverage status. Section 10 lists the gaps and inconsistencies found while writing this document, and section 11 gives recommendations. No RTL or test file was changed to write this document.
@@ -40,7 +40,8 @@ Out of scope (not done for this IP; see section 10):
 |---|---|
 | ISO | ISO 11898-1:2024, Road vehicles - Controller area network (CAN) - Part 1: Data link layer and physical coding sublayer |
 | HDS | `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`, design specification; section 15 is the verification chapter, section 19 the requirement trace |
-| BUG | `spec/VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md`, RTL bug history by fix phase |
+| BUG | `spec/VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md`, RTL bug findings by phase and verification of the fixes |
+| BUGFIX | `spec/VLSIT_CAN_FD_CONTROLLER_BUG_FIX_REPORT.md`, confirmation and fix of each RTL bug |
 | CMP | `research/tbd076_pre_fix/regression_compare_20261203.md`, 62-build regression before and after DEC-173 |
 
 ### 1.4 Abbreviations

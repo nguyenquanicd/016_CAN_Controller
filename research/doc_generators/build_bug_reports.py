@@ -97,7 +97,8 @@ for r in ROWS:
     elif cl:
         r['basis_kind'] = 'Standard, clause stated'
         r['basis'] = '**Standard**: ISO 11898-1:2024 %s (stated at %s)' % (
-            cl, '; '.join(x.split(' (', 1)[1].rstrip(')') for x in b['stated_at'].split('; ')))
+            cl, '; '.join(dict.fromkeys(loc for x in b['stated_at'].split('; ')
+                                         for loc in x.split(' (', 1)[1].rstrip(')').split(', '))))
     elif r['cat'] == 'protocol violation':
         r['basis_kind'] = 'Standard, no clause in the records'
         r['basis'] = '**Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*)'
