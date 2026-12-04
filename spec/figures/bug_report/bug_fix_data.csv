@@ -1,0 +1,102 @@
+phase,date_fixed,bug_id,module,category
+P1,2026-11-09,R1,m_canfd_bsp,robustness
+P1,2026-11-09,R2,m_canfd_bsp,protocol violation
+P1,2026-11-09,R3,m_canfd_bsp,protocol violation
+P1,2026-11-09,R5,m_canfd_bsp;m_canfd_eml,protocol violation
+P1,2026-11-09,R7,m_canfd_bsp,protocol violation
+P1,2026-11-09,R8,m_canfd_eml,protocol violation
+P2,2026-11-11,F1(11-11),m_canfd_btl,protocol violation
+P2,2026-11-11,F2(11-11),m_canfd_bsp;m_canfd_stuf,protocol violation
+P2,2026-11-11,F3(11-11),m_canfd_stuf;m_canfd_bsp,cosmetic
+P2,2026-11-11,F4(11-11),m_canfd_bsp,protocol violation
+P2,2026-11-11,F8(11-11),m_canfd_bsp,protocol violation
+P2,2026-11-11,F5(11-11)/DEC-104,m_canfd_tdc;m_canfd_btl;m_canfd_bsp;m_canfd_top,protocol violation
+P2,2026-11-11,F9(11-11)/DEC-106,m_canfd_stuf,protocol violation
+P2,2026-11-11,F10(11-11)/DEC-106,m_canfd_bsp,protocol violation
+P2,2026-11-11,F11(11-11)/DEC-106,m_canfd_bsp,protocol violation
+P2,2026-11-11,F12(11-11)/DEC-106,m_canfd_bsp,protocol violation
+P2,2026-11-11,F13(11-11)/DEC-106,m_canfd_bsp,protocol violation
+P3,2026-11-11,DEC-110(1),m_canfd_top,robustness
+P3,2026-11-11,DEC-110(4),m_canfd_irq,robustness
+P3,2026-11-11,DEC-112(ttb_miss),m_canfd_top,robustness
+P3,2026-11-11,DEC-114(1),m_canfd_top,safety
+P3,2026-11-11,DEC-114(2),m_canfd_top,robustness
+P3,2026-11-11,DEC-114(3),m_canfd_top,robustness
+P3,2026-11-11,DEC-114(4),m_canfd_top,safety
+P4,unknown(2026-11-11..12),DEC-116,m_canfd_rxh,data loss
+P4,unknown(2026-11-11..12),DEC-117,m_canfd_rxh,data loss
+P4,unknown(2026-11-11..12),DEC-118(1),m_canfd_bsp;m_canfd_top,protocol violation
+P4,unknown(2026-11-11..12),DEC-118(2),m_canfd_bsp,protocol violation
+P4,unknown(2026-11-11..12),DEC-118(3),m_canfd_bsp,protocol violation
+P4,2026-11-12,TBD-034a/DEC-119,m_canfd_btl,protocol violation
+P4,2026-11-12,TBD-034b/DEC-119,m_canfd_bsp,protocol violation
+P4,2026-11-12,TBD-034c/DEC-119,m_canfd_bsp,protocol violation
+P4,2026-11-12,TBD-035/DEC-120,m_canfd_bsp;m_canfd_btl;m_canfd_top,protocol violation
+P4,2026-11-12,TBD-036(R4)/DEC-122,m_canfd_bsp,protocol violation
+P4,2026-11-12,TBD-037/DEC-122,m_canfd_bsp,protocol violation
+P4,2026-11-12,TBD-038/DEC-125,m_canfd_bsp,protocol violation
+P4,2026-11-13,TBD-039/DEC-126,m_canfd_bsp;m_canfd_eml;m_canfd_top,protocol violation
+P4,2026-11-12,TBD-040/DEC-125,m_canfd_txh,robustness
+P4,2026-11-13,TBD-041/DEC-128,m_canfd_bsp,protocol violation
+P4,2026-11-13,TBD-042/DEC-127,m_canfd_bsp,data loss
+P4,2026-11-13,DEC-129a,m_canfd_bsp;m_canfd_btl;m_canfd_top,protocol violation
+P4,2026-11-13,DEC-129b,m_canfd_bsp,protocol violation
+P4,2026-11-14,TBD-043a/DEC-131,m_canfd_bsp,protocol violation
+P4,2026-11-14,TBD-043b/DEC-131,m_canfd_bsp,protocol violation
+P4,2026-11-14,TBD-044/DEC-133,m_canfd_ts,data loss
+P4,2026-11-14,TBD-045/DEC-133,m_canfd_ts,data loss
+P4,2026-11-14,TBD-046/DEC-134,m_canfd_ts,data loss
+P4,2026-11-14,TBD-047/DEC-135,m_canfd_ts,robustness
+P4,2026-11-14,TBD-048(RV-003)/DEC-138,m_canfd_pwr;m_canfd_bsp,protocol violation
+P4,2026-11-14,TBD-049/DEC-138,m_canfd_pwr;m_canfd_top,robustness
+P4,2026-11-14,TBD-050/DEC-138,m_canfd_pwr;m_canfd_top,robustness
+P4,2026-11-14,TBD-051/DEC-138,m_canfd_wake;m_canfd_pwr,robustness
+P4,2026-11-14,TBD-052/DEC-138,m_canfd_wake,robustness
+P4,2026-11-14,TBD-053/DEC-138,m_canfd_pwr,robustness
+P4,2026-11-14,TBD-054/DEC-138,m_canfd_wprot,safety
+P4,2026-11-14,TBD-055/DEC-138,m_canfd_pwr,robustness
+P4,2026-11-14,TBD-056/DEC-141,m_canfd_txh;m_canfd_irq;m_canfd_top,robustness
+P4,2026-11-14,TBD-057/DEC-141,m_canfd_safe,safety
+P4,2026-11-14,TBD-058/DEC-141,m_canfd_wprot,safety
+P4,2026-11-14,TBD-059/DEC-142,m_canfd_wprot,robustness
+P5,2026-11-16,TBD-061/DEC-151,m_canfd_tt,robustness
+P5,2026-11-16,TBD-062(RV-001)/DEC-151,m_canfd_top,protocol violation
+P5,2026-11-16,TBD-063/DEC-151,m_canfd_tt,robustness
+P5,2026-11-16,TBD-064/DEC-151,m_canfd_txh,protocol violation
+P5,2026-11-16,TBD-065/DEC-151,m_canfd_txh,data loss
+P5,2026-11-16,TBD-066/DEC-151,m_canfd_tt,robustness
+P5,2026-11-17,TBD-068/DEC-156,m_canfd_tt,protocol violation
+P5,2026-11-17,DEC-156(4),m_canfd_tt,robustness
+P5,2026-11-17,TBD-069/DEC-155,m_canfd_tt,robustness
+P5,2026-11-17,TBD-070/DEC-158,m_canfd_tt,robustness
+P5,2026-11-18,TBD-072/DEC-161,m_canfd_bsp,protocol violation
+P6,2026-11-18,TBD-073/DEC-163(OPEN),m_canfd_top;m_canfd_dma,robustness
+P7,2026-12-01,RV-002/DEC-171,m_canfd_top,robustness
+P7,2026-12-01,RV-004/DEC-171,m_canfd_pwr;m_canfd_top,robustness
+P7,2026-12-01,RV-005/DEC-171,m_canfd_top;m_canfd_safe,safety
+P7,2026-12-01,RV-008/DEC-171,m_canfd_top,robustness
+P7,2026-12-01,RV-009/DEC-171,m_canfd_irq;m_canfd_top,robustness
+P7,2026-12-01,RV-010/DEC-171,m_canfd_top,robustness
+P7,2026-12-01,RV-011/DEC-171,m_canfd_top;m_canfd_pwr,robustness
+P7,2026-12-01,R6(=F-3 BK)/DEC-171,m_canfd_bsp,protocol violation
+P7,2026-12-01,R10/DEC-171,m_canfd_top,protocol violation
+P7,2026-12-01,R9/DEC-171,m_canfd_eml,safety
+P7,2026-12-01,tx_pause/DEC-171,m_canfd_txpause;m_canfd_top,robustness
+P8,2026-11-30,S-1/BK-DEC-163,m_canfd_bsp,protocol violation
+P8,2026-11-30,F-1(BK)/BK-DEC-163,m_canfd_bsp,protocol violation
+P8,2026-11-30,F-10(BK)/BK-DEC-163,m_canfd_bsp,protocol violation
+P8,2026-11-30,F-4(BK)/BK-DEC-163,m_canfd_bsp,protocol violation
+P8,2026-11-30,F-5(BK)/BK-DEC-163,m_canfd_bsp,protocol violation
+P8,2026-11-30,F-6(BK)/BK-DEC-163,m_canfd_bsp,protocol violation
+P8,2026-11-30,F-9(BK)/BK-DEC-163,m_canfd_bsp,protocol violation
+P8,2026-11-30,F-11(BK)/BK-DEC-163,m_canfd_bsp,protocol violation
+P8,2026-11-30,F-12(BK)/BK-DEC-163,m_canfd_bsp,protocol violation
+P8,2026-11-30,F-13(BK)/BK-DEC-163,m_canfd_bsp,protocol violation
+P8,2026-11-30,F-14(BK)/BK-DEC-163,m_canfd_bsp,protocol violation
+P8,2026-12-01,F-15(BK)/BK-DEC-163,m_canfd_bsp,robustness
+P9,2026-12-01,F-16(BK)/BK-DEC-164,m_canfd_bsp;m_canfd_btl;m_canfd_top,data loss
+P10,2026-12-02,F-7(BK)/BK-DEC-165,m_canfd_bsp,protocol violation
+P10,2026-12-02,F-8(BK)/BK-DEC-166,m_canfd_bsp,protocol violation
+P10,2026-12-02,ELAB-395/BK-DEC-167,m_canfd_tt;m_canfd_txh;m_canfd_ts;m_canfd_pn,robustness
+P10,2026-12-02,dom_stk/BK-DEC-168,m_canfd_bsp,cosmetic
+P12,2026-12-03,TBD-076/DEC-173,m_canfd_bsp;m_canfd_stuf,protocol violation
