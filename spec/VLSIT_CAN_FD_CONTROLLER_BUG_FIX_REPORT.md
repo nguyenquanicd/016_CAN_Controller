@@ -5,24 +5,24 @@
 | Document | `spec/VLSIT_CAN_FD_CONTROLLER_BUG_FIX_REPORT.md` |
 | IP | VLSIT CAN FD controller (`VLSIT_OPEN_IP_CORE/016_CAN_Controller`) |
 | RTL baseline | Commit `2424964` (2026-12-04): merge `bb84fff` of the VLSIT_BK protocol fixes plus DEC-173 |
-| Period covered | 2026-11-09 (first RTL review) to 2026-12-03 (DEC-173) |
+| Period covered | 2026-11-09 (first RTL review) to 2026-12-04 (DEC-174) |
 | Date | 2026-12-04 |
 | Companion documents | `spec/VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md` (design specification, DEC and TBD tables), `spec/VLSIT_CAN_FD_CONTROLLER_DV_SPEC.md` (verification environment and test status) |
 | Status | Draft for the designer's review. Every fact is taken from a project record and carries a citation key (Appendix B of `VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md`); nothing was re-simulated for this report |
 
-This document states, for each of the 101 RTL bugs, whether it is confirmed as a bug, by which decision record
+This document states, for each of the 102 RTL bugs, whether it is confirmed as a bug, by which decision record
 and how strongly it was reproduced, and how it was fixed. The symptom, the analysis, the basis in the standard and the
 verification of each fix after the change are in `VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md`.
 
 ## 1. Summary
 
-- **101 bugs confirmed and fixed** between 2026-11-09 and 2026-12-03. Each one is named as an RTL defect by a
+- **102 bugs confirmed and fixed** between 2026-11-09 and 2026-12-04. Each one is named as an RTL defect by a
   decision record or review disposition, and the RTL was changed.
-- **Confirmed by:** 79 by a DEC row of the OPEN HDS, 17 by a DEC row of the BK HDS only (no OPEN DEC row yet), 5 by the
+- **Confirmed by:** 80 by a DEC row of the OPEN HDS, 17 by a DEC row of the BK HDS only (no OPEN DEC row yet), 5 by the
   disposition of the 2026-11-11 ISO review.
-- **Reproduced before the fix:** 15 by mutation or fix-undo (E3), 18 by a before/after measurement (E2), 54 by a new
+- **Reproduced before the fix:** 16 by mutation or fix-undo (E3), 18 by a before/after measurement (E2), 54 by a new
   test that failed before the fix (E1); 14 were confirmed by code reading only (E0).
-- **Not confirmed as RTL bugs:** the 18 system builds that fail on 2026-12-03 (section 16) and the DEC and TBD rows
+- **Not confirmed as RTL bugs:** the 18 system builds that fail on 2026-12-04 (section 16; txcd fails on test faults after DEC-174) and the DEC and TBD rows
   that the records classify as decisions, features or testbench defects (Appendix A).
 
 ![Figure 1 - Cumulative RTL bug fixes](figures/bug_report/bug_cumulative.svg)
@@ -63,7 +63,7 @@ Findings and analysis: `VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md` section 5. Verifi
 | F3 (11-11) | Yes | ISO review 2026-11-11, disposition in RV Appendix E (RV:578-585) | Yes - the new test failed before the fix | Was: Fixed slot raised `o_rx_stuff_err`. Now: own `o_rx_form_err` output (RV:623, RV:657) | m_canfd_stuf, m_canfd_bsp | 2026-11-11 | common_rtl/012_CAN_Controller |
 | F4 (11-11) | Yes | ISO review 2026-11-11, disposition in RV Appendix E (RV:578-585) | Yes - guard test fails with the fix removed | second CRC delimiter bit for the transmitter, ACK phase up to two bits, ISO FD only (RV:658) | m_canfd_bsp | 2026-11-11 | common_rtl/012_CAN_Controller |
 | F8 (11-11) | Yes | ISO review 2026-11-11, disposition in RV Appendix E (RV:578-585) | Yes - the new test failed before the fix | `reg_tx_fixed` registered at the transmit point steps the field (RV:631) | m_canfd_bsp | 2026-11-11 | common_rtl/012_CAN_Controller |
-| F5 (11-11) / DEC-104 | Yes | OPEN DEC-104 | Yes - measured before and after | counts tq.min (one `i_clk_can`); port `o_min_tq_tick` removed (OH:4507; RV:660) | m_canfd_tdc, m_canfd_btl, m_canfd_bsp, m_canfd_top | 2026-11-11 | common_rtl/012_CAN_Controller |
+| F5 (11-11) / DEC-104 | Yes | OPEN DEC-104 | Yes - measured before and after | counts tq.min (one `i_clk_can`); port `o_min_tq_tick` removed (OH:4510; RV:660) | m_canfd_tdc, m_canfd_btl, m_canfd_bsp, m_canfd_top | 2026-11-11 | common_rtl/012_CAN_Controller |
 | F9 (11-11) / DEC-106 | Yes | OPEN DEC-106 | Yes - the new test failed before the fix | Was: Transmit stuffing run did not count the SOF bit (clear and SOF transmit point coincide). Now: fixed in stuf (RV:663) | m_canfd_stuf | 2026-11-11 | common_rtl/012_CAN_Controller |
 | F10 (11-11) / DEC-106 | Yes | OPEN DEC-106 | Yes - the new test failed before the fix | only transmitter, ACK, error/overload flags drive the pin (RV:664) | m_canfd_bsp | 2026-11-11 | common_rtl/012_CAN_Controller |
 | F11 (11-11) / DEC-106 | Yes | OPEN DEC-106 | Yes - the new test failed before the fix | Was: DLC→DATA decision used the length register one clock before it was written. Now: fixed (RV:665) | m_canfd_bsp | 2026-11-11 | common_rtl/012_CAN_Controller |
@@ -133,15 +133,15 @@ Findings and analysis: `VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md` section 8. Verifi
 
 | ID | Confirmed | Confirmed by | Reproduced before fix | Fix | Module | Fixed on | Where |
 |---|---|---|---|---|---|---|---|
-| TBD-061 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | Was: Index wrapped to first element at once. Now: `reg_list_done` (OH:4593) | m_canfd_tt | 2026-11-16 | OPEN copy |
-| TBD-062 = RV-001 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | `w_bsp_tx_permit` = power AND TT (OH:4594); later AND pause-ok (OH:1472) | m_canfd_top | 2026-11-16 | OPEN copy |
-| TBD-063 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | Was: Permission closed outside window. Now: high at Tx_Ref_Trigger, `reg_ref_hold` (OH:4595) | m_canfd_tt | 2026-11-16 | OPEN copy |
-| TBD-064 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | Was: Ordinary candidate active in TT mode. Now: off with `i_tt_mode_act_bus` (OH:4596) | m_canfd_txh | 2026-11-16 | OPEN copy |
-| TBD-065 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | periodic counts as requested, not cleared (OH:4597) | m_canfd_txh | 2026-11-16 | OPEN copy |
-| TBD-066 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | Was: Count check ran in partial matrix. Now: `reg_matrix_ok` (OH:4598) | m_canfd_tt | 2026-11-16 | OPEN copy |
+| TBD-061 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | Was: Index wrapped to first element at once. Now: `reg_list_done` (OH:4596) | m_canfd_tt | 2026-11-16 | OPEN copy |
+| TBD-062 = RV-001 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | `w_bsp_tx_permit` = power AND TT (OH:4597); later AND pause-ok (OH:1472) | m_canfd_top | 2026-11-16 | OPEN copy |
+| TBD-063 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | Was: Permission closed outside window. Now: high at Tx_Ref_Trigger, `reg_ref_hold` (OH:4598) | m_canfd_tt | 2026-11-16 | OPEN copy |
+| TBD-064 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | Was: Ordinary candidate active in TT mode. Now: off with `i_tt_mode_act_bus` (OH:4599) | m_canfd_txh | 2026-11-16 | OPEN copy |
+| TBD-065 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | periodic counts as requested, not cleared (OH:4600) | m_canfd_txh | 2026-11-16 | OPEN copy |
+| TBD-066 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | Was: Count check ran in partial matrix. Now: `reg_matrix_ok` (OH:4601) | m_canfd_tt | 2026-11-16 | OPEN copy |
 | TBD-068 / DEC-156 | Yes | OPEN DEC-156 | Yes - the new test failed before the fix | `reg_gap_pending`, gap at Tx_Ref_Trigger / Watch trigger, `reg_gap_end_req` (OH:1457) | m_canfd_tt | 2026-11-17 | OPEN copy |
 | DEC-156 (4) | Yes | OPEN DEC-156 | Yes - the new test failed before the fix | Was: NiG taken from pin level at result time. Now: `reg_ref_nig_tx` (bit actually sent) (OH:1457) | m_canfd_tt | 2026-11-17 | OPEN copy |
-| TBD-069 / DEC-155 | Yes | OPEN DEC-155 | Yes - the new test failed before the fix | Was: `reg_rx_seen` sampled only in frame-valid clock; event arrives later from BUS. Now: collected every clock (OH:4601) | m_canfd_tt | 2026-11-17 | OPEN copy |
+| TBD-069 / DEC-155 | Yes | OPEN DEC-155 | Yes - the new test failed before the fix | Was: `reg_rx_seen` sampled only in frame-valid clock; event arrives later from BUS. Now: collected every clock (OH:4604) | m_canfd_tt | 2026-11-17 | OPEN copy |
 | TBD-070 / DEC-158 | Yes | OPEN DEC-158 | Yes - the new test failed before the fix | Was: Pulse command read as level. Now: `reg_nig_req` (OH:1459) | m_canfd_tt | 2026-11-17 | OPEN copy |
 | TBD-072 / DEC-161 | Yes | OPEN DEC-161 | Yes - guard test fails with the fix removed | forced recessive in INIT / CDC not ready (OH:1462) | m_canfd_bsp | 2026-11-18 | OPEN copy |
 
@@ -151,7 +151,7 @@ Findings and analysis: `VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md` section 9. Verifi
 
 | ID | Confirmed | Confirmed by | Reproduced before fix | Fix | Module | Fixed on | Where |
 |---|---|---|---|---|---|---|---|
-| TBD-073 / OPEN DEC-163 | Yes | OPEN DEC-163 | Yes - the new test failed before the fix | Was: `i_level` tied to `PARA_CANFD_DMA_HS[0]`. Now: real service conditions (OH:4605) | m_canfd_top, m_canfd_dma | 2026-11-18 | OPEN copy |
+| TBD-073 / OPEN DEC-163 | Yes | OPEN DEC-163 | Yes - the new test failed before the fix | Was: `i_level` tied to `PARA_CANFD_DMA_HS[0]`. Now: real service conditions (OH:4608) | m_canfd_top, m_canfd_dma | 2026-11-18 | OPEN copy |
 
 ## 9. Phase P7 - Integration review closure, 2026-12-01 (DEC-171; review dated 2026-11-14, leaf items of 2026-11-09)
 
@@ -221,6 +221,14 @@ Findings and analysis: `VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md` section 15. Verif
 |---|---|---|---|---|---|---|---|
 | TBD-076 / DEC-173 | Yes | OPEN DEC-173 | Yes - measured before and after | `w_tx_frame_ready_base`, `w_tx_join`, `i_tx_seed_sof` (OH:1474) | m_canfd_bsp, m_canfd_stuf | 2026-12-03 | OPEN commit 2424964 |
 
+## 15. Phase P13 - Triage of the failing system builds, 2026-12-04
+
+Findings and analysis: `VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md` section 16. Verification after the fix: `VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md` section 16.
+
+| ID | Confirmed | Confirmed by | Reproduced before fix | Fix | Module | Fixed on | Where |
+|---|---|---|---|---|---|---|---|
+| TBD-077 / DEC-174 | Yes | OPEN DEC-174 | Yes - guard test fails with the fix removed | `reg_tx_point <= 1` in the edge clock of that restart; HDS 10.6.4/10.6.5 updated (OH:1475) | m_canfd_btl | 2026-12-04 | OPEN copy, `rtl/m_canfd_btl.sv` (DEC-174) |
+
 ## 15. Prevention measures per root-cause class
 
 The classes are analysed in `VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md` section 17.
@@ -242,7 +250,8 @@ The classes are analysed in `VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md` section 17.
 
 | Item | Proposed action |
 |---|---|
-| 18 of 62 system builds fail (2026-12-03 regression with bus monitor and scoreboard) | Triage each build; see `VLSIT_CAN_FD_CONTROLLER_DV_SPEC.md` sections 8.3 and 11 |
+| 18 of 62 system builds fail (regression of 2026-12-04 after DEC-174, bus monitor and scoreboard on) | Testbench and test changes of TR section 3 (not applied; need the designer's order) |
+| Bus-off output timing (review CANFD-RTL-001) | Designer's choice (a), 2026-12-04: clarify REQ-ERR-007 and 10.8 in the HDS; no RTL change |
 | VLSIT_BK fixes (S-1, F-1 to F-16, ELAB-395, dom_stk) have no DEC row in the OPEN HDS | Add DEC rows with a note of the BK number |
 | Mutation runs of the BK fixes in the OPEN copy | Remove each fix once, run its guarding test |
 | Join path of DEC-173 in TT builds and between two DUTs | Add a DUT-to-DUT case with different clocks; run B3/B8 with `TT_EN_N=1` |
@@ -256,13 +265,13 @@ defect is unknown until each build is triaged.
 
 **OPEN DEC rows.**
 
-- **RTL bug fix (in section 3):** DEC-088, 104, 106, 110 (items 1, 4), 112 (ttb_miss wiring only), 114, 116, 117, 118, 119, 120, 122, 125, 126, 127, 128, 129, 131, 133, 134, 135, 138, 141, 142, 151, 155, 156, 158, 161, 163 (TBD-073 part only), 171, 173.
+- **RTL bug fix (in section 3):** DEC-088, 104, 106, 110 (items 1, 4), 112 (ttb_miss wiring only), 114, 116, 117, 118, 119, 120, 122, 125, 126, 127, 128, 129, 131, 133, 134, 135, 138, 141, 142, 151, 155, 156, 158, 161, 163 (TBD-073 part only), 171, 173, 174.
 - **Design decision:** DEC-001-003, 005-007, 009-013, 015, 018, 020, 022, 024-047, 059, 060, 063-065, 068, 069, 071-087, 090-103, 107, 108, 109, 110 (rest), 111, 112 (rest), 113, 160 (backup time master built, closes the feature gap TBD-071); DEC-081 superseded by DEC-104.
-- **Spec clarification / deviation:** DEC-004, 008, 014, 021, 023, 048, 061, 062, 089, 105 (bit-time totals relaxed from 80/25 to 641/385 tq; ISO allows the cap, OH:1406; RV:596; review found "5 of 8 cases failed before", RV:661, but the source does not call it a defect), 157 (accepted deviation from ISO 6.6.19), 162 (workbook descriptions).
+- **Spec clarification / deviation:** DEC-175 (review finding CANFD-RTL-001, pin dominant for the rest of the bit in which bus-off is reached; designer's choice (a) 2026-12-04: bus-off takes effect at the next transmit point, HDS clarified, no RTL change, OH:1476 — not counted), DEC-004, 008, 014, 021, 023, 048, 061, 062, 089, 105 (bit-time totals relaxed from 80/25 to 641/385 tq; ISO allows the cap, OH:1406; RV:596; review found "5 of 8 cases failed before", RV:661, but the source does not call it a defect), 157 (accepted deviation from ISO 6.6.19), 162 (workbook descriptions).
 - **Safety feature:** DEC-016, 049-058, 066, 148, 163 (SM-12/13/14/16), 164 (SM-03/07; a first in-development version of the register parity re-took parities after any write and "accepted a flipped bit as the new reference", fixed before release, OH:1465 — not counted), 165, 166, 167, 168, 169 (synchronizer moved out of the lockstep core; architecture rule, not counted), 170.
 - **Verification environment (tests built, no RTL change or defects tracked in TBD rows):** DEC-017, 019, 067, 070, 115, 121, 123, 124, 130, 132, 136, 137, 139, 140, 143, 144, 145, 146, 147, 149, 150, 152, 153, 154, 159, 172. Testbench defects recorded in them: `can_bus.sv` counted the dominant level before reset as a frame (OH:1417); reference node SOF before end of intermission and two B7 test defects (OH:1473); BK `can_bus.sv` frame counter saturated at 255 (BR:102); BK S-2 "was a test artifact" (note-rel:30).
 
-**OPEN TBD rows.** RTL bugs (section 3): TBD-034-059, 061-066, 068, 069, 070, 072, 073, 076. Not RTL bugs: TBD-001-033 (decisions, verification backlog, implementation alignment), TBD-060 (safety mechanisms without detectors; built in DEC-163..168), TBD-067 (Watch-trigger semantics; spec clarification with RTL change in DEC-156 item 5), TBD-071 (backup master not implemented; feature gap, built in DEC-160; RV-006 is its status part), TBD-074 (DCLS cost option), TBD-075 (workbook text).
+**OPEN TBD rows.** RTL bugs (section 3): TBD-034-059, 061-066, 068, 069, 070, 072, 073, 076, 077. Not RTL bugs: TBD-001-033 (decisions, verification backlog, implementation alignment), TBD-060 (safety mechanisms without detectors; built in DEC-163..168), TBD-067 (Watch-trigger semantics; spec clarification with RTL change in DEC-156 item 5), TBD-071 (backup master not implemented; feature gap, built in DEC-160; RV-006 is its status part), TBD-074 (DCLS cost option), TBD-075 (workbook text).
 
 **Integration gaps recorded but not counted as defects:** DEC-113 "before this step `u_cdc.o_event_bus[18]` had no producer, so the bus-off INIT request of DEC-110 was dead" (OH:1414) — found while the top was still being wired with placeholder nets; RV-007 (detector traceability, = TBD-060).
 

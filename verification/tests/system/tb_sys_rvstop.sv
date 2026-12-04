@@ -66,8 +66,10 @@ module tb_sys_rvstop;
     // ---- S1: BUS clock running
     start_long(16'h4200);
     #100000;                                            // in the middle of the frame (about 350 us long)
+    bus.mon.abort(1'b1, "SYS-C-42 S1: stop reaction of N0 in the middle of its frame");   // DEC-176
     flip_fault();
     #20000;
+    bus.mon.abort(1'b0, "SYS-C-42 S1");
     $display("  S1: event at %0.0f ns, local stop at %0.0f ns (%0.1f CAN clocks), pin recessive at %0.0f ns (pin was %b at the event), BUS-domain INIT at %0.0f ns (%0.1f CAN clocks)", t_ev, t_eff, (t_eff - t_ev) / 25.0, t_pin, pin_at_ev, t_init, (t_init - t_ev) / 25.0);
     chk(t_ev > 0.0, "S1: the lockstep event did not appear");
     chk(t_eff > 0.0 && t_eff - t_ev <= 75.0, $sformatf("S1: the local stop came %0.0f ns after the event, expected within 3 CAN clocks", t_eff - t_ev));
@@ -103,8 +105,10 @@ module tb_sys_rvstop;
     #100000;
     n0.bus_clk_en = 1'b0;
     #2000;
+    bus.mon.abort(1'b1, "SYS-C-42 S2: stop reaction of N0 in the middle of its frame");   // DEC-176
     flip_fault();
     #30000;
+    bus.mon.abort(1'b0, "SYS-C-42 S2");
     chk(t_ev > 0.0, "S2: the lockstep event did not appear");
     chk(t_eff > 0.0 && t_eff - t_ev <= 75.0, "S2: the local stop did not act with the BUS clock stopped");
     chk(t_pin > 0.0 && t_pin - t_ev <= 100.0, "S2: the pin did not become recessive with the BUS clock stopped");

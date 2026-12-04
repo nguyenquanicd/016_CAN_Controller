@@ -44,7 +44,7 @@ tb_sys_dcls_sync,SAF_MASK_N=4096
 tb_sys_dcls_sync,SAF_MASK_N=4096,DCLS_HELD_N=1
 tb_sys_rvstop,SAF_MASK_N=4096
 tb_sys_dma,SAF_MASK_N=3072
-tb_sys_dmad,SAF_MASK_N=3072
+# tb_sys_dmad,SAF_MASK_N=3072  -- removed 2026-12-05: debug copy of tb_sys_dma with shortened waits (triage 2026-12-04, group D); file kept
 tb_sys_e2e,SAF_MASK_N=128
 tb_sys_fsmc,SAF_MASK_N=2112
 tb_sys_regp,SAF_MASK_N=2052
@@ -59,8 +59,8 @@ tb_sys_ttm,TT_EN_N=1
 tb_sys_ttn,TT_EN_N=1
 tb_sys_ttr,TT_EN_N=1
 tb_sys_ttw,TT_EN_N=1
-tb_sys_ttx0,TT_EN_N=1
+# tb_sys_ttx0,TT_EN_N=1  -- removed 2026-12-05: debug copy of tb_sys_ttb with shortened waits (triage 2026-12-04, group D); file kept
 tb_sys_san,TT_EN_N=1,SAF_MASK_N=10240
-tb_sys_sand,TT_EN_N=1,SAF_MASK_N=10240
+# tb_sys_sand,TT_EN_N=1,SAF_MASK_N=10240  -- removed 2026-12-05: debug copy of tb_sys_san with shortened waits (triage 2026-12-04, group D); file kept
 tb_sys_trgp,TT_EN_N=1,SAF_MASK_N=2560
 tb_sys_txcp,TT_EN_N=1,SAF_MASK_N=2304

@@ -84,13 +84,50 @@
 
   // ---- scoreboard of the bus monitor: every frame on the wire whose CRC field matched must be the content of a Tx
   // element in the message RAM of a node (written by put_tx or directly by the test). The RAM is the testbench model,
-  // so the check does not read the controller. A test with frames built by hardware (TT reference message) declares
-  // it with sb_allow_unmatched.
+  // so the check does not read the controller. Frames that are not Tx elements are accepted only when the test declared
+  // them, each with its own content rule (DEC-176):
+  //  - sb_declare_tt_ref: TT reference messages built by hardware (REQ-TT-003, level-1 layout of HDS 10.13 / DEC-064):
+  //    identifier {ref_id[10:3], any 3-bit master priority}, base format, Classic, DLC rdlc, byte 0 = {Next_is_Gap,
+  //    reserved 0, Cycle_Count < number of basic cycles}, the other bytes 0;
+  //  - sb_declare_corrupt / sb_declare_close: a frame corrupted on purpose by the test inside a time window (SOF in the
+  //    window): its identifier is the declared one and its header equals a Tx element whose data differ in 1 to max_bits bits.
+  // sb_allow_unmatched (accept anything) is kept for compatibility; no test uses it.
   int    sb_n = 0, sb_matched = 0, sb_unmatched = 0, sb_declared = 0;
   string sb_allow = "";
   function automatic void sb_allow_unmatched(input string why);
     sb_allow = why;
     $display("BUSMON-SB NOTE: unmatched frames allowed: %s", why);
+  endfunction
+  typedef struct {
+    int          kind;        // 1: TT reference message, 2: corrupted copy of a Tx element
+    logic [10:0] id;          // kind 1: ref_id (bits 10:3 compared), kind 2: base identifier
+    logic [3:0]  dlc;         // kind 1: rdlc
+    int          arg;         // kind 1: number of basic cycles, kind 2: largest number of flipped data bits
+    real         t0, t1;      // window of the SOF
+    string       why;
+    int          hits;
+  } sb_decl_t;
+  sb_decl_t sb_decl[$];
+  function automatic void sb_declare_tt_ref(input logic [10:0] ref_id, input logic [3:0] rdlc, input int ncycles,
+                                            input string why);
+    sb_decl.push_back('{kind: 1, id: ref_id, dlc: rdlc, arg: ncycles, t0: $realtime, t1: 1.0e18, why: why, hits: 0});
+    $display("BUSMON-SB NOTE: declared %0d: TT reference messages ref_id %h (priority bits free), DLC %0d, %0d basic cycles: %s",
+             sb_decl.size() - 1, ref_id, rdlc, ncycles, why);
+  endfunction
+  function automatic int sb_declare_corrupt(input logic [10:0] id, input int max_bits, input string why);
+    sb_decl.push_back('{kind: 2, id: id, dlc: 4'd0, arg: max_bits, t0: $realtime, t1: 1.0e18, why: why, hits: 0});
+    $display("BUSMON-SB NOTE: declared %0d at %0.1f ns: frame %h corrupted on purpose (1 to %0d data bits): %s",
+             sb_decl.size() - 1, $realtime, id, max_bits, why);
+    return sb_decl.size() - 1;
+  endfunction
+  function automatic void sb_declare_close(input int i);
+    sb_decl[i].t1 = $realtime;
+    $display("BUSMON-SB NOTE: declaration %0d closed at %0.1f ns (%0d frames)", i, $realtime, sb_decl[i].hits);
+  endfunction
+  function automatic int sb_decl_hits(input int i);
+    bus.mon.advance($realtime);
+    sb_process();
+    return sb_decl[i].hits;
   endfunction
   function automatic logic [31:0] node_word(input int n, input int a);
     case (n)
@@ -114,6 +151,52 @@
     end
     return 1;
   endfunction
+  // number of differing data bits between a frame and the Tx element at word address a of node n; -1 if the header differs
+  function automatic int sb_elem_hd(input int n, input int a, input logic [28:0] id29, input bit xtd, input bit rtr,
+                                    input bit fdf, input bit brs, input logic [3:0] dlc, input logic [511:0] data);
+    logic [31:0] w0, w1, wd;
+    int nb, hd;
+    w0 = node_word(n, a);
+    if (w0[28:0] !== id29 || w0[30] !== xtd || (!fdf && w0[29] !== rtr)) return -1;
+    w1 = node_word(n, a + 1);
+    if (w1[21] !== fdf || w1[19:16] !== dlc || (fdf && w1[20] !== brs)) return -1;
+    nb = (rtr && !fdf) ? 0 : dlc_bytes(dlc, fdf);
+    hd = 0;
+    for (int i = 0; i < nb; i++) begin
+      wd = node_word(n, a + 2 + i / 4);
+      for (int k = 0; k < 8; k++) if (wd[8 * (i % 4) + k] !== data[8 * i + k]) hd++;
+    end
+    return hd;
+  endfunction
+  // the declaration that accepts a frame, or -1; why_not explains a declared frame that breaks its content rule
+  function automatic int sb_decl_match(input logic [28:0] id29, input bit xtd, input bit rtr, input bit fdf, input bit brs,
+                                       input logic [3:0] dlc, input logic [511:0] data, input real t_sof,
+                                       output string why_not);
+    why_not = "";
+    for (int i = 0; i < sb_decl.size(); i++) begin
+      if (t_sof < sb_decl[i].t0 || t_sof > sb_decl[i].t1) continue;
+      if (sb_decl[i].kind == 1) begin
+        int nb;
+        bit ok;
+        if (xtd || fdf || id29[17:0] != 18'd0 || id29[28:21] != sb_decl[i].id[10:3]) continue;
+        nb = rtr ? 0 : dlc_bytes(dlc, 1'b0);
+        ok = !rtr && dlc == sb_decl[i].dlc && nb >= 1 && data[6] == 1'b0 && int'(data[5:0]) < sb_decl[i].arg;
+        for (int k = 1; k < nb; k++) if (data[8 * k +: 8] != 8'h00) ok = 0;
+        if (ok) return i;
+        why_not = $sformatf("TT reference identifier but content breaks declaration %0d (rtr %b dlc %0d byte0 %h)", i, rtr, dlc, data[7:0]);
+      end else begin
+        if (xtd || id29 != {sb_decl[i].id, 18'd0}) continue;
+        for (int n = 0; n < 3; n++)
+          for (int a = 0; a < (1 << 14) - 18; a++) begin
+            int hd;
+            hd = sb_elem_hd(n, a, id29, xtd, rtr, fdf, brs, dlc, data);
+            if (hd >= 1 && hd <= sb_decl[i].arg) return i;
+          end
+        why_not = $sformatf("identifier of declaration %0d but no Tx element with the same header and 1 to %0d different data bits", i, sb_decl[i].arg);
+      end
+    end
+    return -1;
+  endfunction
   function automatic void sb_process();
     while (sb_n < bus.mon.rec_n) begin
       logic [28:0] id29;
@@ -134,11 +217,21 @@
             if (bfm.tx_log[i].data[8 * k +: 8] !== data[8 * k +: 8]) found = 0;
         end
       if (found) sb_matched++;
-      else if (sb_allow != "") sb_declared++;
       else begin
-        sb_unmatched++;
-        $display("TB FAIL [BUSMON-SB] frame on the wire (SOF %0.1f ns, id %h xtd %b rtr %b fdf %b brs %b dlc %0d, %s) is not a Tx element of any node",
-                 t_sof, id29, xtd, rtr, fdf, brs, dlc, valid ? "valid" : "not acknowledged");
+        int di;
+        string why_not;
+        di = sb_decl_match(id29, xtd, rtr, fdf, brs, dlc, data, t_sof, why_not);
+        if (di >= 0) begin
+          sb_declared++;
+          sb_decl[di].hits++;
+          $display("BUSMON-SB NOTE: frame (SOF %0.1f ns, id %h dlc %0d) accepted by declaration %0d: %s", t_sof, id29, dlc, di, sb_decl[di].why);
+        end else if (sb_allow != "") sb_declared++;
+        else begin
+          sb_unmatched++;
+          // the scoreboard runs when the CRC field matched, before the ACK slot and the EOF
+          $display("TB FAIL [BUSMON-SB] frame on the wire (SOF %0.1f ns, id %h xtd %b rtr %b fdf %b brs %b dlc %0d, checked at its CRC field) is not a Tx element of any node%s",
+                   t_sof, id29, xtd, rtr, fdf, brs, dlc, why_not != "" ? {"; ", why_not} : "");
+        end
       end
       sb_n++;
     end
@@ -147,6 +240,7 @@
   final begin
     bus.mon.advance($realtime);                    // frames that end at $finish
     sb_process();
+    foreach (sb_decl[i]) $display("BUSMON-SB DECLARATION %0d: %0d frames: %s", i, sb_decl[i].hits, sb_decl[i].why);
     $display("BUSMON-SB SUMMARY: frames=%0d matched=%0d declared=%0d unmatched=%0d", sb_n, sb_matched, sb_declared, sb_unmatched);
   end
 

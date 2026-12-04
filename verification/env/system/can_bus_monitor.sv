@@ -16,6 +16,10 @@
 // the test declared an allowance with allow() (a reference node that corrupts its own frame on purpose). Error-frame
 // structure and edge timing are excused only while the bus itself is forced (inj_dom or inj_rec); a local injection
 // (rxd0..2) or an allowance leaves those checks active.
+// Declared abort (DEC-176): a test that stops a transmitting node in the middle of a frame on purpose (INIT, safety stop)
+// opens abort(1, why) before the stop and closes it with abort(0, ...) when the bus is idle again. While it is open, every
+// violation found in the frame itself (states SOF and FRAME: the cut bit, the stuff or form error it makes) is excused
+// and printed as a NOTE; the error frame of the other nodes that follows is checked as usual.
 // Timing of the system environment (can_node.configure): nominal 80 tq of 25 ns, sample point 70 tq; data 2 Mbit/s
 // (20 tq, sample point 16 tq) or 5 Mbit/s (8 tq, sample point 6 tq). The test configures the data rate through cfg_node.
 module can_bus_monitor #(
@@ -42,6 +46,8 @@ module can_bus_monitor #(
   int n_fail = 0, n_excused = 0, n_edges = 0, n_edges_chk = 0;
   real max_e_nom = 0.0, max_e_dat = 0.0;
   string allow_why = "";                           // non-empty: violations are excused with this reason
+  string abort_why = "";                           // non-empty: a declared abort (see the header)
+  int    n_abort = 0;                              // violations excused by a declared abort (also counted in n_excused)
   bit    allow_txconf = 0;
 
   // ---- decoded frames for the scoreboard of sys_env
@@ -81,6 +87,10 @@ module can_bus_monitor #(
   function automatic void allow(input bit on, input string why);
     allow_why = on ? why : "";
     $display("BUSMON NOTE: allowance %s at %0.1f ns: %s", on ? "on" : "off", $realtime, why);
+  endfunction
+  function automatic void abort(input bit on, input string why);
+    abort_why = on ? why : "";
+    $display("BUSMON NOTE: declared abort %s at %0.1f ns: %s (excused so far %0d)", on ? "on" : "off", $realtime, why, n_abort);
   endfunction
 
   // ---- injection episodes
@@ -144,6 +154,13 @@ module can_bus_monitor #(
   int n_fail_flag = 0;                            // failures of the flag length (qualification of the F-16 check)
   function automatic void report(input string what, input bit structural, input bit is_flag = 0);
     bit excuse;
+    // a declared abort excuses the violations of the frame that is cut (not those of the error frame that follows)
+    if (abort_why != "" && (mst == M_SOF || mst == M_FRAME)) begin
+      n_excused++;
+      n_abort++;
+      $display("BUSMON NOTE: excused by the declared abort (%s): %s (t=%0.1f ns)", abort_why, what, $realtime);
+      return;
+    end
     // allow() and injection episodes excuse coding violations; structure and timing only a forced bus excuses
     excuse = structural ? (forced_now() || (mst == M_EF && ef_force)) : (episode || allow_why != "");
     if (excuse) n_excused++;
@@ -196,7 +213,7 @@ module can_bus_monitor #(
     rec_q[rec_q.size() - 1].valid = valid;
     rec_q[rec_q.size() - 1].acked = cur.acked;
     rec_q[rec_q.size() - 1].t_end = $realtime;
-    rec_q[rec_q.size() - 1].excused = episode | (allow_why != "");
+    rec_q[rec_q.size() - 1].excused = episode | (allow_why != "") | (abort_why != "");
   endfunction
 
   function automatic void begin_frame_bits();

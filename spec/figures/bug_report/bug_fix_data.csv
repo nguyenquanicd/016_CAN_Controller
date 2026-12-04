@@ -100,3 +100,4 @@ P10,2026-12-02,F-8(BK)/BK-DEC-166,m_canfd_bsp,protocol violation
 P10,2026-12-02,ELAB-395/BK-DEC-167,m_canfd_tt;m_canfd_txh;m_canfd_ts;m_canfd_pn,robustness
 P10,2026-12-02,dom_stk/BK-DEC-168,m_canfd_bsp,cosmetic
 P12,2026-12-03,TBD-076/DEC-173,m_canfd_bsp;m_canfd_stuf,protocol violation
+P13,2026-12-04,TBD-077/DEC-174,m_canfd_btl,protocol violation

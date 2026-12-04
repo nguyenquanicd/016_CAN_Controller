@@ -1,0 +1,23 @@
+old builds 62 new builds 62
+tb_sys_dcls +define+SAF_MASK_N=4096 FAIL lines old 1 new 1 same kinds
+tb_sys_dcls +define+SAF_MASK_N=4096 +define+DCLS_HELD_N=1 FAIL lines old 1 new 1 same kinds
+tb_sys_dmad +define+SAF_MASK_N=3072 FAIL lines old 5 new 5 same kinds
+tb_sys_e2e +define+SAF_MASK_N=128 FAIL lines old 3 new 3 same kinds
+tb_sys_initx  FAIL lines old 2 new 2 same kinds
+tb_sys_rvstop +define+SAF_MASK_N=4096 FAIL lines old 3 new 3 same kinds
+tb_sys_san +define+TT_EN_N=1 +define+SAF_MASK_N=10240 FAIL lines old 5 new 5 same kinds
+tb_sys_sand +define+TT_EN_N=1 +define+SAF_MASK_N=10240 FAIL lines old 6 new 6 same kinds
+tb_sys_trgp +define+TT_EN_N=1 +define+SAF_MASK_N=2560 FAIL lines old 10 new 10 same kinds
+tb_sys_tt +define+TT_EN_N=1 FAIL lines old 27 new 27 same kinds
+tb_sys_ttb +define+TT_EN_N=1 FAIL lines old 13 new 13 same kinds
+tb_sys_ttg +define+TT_EN_N=1 FAIL lines old 15 new 15 same kinds
+tb_sys_ttm +define+TT_EN_N=1 FAIL lines old 8 new 8 same kinds
+tb_sys_ttn +define+TT_EN_N=1 FAIL lines old 13 new 13 same kinds
+tb_sys_ttr +define+TT_EN_N=1 FAIL lines old 12 new 12 same kinds
+tb_sys_ttw +define+TT_EN_N=1 FAIL lines old 7 new 7 same kinds
+tb_sys_ttx0 +define+TT_EN_N=1 FAIL lines old 16 new 16 same kinds
+tb_sys_txcd +define+SAF_MASK_N=2304 FAIL lines old 4 new 4 DIFFERENT
+    old  FAIL [SYS-C-#] # frames #x# of buffer #, expected #
+    new  FAIL [SYS-C-#] both buffers of N# are in the key cache
+    new  FAIL [SYS-C-#] txc_par # after one flipped bit, expected #
+    old  TB FAIL [BUSMON] frame coding: six equal bits at wire bit # (frame from SOF at # ns) (t=# ns)

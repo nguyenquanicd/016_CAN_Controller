@@ -5,38 +5,40 @@
 | Document | `spec/VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md` |
 | IP | VLSIT CAN FD controller (`VLSIT_OPEN_IP_CORE/016_CAN_Controller`) |
 | RTL baseline | Commit `2424964` (2026-12-04): merge `bb84fff` of the VLSIT_BK protocol fixes plus DEC-173 |
-| Period covered | 2026-11-09 (first RTL review) to 2026-12-03 (DEC-173) |
+| Period covered | 2026-11-09 (first RTL review) to 2026-12-04 (DEC-174) |
 | Date | 2026-12-04 |
 | Companion documents | `spec/VLSIT_CAN_FD_CONTROLLER_BUG_FIX_REPORT.md`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md` (design specification, DEC and TBD tables), `spec/VLSIT_CAN_FD_CONTROLLER_DV_SPEC.md` (verification environment and test status) |
-| Status | Draft for the designer's review. Every fact is taken from a project record and carries a citation key (Appendix A); test results are those of the regression of 2026-12-03; nothing was re-simulated for this report |
+| Status | Draft for the designer's review. Every fact is taken from a project record and carries a citation key (Appendix A); test results are those of the regression of 2026-12-04 after DEC-174 (`tests_results_20261204.md`) |
 
-This document states, for each of the 101 RTL bugs, what was observed, the analysis of the cause and the basis of
+This document states, for each of the 102 RTL bugs, what was observed, the analysis of the cause and the basis of
 the finding (a clause of ISO 11898-1:2024 named by the record, the HDS, or an inference), and, after the fix, which
 test checks it and whether that test passed. The confirmation of each bug and the fix itself (what was changed, where
 and when) are in the companion document `VLSIT_CAN_FD_CONTROLLER_BUG_FIX_REPORT.md`.
 
 ## 1. Summary
 
-- **101 distinct RTL bugs** found between 2026-11-09 and 2026-12-03 in twelve phases (P1 to P12).
-- **Basis of the finding** (section 2.3): 22 cite a clause of ISO 11898-1:2024 in the record; 30 are protocol violations
+- **102 distinct RTL bugs** found between 2026-11-09 and 2026-12-04 in thirteen phases (P1 to P13).
+- **Basis of the finding** (section 2.3): 23 cite a clause of ISO 11898-1:2024 in the record; 30 are protocol violations
   whose record names no clause; 1 rests on an HDS requirement that is not an ISO rule; 48 are inferences from the HDS
   behavior and design intent (robustness, data loss, safety, cosmetic).
-- **Verification after the fix** (section 16), using the results of 2026-12-03:
+- **Verification after the fix** (section 16), using the results of 2026-12-04 (after DEC-174):
 
 | Status | Bugs |
 |---|---|
-| **FIXED - verified** | 32 |
+| **FIXED - verified** | 33 |
 | **FIXED - test passes** (old-RTL failure shown on the first run only) | 42 |
 | **FIXED - test passes** (test never shown to detect this bug) | 3 |
 | **PARTLY** - passes in one test, fails in another | 0 |
 | **NOT CONFIRMED** - guard test fails | 12 |
-| **NOT RE-RUN** - guard test not run on 2026-12-03 | 0 |
+| **NOT RE-RUN** - guard test not run on 2026-12-04 | 0 |
 | **NO SIMULATION TEST** - static check only | 6 |
 | **NO TEST** named in the records | 6 |
 
-- The 18 system builds that fail on 2026-12-03 fail identically with the RTL before DEC-173; no record attributes them
-  to an RTL defect yet. A bug whose only guard is one of these builds is marked NOT CONFIRMED, not "fixed".
-- Before 2026-12-03 every system result was DUT-to-DUT only (OH:3608, OH:1473): a defect shared by the transmitter and
+- 18 of the 62 system builds fail on 2026-12-04, the same 18 as on 2026-12-03 (before DEC-174). The triage of
+  2026-12-04 (TR) traces 17 of them to testbench or test faults and `tb_sys_txcd` to the RTL defect TBD-077 (P13,
+  fixed by DEC-174) plus two faults of the test; after DEC-174 the bus-monitor failure of `tb_sys_txcd` is gone and
+  it still fails on the test faults. A bug whose only guard is one of these builds is marked NOT CONFIRMED, not "fixed".
+- Before 2026-12-03 every system result was DUT-to-DUT only (OH:3610, OH:1473): a defect shared by the transmitter and
   the receiver of the DUT passes such a test.
 
 ![Figure 1 - RTL bugs per phase and category](figures/bug_report/bug_phase_category.svg)
@@ -84,18 +86,18 @@ The standard itself was not re-read for this report: a clause is listed only whe
 The guard tests of a bug are the testbenches named in the "Guard; old-RTL evidence" and "Root cause -> fix" columns of
 the record, with TEST-nnn and SYS-C-nn resolved through the TEST table of the HDS and unit regression names (for example
 `irq_event_map`) resolved to their testbench. A record that says "same as X" or "as above" takes the tests of that row. Each is looked up in the results of
-2026-12-03: the three system suites (62 builds), `tb_sys_bfm` and `tb_sys_bfm5`, and the 44 testbench rows of the unit
-regression (DV specification sections 8.1 to 8.5).
+2026-12-04 after DEC-174 (`tests_results_20261204.md`): the system suite (62 builds), `tb_sys_bfm` and `tb_sys_bfm5`,
+and the 44 testbench rows of the unit regression (51 of 51 rows pass).
 
 | Status | Rule |
 |---|---|
-| **FIXED - verified** | Every guard test that ran on 2026-12-03 passed, and the record shows that a guard test fails on the old RTL (E3 or E2) |
+| **FIXED - verified** | Every guard test that ran on 2026-12-04 passed, and the record shows that a guard test fails on the old RTL (E3 or E2) |
 | **FIXED - test passes** (old-RTL failure shown on the first run only) | Every guard test that ran passed; the only old-RTL evidence is that the new test failed on its first run (E1) |
 | **FIXED - test passes** (test never shown to detect this bug) | Every guard test that ran passed; the fix was made after code reading and no test was shown to detect the bug (E0) |
-| **PARTLY** - passes in one test, fails in another | At least one guard test passed and at least one failed on 2026-12-03 |
-| **NOT CONFIRMED** - guard test fails | Every guard test that ran failed on 2026-12-03 (the failure is untriaged; it may be unrelated to this bug) |
-| **NOT RE-RUN** - guard test not run on 2026-12-03 | The guard tests exist but were not part of the 2026-12-03 runs (for example `tb_sys_rand_big`) |
-| **NO SIMULATION TEST** - static check only | The record names only a static check (lint, slang, equivalence or register-rule script) and no simulation test; whether that check was re-run on 2026-12-03 is not recorded |
+| **PARTLY** - passes in one test, fails in another | At least one guard test passed and at least one failed on 2026-12-04 |
+| **NOT CONFIRMED** - guard test fails | Every guard test that ran failed on 2026-12-04 (the failure is untriaged; it may be unrelated to this bug) |
+| **NOT RE-RUN** - guard test not run on 2026-12-04 | The guard tests exist but were not part of the 2026-12-04 runs (for example `tb_sys_rand_big`) |
+| **NO SIMULATION TEST** - static check only | The record names only a static check (lint, slang, equivalence or register-rule script) and no simulation test; whether that check was re-run on 2026-12-04 is not recorded |
 | **NO TEST** named in the records | The record names no guard test |
 
 ## 3. Timeline of the findings
@@ -109,15 +111,16 @@ Sections 4 to 15 give, per phase, the context, how the bugs were found, the root
 | P3 | Top integration and structural lint | 2026-11-11 → 2026-11-11 | Top rework review, slang `empty-output-connection` warning (OH:1411, OH:1413, OH:1415) | 7 |
 | P4 | System bring-up, 3 DUT nodes | 2026-11-11..14 → 2026-11-12..14 | New system tests SYS-C-xx, Verilator (OH:1417-1443) | 36 |
 | P5 | TT-CAN bring-up | 2026-11-16..18 → same days | TT system tests SYS-C-21..29 (OH:1452-1462) | 11 |
-| P6 | Safety mechanisms | 2026-11-18 → 2026-11-18 | Wiring of SM-14 and its test SYS-C-30 (OH:1464; OH:4605) | 1 |
+| P6 | Safety mechanisms | 2026-11-18 → 2026-11-18 | Wiring of SM-14 and its test SYS-C-30 (OH:1464; OH:4608) | 1 |
 | P7 | Integration review closure | review 2026-11-14 (leaf items 2026-11-09) → 2026-12-01 | Review RV-001..011 by reading; fixed with TEST-125..127 (OH:1472; RV:740-765) | 11 |
 | P8 | ISO review of BSP in BK | 2026-11-30 → 2026-11-30 / 12-01 (commits 2f39b2e, e11747e) | ISO text review, 3-node probe `tb_sys_susp`, unit `tb_bsp_iso_rx`, random BSP campaign `tb_bsp_rand` (BR:7-10, BR:75-92; BH:5798) | 12 |
 | P9 | F-16 from random system seeds (BK) | 2026-12-01 → 2026-12-01 (commit 337aa8c 2026-12-02) | `tb_sys_rand_big` seed 5 (BR:90, BR:100-104; BH:5799) | 1 |
 | P10 | F-7, F-8, ELAB-395, dom_stk (BK) | 2026-12-02 → 2026-12-02 (commit 337aa8c) | Designer decision per ISO (F-7, F-8); Design Compiler elaboration report ELAB-395; new set-only register rule check (BH:5800-5803) | 4 |
 | P11 | Merge BK → OPEN | 2026-12-03 (bb84fff) | Three-way merge, lint, slang, dead_reg_check, TXH pipeline compare (GO; MA) | 0 new |
-| P12 | Independent bus monitor + reference node | 2026-12-03 → 2026-12-03 | Passive ISO bus monitor and reference node `can_bfm.sv`, test `tb_sys_bfm` (OH:1473-1474; OH:4608) | 1 |
+| P12 | Independent bus monitor + reference node | 2026-12-03 → 2026-12-03 | Passive ISO bus monitor and reference node `can_bfm.sv`, test `tb_sys_bfm` (OH:1473-1474; OH:4611) | 1 |
+| P13 | Triage of the failing system builds | 2026-12-04 → 2026-12-04 | Triage of the 18 builds that failed the bus monitor and scoreboard, debug trace of `tb_sys_txcd` (TR; OH:1475; OH:4612) | 1 |
 
-Total 6+11+7+36+11+1+11+12+1+4+0+1 = 101 rows. The duplicate pairs RV-001/TBD-062, RV-003/TBD-048, R4/TBD-036 and R6/F-3 are each one row.
+Total 6+11+7+36+11+1+11+12+1+4+0+1+1 = 102 rows. The duplicate pairs RV-001/TBD-062, RV-003/TBD-048, R4/TBD-036 and R6/F-3 are each one row.
 
 Per-phase breakdown by module and by category is in section 5; the chart table is in section 7.
 
@@ -139,8 +142,9 @@ Module counts count a bug once per module named (a bug in two modules adds to bo
 | P10 | 2026-12-02 | 4 | bsp 3, tt 1, txh 1, ts 1, pn 1 | protocol 2, robustness 1, cosmetic 1 | ISO decision, DC elaboration, set-only rule check |
 | P11 | 2026-12-03 | 0 | — | — | merge |
 | P12 | 2026-12-03 | 1 | bsp 1, stuf 1 | protocol 1 | bus monitor + reference node |
+| P13 | 2026-12-04 | 1 | btl 1 | protocol 1 | triage of the failing system builds |
 
-| **All** | 2026-11-09..12-03 | **101** | bsp 50, top 26, pwr 8, tt 8, btl 6, txh 5, ts 5, eml 4, stuf 4, irq 3, wprot 3, rxh 2, wake 2, safe 2, tdc 1, dma 1, txpause 1, pn 1 | protocol 52, robustness 32, data loss 8, safety 7, cosmetic 2 | |
+| **All** | 2026-11-09..12-04 | **102** | bsp 50, top 26, pwr 8, tt 8, btl 7, txh 5, ts 5, eml 4, stuf 4, irq 3, wprot 3, rxh 2, wake 2, safe 2, tdc 1, dma 1, txpause 1, pn 1 | protocol 53, robustness 32, data loss 8, safety 7, cosmetic 2 | |
 
 The counts were computed from the CSV of section 7. Phase P4 count check: DEC-116, DEC-117, DEC-118 (3), TBD-034 (3), TBD-035 to TBD-042 (8), DEC-129 (2), TBD-043 (2), TBD-044 to TBD-059 (16) = 36. P8: S-1, F-1, F-4, F-5, F-6, F-9, F-10, F-11, F-12, F-13, F-14, F-15 = 12. Stated severities (High/Medium/Low, P1/P2) are recorded per row in section 3; the category column is the report's classification for all rows so that the chart has one scale.
 
@@ -157,7 +161,8 @@ The counts were computed from the CSV of section 7. Phase P4 count check: DEC-11
 2. **The first simulations (P2, P3, 2026-11-11)** found defects that are only visible in time: a sample point that moved by one clock per edge, a frame engine that hung in the first fixed stuff bit, a stuffer that forgot the SOF bit. Co-simulation against the independent Python frame model was the decisive tool.
 3. **The three-node system (P4, P5, 2026-11-11 to 11-18)** found 47 integration and protocol defects that no unit bench could show, because the unit benches drove the neighbouring signals by hand (section 15).
 4. **Reviews against the standard (P7, P8, 2026-11-30 to 12-01)** found the rules that equal DUT nodes agree on even when the rule is wrong: the suspend-transmission timing, SOF in suspend, passive flags, RRS of FD frames.
-5. **Random and independent checking (P9, P12, 2026-12-01 to 12-03)** found the last two by construction: F-16 needed a rare error position (seed 5, iteration 85), TBD-076 needed a node whose start latency differs from the DUT's.
+5. **Random and independent checking (P9, P12, 2026-12-01 to 12-03)** found two by construction: F-16 needed a rare error position (seed 5, iteration 85), TBD-076 needed a node whose start latency differs from the DUT's.
+6. **Triage of the monitor failures (P13, 2026-12-04)** found TBD-077: a build that failed only on the bus monitor hid a bit-timing defect that appears only when a transmitter meets the edge of a faster node in its PHASE_SEG2.
 
 ## 4. Phase P1 - Leaf review of 2026-11-09 (fixed by DEC-088 the same day)
 
@@ -204,7 +209,7 @@ The counts were computed from the CSV of section 7. Phase P4 count check: DEC-11
 | F3 (11-11) | 2026-11-11 | m_canfd_stuf, m_canfd_bsp | High (counters same, LEC differs, RV:622) | Wrong fixed stuff bit reported as stuff error instead of form error | Fixed slot raised `o_rx_stuff_err` | **Inference** from the HDS behavior and design intent (cosmetic); no standard clause applies |
 | F4 (11-11) | 2026-11-11 | m_canfd_bsp | High | Transmitter reported ACK error when a receiver's ACK came one bit late (two-bit CRC delimiter not accepted) (RV:625-627) | `ENUM_ST_CRC_DEL` went straight to `ENUM_ST_ACK` | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
 | F8 (11-11) | 2026-11-11 | m_canfd_bsp | High | No ISO FD frame could be transmitted: FSM stuck at `ENUM_ST_FIX_PRE` (simulation, found while testing F4) (RV:630-631) | `w_tx_field_step = i_sample && reg_tx_adv` and `reg_tx_adv` cleared on a fixed stuff slot | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
-| F5 (11-11) / DEC-104 | 2026-11-11 | m_canfd_tdc, m_canfd_btl, m_canfd_bsp, m_canfd_top | Medium | With m=2 `tdco` doubled and `tdcv` read half: delay 10 read 6, echo flipped at true SSP not detected (OH:4507; RV:635-637) | TDC counted prescaled quanta (`o_min_tq_tick`) | **Standard**: ISO 11898-1:2024 7.3.2, 7.3.4 (stated at OH:4507) |
+| F5 (11-11) / DEC-104 | 2026-11-11 | m_canfd_tdc, m_canfd_btl, m_canfd_bsp, m_canfd_top | Medium | With m=2 `tdco` doubled and `tdcv` read half: delay 10 read 6, echo flipped at true SSP not detected (OH:4510; RV:635-637) | TDC counted prescaled quanta (`o_min_tq_tick`) | **Standard**: ISO 11898-1:2024 7.3.2, 7.3.4 (stated at OH:4509) |
 | F9 (11-11) / DEC-106 | 2026-11-11 | m_canfd_stuf | [assessed: protocol violation] | Identifier with four leading zeros sent without stuff bit; BSP co-simulation (OH:1407; RV:663) | Transmit stuffing run did not count the SOF bit (clear and SOF transmit point coincide) | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
 | F10 (11-11) / DEC-106 | 2026-11-11 | m_canfd_bsp | [assessed: protocol violation] | A receiving node drove its stale identifier and stuff bits on the bus (OH:1407; RV:664) | Pin driven outside transmitter role | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
 | F11 (11-11) / DEC-106 | 2026-11-11 | m_canfd_bsp | [assessed: protocol violation] | Receiver skipped the data field of every frame with data (OH:1407) | DLC→DATA decision used the length register one clock before it was written | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
@@ -242,7 +247,7 @@ The counts were computed from the CSV of section 7. Phase P4 count check: DEC-11
 - *Timestamp* (TBD-044 to TBD-047): swapped codes of `ts_sel`, a same-edge capture that stored the stamp of the previous frame, an unmasked upper half in the 16-bit build, a timeout that fired at once.
 - *Power, wake and protection* (TBD-048 to TBD-059): a sleeping node acknowledged and stored frames (P1 in the integration review); sleep entered with a Tx request pending; W1C without effect; wake detector active in NORMAL; glitch filter unit wrong by x8; clock-stop acknowledge never rose; write protection filtered only the access phase while the CSR captured in the setup phase; lock bits shifted; unlock needed two writes.
 
-**Common cause.** 4 of the 36 (TDC history, clock-stop `i_bus_idle`, write-protection phase, BSP/EML bus-off pair) passed their unit tests because the unit bench drove the neighbouring signal by hand in a way the real neighbour never does (OH:1419, OH:4585, OH:4586, OH:4568).
+**Common cause.** 4 of the 36 (TDC history, clock-stop `i_bus_idle`, write-protection phase, BSP/EML bus-off pair) passed their unit tests because the unit bench drove the neighbouring signal by hand in a way the real neighbour never does (OH:1419, OH:4588, OH:4589, OH:4571).
 
 **Findings.** Fix and confirmation: `VLSIT_CAN_FD_CONTROLLER_BUG_FIX_REPORT.md` section 6. Verification: section 16.
 
@@ -253,37 +258,37 @@ The counts were computed from the CSV of section 7. Phase P4 count check: DEC-11
 | DEC-118 (1) | unknown (11-11..12) | m_canfd_bsp, m_canfd_top | [assessed: protocol violation] | Bit error at every level change with TDC at 5 Mbit/s; `tb_sys_fd5` (OH:1419) | TDC history stored `w_can_tx` (pin register loads one clock later) | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
 | DEC-118 (2) | unknown | m_canfd_bsp | [assessed: protocol violation] | Receiving node's TDC destroyed other nodes' frames with error flag (OH:1419) | `o_tdc_frame_active`/`o_tdc_measure_start` not qualified by transmitter role | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
 | DEC-118 (3) | unknown | m_canfd_bsp | [assessed: protocol violation] | ESI/DLC checked at primary sample point; fails with late echo (OH:1419) | TDC window only DATA, FIX_PRE, SBC, FIX, CRC | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
-| TBD-034 a / DEC-119 | found 11-11..12 | m_canfd_btl | [assessed: protocol violation] | At 40 ns/direction receivers saw form error after ESI/DLC (OH:4566); BTL traces | Transmitter hard-synchronized on the echo of its own FDF→res edge (`i_hs_edl`) | **Standard**: ISO 11898-1:2024 7.3.5.1 (stated at inventory row) |
+| TBD-034 a / DEC-119 | found 11-11..12 | m_canfd_btl | [assessed: protocol violation] | At 40 ns/direction receivers saw form error after ESI/DLC (OH:4569); BTL traces | Transmitter hard-synchronized on the echo of its own FDF→res edge (`i_hs_edl`) | **Standard**: ISO 11898-1:2024 7.3.5.1 (stated at inventory row) |
 | TBD-034 b / DEC-119 | same | m_canfd_bsp | [assessed: protocol violation] | Stuff error in transmitter's own receive path (OH:1420) | Destuffing/CRC used late echo at primary SP | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
 | TBD-034 c / DEC-119 | same | m_canfd_bsp | [assessed: protocol violation] | Bit error on CRC delimiter (OH:1420) | CRC delimiter outside TDC window | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
-| TBD-035 / DEC-120 | 2026-11-12 | m_canfd_bsp, m_canfd_btl, m_canfd_top | [assessed: protocol violation] | ACK edge not a sync edge for TDC transmitter: 4 of 7 frames of N0 at 80 ns (OH:4567) | Delimiter sample read dominant from late echo | **Standard**: ISO 11898-1:2024 7.3.5.1 (stated at OH:1421; OH:4567) |
-| TBD-036 = R4 / DEC-122 | R4 2026-11-09; TBD 11-11..12 | m_canfd_bsp | [assessed: protocol violation] | Bus-off recovery never ends: `sts.bo` 1, TEC 256 after 6 ms (OH:4568); `tb_sys_boff` SYS-C-13 | `idle11` only in INTEG, INTEG returns to BUS_OFF | **Standard**: ISO 11898-1:2024 8.1.4.4 (stated at OH:4568) |
-| TBD-037 / DEC-122 | 11-11..12 | m_canfd_bsp | [assessed: protocol violation] | REC 0→1 instead of 0 after CRC-field damage (OH:4569); `tb_sys_err` SYS-C-09 | `w_crc_rx_mismatch` set `reg_evt_rx_err` on its own, double count | **Standard**: ISO 11898-1:2024 8.1.4.2 (stated at OH:4569) |
-| TBD-038 / DEC-125 | ≤2026-11-12 (DEC-124) | m_canfd_bsp | [assessed: protocol violation] | Internal loopback frame appeared on the bus, stored by N1/N2 (OH:4570); `tb_sys_mode` | `lbk_int` only used for receive source | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
-| TBD-039 / DEC-126 | ≤2026-11-12 | m_canfd_bsp, m_canfd_eml, m_canfd_top | [assessed: protocol violation] | Restricted operation: no ACK, REC 0→81, normal error path (OH:4571) | ACK branch blocked for `rest`; EML had no mode input; errors went to ERR_FLAG | **Standard**: ISO 11898-1:2024 6.6.19 (stated at OH:1427; OH:4571) |
-| TBD-040 / DEC-125 | ≤2026-11-12 | m_canfd_txh | [assessed: robustness] | TXH stuck in EVT_W1_WAIT, node never sends again (OH:4572) | `o_tx_ram_req` only in one-clock `*_REQ` states, arbiter keeps no request | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
-| TBD-041 / DEC-128 | 2026-11-13 | m_canfd_bsp | [assessed: protocol violation] | 400 ns pulse in first intermission bit moved sample point 1275 ns; no reactive overload (OH:4573) | `o_hard_sync_en` in whole INTERM | **Standard**: ISO 11898-1:2024 7.3.5.1 (stated at OH:1429; OH:4573) |
-| TBD-042 / DEC-127 | 2026-11-13 | m_canfd_bsp | [assessed: data loss] | Frame sent twice after overload (OH:4574); older defect (present before DEC-125/126) | Stale error result at end of every delimiter while `reg_tx_role` set | **Inference** from the HDS behavior and design intent (data loss); no standard clause applies |
+| TBD-035 / DEC-120 | 2026-11-12 | m_canfd_bsp, m_canfd_btl, m_canfd_top | [assessed: protocol violation] | ACK edge not a sync edge for TDC transmitter: 4 of 7 frames of N0 at 80 ns (OH:4570) | Delimiter sample read dominant from late echo | **Standard**: ISO 11898-1:2024 7.3.5.1 (stated at OH:1421; OH:4569) |
+| TBD-036 = R4 / DEC-122 | R4 2026-11-09; TBD 11-11..12 | m_canfd_bsp | [assessed: protocol violation] | Bus-off recovery never ends: `sts.bo` 1, TEC 256 after 6 ms (OH:4571); `tb_sys_boff` SYS-C-13 | `idle11` only in INTEG, INTEG returns to BUS_OFF | **Standard**: ISO 11898-1:2024 8.1.4.4 (stated at OH:4570) |
+| TBD-037 / DEC-122 | 11-11..12 | m_canfd_bsp | [assessed: protocol violation] | REC 0→1 instead of 0 after CRC-field damage (OH:4572); `tb_sys_err` SYS-C-09 | `w_crc_rx_mismatch` set `reg_evt_rx_err` on its own, double count | **Standard**: ISO 11898-1:2024 8.1.4.2 (stated at OH:4571) |
+| TBD-038 / DEC-125 | ≤2026-11-12 (DEC-124) | m_canfd_bsp | [assessed: protocol violation] | Internal loopback frame appeared on the bus, stored by N1/N2 (OH:4573); `tb_sys_mode` | `lbk_int` only used for receive source | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
+| TBD-039 / DEC-126 | ≤2026-11-12 | m_canfd_bsp, m_canfd_eml, m_canfd_top | [assessed: protocol violation] | Restricted operation: no ACK, REC 0→81, normal error path (OH:4574) | ACK branch blocked for `rest`; EML had no mode input; errors went to ERR_FLAG | **Standard**: ISO 11898-1:2024 6.6.19 (stated at OH:1427; OH:4573) |
+| TBD-040 / DEC-125 | ≤2026-11-12 | m_canfd_txh | [assessed: robustness] | TXH stuck in EVT_W1_WAIT, node never sends again (OH:4575) | `o_tx_ram_req` only in one-clock `*_REQ` states, arbiter keeps no request | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
+| TBD-041 / DEC-128 | 2026-11-13 | m_canfd_bsp | [assessed: protocol violation] | 400 ns pulse in first intermission bit moved sample point 1275 ns; no reactive overload (OH:4576) | `o_hard_sync_en` in whole INTERM | **Standard**: ISO 11898-1:2024 7.3.5.1 (stated at OH:1429; OH:4575) |
+| TBD-042 / DEC-127 | 2026-11-13 | m_canfd_bsp | [assessed: data loss] | Frame sent twice after overload (OH:4577); older defect (present before DEC-125/126) | Stale error result at end of every delimiter while `reg_tx_role` set | **Inference** from the HDS behavior and design intent (data loss); no standard clause applies |
 | DEC-129 a | 2026-11-13 | m_canfd_bsp, m_canfd_btl, m_canfd_top | [assessed: protocol violation] | Integration finished after fewer than 11 recessive bits after a glitch (OH:1430) | Third reset condition of ISO 6.6.7.5 missing | **Standard**: ISO 11898-1:2024 6.6.7.5 (stated at OH:1430; inventory row) |
 | DEC-129 b | 2026-11-13 | m_canfd_bsp | [assessed: protocol violation] | Node left INTEG 1.9 us after INIT release (OH:1430) | `reg_idle_count` counted while INIT held INTEG | **Standard**: ISO 11898-1:2024 6.6.7.5 (stated at OH:1430) |
-| TBD-043 a / DEC-131 | 2026-11-13 (DEC-130) | m_canfd_bsp | [assessed: protocol violation] | Repeat of FD frame after data-phase error not acknowledged; TEC 15 instead of 7 (OH:4575) | SOF entered CRC only when sampled in IDLE (`w_rx_protected`) | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
+| TBD-043 a / DEC-131 | 2026-11-13 (DEC-130) | m_canfd_bsp | [assessed: protocol violation] | Repeat of FD frame after data-phase error not acknowledged; TEC 15 instead of 7 (OH:4578) | SOF entered CRC only when sampled in IDLE (`w_rx_protected`) | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
 | TBD-043 b / DEC-131 | same | m_canfd_bsp | [assessed: protocol violation] | SBC counter 2 instead of 1 in the repeat (OH:1432) | CRC, run counter, SBC counter cleared only by `w_tx_start`/`w_rx_sof_pre` | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
-| TBD-044 / DEC-133 | 2026-11-14 | m_canfd_ts | [assessed: data loss] | Timestamps constant with reset value of `ts_sel` (OH:4576) | Codes of `ts_sel` swapped | **Inference** from the HDS behavior and design intent (data loss); no standard clause applies |
-| TBD-045 / DEC-133 | 2026-11-14 | m_canfd_ts | [assessed: data loss] | Rx element held stamp of the previous frame (OH:4577) | Same-edge register capture | **Inference** from the HDS behavior and design intent (data loss); no standard clause applies |
-| TBD-046 / DEC-134 | 2026-11-14 | m_canfd_ts | [assessed: data loss] | 16-bit build: Tx event 32 bits (DEAD5678) vs Rx 16 (OH:4578) | Only Rx handler cut the word | **Inference** from the HDS behavior and design intent (data loss); no standard clause applies |
-| TBD-047 / DEC-135 | 2026-11-14 | m_canfd_ts | [assessed: robustness] | `tout` raised at once in continuous mode (OH:4579) | `count <= 1` rule loaded period and event from 0 | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
-| TBD-048 = RV-003 / DEC-138 | 2026-11-14 | m_canfd_pwr, m_canfd_bsp | P1 (RV:102) | Sleeping node ACKed and stored frames (OH:4580) | No INIT and engine ignored power state | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
-| TBD-049 / DEC-138 | 2026-11-14 | m_canfd_pwr, m_canfd_top | [assessed: robustness] | Sleep entered with Tx request still set (OH:4581) | Refusal used `i_tx_pending` (crossed frame only); `sleep_req` not cleared | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
-| TBD-050 / DEC-138 | 2026-11-14 | m_canfd_pwr / top (file not stated per item) | [assessed: robustness] | W1C of `cfd_wksrc` had no effect (OH:4582) | Held level overwrote W1C | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
-| TBD-051 / DEC-138 | 2026-11-14 | m_canfd_wake / m_canfd_pwr (not stated per item) | [assessed: robustness] | Bus wake detector active in NORMAL (OH:4583) | Not gated by state | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
-| TBD-052 / DEC-138 | 2026-11-14 | m_canfd_wake | [assessed: robustness] | 3 us glitch woke node with `wup_len` 20 (OH:4584) | Unit 1 CAN clock (assumption of DEC-113) | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
-| TBD-053 / DEC-138 | 2026-11-14 | m_canfd_pwr | [assessed: robustness] | Clock-stop acknowledges never rose (OH:4585) | Needed `i_bus_idle` which is 0 whenever INIT is 1 | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
-| TBD-054 / DEC-138 | 2026-11-14 | m_canfd_wprot | [assessed: safety] | No write protection reached registers at system level (OH:4586) | Filter only in access phase; CSR captures in setup phase | **Inference** from the HDS behavior and design intent (safety); no standard clause applies |
-| TBD-055 / DEC-138 | 2026-11-14 | m_canfd_pwr | [assessed: robustness] | RESTART lasted forever without `trcv_on`/`trcv_auto` (OH:4587) | Delay counted only with transceiver control | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
-| TBD-056 / DEC-141 | 2026-11-14 | m_canfd_txh, m_canfd_irq, m_canfd_top | [assessed: robustness] | Soft reset left Tx request, done and raw IRQ flags (OH:4588) | Clear-pending registers and raw flags not cleared | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
-| TBD-057 / DEC-141 | 2026-11-14 | m_canfd_safe | [assessed: safety] | `lk_viol` never set; flags 4..8 shifted (OH:4589) | Build bits expanded with a shift | **Inference** from the HDS behavior and design intent (safety); no standard clause applies |
-| TBD-058 / DEC-141 | 2026-11-14 | m_canfd_wprot | [assessed: safety] | Unlock needed two writes; key stayed valid (OH:4590) | Decided with stored key | **Inference** from the HDS behavior and design intent (safety); no standard clause applies |
-| TBD-059 / DEC-142 | 2026-11-14 | m_canfd_wprot | [assessed: robustness] | Seven runtime registers protected (bo_cnt recovery flow would fail) (OH:4591; OH:1443) | Protected list wrong | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
+| TBD-044 / DEC-133 | 2026-11-14 | m_canfd_ts | [assessed: data loss] | Timestamps constant with reset value of `ts_sel` (OH:4579) | Codes of `ts_sel` swapped | **Inference** from the HDS behavior and design intent (data loss); no standard clause applies |
+| TBD-045 / DEC-133 | 2026-11-14 | m_canfd_ts | [assessed: data loss] | Rx element held stamp of the previous frame (OH:4580) | Same-edge register capture | **Inference** from the HDS behavior and design intent (data loss); no standard clause applies |
+| TBD-046 / DEC-134 | 2026-11-14 | m_canfd_ts | [assessed: data loss] | 16-bit build: Tx event 32 bits (DEAD5678) vs Rx 16 (OH:4581) | Only Rx handler cut the word | **Inference** from the HDS behavior and design intent (data loss); no standard clause applies |
+| TBD-047 / DEC-135 | 2026-11-14 | m_canfd_ts | [assessed: robustness] | `tout` raised at once in continuous mode (OH:4582) | `count <= 1` rule loaded period and event from 0 | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
+| TBD-048 = RV-003 / DEC-138 | 2026-11-14 | m_canfd_pwr, m_canfd_bsp | P1 (RV:102) | Sleeping node ACKed and stored frames (OH:4583) | No INIT and engine ignored power state | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
+| TBD-049 / DEC-138 | 2026-11-14 | m_canfd_pwr, m_canfd_top | [assessed: robustness] | Sleep entered with Tx request still set (OH:4584) | Refusal used `i_tx_pending` (crossed frame only); `sleep_req` not cleared | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
+| TBD-050 / DEC-138 | 2026-11-14 | m_canfd_pwr / top (file not stated per item) | [assessed: robustness] | W1C of `cfd_wksrc` had no effect (OH:4585) | Held level overwrote W1C | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
+| TBD-051 / DEC-138 | 2026-11-14 | m_canfd_wake / m_canfd_pwr (not stated per item) | [assessed: robustness] | Bus wake detector active in NORMAL (OH:4586) | Not gated by state | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
+| TBD-052 / DEC-138 | 2026-11-14 | m_canfd_wake | [assessed: robustness] | 3 us glitch woke node with `wup_len` 20 (OH:4587) | Unit 1 CAN clock (assumption of DEC-113) | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
+| TBD-053 / DEC-138 | 2026-11-14 | m_canfd_pwr | [assessed: robustness] | Clock-stop acknowledges never rose (OH:4588) | Needed `i_bus_idle` which is 0 whenever INIT is 1 | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
+| TBD-054 / DEC-138 | 2026-11-14 | m_canfd_wprot | [assessed: safety] | No write protection reached registers at system level (OH:4589) | Filter only in access phase; CSR captures in setup phase | **Inference** from the HDS behavior and design intent (safety); no standard clause applies |
+| TBD-055 / DEC-138 | 2026-11-14 | m_canfd_pwr | [assessed: robustness] | RESTART lasted forever without `trcv_on`/`trcv_auto` (OH:4590) | Delay counted only with transceiver control | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
+| TBD-056 / DEC-141 | 2026-11-14 | m_canfd_txh, m_canfd_irq, m_canfd_top | [assessed: robustness] | Soft reset left Tx request, done and raw IRQ flags (OH:4591) | Clear-pending registers and raw flags not cleared | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
+| TBD-057 / DEC-141 | 2026-11-14 | m_canfd_safe | [assessed: safety] | `lk_viol` never set; flags 4..8 shifted (OH:4592) | Build bits expanded with a shift | **Inference** from the HDS behavior and design intent (safety); no standard clause applies |
+| TBD-058 / DEC-141 | 2026-11-14 | m_canfd_wprot | [assessed: safety] | Unlock needed two writes; key stayed valid (OH:4593) | Decided with stored key | **Inference** from the HDS behavior and design intent (safety); no standard clause applies |
+| TBD-059 / DEC-142 | 2026-11-14 | m_canfd_wprot | [assessed: robustness] | Seven runtime registers protected (bo_cnt recovery flow would fail) (OH:4594; OH:1443) | Protected list wrong | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
 
 ## 8. Phase P5 - TT-CAN bring-up, 2026-11-16..18 (DEC-151..161)
 
@@ -299,16 +304,16 @@ The counts were computed from the CSV of section 7. Phase P4 count check: DEC-11
 
 | ID | Found | Module | Severity / category | Symptom; detection | Analysis (root cause) | Basis |
 |---|---|---|---|---|---|---|
-| TBD-061 / DEC-151 | 2026-11-16 | m_canfd_tt | [assessed: robustness] | False `cfe` (severity 3) every basic cycle; first TT system test (OH:4593) | Index wrapped to first element at once | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
-| TBD-062 = RV-001 / DEC-151 | 2026-11-16 (RV-001 also in review of 2026-11-14) | m_canfd_top | P1 (RV:100) | Tx_Enable window never gated a start (OH:4594) | `u_tt.o_tx_permit_can` unconnected | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
-| TBD-063 / DEC-151 | 2026-11-16 | m_canfd_tt | [assessed: robustness] | Reference message could not start once permission connected (OH:4595) | Permission closed outside window | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
-| TBD-064 / DEC-151 | 2026-11-16 | m_canfd_txh | [assessed: protocol violation] | Requested buffers sent outside schedule, blocked reference (`txu`) (OH:4596) | Ordinary candidate active in TT mode | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
-| TBD-065 / DEC-151 | 2026-11-16 | m_canfd_txh | [assessed: data loss] | Periodic buffer sent once, then `ttb_miss` (OH:4597) | Request cleared, reload needed request | **Inference** from the HDS behavior and design intent (data loss); no standard clause applies |
-| TBD-066 / DEC-151 | 2026-11-16 | m_canfd_tt | [assessed: robustness] | False `txu` at every start-up (OH:4598) | Count check ran in partial matrix | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
-| TBD-068 / DEC-156 | 2026-11-16 (DEC-154) | m_canfd_tt | [assessed: protocol violation (product TT profile)] | Gap started at once; message 0x100 of current and next cycle missing (OH:4600) | `reg_gap_active` set immediately | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
+| TBD-061 / DEC-151 | 2026-11-16 | m_canfd_tt | [assessed: robustness] | False `cfe` (severity 3) every basic cycle; first TT system test (OH:4596) | Index wrapped to first element at once | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
+| TBD-062 = RV-001 / DEC-151 | 2026-11-16 (RV-001 also in review of 2026-11-14) | m_canfd_top | P1 (RV:100) | Tx_Enable window never gated a start (OH:4597) | `u_tt.o_tx_permit_can` unconnected | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
+| TBD-063 / DEC-151 | 2026-11-16 | m_canfd_tt | [assessed: robustness] | Reference message could not start once permission connected (OH:4598) | Permission closed outside window | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
+| TBD-064 / DEC-151 | 2026-11-16 | m_canfd_txh | [assessed: protocol violation] | Requested buffers sent outside schedule, blocked reference (`txu`) (OH:4599) | Ordinary candidate active in TT mode | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
+| TBD-065 / DEC-151 | 2026-11-16 | m_canfd_txh | [assessed: data loss] | Periodic buffer sent once, then `ttb_miss` (OH:4600) | Request cleared, reload needed request | **Inference** from the HDS behavior and design intent (data loss); no standard clause applies |
+| TBD-066 / DEC-151 | 2026-11-16 | m_canfd_tt | [assessed: robustness] | False `txu` at every start-up (OH:4601) | Count check ran in partial matrix | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
+| TBD-068 / DEC-156 | 2026-11-16 (DEC-154) | m_canfd_tt | [assessed: protocol violation (product TT profile)] | Gap started at once; message 0x100 of current and next cycle missing (OH:4603) | `reg_gap_active` set immediately | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
 | DEC-156 (4) | 2026-11-17 | m_canfd_tt | [assessed: robustness] | Rising pin between build and result started a gap the slaves were not told about; `wtr` on slaves (OH:1457) | NiG taken from pin level at result time | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
-| TBD-069 / DEC-155 | 2026-11-17 | m_canfd_tt | [assessed: robustness] | `cfd_ttr_miss0` set for every buffer every cycle (OH:4601) | `reg_rx_seen` sampled only in frame-valid clock; event arrives later from BUS | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
-| TBD-070 / DEC-158 | 2026-11-17 | m_canfd_tt | [assessed: robustness] | `nig` command lost, no gap (OH:4602) | Pulse command read as level | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
+| TBD-069 / DEC-155 | 2026-11-17 | m_canfd_tt | [assessed: robustness] | `cfd_ttr_miss0` set for every buffer every cycle (OH:4604) | `reg_rx_seen` sampled only in frame-valid clock; event arrives later from BUS | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
+| TBD-070 / DEC-158 | 2026-11-17 | m_canfd_tt | [assessed: robustness] | `nig` command lost, no gap (OH:4605) | Pulse command read as level | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
 | TBD-072 / DEC-161 | 2026-11-18 | m_canfd_bsp | [assessed: protocol violation] | INIT during transmission left pin dominant, bus blocked (OH:1462) | `reg_tx_bit_sent` updated only at `i_tx_point`, none in INIT | **Standard, clause not cited**: protocol rule of ISO 11898-1:2024; no record names the clause (*assessed*) |
 
 ## 9. Phase P6 - Safety mechanisms, 2026-11-18 (OPEN DEC-163)
@@ -319,7 +324,7 @@ The counts were computed from the CSV of section 7. Phase P4 count check: DEC-11
 
 | ID | Found | Module | Severity / category | Symptom; detection | Analysis (root cause) | Basis |
 |---|---|---|---|---|---|---|
-| TBD-073 / OPEN DEC-163 | 2026-11-18 | m_canfd_top, m_canfd_dma | [assessed: robustness] | DMA requests never rose (HS 0), or rose with empty FIFO (HS 1); SYS-C-30 (OH:4605) | `i_level` tied to `PARA_CANFD_DMA_HS[0]` | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
+| TBD-073 / OPEN DEC-163 | 2026-11-18 | m_canfd_top, m_canfd_dma | [assessed: robustness] | DMA requests never rose (HS 0), or rose with empty FIFO (HS 1); SYS-C-30 (OH:4608) | `i_level` tied to `PARA_CANFD_DMA_HS[0]` | **Inference** from the HDS behavior and design intent (robustness); no standard clause applies |
 
 ## 10. Phase P7 - Integration review closure, 2026-12-01 (DEC-171; review dated 2026-11-14, leaf items of 2026-11-09)
 
@@ -424,13 +429,33 @@ The counts were computed from the CSV of section 7. Phase P4 count check: DEC-11
 
 | ID | Found | Module | Severity / category | Symptom; detection | Analysis (root cause) | Basis |
 |---|---|---|---|---|---|---|
-| TBD-076 / DEC-173 | 2026-12-03 | m_canfd_bsp, m_canfd_stuf | [assessed: protocol violation] | Pending frame did not join the next arbitration when another node's SOF came first (cases A and B); priority inversion; N0 lost all 4 rounds of B8 (OH:4608); found by reference node of DEC-172 | Readiness only in IDLE/INTEG (`w_tx_frame_ready_common`), `w_tx_start` only in IDLE with `i_tx_point`, hard sync gives no tx point, `w_rx_sof_start` cleared `reg_tx_role` (OH:4608) | **Standard**: ISO 11898-1:2024 6.6.7.3 (stated at OH:4608) |
+| TBD-076 / DEC-173 | 2026-12-03 | m_canfd_bsp, m_canfd_stuf | [assessed: protocol violation] | Pending frame did not join the next arbitration when another node's SOF came first (cases A and B); priority inversion; N0 lost all 4 rounds of B8 (OH:4611); found by reference node of DEC-172 | Readiness only in IDLE/INTEG (`w_tx_frame_ready_common`), `w_tx_start` only in IDLE with `i_tx_point`, hard sync gives no tx point, `w_rx_sof_start` cleared `reg_tx_role` (OH:4611) | **Standard**: ISO 11898-1:2024 6.6.7.3 (stated at OH:4610) |
+
+## 16. Phase P13 - Triage of the failing system builds, 2026-12-04
+
+**Context.** After DEC-172 and DEC-173, 18 of the 62 system builds failed the bus monitor, the bus scoreboard or their own checks. On 2026-12-04 the designer asked for their triage (TR). Seventeen were testbench or test faults (TT reference messages not modelled by the scoreboard, undeclared intentional fault frames, an abort that the monitor cannot excuse, broken debug copies). `tb_sys_txcd` also showed a design defect.
+
+**How found.** A debug copy of `tb_sys_txcd` printed, at every sample point and every transmit point of N0, the frame-engine state, the sent and sampled bits and the error terms (TR, `txcd_debug_trace.txt`). N0 had joined the frame of N1 through the DEC-173 path; after its stuff bit at 137.078 us the next transmit point (expected at about 139.08 us) was missing, and at the sample of 140.814 us the stale stuff-bit context (`reg_tx_adv` = 0, sent recessive, bus dominant) gave a bit error instead of an arbitration loss.
+
+**Root-cause analysis (TBD-077, fixed by DEC-174).**
+- CAN rule: a resynchronization with a phase error of magnitude <= SJW has the effect of a hard synchronization, after which the bit time restarts with SYNC_SEG; for an edge in PHASE_SEG2 this restart is the start of the next bit, whose transmission begins at SYNC_SEG. REQ-BTL-006 states the same for `tx_point` (OH:195).
+- `m_canfd_btl` restarted the bit counter in that case without raising `reg_tx_point`; the transmit point existed only at the normal end of the cell. HDS 10.6.4 specified exactly this, so the RTL followed a specification error.
+- Impact: a transmitter that meets the dominant edge of a faster node in its PHASE_SEG2 (in practice during arbitration, with an oscillator tolerance in the allowed range) does not present the next bit and checks the next sample against the previous one. After a logical recessive bit the stale context happens to give the right arbitration loss; after a stuff bit it gives a bit error and an error flag that destroys the winner's frame.
+- Why it was missed: no test checked `tx_point` (`tb_btl_edge.sv` says so), the oscillator sweep checked only the sampled values, and the sequence needs a slow transmitter, a faster competitor and a stuff bit right before the loss.
+- Fix: `reg_tx_point <= 1` in the edge clock of the PHASE_SEG2 restart; the hard synchronization and the PHASE_SEG1 restart keep no transmit point (OH:1475).
+- Evidence (E3): `tb_btl_osc` now checks one `tx_point` per sample interval (TEST-129); with the fix removed the four builds with a faster transmitter fail (54, 69, 69 and 7 intervals), with the fix all eight pass.
+
+**Findings.** Fix and confirmation: `VLSIT_CAN_FD_CONTROLLER_BUG_FIX_REPORT.md` section 15. Verification: section 16.
+
+| ID | Found | Module | Severity / category | Symptom; detection | Analysis (root cause) | Basis |
+|---|---|---|---|---|---|---|
+| TBD-077 / DEC-174 | 2026-12-04 | m_canfd_btl | [assessed: protocol violation] | A transmitting node did not present the next bit after a resynchronization in PHASE_SEG2 with a phase-error magnitude <= SJW; in `tb_sys_txcd` N0 (clock 0.3 % slow) entered ERR_FLAG in the bit after a stuff bit instead of losing arbitration, and its flag broke the frame of N1 ("six equal bits at wire bit 11") (TR; OH:4612); found by the triage of the 18 failing builds | The SEG2 restart of `p_ff_btl_state` reloaded the bit counter without `reg_tx_point`; HDS 10.6.4 specified the restart without `tx_point`, in conflict with REQ-BTL-006 (OH:195; OH:4612) | **Standard**: ISO 11898-1:2024 7.3.3 (stated at OH:195) |
 
 ## 16. Verification of the fixes
 
-One row per bug. "Result" is the result of each guard test on 2026-12-03; "Evidence" is the level of section 2.4; "Status" follows the rule of section 2.5. The old-RTL evidence of each bug is the "Guard" column of the record, repeated in the last column.
+One row per bug. "Result" is the result of each guard test on 2026-12-04; "Evidence" is the level of section 2.4; "Status" follows the rule of section 2.5. The old-RTL evidence of each bug is the "Guard" column of the record, repeated in the last column.
 
-| ID | Phase | Guard tests and result on 2026-12-03 | Evidence | Status | Old-RTL evidence (record) |
+| ID | Phase | Guard tests and result on 2026-12-04 | Evidence | Status | Old-RTL evidence (record) |
 |---|---|---|---|---|---|
 | R1 | P1 | `tb_sys_mode`: PASS | E0 | **FIXED - test passes** (test never shown to detect this bug) | Later `tb_sys_mode` (OH:1425); old-RTL run: none (simulation not run, RV:486) |
 | R2 | P1 | - | E0 | **NO TEST** named in the records | unknown dedicated test; old-RTL run: none |
@@ -485,7 +510,7 @@ One row per bug. "Result" is the result of each guard test on 2026-12-03; "Evide
 | TBD-050 | P4 | `tb_sys_pwr`: PASS | E1 | **FIXED - test passes** (old-RTL failure shown on the first run only) | `tb_sys_pwr` |
 | TBD-051 | P4 | `tb_sys_pwr`: PASS | E1 | **FIXED - test passes** (old-RTL failure shown on the first run only) | `tb_sys_pwr` |
 | TBD-052 | P4 | `tb_wake_faddr`: PASS<br>`tb_sys_pwr`: PASS | E1 | **FIXED - test passes** (old-RTL failure shown on the first run only) | `tb_wake_faddr`, `tb_sys_pwr` |
-| TBD-053 | P4 | `tb_sys_pwr`: PASS | E1 | **FIXED - test passes** (old-RTL failure shown on the first run only) | `tb_sys_pwr`; unit tests had driven `i_bus_idle` by hand (OH:4585) |
+| TBD-053 | P4 | `tb_sys_pwr`: PASS | E1 | **FIXED - test passes** (old-RTL failure shown on the first run only) | `tb_sys_pwr`; unit tests had driven `i_bus_idle` by hand (OH:4588) |
 | TBD-054 | P4 | `tb_wprot_init_hold`: PASS<br>`tb_sys_prot`: PASS | E1 | **FIXED - test passes** (old-RTL failure shown on the first run only) | `tb_wprot_init_hold` (both phases), `tb_sys_prot` |
 | TBD-055 | P4 | `tb_sys_pwr`: PASS | E1 | **FIXED - test passes** (old-RTL failure shown on the first run only) | `tb_sys_pwr` |
 | TBD-056 | P4 | `tb_sys_srst`: PASS | E1 | **FIXED - test passes** (old-RTL failure shown on the first run only) | `tb_sys_srst` 11; 4 failing before (OH:1441) |
@@ -503,7 +528,7 @@ One row per bug. "Result" is the result of each guard test on 2026-12-03; "Evide
 | TBD-069 | P5 | `tb_sys_ttr`: FAIL | E1 | **NOT CONFIRMED** - guard test fails | `tb_sys_ttr` SYS-C-25, TEST-110 |
 | TBD-070 | P5 | `tb_sys_ttn`: FAIL | E1 | **NOT CONFIRMED** - guard test fails | `tb_sys_ttn` SYS-C-26, TEST-112 |
 | TBD-072 | P5 | `tb_sys_initx`: FAIL | E3 | **NOT CONFIRMED** - guard test fails | `tb_sys_initx` SYS-C-29, TEST-115; **fails without the fix** (OH:1462) |
-| TBD-073 | P6 | `tb_sys_dma`: PASS | E1 | **FIXED - test passes** (old-RTL failure shown on the first run only) | `tb_sys_dma` TEST-116; no DMA test existed before (OH:4605) |
+| TBD-073 | P6 | `tb_sys_dma`: PASS | E1 | **FIXED - test passes** (old-RTL failure shown on the first run only) | `tb_sys_dma` TEST-116; no DMA test existed before (OH:4608) |
 | RV-002 | P7 | `tb_sys_rv`: PASS | E3 | **FIXED - verified** | TEST-125 A; failed with fix undone |
 | RV-004 | P7 | `tb_sys_rv`: PASS | E3 | **FIXED - verified** | TEST-125 C/C2 (12 offsets); C2 failed with late refusal undone |
 | RV-005 | P7 | `tb_sys_rvstop`: FAIL | E1 | **NOT CONFIRMED** - guard test fails | TEST-127 `tb_sys_rvstop`; undo run: not listed |
@@ -533,8 +558,9 @@ One row per bug. "Result" is the result of each guard test on 2026-12-03; "Evide
 | ELAB-395 | P10 | `tb_tt_extsync`: PASS | E3 | **FIXED - verified** | unit `tt_extsync` **fails on old RTL** (9 done pulses); `dead_reg_check.py` 106 → 0 findings over 35 configurations (BH:5802) |
 | dom_stk | P10 | `tb_sys_delerr`: PASS | E3 | **FIXED - verified** | `tb_sys_delerr` case D; **mutant without the clear fails D** (note-rel:32) |
 | TBD-076 | P12 | `tb_sys_bfm`: PASS<br>`tb_sys_bfm5`: PASS | E2 | **FIXED - verified** | TEST-128 `tb_sys_bfm`/`bfm5`; **B3 and B8 failed before the change** (OH:1474); 18 other failing builds fail identically pre/post (TC) |
+| TBD-077 | P13 | `tb_btl_osc`: PASS | E3 | **FIXED - verified** | TEST-129 `tb_btl_osc` (`btl_osc_*`, one `tx_point` per sample interval); **with the fix removed the four builds with a faster transmitter fail** (54, 69, 69, 7 intervals) (OH:1475; OH:3728) |
 
-### 16.1 Guard tests that did not pass on 2026-12-03
+### 16.1 Guard tests that did not pass on 2026-12-04
 
 | Test | Result | Bugs that it guards |
 |---|---|---|
@@ -545,13 +571,14 @@ One row per bug. "Result" is the result of each guard test on 2026-12-03; "Evide
 | `tb_sys_ttn` | FAIL | TBD-070 |
 | `tb_sys_ttr` | FAIL | TBD-069 |
 
-The causes of the system-build failures are listed in section 18 and in the DV specification (sections 8.3 and 11);
-none has been traced to one of the bugs above.
+The causes of the system-build failures are listed in section 18 and in the triage of 2026-12-04 (TR). The triage
+traced one failure, the bus-monitor failure of `tb_sys_txcd`, to TBD-077 (P13), which DEC-174 fixed; with DEC-174 that
+failure is gone. The other failures are testbench or test faults, not one of the bugs above.
 
 ### 16.2 Limits of this verification
 
-1. The status is derived from the test names in the records and the stored results of 2026-12-03. No test was re-run
-   for this report, and no test was checked to exercise the exact scenario of each bug.
+1. The status is derived from the test names in the records and the results of the regression of 2026-12-04, run
+   after DEC-174 (not for a single bug). No test was checked to exercise the exact scenario of each bug.
 2. A PASS shows the current RTL passes the test; it shows detection of the bug only where the evidence level is E3 or E2.
 3. Mutation runs of the BK fixes (P8 to P10) were made in the BK copy and were not repeated in OPEN after the merge (GO).
 4. The bus monitor and the reference node (DEC-172) check the bus independently only in the tests run after
@@ -578,7 +605,8 @@ Findings observed but not yet confirmed or rejected as RTL bugs; their dispositi
 
 | Item | State |
 |---|---|
-| 18 of 62 system builds fail (2026-12-03 regression with bus monitor and scoreboard) | All 18 fail with the same kinds and numbers of FAIL lines on the RTL before DEC-173 (TC). 14 pass every check of the test itself and fail only on the bus monitor or scoreboard (TT reference messages not modelled by the scoreboard - probable, unchecked; undeclared bus disturbance in `initx`, `rvstop`; frames matching no Tx element in `e2e`, `dcls`, whose tests flip Tx payload bits - probable, unchecked). 4 fail their own checks: `txcd`, `dmad`, `sand`, `ttx0` |
+| 18 of 62 system builds fail (regression of 2026-12-04 after DEC-174, bus monitor and scoreboard on) | Same 18 builds as on 2026-12-03; 17 with the same kinds and numbers of FAIL lines. Triage (TR): TT reference messages built from `R_TT_REF` are not modelled by the scoreboard (`tt`, `ttm`, `ttw`, `ttb`, `ttn`, `trgp`, `ttg`, `ttr`, `san`); intended faulty frames not declared (`e2e`, `dcls` x2); the monitor cannot excuse a declared abort (`initx`, `rvstop`); broken debug copies (`dmad`, `sand`, `ttx0`); `txcd`: RTL defect TBD-077 (fixed, DEC-174; the bus-monitor failure is gone) and two test faults (rwi write of `TXB_REQ`, parity flip after the selection) that still fail it |
+| Bus-off output timing (review CANFD-RTL-001) | Dominant can last up to the rest of the bit in which bus-off is reached; HDS does not state from which point the pin is recessive |
 | VLSIT_BK fixes (S-1, F-1 to F-16, ELAB-395, dom_stk) have no DEC row in the OPEN HDS | Recorded only in the BK HDS, the BK review and the merge commit |
 | Mutation runs of the BK fixes in the OPEN copy | Not done (GO) |
 | Join path of DEC-173 in TT builds and between two DUTs | Not tested |
@@ -588,11 +616,12 @@ Findings observed but not yet confirmed or rejected as RTL bugs; their dispositi
 
 | Key | File (line numbers refer to this file as read on 2026-12-04) |
 |---|---|
-| OH | `C:/HQuan/102_MyGithub/VLSIT_OPEN_IP_CORE/016_CAN_Controller/spec/VLSIT_CAN_FD_CONTROLLER_HDS.md` (OPEN copy). DEC-001..104 at lines 4405-4508, DEC-105..173 at lines 1406-1474, TBD rows at lines 4541-4615 |
+| OH | `C:/HQuan/102_MyGithub/VLSIT_OPEN_IP_CORE/016_CAN_Controller/spec/VLSIT_CAN_FD_CONTROLLER_HDS.md` (OPEN copy). DEC-001..104 at lines 4408-4510, DEC-105..175 at lines 1406-1476, TBD rows at lines 4544-4619 |
 | RV | `.../VLSIT_OPEN_IP_CORE/016_CAN_Controller/research/CAN_Controller_review_2026-11-14.md` (RV-001..011 lines 98-242; Appendix B leaf review 2026-11-09 lines 392-436; Appendix C disposition 2026-11-09 lines 474-521; Appendix E ISO review 2026-11-11 lines 570-667; Appendix G closure 2026-12-01 lines 740-765) |
 | MA | `.../VLSIT_OPEN_IP_CORE/016_CAN_Controller/research/merge_vlsit_bk_analysis_2026-12-03.md` |
 | TC | `.../VLSIT_OPEN_IP_CORE/016_CAN_Controller/research/tbd076_pre_fix/regression_compare_20261203.md` |
 | PP | `.../VLSIT_OPEN_IP_CORE/016_CAN_Controller/research/review_probe_2026-11-11/m_canfd_btl_sync_stall_fix.patch` |
+| TR | `.../VLSIT_OPEN_IP_CORE/016_CAN_Controller/research/regression_triage_20261204/regression_triage_2026-12-04.md` (triage of the 18 failing system builds, 2026-12-04; trace `txcd_debug_trace.txt` in the same folder) |
 | BH | `C:/HQuan/102_MyGithub/VLSIT_BK/IP/016_CAN_Controller/spec/VLSIT_CAN_FD_CONTROLLER_HDS.md` (BK copy; DEC-163..168 at lines 5798-5803, **BK numbering**) |
 | BR | `C:/HQuan/102_MyGithub/VLSIT_BK/IP/016_CAN_Controller/review/rtl_iso_review_2026-11-30.md` (BK ISO review, S-1, F-1..F-16) |
 | GB | `git -C VLSIT_BK log -- IP/016_CAN_Controller/rtl`: d504307 2026-11-16, e78e31a 2026-11-18 "Fix bugs", fd66d78 2026-11-28 "Resolve timing violations of CAN IP", 2f39b2e 2026-12-01 "Release test plan", e11747e 2026-12-01 "Fix bug", 337aa8c 2026-12-02 "Fix bugs" |

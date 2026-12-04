@@ -384,11 +384,14 @@ module m_canfd_btl #(
               end
               ENUM_SEG_2: begin
                 if (w_seg2_err < w_sjw_plus1) begin
+                  // DEC-174: the restart ends the previous bit early and the edge clock is the first
+                  // SYNC_SEG clock of the next bit, so that bit gets its transmit point (REQ-BTL-006)
                   reg_t <= w_sync_t;
                   reg_div <= w_sync_div;
                   reg_len1 <= w_seg1_active;
                   reg_len2 <= w_seg2_active;
                   reg_synced <= 1'b1;
+                  reg_tx_point <= 1'b1;
                 end else begin
                   reg_len2 <= $bits(reg_len2)'(w_len2_cur - w_sjw_active[7:0]);
                   reg_synced <= 1'b1;
