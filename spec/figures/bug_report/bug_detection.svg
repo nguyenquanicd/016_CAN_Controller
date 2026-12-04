@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="500" y="28" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">CAN FD controller - RTL bugs per detection method</text>
+<text x="322" y="75" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#000000">DUT-to-DUT system tests</text>
+<rect x="330" y="60" width="600.0" height="20" fill="#16A085"/>
+<text x="936" y="75" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#000000">48 (48 %)</text>
+<text x="322" y="105" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#000000">ISO review + unit / co-simulation</text>
+<rect x="330" y="90" width="287.5" height="20" fill="#16A085"/>
+<text x="623" y="105" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#000000">23 (23 %)</text>
+<text x="322" y="135" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#000000">Code review</text>
+<rect x="330" y="120" width="212.5" height="20" fill="#16A085"/>
+<text x="548" y="135" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#000000">17 (17 %)</text>
+<text x="322" y="165" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#000000">Code review + structural lint</text>
+<rect x="330" y="150" width="137.5" height="20" fill="#16A085"/>
+<text x="473" y="165" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#000000">11 (11 %)</text>
+<text x="322" y="195" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#000000">Constrained-random system seeds</text>
+<rect x="330" y="180" width="12.5" height="20" fill="#16A085"/>
+<text x="348" y="195" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#000000">1 (1 %)</text>
+<text x="322" y="225" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#000000">Independent bus monitor + reference node</text>
+<rect x="330" y="210" width="12.5" height="20" fill="#16A085"/>
+<text x="348" y="225" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#000000">1 (1 %)</text>
+<text x="500" y="286" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#000000">Method = the main detection method of the phase in which the bug was found.</text></svg>
