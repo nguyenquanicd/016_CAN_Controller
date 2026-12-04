@@ -8,7 +8,7 @@
  *                A violated fixed stuff bit goes to o_rx_fixed_err (form error, ISO 6.6.13.3.1);
  *                not on o_rx_stuff_err (dynamic stuff rule only).
  *                BSP supplies the frame-region and fixed-slot strobes; CRC handling stays separate.
- * DEC IDs      : REQ-FUNC-005, REQ-FUNC-007, REQ-FUNC-008
+ * DEC IDs      : REQ-FUNC-005, REQ-FUNC-007, REQ-FUNC-008, REQ-FUNC-022 (TBD-076)
  */
 `timescale 1ns/1ps
 
@@ -22,6 +22,12 @@ module m_canfd_stuf #(
 
   // Frame-region controls from the single frame sequencer
   input  wire        i_stuf_clear,
+
+  // The node joins a frame whose SOF another node sent (TBD-076): the transmit run starts with that
+  // dominant SOF bit as if this node had sent it
+  input  wire        i_tx_seed_sof,
+
+  // Stuffing mode controls
   input  wire        i_dyn_stuf_en,
   input  wire        i_iso_fd,
   input  wire        i_tx_fixed_slot,
@@ -128,12 +134,13 @@ module m_canfd_stuf #(
       reg_tx_sbc_count <= 3'b000;
       reg_tx_last_bit <= 1'b1;
       reg_tx_last_valid <= 1'b0;
-    end else if (i_stuf_clear) begin
-      // The SOF bit goes out at this transmit point and starts the first stuffing run.
-      reg_tx_run_count <= i_tx_point ? 3'(LPARA_STUF_RUN_ONE) : 3'b000;
+    end else if (i_stuf_clear || i_tx_seed_sof) begin
+      // The SOF bit goes out at this transmit point and starts the first stuffing run. A joining
+      // node (i_tx_seed_sof, TBD-076) counts the dominant SOF of the other node as its first bit.
+      reg_tx_run_count <= (i_tx_seed_sof || i_tx_point) ? 3'(LPARA_STUF_RUN_ONE) : 3'b000;
       reg_tx_sbc_count <= 3'b000;
-      reg_tx_last_bit <= i_tx_point ? o_tx_bit : 1'b1;
-      reg_tx_last_valid <= i_tx_point;
+      reg_tx_last_bit <= i_tx_seed_sof ? 1'b0 : (i_tx_point ? o_tx_bit : 1'b1);
+      reg_tx_last_valid <= i_tx_seed_sof | i_tx_point;
     end else if (i_tx_point) begin
       reg_tx_last_bit <= o_tx_bit;
       reg_tx_last_valid <= 1'b1;

@@ -37,6 +37,7 @@ def main():
                                                               os.environ.get('VLSIT_OPT', '-O2')) + sys.executable.replace('\\', '/') + ' SHELL=' + env().get('SHELL','/bin/sh'),
            '-CFLAGS', '-D_GLIBCXX_USE_CXX11_ABI=0', '-f', 'filelist.f',
            '-I' + str(support), '-I' + str(test.parent),
+           str(support / 'can_iso_pkg.sv'), str(support / 'can_bus_monitor.sv'), str(support / 'can_bfm.sv'),
            str(support / 'can_node.sv'), str(support / 'can_bus.sv'), str(test)] + sys.argv[2:]
     (out / 'command.json').write_text(json.dumps(cmd, indent=2), encoding='utf-8')
     environment = env()
@@ -103,10 +104,17 @@ def main():
         return 1
     output = (out/'run.log').read_text(encoding='utf-8')
     print(output[-2500:])
+    print(chr(10).join(l for l in output.splitlines() if 'BUSMON' in l)[-3000:])
     receipt['run_exit_code']=run.returncode
     receipt['simulation_elapsed_s']=round(time.monotonic()-simulation_started,3)
     match = re.search(r'TB PASS:\s*(\d+) checks,\s*0 errors',output)
-    passed = run.returncode == 0 and bool(match) and int(match.group(1))>0 and 'TB FAIL' not in output
+    # The passive bus monitor and its scoreboard must have reported, with no failure (can_bus_monitor.sv, sys_env.svh).
+    busmon = re.search(r'BUSMON SUMMARY:.*fail=(\d+)', output)
+    busmon_sb = re.search(r'BUSMON-SB SUMMARY:.*unmatched=(\d+)', output)
+    receipt['busmon'] = busmon.group(0) if busmon else None
+    receipt['busmon_sb'] = busmon_sb.group(0) if busmon_sb else None
+    passed = (run.returncode == 0 and bool(match) and int(match.group(1))>0 and 'TB FAIL' not in output and
+              bool(busmon) and busmon.group(1) == '0' and bool(busmon_sb) and busmon_sb.group(1) == '0')
     receipt['status']='pass' if passed else 'simulation_failed'
     receipt['checks']=int(match.group(1)) if match else None
     save()
