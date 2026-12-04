@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the bug-fix charts of spec/VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md from spec/figures/bug_report/bug_fix_data.csv.
+"""Draw the bug charts of spec/VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md and _BUG_FIX_REPORT.md from spec/figures/bug_report/bug_fix_data.csv.
 
 Usage: python make_bug_charts.py            (standard library only; writes four SVG files next to the CSV)
   bug_phase_category.svg  bugs fixed per phase, stacked by category
