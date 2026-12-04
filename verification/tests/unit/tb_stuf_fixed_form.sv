@@ -7,7 +7,7 @@ module tb_stuf_fixed_form;
   logic clear = 0, dyn_en = 0, iso_fd = 1, rx_fixed = 0, rx_sample = 0, rx_wire = 1;
   logic tx_pt = 0, tx_bit = 0, tx_adv, tx_dyn, tx_fix, rx_bit, rx_valid, rx_dyn, rx_stuff_err, rx_fixed_err, sbc_err;
   logic [3:0] tx_code;
-  m_canfd_stuf dut (.i_clk_can(clk), .i_rst_n_can(rst_n), .i_stuf_clear(clear), .i_dyn_stuf_en(dyn_en),
+  m_canfd_stuf dut (.i_clk_can(clk), .i_rst_n_can(rst_n), .i_stuf_clear(clear), .i_tx_seed_sof(1'b0), .i_dyn_stuf_en(dyn_en),
     .i_iso_fd(iso_fd), .i_tx_fixed_slot(1'b0), .i_rx_fixed_slot(rx_fixed), .i_tx_point(tx_pt),
     .i_tx_logical_bit(tx_bit), .o_tx_bit(), .o_tx_logical_adv(tx_adv), .o_tx_dyn_stuff(tx_dyn),
     .o_tx_fixed_stuff(tx_fix), .o_tx_sbc_code(tx_code), .i_rx_sample(rx_sample), .i_rx_wire_bit(rx_wire),

@@ -2,13 +2,17 @@
 // CAN bus model of the system testbench (section 15.5): wired AND of the three transmit pins (dominant 0 wins), a
 // delay per node in each direction, a fault injector (force dominant, force recessive), and a bit monitor that
 // records the edges of every frame so that the test can check frame order, bit timing and the speed switch.
+// The independent passive monitor can_bus_monitor (instance mon) checks every bit on the wire against ISO 11898-1.
 module can_bus #(
   parameter int D0 = 0,         // one-way delay of node 0 in ns (each direction)
   parameter int D1 = 0,
-  parameter int D2 = 0
+  parameter int D2 = 0,
+  parameter int D3 = 0          // one-way delay of the reference node (can_bfm) on the fourth port
 ) (
   input  wire tx0, tx1, tx2,
   output wire rx0, rx1, rx2,
+  input  wire tx3,              // reference node (can_bfm); recessive when the model is not used
+  output wire rx3,
   input  logic inj_dom,         // force the bus dominant
   input  logic inj_rec,         // force the bus recessive (masks the ACK slot, hides a dominant node)
   input  logic rxd0, rxd1, rxd2, // force the receive pin of one node dominant (a fault seen by that node only)
@@ -18,11 +22,20 @@ module can_bus #(
   assign #(D0) tx0_d = tx0;
   assign #(D1) tx1_d = tx1;
   assign #(D2) tx2_d = tx2;
-  wire bus = ((tx0_d & tx1_d & tx2_d) | inj_rec) & ~inj_dom;
+  wire tx3_d;
+  assign #(D3) tx3_d = tx3;
+  wire bus = ((tx0_d & tx1_d & tx2_d & tx3_d) | inj_rec) & ~inj_dom;
   assign bus_level = bus;
   assign #(D0) rx0 = bus & ~rxd0;
   assign #(D1) rx1 = bus & ~rxd1;
   assign #(D2) rx2 = bus & ~rxd2;
+  assign #(D3) rx3 = bus;
+
+  // Passive ISO bus monitor (always on): timing, frame coding, error and overload frames; see can_bus_monitor.sv
+  localparam int D_MAX01 = (D0 > D1) ? D0 : D1;
+  localparam int D_MAX23 = (D2 > D3) ? D2 : D3;
+  localparam int D_MAX = (D_MAX01 > D_MAX23) ? D_MAX01 : D_MAX23;
+  can_bus_monitor #(.D_MAX(D_MAX)) mon (.bus(bus), .inj_dom(inj_dom), .inj_rec(inj_rec), .rxd0(rxd0), .rxd1(rxd1), .rxd2(rxd2));
 
   // ---- edge recorder: frames are separated by at least 9 recessive nominal bits (18 us at 500 kbit/s)
   // frame_count counts every frame of the run without limit; the edge arrays keep the last MAX_FRAMES frames and are

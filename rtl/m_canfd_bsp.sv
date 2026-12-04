@@ -10,7 +10,7 @@
  *                implementation leaves beneath the structural top module.
  * DEC IDs      : DEC-033, DEC-034, DEC-035, DEC-069, DEC-072, DEC-086, DEC-087,
  *                DEC-091, DEC-096, DEC-102, DEC-103, DEC-113, DEC-118, DEC-119, DEC-120,
- *                DEC-122, DEC-125, DEC-126, DEC-127, DEC-128, DEC-129, DEC-131, DEC-138
+ *                DEC-122, DEC-125, DEC-126, DEC-127, DEC-128, DEC-129, DEC-131, DEC-138, DEC-173
  */
 `timescale 1ns/1ps
 
@@ -391,6 +391,8 @@ module m_canfd_bsp #(
   logic w_tx_frame_ready_common;
   logic w_tx_result_ready;
   logic w_tx_start;
+  logic w_tx_join;
+  logic w_tx_frame_ready_base;
   logic w_tx_trigger_expire_pending;
   logic w_tx_sof_sample;
   logic w_tx_field_step;
@@ -548,14 +550,22 @@ module m_canfd_bsp #(
                          ((i_cfd_ctrl_lbk_int || w_tx_own_bit) ? reg_tx_bit_sent : i_sample_val);
 
   // Accept new Tx frames only when the frame engine and downstream CDC can hold one.
-  assign w_tx_frame_ready_common = ~reg_tx_buf_valid & ~reg_tx_result_valid &
+  assign w_tx_frame_ready_base = ~reg_tx_buf_valid & ~reg_tx_result_valid &
+                                 i_cdc_ready_can & ~i_cfd_ctrl_init & ~i_bus_off;
+  // The TT reference message keeps its acceptance at bus idle or integration.
+  assign w_tx_frame_ready_common = w_tx_frame_ready_base &
                                    ((reg_fsm_bsp_current_state == ENUM_ST_IDLE) |
-                                    (reg_fsm_bsp_current_state == ENUM_ST_INTEG)) &
-                                   i_cdc_ready_can & ~i_cfd_ctrl_init & ~i_bus_off;
+                                    (reg_fsm_bsp_current_state == ENUM_ST_INTEG));
   // TT can see this shared-slot readiness only while the common Tx-permission gate is active.
   assign o_tt_ref_frame_ready_can = w_tx_frame_ready_common & i_tx_permit;
   // Give an accepted-at-trigger TT reference frame priority over a simultaneous ordinary CDC frame.
-  assign o_tx_frame_ready_can = w_tx_frame_ready_common & ~i_tt_ref_frame_valid_can;
+  // TBD-076: an ordinary frame is also taken in the intermission and the suspend time, so that a frame
+  // requested during another frame is held when that frame ends (ISO 11898-1:2024 6.6.7.3, 6.6.8).
+  assign o_tx_frame_ready_can = w_tx_frame_ready_base & ~i_tt_ref_frame_valid_can &
+                                ((reg_fsm_bsp_current_state == ENUM_ST_IDLE) |
+                                 (reg_fsm_bsp_current_state == ENUM_ST_INTEG) |
+                                 (reg_fsm_bsp_current_state == ENUM_ST_INTERM) |
+                                 (reg_fsm_bsp_current_state == ENUM_ST_SUSP));
   assign w_tx_accept = (i_tt_ref_frame_valid_can & o_tt_ref_frame_ready_can) |
                        (~i_tt_ref_frame_valid_can & i_tx_frame_valid_can &
                         o_tx_frame_ready_can);
@@ -576,8 +586,24 @@ module m_canfd_bsp #(
                       ~i_cfd_ctrl_init & i_cdc_ready_can & ~i_bus_off &
                       ~i_cfd_ctrl_mon & ~i_cfd_ctrl_rest & i_timing_cfg_valid &
                       ~reg_tx_result_valid;
-  assign w_tx_sof_sample = i_sample & reg_tx_role &
-                           (reg_fsm_bsp_current_state == ENUM_ST_SOF);
+  // TBD-076, ISO 11898-1:2024 6.6.7.3 and 6.6.8: a node with a pending frame that samples the SOF of
+  // another node at the third intermission bit, or in the first bit of bus idle (the other SOF edge
+  // came first and hard-synchronized this node), takes that SOF as its own and transmits its
+  // identifier from the next bit, without becoming a receiver. Same start conditions as w_tx_start
+  // except the transmit point; not for an error-passive transmitter of the previous frame (6.6.7.4),
+  // not for the TT reference message (its start belongs to the TT schedule).
+  assign w_tx_join = w_rx_sof_start &
+                     ((reg_fsm_bsp_current_state == ENUM_ST_IDLE) |
+                      (reg_fsm_bsp_current_state == ENUM_ST_INTERM)) &
+                     reg_tx_buf_valid & ~reg_tx_owner_tt & i_tx_permit &
+                     ~w_tx_trigger_expire_pending &
+                     ~(i_err_passive & reg_tx_role) &
+                     ~i_cfd_ctrl_init & i_cdc_ready_can & ~i_bus_off &
+                     ~i_cfd_ctrl_mon & ~i_cfd_ctrl_rest & i_timing_cfg_valid &
+                     ~reg_tx_result_valid & ~w_tx_start;
+  // The transmitted SOF is sampled at its own sample point, or is the joined SOF of another node.
+  assign w_tx_sof_sample = (i_sample & reg_tx_role &
+                            (reg_fsm_bsp_current_state == ENUM_ST_SOF)) | w_tx_join;
   assign w_rx_sof_start = i_sample & ~w_rx_wire_bit &
                           (((reg_fsm_bsp_current_state == ENUM_ST_IDLE) &
                             (reg_idle_count >= 4'(LPARA_IDLE_BITS))) |
@@ -793,7 +819,7 @@ module m_canfd_bsp #(
                          i_cfd_ctrl_tdc_ena;
 
     // Expose only received, destuffed Classical CAN fields to the wake filter.
-    o_rx_sof_sample = w_rx_sof_start & ~w_tx_start;
+    o_rx_sof_sample = w_rx_sof_start & ~w_tx_start & ~w_tx_join;
     o_rx_frame_start = o_rx_sof_sample;
     o_rx_frame_abort = ~reg_tx_role & reg_rx_store_en & w_frame_active &
                        w_err_detect;
@@ -1408,6 +1434,20 @@ module m_canfd_bsp #(
         reg_ack_dom_seen <= 1'b0;
         reg_err_seen <= 1'b0;
         reg_rx_timestamp <= i_rx_timestamp_can;
+      end
+
+      // TBD-076: the node takes the sampled SOF as its own and becomes the transmitter (after the
+      // receiver clears above, which keep the receive fields ready for a later arbitration loss)
+      if (w_tx_join) begin
+        reg_tx_role <= 1'b1;
+        reg_tx_fail_pending <= 1'b0;
+        reg_tx_trigger_started <= reg_tx_trigger_valid;
+        reg_tx_trigger_expired <= 1'b0;
+        reg_frame_fd <= reg_tx_fd;
+        reg_frame_brs <= reg_tx_brs;
+        reg_frame_niso <= reg_tx_niso;
+        reg_data_len <= reg_tx_data_len;
+        reg_rx_store_en <= 1'b0;
       end
 
       if (w_frame_step) begin
@@ -2046,6 +2086,7 @@ module m_canfd_bsp #(
     .i_clk_can        (i_clk_can),
     .i_rst_n_can      (i_rst_n_can),
     .i_stuf_clear     (w_tx_start | (w_rx_sof_pre & ~reg_rx_start_seen) | w_frame_gap),
+    .i_tx_seed_sof    (w_tx_join),
     .i_dyn_stuf_en    (w_dyn_stuf_en | w_rx_sof_start),
     .i_iso_fd         ((reg_frame_fd & ~reg_frame_niso) |
                        (~reg_tx_role & reg_rx_store_en) | w_rx_sof_start),

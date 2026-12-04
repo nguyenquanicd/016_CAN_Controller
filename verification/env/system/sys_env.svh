@@ -38,8 +38,18 @@
     .o_can_tx(tx2), .i_can_rx(rx2), .o_irq_0(irq0_2), .o_irq_1(irq1_2), .i_clk_stop_req(stop_req2),
     .o_clk_stop_ack(stop_ack2), .i_trcv_wake(trcv_wake2));
 
-  can_bus #(.D0(`BUS_D0), .D1(`BUS_D1), .D2(`BUS_D2)) bus (
-    .tx0(tx0), .tx1(tx1), .tx2(tx2), .rx0(rx0), .rx1(rx1), .rx2(rx2),
+  // Reference node (not a DUT, can_bfm.sv): idle and recessive until a test calls bfm.configure.
+`ifndef BUS_D3
+`define BUS_D3 0
+`endif
+`ifndef BFM_DEV
+`define BFM_DEV 0.0
+`endif
+  wire tx3, rx3;
+  can_bfm #(.DEV(`BFM_DEV)) bfm (.tx(tx3), .rx(rx3));
+
+  can_bus #(.D0(`BUS_D0), .D1(`BUS_D1), .D2(`BUS_D2), .D3(`BUS_D3)) bus (
+    .tx0(tx0), .tx1(tx1), .tx2(tx2), .rx0(rx0), .rx1(rx1), .rx2(rx2), .tx3(tx3), .rx3(rx3),
     .inj_dom(inj_dom), .inj_rec(inj_rec), .rxd0(rxd0), .rxd1(rxd1), .rxd2(rxd2), .bus_level(bus_level));
 
   // ---- verdict bookkeeping
@@ -60,6 +70,86 @@
     $display("     %s done: %0d errors so far", cur_case, errors);
   endtask
 
+  // ---- passive bus monitor (bus.mon) configuration: clock deviation of the nodes and the data bit rate per node
+  function automatic real abs_dev(input real half);
+    return (half > 12.5) ? (half / 12.5 - 1.0) : (1.0 - half / 12.5);
+  endfunction
+  initial begin
+    real dmax;
+    dmax = abs_dev(`CAN_HALF_N0);
+    if (abs_dev(`CAN_HALF_N1) > dmax) dmax = abs_dev(`CAN_HALF_N1);
+    if (abs_dev(`CAN_HALF_N2) > dmax) dmax = abs_dev(`CAN_HALF_N2);
+    bus.mon.cfg_clock(dmax);
+  end
+
+  // ---- scoreboard of the bus monitor: every frame on the wire whose CRC field matched must be the content of a Tx
+  // element in the message RAM of a node (written by put_tx or directly by the test). The RAM is the testbench model,
+  // so the check does not read the controller. A test with frames built by hardware (TT reference message) declares
+  // it with sb_allow_unmatched.
+  int    sb_n = 0, sb_matched = 0, sb_unmatched = 0, sb_declared = 0;
+  string sb_allow = "";
+  function automatic void sb_allow_unmatched(input string why);
+    sb_allow = why;
+    $display("BUSMON-SB NOTE: unmatched frames allowed: %s", why);
+  endfunction
+  function automatic logic [31:0] node_word(input int n, input int a);
+    case (n)
+      0: return n0.mem[a];
+      1: return n1.mem[a];
+      default: return n2.mem[a];
+    endcase
+  endfunction
+  function automatic bit sb_elem_at(input int n, input int a, input logic [28:0] id29, input bit xtd, input bit rtr,
+                                    input bit fdf, input bit brs, input logic [3:0] dlc, input logic [511:0] data);
+    logic [31:0] w0, w1, wd;
+    int nb;
+    w0 = node_word(n, a);
+    if (w0[28:0] !== id29 || w0[30] !== xtd || (!fdf && w0[29] !== rtr)) return 0;
+    w1 = node_word(n, a + 1);
+    if (w1[21] !== fdf || w1[19:16] !== dlc || (fdf && w1[20] !== brs)) return 0;
+    nb = (rtr && !fdf) ? 0 : dlc_bytes(dlc, fdf);
+    for (int i = 0; i < nb; i++) begin
+      wd = node_word(n, a + 2 + i / 4);
+      if (wd[8 * (i % 4) +: 8] !== data[8 * i +: 8]) return 0;
+    end
+    return 1;
+  endfunction
+  function automatic void sb_process();
+    while (sb_n < bus.mon.rec_n) begin
+      logic [28:0] id29;
+      logic [3:0] dlc;
+      logic [511:0] data;
+      bit xtd, rtr, fdf, brs, valid, excused, found;
+      real t_sof;
+      bus.mon.get_rec(sb_n, id29, xtd, rtr, fdf, brs, dlc, data, valid, excused, t_sof);
+      found = 0;
+      for (int n = 0; n < 3 && !found; n++)
+        for (int a = 0; a < (1 << 14) - 18 && !found; a++)
+          if (sb_elem_at(n, a, id29, xtd, rtr, fdf, brs, dlc, data)) found = 1;
+      for (int i = 0; i < bfm.tx_log.size() && !found; i++)             // frames of the reference node
+        if (bfm.tx_log[i].id29 === id29 && bfm.tx_log[i].xtd == xtd && bfm.tx_log[i].fdf == fdf && bfm.tx_log[i].dlc === dlc &&
+            (fdf || bfm.tx_log[i].rtr == rtr) && (!fdf || bfm.tx_log[i].brs == brs)) begin
+          found = 1;
+          for (int k = 0; k < ((rtr && !fdf) ? 0 : dlc_bytes(dlc, fdf)); k++)
+            if (bfm.tx_log[i].data[8 * k +: 8] !== data[8 * k +: 8]) found = 0;
+        end
+      if (found) sb_matched++;
+      else if (sb_allow != "") sb_declared++;
+      else begin
+        sb_unmatched++;
+        $display("TB FAIL [BUSMON-SB] frame on the wire (SOF %0.1f ns, id %h xtd %b rtr %b fdf %b brs %b dlc %0d, %s) is not a Tx element of any node",
+                 t_sof, id29, xtd, rtr, fdf, brs, dlc, valid ? "valid" : "not acknowledged");
+      end
+      sb_n++;
+    end
+  endfunction
+  always @(bus.mon.rec_n) sb_process();
+  final begin
+    bus.mon.advance($realtime);                    // frames that end at $finish
+    sb_process();
+    $display("BUSMON-SB SUMMARY: frames=%0d matched=%0d declared=%0d unmatched=%0d", sb_n, sb_matched, sb_declared, sb_unmatched);
+  end
+
   // ---- node-indexed wrappers
   task automatic n_configure(input int n, input logic [31:0] opts, input int data_mbit, input logic [7:0] tdco);
     case (n)
@@ -67,6 +157,7 @@
       1: n1.configure(opts, data_mbit, tdco);
       default: n2.configure(opts, data_mbit, tdco);
     endcase
+    bus.mon.cfg_node(n, opts, data_mbit);
   endtask
   task automatic n_put_tx(input int n, input int b, input logic [28:0] id29, input logic xtd, input logic rtr,
                           input logic fdf, input logic brs, input logic [3:0] dlc, input logic [511:0] data,
