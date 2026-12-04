@@ -24,8 +24,12 @@ module tb_sys_initx;
     @(negedge tx0);                                  // SOF of N0
     #41000;                                          // inside the frame (identifier 0 and zero data: dominant bits, so a pin that does not follow is seen)
     chk(tx0 !== 1'bx, "N0 transmits");
+    // the frame of N0 is cut on purpose: the bus monitor excuses the violations of that frame only; the error frame of
+    // N1 and N2 that follows is checked (DEC-176)
+    bus.mon.abort(1'b1, "SYS-C-29: INIT of N0 in the middle of its frame");
     n_apb_write(0, 16'h10, 32'h1);                   // cfd_ctrl.init = 1
     #30000;
+    bus.mon.abort(1'b0, "SYS-C-29");
     chk(tx0 === 1'b1, $sformatf("N0 pin %b 30 us after INIT, expected recessive", tx0));
     #200000;
     chk(bus_level === 1'b1, $sformatf("bus level %b 230 us after INIT, expected recessive (idle)", bus_level));

@@ -6,21 +6,21 @@ HEAD = r"""# VLSIT CAN FD Controller - RTL Bug Report
 |---|---|
 | Document | `spec/VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md` |
 | IP | VLSIT CAN FD controller (`VLSIT_OPEN_IP_CORE/016_CAN_Controller`) |
-| RTL baseline | Commit `bb84fff` (2026-12-03, merge of the VLSIT_BK protocol fixes) plus the uncommitted DEC-173 change of `rtl/m_canfd_bsp.sv` and `rtl/m_canfd_stuf.sv` |
-| Period covered | 2026-11-09 (first RTL review) to 2026-12-03 (DEC-173) |
+| RTL baseline | Commit `95a5664` (2026-12-04; contains the merge `bb84fff` of the VLSIT_BK protocol fixes and DEC-173) plus the DEC-174 change of `rtl/m_canfd_btl.sv` |
+| Period covered | 2026-11-09 (first RTL review) to 2026-12-04 (DEC-174) |
 | Date | 2026-12-04 |
 | Companion documents | `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md` (design specification, DEC and TBD tables), `spec/VLSIT_CAN_FD_CONTROLLER_DV_SPEC.md` (verification environment and test status) |
 | Status | Draft for the designer's review. Every fact is taken from a project record and carries a citation key (Appendix B); nothing is re-measured for this report unless stated |
 
 ## 1. Executive summary
 
-- **101 distinct RTL bugs** were found and fixed between 2026-11-09 and 2026-12-03, in twelve phases (P1 to P12). A bug is one root cause that a project record names as an RTL defect and that was changed in RTL; DEC rows that list several independent causes are split (section 2.2).
-- **The frame engine dominates:** `m_canfd_bsp` is involved in 50 of the 101 bugs, the top-level integration `m_canfd_top` in 26. 70 of the 101 bugs involve at least one of the two (Figure 3).
-- **Most bugs are protocol violations:** 52 violate a rule of ISO 11898-1:2024; 32 are robustness defects (stuck states, lost commands, wrong status); 8 lose or duplicate data; 7 defeat a safety function; 2 are cosmetic (Figure 1).
-- **The detection method decided what was found.** The largest single harvest (36 bugs, P4) came from the first multi-node system simulation; the phases driven by code, ISO-text or structural review (P1, P2, P3, P7, P8, P10, each with the simulations that confirmed the fixes) found 51; constrained-random runs and the independent bus monitor found the rare corner cases late (F-16, TBD-076) (Figure 4).
-- **Every system result before 2026-12-03 was DUT-to-DUT only.** The designer's record states that those pass counts show interoperation of the DUT with copies of itself, not ISO conformance (OH:3608, OH:1473). TBD-076 (P12) is the proof: three equal DUTs cannot show it, and it was found within hours of adding an independent reference node.
-- **Evidence that a guarding test fails on the old RTL** (mutation, fix-undo or before/after run) exists for @@E32@@ of the 101 bugs; for @@E1@@ the evidence is that the new test failed on its first run and passes after the fix, and @@E0@@ were fixed after code reading with static checks only (section 16).
-- **Open:** 18 of the 62 system builds fail with the current RTL; all 18 fail identically with the RTL before DEC-173, and no record attributes them to an RTL defect yet (section 17). The VLSIT_BK fixes merged on 2026-12-03 have no DEC row in the OPEN HDS.
+- **102 distinct RTL bugs** were found and fixed between 2026-11-09 and 2026-12-04, in thirteen phases (P1 to P13). A bug is one root cause that a project record names as an RTL defect and that was changed in RTL; DEC rows that list several independent causes are split (section 2.2).
+- **The frame engine dominates:** `m_canfd_bsp` is involved in 50 of the 102 bugs, the top-level integration `m_canfd_top` in 26. 70 of the 102 bugs involve at least one of the two (Figure 3).
+- **Most bugs are protocol violations:** 53 violate a rule of ISO 11898-1:2024; 32 are robustness defects (stuck states, lost commands, wrong status); 8 lose or duplicate data; 7 defeat a safety function; 2 are cosmetic (Figure 1).
+- **The detection method decided what was found.** The largest single harvest (36 bugs, P4) came from the first multi-node system simulation; the phases driven by code, ISO-text or structural review (P1, P2, P3, P7, P8, P10, each with the simulations that confirmed the fixes) found 51; constrained-random runs and the independent bus monitor found the rare corner cases late (F-16, TBD-076), and the triage of the builds that failed the monitor found TBD-077 (P13) (Figure 4).
+- **Every system result before 2026-12-03 was DUT-to-DUT only.** The designer's record states that those pass counts show interoperation of the DUT with copies of itself, not ISO conformance (OH:3611, OH:1473). TBD-076 (P12) is the proof: three equal DUTs cannot show it, and it was found within hours of adding an independent reference node.
+- **Evidence that a guarding test fails on the old RTL** (mutation, fix-undo or before/after run) exists for @@E32@@ of the 102 bugs; for @@E1@@ the evidence is that the new test failed on its first run and passes after the fix, and @@E0@@ were fixed after code reading with static checks only (section 16).
+- **Open:** 18 of the 62 system builds fail with the current RTL (regression of 2026-12-04 after DEC-174), the same 18 as before. The triage (TR) traces 17 to testbench or test faults and found the RTL defect TBD-077 in `tb_sys_txcd`; with DEC-174 that build no longer fails on the bus monitor but still fails on two faults of the test (section 17). The VLSIT_BK fixes merged on 2026-12-03 have no DEC row in the OPEN HDS.
 
 ![Figure 1 - RTL bugs fixed per phase and category](figures/bug_report/bug_phase_category.svg)
 
@@ -61,7 +61,7 @@ A line-by-line check made for this report (2026-12-04) confirms that the merge i
 """
 
 PHASE_TABLE_INTRO = r"""
-The table summarises the twelve phases. Section 4 onwards gives, per phase, the context, how the bugs were found, the root-cause analysis and the full bug table.
+The table summarises the thirteen phases. Section 4 onwards gives, per phase, the context, how the bugs were found, the root-cause analysis and the full bug table.
 """
 
 FIG_MOD = r"""
@@ -79,7 +79,8 @@ FIG_MOD = r"""
 2. **The first simulations (P2, P3, 2026-11-11)** found defects that are only visible in time: a sample point that moved by one clock per edge, a frame engine that hung in the first fixed stuff bit, a stuffer that forgot the SOF bit. Co-simulation against the independent Python frame model was the decisive tool.
 3. **The three-node system (P4, P5, 2026-11-11 to 11-18)** found 47 integration and protocol defects that no unit bench could show, because the unit benches drove the neighbouring signals by hand (section 15).
 4. **Reviews against the standard (P7, P8, 2026-11-30 to 12-01)** found the rules that equal DUT nodes agree on even when the rule is wrong: the suspend-transmission timing, SOF in suspend, passive flags, RRS of FD frames.
-5. **Random and independent checking (P9, P12, 2026-12-01 to 12-03)** found the last two by construction: F-16 needed a rare error position (seed 5, iteration 85), TBD-076 needed a node whose start latency differs from the DUT's.
+5. **Random and independent checking (P9, P12, 2026-12-01 to 12-03)** found two by construction: F-16 needed a rare error position (seed 5, iteration 85), TBD-076 needed a node whose start latency differs from the DUT's.
+6. **Triage of the monitor failures (P13, 2026-12-04)** found TBD-077: a build that failed only on the bus monitor hid a bit-timing defect that appears only when a transmitter meets the edge of a faster node in its PHASE_SEG2.
 """
 
 PHASE = {}
@@ -127,7 +128,7 @@ PHASE['P4'] = r"""
 - *Timestamp* (TBD-044 to TBD-047): swapped codes of `ts_sel`, a same-edge capture that stored the stamp of the previous frame, an unmasked upper half in the 16-bit build, a timeout that fired at once.
 - *Power, wake and protection* (TBD-048 to TBD-059): a sleeping node acknowledged and stored frames (P1 in the integration review); sleep entered with a Tx request pending; W1C without effect; wake detector active in NORMAL; glitch filter unit wrong by x8; clock-stop acknowledge never rose; write protection filtered only the access phase while the CSR captured in the setup phase; lock bits shifted; unlock needed two writes.
 
-**Common cause.** 4 of the 36 (TDC history, clock-stop `i_bus_idle`, write-protection phase, BSP/EML bus-off pair) passed their unit tests because the unit bench drove the neighbouring signal by hand in a way the real neighbour never does (OH:1419, OH:4585, OH:4586, OH:4568).
+**Common cause.** 4 of the 36 (TDC history, clock-stop `i_bus_idle`, write-protection phase, BSP/EML bus-off pair) passed their unit tests because the unit bench drove the neighbouring signal by hand in a way the real neighbour never does (OH:1419, OH:4589, OH:4590, OH:4572).
 """
 
 PHASE['P5'] = r"""
@@ -195,6 +196,20 @@ PHASE['P12'] = r"""
 - Evidence (E2): `tb_sys_bfm` and `tb_sys_bfm5` B3 and B8 failed before the change and pass after (4446 checks each; N0 joined 10 times in B3 and 4 times in B8, counted by the test; monitor 0 findings; scoreboard 127/127 and 128/128). Unit regression 51/51; rule check and lint without new findings; the 18 failing system builds fail identically before and after (TC).
 """
 
+PHASE['P13'] = r"""
+**Context.** After DEC-172 and DEC-173, 18 of the 62 system builds failed the bus monitor, the bus scoreboard or their own checks. On 2026-12-04 the designer asked for their triage (TR). Seventeen were testbench or test faults (TT reference messages not modelled by the scoreboard, undeclared intentional fault frames, an abort that the monitor cannot excuse, broken debug copies). `tb_sys_txcd` also showed a design defect.
+
+**How found.** A debug copy of `tb_sys_txcd` printed, at every sample point and every transmit point of N0, the frame-engine state, the sent and sampled bits and the error terms (TR, `txcd_debug_trace.txt`). N0 had joined the frame of N1 through the DEC-173 path; after its stuff bit at 137.078 us the next transmit point (expected at about 139.08 us) was missing, and at the sample of 140.814 us the stale stuff-bit context (`reg_tx_adv` = 0, sent recessive, bus dominant) gave a bit error instead of an arbitration loss.
+
+**Root-cause analysis (TBD-077, fixed by DEC-174).**
+- CAN rule: a resynchronization with a phase error of magnitude <= SJW has the effect of a hard synchronization, after which the bit time restarts with SYNC_SEG; for an edge in PHASE_SEG2 this restart is the start of the next bit, whose transmission begins at SYNC_SEG. REQ-BTL-006 states the same for `tx_point` (OH:195).
+- `m_canfd_btl` restarted the bit counter in that case without raising `reg_tx_point`; the transmit point existed only at the normal end of the cell. HDS 10.6.4 specified exactly this, so the RTL followed a specification error.
+- Impact: a transmitter that meets the dominant edge of a faster node in its PHASE_SEG2 (in practice during arbitration, with an oscillator tolerance in the allowed range) does not present the next bit and checks the next sample against the previous one. After a logical recessive bit the stale context happens to give the right arbitration loss; after a stuff bit it gives a bit error and an error flag that destroys the winner's frame.
+- Why it was missed: no test checked `tx_point` (`tb_btl_edge.sv` says so), the oscillator sweep checked only the sampled values, and the sequence needs a slow transmitter, a faster competitor and a stuff bit right before the loss.
+- Fix: `reg_tx_point <= 1` in the edge clock of the PHASE_SEG2 restart; the hard synchronization and the PHASE_SEG1 restart keep no transmit point (OH:1475).
+- Evidence (E3): `tb_btl_osc` now checks one `tx_point` per sample interval (TEST-129); with the fix removed the four builds with a faster transmitter fail (54, 69, 69 and 7 intervals), with the fix all eight pass.
+"""
+
 TAIL = r"""
 ## 15. Cross-phase root-cause analysis
 
@@ -215,14 +230,15 @@ TAIL = r"""
 
 Two limits apply to all of them:
 
-1. **DUT-to-DUT only before 2026-12-03.** The system results of P4 to P10 show that the DUT interoperates with copies of itself. A defect shared by the transmitter and the receiver of the DUT passes such a test (OH:3608, OH:1473). The bus monitor and the reference node of DEC-172 remove this limit for the tests that have run with them (section 17).
+1. **DUT-to-DUT only before 2026-12-03.** The system results of P4 to P10 show that the DUT interoperates with copies of itself. A defect shared by the transmitter and the receiver of the DUT passes such a test (OH:3611, OH:1473). The bus monitor and the reference node of DEC-172 remove this limit for the tests that have run with them (section 17).
 2. **Mutation of the BK fixes in OPEN was not repeated after the merge** (GO). The BK runs (F-8, dom_stk, ELAB-395, F-16, `tb_bsp_iso_rx`) were made in the BK copy.
 
 ## 17. Open items at the date of this report
 
 | Item | State | Proposed action |
 |---|---|---|
-| 18 of 62 system builds fail (2026-12-03 regression with bus monitor and scoreboard) | All 18 fail with the same kinds and numbers of FAIL lines on the RTL before DEC-173 (TC). 14 pass every check of the test itself and fail only on the bus monitor or scoreboard (TT reference messages not modelled by the scoreboard - probable, unchecked; undeclared bus disturbance in `initx`, `rvstop`; frames matching no Tx element in `e2e`, `dcls`, whose tests flip Tx payload bits - probable, unchecked). 4 fail their own checks: `txcd`, `dmad`, `sand`, `ttx0` | Triage each build; see `VLSIT_CAN_FD_CONTROLLER_DV_SPEC.md` sections 8.3 and 11 |
+| 18 of 62 system builds fail (regression of 2026-12-04 after DEC-174, bus monitor and scoreboard on) | Same 18 builds as on 2026-12-03; 17 with the same kinds and numbers of FAIL lines. Triage (TR): TT reference messages built from `R_TT_REF` are not modelled by the scoreboard (`tt`, `ttm`, `ttw`, `ttb`, `ttn`, `trgp`, `ttg`, `ttr`, `san`); intended faulty frames not declared (`e2e`, `dcls` x2); the monitor cannot excuse a declared abort (`initx`, `rvstop`); broken debug copies (`dmad`, `sand`, `ttx0`); `txcd`: RTL defect TBD-077 (fixed, DEC-174; the bus-monitor failure is gone) and two test faults (rwi write of `TXB_REQ`, parity flip after the selection) that still fail it | Testbench and test changes of TR section 3 (not applied; need the designer's order) |
+| Bus-off output timing (review CANFD-RTL-001) | Dominant can last up to the rest of the bit in which bus-off is reached; HDS does not state from which point the pin is recessive | Designer's choice (a), 2026-12-04: clarify REQ-ERR-007 and 10.8 in the HDS; no RTL change |
 | VLSIT_BK fixes (S-1, F-1 to F-16, ELAB-395, dom_stk) have no DEC row in the OPEN HDS | Recorded only in the BK HDS, the BK review and the merge commit | Add DEC rows with a note of the BK number |
 | Mutation runs of the BK fixes in the OPEN copy | Not done (GO) | Remove each fix once, run its guarding test |
 | Join path of DEC-173 in TT builds and between two DUTs | Not tested | Add a DUT-to-DUT case with different clocks; run B3/B8 with `TT_EN_N=1` |

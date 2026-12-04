@@ -31,6 +31,7 @@ module tb_sys_dcls;
   logic [31:0] pw0, pw1, pw2;
   logic [511:0] pd;
   int lat;
+  int di;                                             // scoreboard declaration of the frame corrupted on purpose (DEC-176)
 
 `ifdef VCD_N
 `include "dcls_wave.svh"
@@ -234,6 +235,7 @@ module tb_sys_dcls;
     flags(v0, v1);
     chk(v0[FLG] === 1'b0, $sformatf("C5: dup_cmp of N0 is %b in a clean run after D8, expected 0", v0[FLG]));
     // ---- D5: a bit of the Tx payload register of the frame engine of the main core flips while N0 sends (not undone)
+    di = sb_declare_corrupt(11'h146, 1, "D5: one flipped bit of the Tx payload register of the main core while N0 sends");
     fork
       begin
         @(posedge n0.dut.u_bsp.reg_tx_buf_valid);
@@ -248,6 +250,8 @@ module tb_sys_dcls;
     f.data = {64{8'h00}};
     send_frame(0, 0, f, 16'h0007);
     #40000;
+    chk(sb_decl_hits(di) == 1, $sformatf("D5: %0d frames on the wire with one flipped data bit, expected 1", sb_decl_hits(di)));
+    sb_declare_close(di);
     flush_rx(1);
     flush_rx(2);
     flags(v0, v1);

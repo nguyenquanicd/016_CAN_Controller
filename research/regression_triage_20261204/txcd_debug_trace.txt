@@ -1,0 +1,25 @@
+# Debug trace of tb_sys_txcd (copy tb_sys_txcdx with displays), run tb_sys_txcdx_20261204T133129_421801Z, -DSAF_MASK_N=2304
+# times in ps; N0 = n0 (CAN_HALF 12.5375 ns), N1 = n1 (12.5 ns)
+SMP0 128803000 st 1 role 0 adv 1 sent 1 wire 0 arbbit 0 arbloss 0 biterr 0 cmp 0 stufferr 0 formerr 0 rxvalid 1 rxdyn 0 tdc 0 exc2 0
+TXP0 129054000 st 3 role 1 logic 0 wire 0 ladv 1 dyn 0 fix 0 run 1 last 0 lv 1 fidx 0
+SMP0 130809000 st 3 role 1 adv 1 sent 0 wire 0 arbbit 1 arbloss 0 biterr 0 cmp 1 stufferr 0 formerr 0 rxvalid 1 rxdyn 0 tdc 0 exc2 0
+TXP0 131060000 st 3 role 1 logic 0 wire 0 ladv 1 dyn 0 fix 0 run 2 last 0 lv 1 fidx 1
+SMP0 132815000 st 3 role 1 adv 1 sent 0 wire 0 arbbit 1 arbloss 0 biterr 0 cmp 1 stufferr 0 formerr 0 rxvalid 1 rxdyn 0 tdc 0 exc2 0
+TXP0 133066000 st 3 role 1 logic 0 wire 0 ladv 1 dyn 0 fix 0 run 3 last 0 lv 1 fidx 2
+SMP0 134821000 st 3 role 1 adv 1 sent 0 wire 0 arbbit 1 arbloss 0 biterr 0 cmp 1 stufferr 0 formerr 0 rxvalid 1 rxdyn 0 tdc 0 exc2 0
+TXP0 135072000 st 3 role 1 logic 0 wire 0 ladv 1 dyn 0 fix 0 run 4 last 0 lv 1 fidx 3
+SMP0 136827000 st 3 role 1 adv 1 sent 0 wire 0 arbbit 1 arbloss 0 biterr 0 cmp 1 stufferr 0 formerr 0 rxvalid 1 rxdyn 0 tdc 0 exc2 0
+TXP0 137078000 st 3 role 1 logic 1 wire 1 ladv 0 dyn 1 fix 0 run 5 last 0 lv 1 fidx 4
+SMP0 138833000 st 3 role 1 adv 0 sent 1 wire 1 arbbit 1 arbloss 0 biterr 0 cmp 1 stufferr 0 formerr 0 rxvalid 0 rxdyn 1 tdc 0 exc2 0
+SMP0 140814000 st 3 role 1 adv 0 sent 1 wire 0 arbbit 1 arbloss 0 biterr 1 cmp 1 stufferr 0 formerr 0 rxvalid 1 rxdyn 0 tdc 0 exc2 0
+TXP0 141065000 st 26 role 1 logic 0 wire 0 ladv 1 dyn 0 fix 0 run 0 last 1 lv 0 fidx 0
+PIN 136988000 tx0 0 tx1 1 tx2 1 bus 0
+PIN 137078000 tx0 1 tx1 1 tx2 1 bus 0
+PIN 137078000 tx0 1 tx1 1 tx2 1 bus 1
+PIN 138988000 tx0 1 tx1 0 tx2 1 bus 1
+PIN 138988000 tx0 1 tx1 0 tx2 1 bus 0
+PIN 141065000 tx0 0 tx1 0 tx2 1 bus 0
+TB FAIL [BUSMON] frame coding: six equal bits at wire bit 11 (frame from SOF at 126987.5 ns) (t=151000.0 ns)
+TB FAIL: 7 checks, 2 errors
+BUSMON-SB SUMMARY: frames=6 matched=6 declared=0 unmatched=0
+BUSMON SUMMARY: frames=7 valid=6 fd=0 brs=0 ack_errors=0 error_frames=1 overloads=0 glitches=0 edges=148 checked=139 max_phase_nom=90.5ns max_phase_data=0.0ns niso_decoded=0 excused=0 fail=1

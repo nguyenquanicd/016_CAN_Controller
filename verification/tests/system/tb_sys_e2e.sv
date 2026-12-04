@@ -24,6 +24,7 @@ module tb_sys_e2e;
   logic got;
   logic [31:0] pw0, pw1, pw2;
   logic [511:0] pd;
+  int di;                                             // scoreboard declaration of the frame corrupted on purpose (DEC-176)
 
 `ifdef VCD_N
 `include "e2e_wave.svh"
@@ -57,6 +58,7 @@ module tb_sys_e2e;
     case_begin("SYS-C-37", "end-to-end signature of the frame data");
 
     // ---- E0: the check is off (run-time enable 0): a fault in the Tx bundle is not reported
+    di = sb_declare_corrupt(11'h123, 1, "E0: one flipped bit of the Tx bundle in the CDC destination register");
     fork
       begin
         @(posedge n0.dut.u_cdc.u_canfd_sync_hsk_0.reg_valid_dst);
@@ -66,6 +68,8 @@ module tb_sys_e2e;
     f = mk_std(11'h123, 4'd8, 1'b0);
     send_frame(0, 0, f, 16'h0001);
     #20000;
+    chk(sb_decl_hits(di) == 1, $sformatf("E0: %0d frames on the wire with one flipped data bit, expected 1", sb_decl_hits(di)));
+    sb_declare_close(di);
     flush_rx();
     flags(v0, v1);
     chk(v0[FLG] === 1'b0, $sformatf("E0: e2e_err of N0 is %b with the check off, expected 0", v0[FLG]));
@@ -97,6 +101,7 @@ module tb_sys_e2e;
     chk(v1[FLG] === 1'b0, $sformatf("C1: e2e_err of N1 is %b in clean runs, expected 0", v1[FLG]));
 
     // ---- E1: Tx bundle in the CDC destination register
+    di = sb_declare_corrupt(11'h130, 1, "E1: one flipped bit of the Tx bundle in the CDC destination register");
     fork
       begin
         @(posedge n0.dut.u_cdc.u_canfd_sync_hsk_0.reg_req_tgl);
@@ -109,6 +114,8 @@ module tb_sys_e2e;
     f = mk_std(11'h130, 4'd8, 1'b0);
     send_frame(0, 0, f, 16'h0004);
     #20000;
+    chk(sb_decl_hits(di) == 1, $sformatf("E1: %0d frames on the wire with one flipped data bit, expected 1", sb_decl_hits(di)));
+    sb_declare_close(di);
     n_rx0_pop(1, got, pw0, pw1, pw2, pd);
     chk(got && (pd[63:0] !== f.data[63:0]), "E1: N1 should receive the corrupted payload (the fault is detected, not corrected)");
     flags(v0, v1);
@@ -119,6 +126,7 @@ module tb_sys_e2e;
     chk(v0[FLG] === 1'b0, $sformatf("E1: e2e_err of N0 is %b after the clear, expected 0", v0[FLG]));
 
     // ---- E2: Tx buffer of the frame engine
+    di = sb_declare_corrupt(11'h131, 1, "E2: one flipped bit of the Tx buffer of the frame engine");
     fork
       begin
         @(posedge n0.dut.u_bsp.w_tx_accept);
@@ -131,6 +139,8 @@ module tb_sys_e2e;
     f = mk_std(11'h131, 4'd8, 1'b0);
     send_frame(0, 0, f, 16'h0005);
     #20000;
+    chk(sb_decl_hits(di) == 1, $sformatf("E2: %0d frames on the wire with one flipped data bit, expected 1", sb_decl_hits(di)));
+    sb_declare_close(di);
     flush_rx();
     flags(v0, v1);
     chk(v0[FLG] === 1'b1, $sformatf("E2: e2e_err of N0 is %b after a fault in the Tx buffer, expected 1", v0[FLG]));

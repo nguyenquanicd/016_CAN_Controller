@@ -20,11 +20,11 @@ CSV = os.path.join(DIR, 'bug_fix_data.csv')
 PHASES = [('P1', 'Leaf review'), ('P2', 'ISO review +\nfirst sim'), ('P3', 'Top integration\n+ lint'),
           ('P4', '3-DUT system\nbring-up'), ('P5', 'TT-CAN\nbring-up'), ('P6', 'Safety\nmechanisms'),
           ('P7', 'Integration\nreview closure'), ('P8', 'ISO review\n(BK)'), ('P9', 'Random seeds\n(F-16)'),
-          ('P10', 'F-7/F-8/\nELAB-395'), ('P11', 'Merge\nBK->OPEN'), ('P12', 'Bus monitor +\nref. node')]
+          ('P10', 'F-7/F-8/\nELAB-395'), ('P11', 'Merge\nBK->OPEN'), ('P12', 'Bus monitor +\nref. node'), ('P13', 'Regression\ntriage')]
 METHOD = {'P1': 'Code review', 'P2': 'ISO review + unit / co-simulation', 'P3': 'Code review + structural lint',
           'P4': 'DUT-to-DUT system tests', 'P5': 'DUT-to-DUT system tests', 'P6': 'DUT-to-DUT system tests',
           'P7': 'Code review', 'P8': 'ISO review + unit / co-simulation', 'P9': 'Constrained-random system seeds',
-          'P10': 'Code review + structural lint', 'P11': 'Merge', 'P12': 'Independent bus monitor + reference node'}
+          'P10': 'Code review + structural lint', 'P11': 'Merge', 'P12': 'Independent bus monitor + reference node', 'P13': 'Triage of failing system builds'}
 CATS = [('protocol violation', '#C0392B'), ('data loss', '#E67E22'), ('safety', '#8E44AD'),
         ('robustness', '#2E86C1'), ('cosmetic', '#95A5A6')]
 FONT = 'font-family="Arial, Helvetica, sans-serif"'
@@ -95,7 +95,7 @@ def main():
     body.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#000"/>' % (x0, y0, x0 + 12 * (bw + gap) + 20, y0))
     body.append(text(24, y0 - ph // 2, 'RTL bugs fixed', 12, rot=-90))
     body.append(legend(x0 + 180, 50))
-    body.append(text(W // 2, H - 14, 'Total %d distinct RTL bugs, 2026-11-09 to 2026-12-03. Phases P8-P10 were fixed in the VLSIT_BK copy and merged on 2026-12-03 (P11).' % len(rows), 11))
+    body.append(text(W // 2, H - 14, 'Total %d distinct RTL bugs, 2026-11-09 to 2026-12-04. Phases P8-P10 were fixed in the VLSIT_BK copy and merged on 2026-12-03 (P11).' % len(rows), 11))
     open(os.path.join(DIR, 'bug_phase_category.svg'), 'w', encoding='utf-8', newline='\n').write(
         svg(W, H, '\n'.join(body), 'CAN FD controller - RTL bugs fixed per phase and category'))
 
@@ -133,7 +133,7 @@ def main():
     marks = [('2026-11-09', 'P1 code review'), ('2026-11-11', 'P2/P3 ISO review, first sim, lint'),
              ('2026-11-14', 'P4 3-DUT system tests'), ('2026-11-18', 'P5/P6 TT, safety'),
              ('2026-11-30', 'P8 ISO review (BK)'), ('2026-12-01', 'P7 review closure, P9 F-16'),
-             ('2026-12-03', 'P11 merge, P12 bus monitor')]
+             ('2026-12-03', 'P11 merge, P12 bus monitor'), ('2026-12-04', 'P13 triage')]
     for i, (s, lab) in enumerate(marks):
         x = x0 + pw * (datetime.date.fromisoformat(s) - first).days / span
         body.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="#7F8C8D" stroke-dasharray="4 3"/>' % (x, y0, x, y0 - ph))

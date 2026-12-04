@@ -90,6 +90,9 @@ module tb_sys_san;
   always @(posedge n2.o_dma_req_rx0) if (dma_auto) begin #200; n2.dma_ack_rx0 = 1'b1; #100; n2.dma_ack_rx0 = 1'b0; end
   initial begin
     #2000;
+    // the reference messages are built by the time master from cfd_tt_ref / cfd_tt_mtx, not from a Tx element (REQ-TT-003):
+    // ref_id 0 (cfd_tt_ref = 0), rdlc 1, 4 basic cycles (ccm 3); the scoreboard checks identifier, DLC and byte 0 (DEC-176)
+    sb_declare_tt_ref(11'h000, 4'd1, 4, "TT reference messages of the time master");
     fork
       n_configure(0, OPTS, 2, 8'd0);
       n_configure(1, OPTS, 2, 8'd0);

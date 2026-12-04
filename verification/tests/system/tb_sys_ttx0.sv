@@ -1,4 +1,6 @@
 `timescale 1ns/1ps
+// NOT IN THE REGRESSION (removed from verification/env/system_tests.txt on 2026-12-05): debug copy of tb_sys_ttb.sv with
+// shortened waits and debug displays; its checks are not valid (triage 2026-12-04, group D). Run tb_sys_ttb instead.
 `define BUS_D0 0
 `define BUS_D1 0
 `define BUS_D2 0

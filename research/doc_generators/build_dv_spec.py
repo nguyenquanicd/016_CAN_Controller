@@ -24,9 +24,9 @@ def renum(txt, old, new, newlevel):
 
 
 def fixrefs(t):
-    t = t.replace('That contradicts HDS:3962, which does not name them.', 'That contradicted HDS:3962, which does not name them. HDS 15.5.6 was corrected on 2026-12-04: it now states that no earlier passing run of the four is recorded.')
+    t = t.replace('That contradicts HDS:3966, which does not name them.', 'That contradicted HDS:3966, which does not name them. HDS 15.5.6 was corrected on 2026-12-04: it now states that no earlier passing run of the four is recorded.')
     t = t.replace('and its 51-build count leaves no room for them.', 'and its 51-build count leaves no room for them. Corrected in HDS 15.5.6 on 2026-12-04.')
-    t = t.replace('HDS:3964 says the cause is "not yet checked".', 'HDS:3964 said the cause was "not yet checked"; on 2026-12-04 HDS 15.5.6 was updated to name the missing `sb_allow_unmatched` call. The triage itself is still open.')
+    t = t.replace('HDS:3968 says the cause is "not yet checked".', 'HDS:3968 said the cause was "not yet checked"; on 2026-12-04 HDS 15.5.6 was updated to name the missing `sb_allow_unmatched` call. The triage itself is still open.')
     t = t.replace('as "frames that were not acknowledged".', 'as "frames that were not acknowledged". Corrected in HDS 15.5.6 on 2026-12-04.')
     t = t.replace('Waveform helpers (not requested; listed for completeness)', 'Waveform helpers dcls_wave.svh and e2e_wave.svh')
     t = t.replace('(section 2)', '(section 8)').replace('(section 8.10)', '(section 4.10)')

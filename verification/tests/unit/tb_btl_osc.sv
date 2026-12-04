@@ -3,6 +3,8 @@
 // differs from the receiver by DEV_PPM sends a worst-case stuffed pattern (runs of five, the stuff limit, as often as
 // possible); the bit timing resynchronizes on the edges only. Below the limit df of the formulae (3) and (4) (model/can_osc_tolerance.py
 // gives the limit; the relative deviation of two nodes is 2 * df) no sample may be wrong; WANT_ERR = 1 expects errors beyond it.
+// DEC-174 (REQ-BTL-006): from the SOF sample on, every interval between two sample points holds exactly one tx_point, also
+// when a resynchronization in PHASE_SEG2 restarts the cell (transmitter faster, DEV_PPM < 0); checked in every mode.
 module tb_btl_osc;
   parameter int NBRP = 0;
   parameter int NPROP = 7;
@@ -57,6 +59,29 @@ module tb_btl_osc;
   end
 
   // the pattern: SOF, then runs of five (80 %) or shorter, an edge after each run
+  // tx_point count per sample interval; armed at the first dominant sample (SOF) of a frame
+  int txp_cnt = 0, txp_err = 0, txp_intervals = 0;
+  bit txp_armed = 0;
+  always @(posedge clk) begin
+    if (sample) begin
+      // hs_en is 1 in the idle time before each SOF: the hard synchronization at SOF restarts the cell without a
+      // tx_point (HDS 10.6.5), so that interval is not checked
+      if (txp_armed && !hs_en) begin
+        txp_intervals <= txp_intervals + 1;
+        if (txp_cnt + (tx_point ? 1 : 0) != 1) begin
+          txp_err <= txp_err + 1;
+          $display("TXPOINT-ERR t=%0t count %0d hs_en %b collecting %b", $time, txp_cnt + (tx_point ? 1 : 0), hs_en, collecting);
+        end
+      end
+      if (collecting && !sample_val && !hs_en) txp_armed <= 1'b1;
+      if (!collecting || hs_en) txp_armed <= 1'b0;
+      txp_cnt <= 0;
+    end else if (tx_point) begin
+      txp_cnt <= txp_cnt + 1;
+    end
+    if (!collecting || hs_en) txp_armed <= 1'b0;
+  end
+
   task automatic make_bits();
     int run, want;
     bit level;
@@ -105,10 +130,11 @@ module tb_btl_osc;
     cfg_check = 1; repeat (3) @(posedge clk); cfg_check = 0;
     repeat (BIT_CLKS * 4) @(posedge clk);
     for (int f = 0; f < NFRAMES; f++) one_frame();
+    $display("TXPOINT: %0d of %0d sample intervals without exactly one tx_point", txp_err, txp_intervals);
     if (WANT_ERR == 0)
-      $display("%s: m = %0d, deviation %0d ppm, %0d wrong of %0d samples", errors == 0 ? "TB PASS" : "TB FAIL", M, DEV_PPM, errors, total);
+      $display("%s: m = %0d, deviation %0d ppm, %0d wrong of %0d samples, tx_point errors %0d", (errors == 0 && txp_err == 0 && txp_intervals > 0) ? "TB PASS" : "TB FAIL", M, DEV_PPM, errors, total, txp_err);
     else
-      $display("%s: m = %0d, deviation %0d ppm, %0d wrong of %0d samples (errors expected)", errors > 0 ? "TB PASS" : "TB FAIL", M, DEV_PPM, errors, total);
+      $display("%s: m = %0d, deviation %0d ppm, %0d wrong of %0d samples (errors expected), tx_point errors %0d", (errors > 0 && txp_err == 0 && txp_intervals > 0) ? "TB PASS" : "TB FAIL", M, DEV_PPM, errors, total, txp_err);
     $finish;
   end
   initial begin #(10 * BIT_CLKS * (NB + 20) * (NFRAMES + 4) * 2); $display("TB FAIL watchdog"); $finish; end

@@ -5,9 +5,16 @@
 // System test SYS-C-32 of section 15.5 (parity of the Tx key cache, SM-12, REQ-SAFE-008, TBD-060).
 // Build with -DSAF_MASK_N=2304 (bit 8 Tx key cache parity, bit 11 injection). N0 has txc_chk_en set and the reaction of txc_par on report only.
 // N1 holds the bus with four frames of identifier 0 sent back to back; N0 requests its buffer 2 (identifier 0x050), which goes to the frame
-// engine and loses every arbitration, and then its buffers 0 (identifier 0x100) and 1 (0x101), which wait in the key cache. One bit of the key word of buffer 0 is flipped there. Expected: the flag
+// engine and loses every arbitration, and then its buffers 0 (identifier 0x100) and 1 (0x101). The Tx handler re-offers buffer 2 after every lost
+// arbitration (DEC-091) and scans new requests only in its idle state, so it loads buffers 0 and 1 into the key cache after buffer 2 was sent and
+// selects the next buffer in the clock after the second load. One bit of the key word of buffer 0 is flipped in that clock. Expected: the flag
 // txc_par (bit 9 of cfd_saf_sts) is set, the buffer 0 is never sent (it takes no part in the arbitration), the buffer 1 is sent after the frames
 // of N1 and of buffer 2. A clean run before the corruption has no flag.
+// Correction of 2026-12-05 (triage of 2026-12-04, group E): cfd_txb_req is rwi, a software write replaces the whole request word, so the
+// second write is 0x7 (buffers 0 and 1 added, buffer 2 kept; the earlier 0x3 removed the request of buffer 2); the flip is made in the clock in
+// which both entries are valid (the earlier wait of 200 us ended before the load, and a later flip comes after the selection); the clean-state check
+// is made with buffer 2 cached; the total number of frames is checked too (the flipped bit 20 is identifier bit 2, so a wrongly sent buffer 0 would
+// carry identifier 0x104, not 0x100); the debug display is removed.
 module tb_sys_txcd;
 `include "sys_env.svh"
 `include "sys_err_env.svh"
@@ -17,7 +24,8 @@ module tb_sys_txcd;
   logic got;
   int ids [0:31];
   int nid;
-  always @(n0.dut.u_txh.reg_cache_valid or n0.dut.u_txh.reg_state) $display("DBG %0t valid %b state %0d", $time, n0.dut.u_txh.reg_cache_valid[3:0], n0.dut.u_txh.reg_state);
+  bit both = 0;                                              // both entries were valid and the flip was made
+  real t_both = 0.0;
   initial begin
     #2000;
     fork
@@ -40,17 +48,31 @@ module tb_sys_txcd;
     n_apb_write(1, R_TXB_REQ, 32'hF);
     n_apb_write(0, R_TXB_REQ, 32'h4);                        // buffer 2 (the lowest identifier) goes to the frame engine and waits there
     #20000;
-    n_apb_write(0, R_TXB_REQ, 32'h3);                        // buffers 0 and 1 stay in the key cache
-    // wait until both entries are in the key cache, then check the clean state
+    rd(0, R_SAF_STS, v);
+    chk(v[9] == 1'b0, $sformatf("txc_par %b with a clean cache (buffer 2 cached), expected 0", v[9]));
+    // the flip: in the bus clock in which both entries are valid, before the next edge where the Tx handler selects
+    fork
+      begin
+        forever begin
+          @(posedge n0.clk_bus);
+          #1;
+          if (n0.dut.u_txh.reg_cache_valid[0] && n0.dut.u_txh.reg_cache_valid[1]) begin
+            n0.dut.u_txh.reg_header0[0][20] = ~n0.dut.u_txh.reg_header0[0][20];     // one flipped bit in the key of buffer 0
+            both = 1;
+            t_both = $realtime;
+            break;
+          end
+        end
+      end
+    join_none
+    n_apb_write(0, R_TXB_REQ, 32'h7);                        // buffers 0 and 1 added (rwi: the write replaces the word, so buffer 2 is kept)
     begin
       int k;
       k = 0;
-      while (!(n0.dut.u_txh.reg_cache_valid[0] && n0.dut.u_txh.reg_cache_valid[1]) && k < 200) begin #1000; k++; end
-      chk(n0.dut.u_txh.reg_cache_valid[0] && n0.dut.u_txh.reg_cache_valid[1], "both buffers of N0 are in the key cache");
+      while (!both && k < 1500) begin #1000; k++; end
+      chk(both, "both buffers of N0 are in the key cache (within 1.5 ms)");
+      $display("  both entries valid and the bit flipped at %0.1f ns", t_both);
     end
-    rd(0, R_SAF_STS, v);
-    chk(v[9] == 1'b0, $sformatf("txc_par %b with a clean cache, expected 0", v[9]));
-    n0.dut.u_txh.reg_header0[0][20] = ~n0.dut.u_txh.reg_header0[0][20];     // one flipped bit in the key of buffer 0
     #5000;
     rd(0, R_SAF_STS, v);
     chk(v[9] == 1'b1, $sformatf("txc_par %b after one flipped bit, expected 1", v[9]));
@@ -74,6 +96,7 @@ module tb_sys_txcd;
       chk(n050 == 1, $sformatf("%0d frames 0x050 of buffer 2, expected 1", n050));
       chk(n101 == 1, $sformatf("%0d frames 0x101 of buffer 1, expected 1", n101));
       chk(n100 == 0, $sformatf("%0d frames 0x100 of the buffer with the wrong key, expected 0 (it takes no part in the arbitration)", n100));
+      chk(nid == 6, $sformatf("%0d frames received by N2, expected 6 (no frame of buffer 0 under any identifier)", nid));
     end
     case_end();
     $display("%s: %0d checks, %0d errors", errors == 0 ? "TB PASS" : "TB FAIL", checks, errors);
