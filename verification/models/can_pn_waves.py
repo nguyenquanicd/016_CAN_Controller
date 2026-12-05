@@ -69,7 +69,7 @@ def main(out):
     fld, fdd = cells(n, {0: 'SOF', 1: 'ID differs', 3: 'CTRL', 4: 'DATA', 7: 'CRC', 10: 'CRCd', 11: 'ACK'}, 'x')
     fld2, fd2 = cells(n, {0: 'FD frame', 1: 'FDF bit recessive: ignored until the idle bus', 10: 'idle'}, 'x')
     make(68, 'WF-068 Frames that do not wake the node: another identifier, an error, an FD frame',
-         'Three cases. First: the identifier differs (column 1), the match flag falls and stays low until the next SOF; the CRC delimiter gives no wake request. Second (not drawn): a frame with a CRC or stuff error clears the match and is ignored; with pn_err_ign the error counters do not change in sleep. Third: a recessive FDF bit shows an FD frame: the filter stops until the bus is idle again and the frame is neither a match nor an error (FD passive, ASM-019). In all cases the node sends nothing.',
+         'Three cases. First: the identifier differs (column 1), the match flag falls and stays low until the next SOF; the CRC delimiter gives no wake request. Second (not drawn): a frame with a CRC or stuff error clears the match and is ignored; the error counters are not frozen in sleep (no register selects it, DEC-180). Third: a recessive FDF bit shows an FD frame: the filter stops until the bus is idle again and the frame is neither a match nor an error (FD passive, ASM-019). In all cases the node sends nothing.',
          [sig('first case: field', fld, fdd), sig('match so far', lv(n, {0: '1', 2: '0'})), sig('o_wake_req', '0' * n), sig('third case: bus', fld2, fd2), sig('filter active', lv(n, {0: '1', 2: '0', 10: '1'}))])
 
     for k, v in files.items():

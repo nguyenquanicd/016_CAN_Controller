@@ -16,7 +16,7 @@ CFGS = {
     'pipe2': {'TXBUF_MAX': 4, 'TXH_PIPE_STAGES': 2},
     'txc': {'TXBUF_MAX': 4, 'SAF_TXC_BUILD': 1},
     'pipe2_txc': {'TXBUF_MAX': 4, 'TXH_PIPE_STAGES': 2, 'SAF_TXC_BUILD': 1},
-    'notrtx_noevt': {'TXBUF_MAX': 4, 'TRTX_EN': 0, 'TXEVT_EN': 0, 'TX_PREFETCH': 0},
+    'notrtx_noevt': {'TXBUF_MAX': 4, 'TRTX_EN': 0, 'TXEVT_EN': 0},
 }
 SKIP = ('default', 'txbuf24', 'txbuf24_pipe2_txc')
 

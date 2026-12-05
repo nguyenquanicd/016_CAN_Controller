@@ -68,12 +68,13 @@ module m_canfd_clkmon #(
     end
   endgenerate
 
-  // Gray to binary
-  always_comb begin : p_com_gray2bin
-    w_bin_bus[15] = w_gray_bus[15];
-    for (int unsigned g_i = 15; g_i > 0; g_i--)
-      w_bin_bus[g_i-1] = w_bin_bus[g_i] ^ w_gray_bus[g_i-1];
-  end
+  // Gray to binary: binary bit g_bin is the XOR of the Gray bits g_bin to 15
+  generate
+    for (genvar g_bin = 0; g_bin < 16; g_bin = g_bin + 1) begin : gen_gray2bin
+      // Prefix XOR from the most significant Gray bit down to bit g_bin
+      assign w_bin_bus[g_bin] = ^w_gray_bus[15:g_bin];
+    end
+  endgenerate
 
   assign w_win_len = (i_win_len_bus == 16'd0) ? 16'd1 : i_win_len_bus;
   assign w_win_end = (reg_win_cnt >= (w_win_len - 16'd1));

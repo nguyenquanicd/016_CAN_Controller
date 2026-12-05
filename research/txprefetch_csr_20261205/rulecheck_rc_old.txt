@@ -1,0 +1,35 @@
+rtl_check: 2 file(s) | 3 ERROR, 26 WARN, 0 INFO
+ERROR CMT-05 m_canfd_top.sv:196 line with a comment is 140 characters; the limit is 100
+ERROR CMT-05 m_canfd_txh.sv:45 line with a comment is 120 characters; the limit is 100
+ERROR COM-11 m_canfd_txh.sv:1440 selection nesting depth 6: keep case / if nesting at four levels or less and restructure with a case, a helper function or a submodule (COM-11, P33)
+WARN CMT-01 m_canfd_top.sv:1132 no functional comment before this process
+WARN CMT-01 m_canfd_top.sv:1431 no functional comment before this assign group
+WARN CMT-01 m_canfd_top.sv:1448 no functional comment before this assign group
+WARN CMT-01 m_canfd_top.sv:1814 no functional comment before this assign group
+WARN CMT-01 m_canfd_top.sv:2458 no functional comment before this assign group
+WARN CMT-01 m_canfd_top.sv:2480 no functional comment before this assign group
+WARN CMT-01 m_canfd_top.sv:2503 no functional comment before this assign group
+WARN CMT-01 m_canfd_top.sv:3357 no functional comment before this process
+WARN CMT-01 m_canfd_top.sv:3363 no functional comment before this assign group
+WARN CMT-01 m_canfd_txh.sv:545 no functional comment before this assign group
+WARN CMT-01 m_canfd_txh.sv:548 no functional comment before this assign group
+WARN CMT-01 m_canfd_txh.sv:550 no functional comment before this assign group
+WARN HIE-02 m_canfd_top.sv:12 module has instances and also logic; a structural top should contain instances only (HIE-02)
+WARN NAM-08 m_canfd_top.sv:636 signal 'w_req_status' spells out 'status'; NAM-08 writes 'sts'
+WARN PAR-03 m_canfd_top.sv:229 literal 32'd2 may be a magic number (P10); name it with a parameter, localparam or enum member
+WARN PAR-03 m_canfd_top.sv:1660 literal 32'd2 may be a magic number (P10); name it with a parameter, localparam or enum member
+WARN PAR-03 m_canfd_top.sv:2511 literal 9 may be a magic number (P10); name it with a parameter, localparam or enum member
+WARN PAR-03 m_canfd_top.sv:2584 literal 32'd32 may be a magic number (P10); name it with a parameter, localparam or enum member
+WARN PAR-03 m_canfd_txh.sv:227 literal 35 may be a magic number (P10); name it with a parameter, localparam or enum member
+WARN PAR-03 m_canfd_txh.sv:336 literal 4'd2 may be a magic number (P10); name it with a parameter, localparam or enum member
+WARN PAR-03 m_canfd_txh.sv:337 literal 4'd3 may be a magic number (P10); name it with a parameter, localparam or enum member
+WARN PAR-03 m_canfd_txh.sv:338 literal 4'd4 may be a magic number (P10); name it with a parameter, localparam or enum member
+WARN PAR-03 m_canfd_txh.sv:339 literal 4'd5 may be a magic number (P10); name it with a parameter, localparam or enum member
+WARN PAR-03 m_canfd_txh.sv:340 literal 4'd6 may be a magic number (P10); name it with a parameter, localparam or enum member
+WARN PAR-03 m_canfd_txh.sv:341 literal 4'd7 may be a magic number (P10); name it with a parameter, localparam or enum member
+WARN PAR-03 m_canfd_txh.sv:342 literal 7'd8 may be a magic number (P10); name it with a parameter, localparam or enum member
+RULES FAILED : CMT-05, COM-11
+RULES WARNED : CMT-01, HIE-02, NAM-08, PAR-03
+RULES CLEAN  : ARI-04, ARI-05, COM-02, COM-03, COM-04, COM-06, COM-07, COM-09, COM-10, COM-12, ENM-01, ENM-03, ENM-04, ENM-05, ENM-06, FIL-01, FIL-02, FIL-03, FIL-04, FIL-05, FIL-06, HIE-01, HIE-03, HIE-05, NAM-07, NAM-09, NAM-TBL, P1, P11, P12, P13, P14, P17, P18, P19, P2, P20, P21, P22, P24, P25, P26, P27, P29, P3, P30, P31, P32, P33, P34, P35, P36, P4, P6, P7, PAR-01, PAR-02, R-019, R-027, R-032, R-035, R-036, R-038, R-071, R-072, R-100, SCP-01, SEC-8.1, SEQ-01, TYP-02, TYP-06, TYP-07
+NOT CHECKED BY THIS SCRIPT (lint or manual): see `coverage`.
+RESULT: FAIL

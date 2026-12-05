@@ -1,0 +1,48 @@
+6c6
+<  * Date         : 2026-11-11
+---
+>  * Date         : 2026-12-05
+783d782
+<   output logic                                    o_cfd_pn_cfg_pn_err_ign,
+831,832d829
+<   output logic                                    o_cfd_tt_cfg_eecs,
+<   output logic                                    o_cfd_tt_cfg_l2_sel,
+1771,1772d1767
+<   logic reg_cfd_pn_cfg_pn_err_ign;
+<   logic w_cfd_pn_cfg_pn_err_ign_nxt;
+1829,1832d1823
+<   logic reg_cfd_tt_cfg_eecs;
+<   logic w_cfd_tt_cfg_eecs_nxt;
+<   logic reg_cfd_tt_cfg_l2_sel;
+<   logic w_cfd_tt_cfg_l2_sel_nxt;
+5063,5065d5053
+<   // cfd_pn_cfg_pn_err_ign next value (rw): update only byte lanes selected by the bus strobe.
+<   assign w_cfd_pn_cfg_pn_err_ign_nxt = (w_we_cfd_pn_cfg & (|w_wmask[1])) ? ((reg_wdata[1] & w_wmask[1]) | (reg_cfd_pn_cfg_pn_err_ign & ~w_wmask[1])) : reg_cfd_pn_cfg_pn_err_ign;
+< 
+5073d5060
+<       reg_cfd_pn_cfg_pn_err_ign <= 1'h0;
+5077d5063
+<       reg_cfd_pn_cfg_pn_err_ign <= w_cfd_pn_cfg_pn_err_ign_nxt;
+5084d5069
+<   assign o_cfd_pn_cfg_pn_err_ign = reg_cfd_pn_cfg_pn_err_ign;
+5091d5075
+<     w_cfd_pn_cfg_value[1] = reg_cfd_pn_cfg_pn_err_ign;
+5324,5329d5307
+<   // cfd_tt_cfg_eecs next value (rw): update only byte lanes selected by the bus strobe.
+<   assign w_cfd_tt_cfg_eecs_nxt = (w_we_cfd_tt_cfg & (|w_wmask[7])) ? ((reg_wdata[7] & w_wmask[7]) | (reg_cfd_tt_cfg_eecs & ~w_wmask[7])) : reg_cfd_tt_cfg_eecs;
+< 
+<   // cfd_tt_cfg_l2_sel next value (rw): update only byte lanes selected by the bus strobe.
+<   assign w_cfd_tt_cfg_l2_sel_nxt = (w_we_cfd_tt_cfg & (|w_wmask[6])) ? ((reg_wdata[6] & w_wmask[6]) | (reg_cfd_tt_cfg_l2_sel & ~w_wmask[6])) : reg_cfd_tt_cfg_l2_sel;
+< 
+5344,5345d5321
+<       reg_cfd_tt_cfg_eecs <= 1'h0;
+<       reg_cfd_tt_cfg_l2_sel <= 1'h0;
+5352,5353d5327
+<       reg_cfd_tt_cfg_eecs <= w_cfd_tt_cfg_eecs_nxt;
+<       reg_cfd_tt_cfg_l2_sel <= w_cfd_tt_cfg_l2_sel_nxt;
+5363,5364d5336
+<   assign o_cfd_tt_cfg_eecs = reg_cfd_tt_cfg_eecs;
+<   assign o_cfd_tt_cfg_l2_sel = reg_cfd_tt_cfg_l2_sel;
+5374,5375d5345
+<     w_cfd_tt_cfg_value[7] = reg_cfd_tt_cfg_eecs;
+<     w_cfd_tt_cfg_value[6] = reg_cfd_tt_cfg_l2_sel;

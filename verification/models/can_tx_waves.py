@@ -45,20 +45,19 @@ def main(out):
 
     n = 8
     bus, bd = cells(n, {0: 'DATA', 1: 'CRC', 2: 'ACK', 3: 'EOF', 4: 'INT 1', 5: 'INT 2', 6: 'INT 3', 7: 'SOF'}, '=')
-    pa, pad = cells(n, {0: 'scan', 1: 'fetch', 2: 'ready'}, 'x')
-    ra, rad = cells(n, {3: 'scan', 4: 'fetch', 5: 'fetch', 6: 'ready'}, 'x')
-    make(47, 'WF-047 Transmit commit point: prefetch mode and re-scan mode',
-         'One cell is a field of the bus (not to scale). Prefetch mode (PARA_CANFD_TX_PREFETCH = 1): the winner among the other pending buffers is scanned and fetched while the present frame is still on the bus; the choice is frozen at the start of EOF, a request that arrives later waits for the frame after. Re-scan mode (0): the scan starts at EOF and the fetch ends before the SOF, so a request that arrives until EOF still competes, but the three intermission bits must cover scan, fetch and crossing (section 10.12.5).',
-         [sig('frame on the bus', bus, bd), sig('prefetch: scan, fetch', pa, pad), sig('prefetch: frozen', pul(n, [3])),
-          sig('re-scan: scan, fetch', ra, rad), sig('late request', pul(n, [4])),
-          sig('early request', pul(n, [2]))])
+    sc, scd = cells(n, {4: 'scan', 5: 'fetch', 6: 'offer'}, 'x')
+    make(47, 'WF-047 Transmit commit point: scan and fetch after the result of the frame',
+         'One cell is a field of the bus (not to scale). The handler has one Tx transfer register. The result of the frame on the bus is known at the last bit of EOF; then the handler scans the candidates and fetches the winner in the intermission, so a request that arrives before the end of EOF still competes, also a late one. Scan, fetch and crossing must fit in the three intermission bits for the frame to start at the first possible SOF (section 10.12.5). A request that arrives after the choice waits for the frame after (DEC-180).',
+         [sig('frame on the bus', bus, bd), sig('Tx result (sent)', pul(n, [3])), sig('scan, fetch, offer', sc, scd),
+          sig('early request: competes', pul(n, [1])), sig('late request in EOF: competes', pul(n, [3])),
+          sig('request after the choice: waits', pul(n, [5]))])
 
     n = 12
     att, ad = cells(n, {0: 'frame 1', 3: 'frame 2', 6: 'frame 3', 9: 'idle'}, 'x')
     res, rd = cells(n, {2: 'error', 5: 'error', 8: 'error + limit'}, 'x')
     tri, td = cells(n, {0: '0', 2: '1', 5: '2', 8: '3 > 2'}, '=')
     make(48, 'WF-048 Retransmission limit of 2 (RTL = 3): the buffer is cancelled after the third failed attempt',
-         'The element of the buffer has RTL = 3, which allows 2 retransmissions. Every failed attempt (error or lost arbitration) leaves the request set; the third failure exceeds the limit: the request is cleared, the cancellation flag and the fail flag of the buffer are set and no more attempts are made. The counter belongs to the buffer and keeps its value while other buffers are sent between the attempts. RTL = 0 uses the global retry_max, RTL = 1 is a single shot, RTL = 7 is unlimited.',
+         'The element of the buffer has RTL = 3, which allows 2 retransmissions. Every failed attempt (a CAN protocol error; a lost arbitration is re-arbitration and is not counted, ISO 11898-1:2024 6.5.3) leaves the request set; the third failure exceeds the limit: the request is cleared, the cancellation flag and the fail flag of the buffer are set and no more attempts are made. The counter belongs to the buffer and keeps its value while other buffers are sent between the attempts. RTL = 0 uses the global retry_max, RTL = 1 is a single shot, RTL = 7 is unlimited.',
          [sig('attempt', att, ad), sig('result', res, rd), sig('retry counter of the buffer', tri, td), sig('Tx request (buffer)', lv(n, {0: '1', 8: '0'})),
           sig('cancellation done', lv(n, {0: '0', 8: '1'})), sig('fail flag', lv(n, {0: '0', 8: '1'})), sig('tx_can event', lv(n, {0: '0', 9: '1'}))])
 
@@ -94,7 +93,7 @@ def main(out):
     s.arrow([(960, 100), (1020, 100)])
     s.box(1020, 200, 190, 80, ['Message RAM master', 'u_mram', 'one request at a time'])
     s.arrow([(1115, 140), (1115, 200)], 'read', 1123, 175)
-    s.box(770, 200, 190, 80, ['Tx transfer register(s)', 'current (and next with', 'PARA_CANFD_TX_PREFETCH)'])
+    s.box(770, 200, 190, 80, ['Tx transfer register', 'one frame, up to 18 words', '(DEC-180)'])
     s.arrow([(1060, 280), (1060, 300), (865, 300), (865, 280)], 'words', 940, 294)
     s.box(520, 200, 190, 80, ['Crossing CDC-006', 'four-phase handshake', 'to m_canfd_bsp'])
     s.arrow([(770, 240), (710, 240)])

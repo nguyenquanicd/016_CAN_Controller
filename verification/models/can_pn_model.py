@@ -55,7 +55,7 @@ class Wuf:
         self.id, self.xtd, self.idm, self.dlc, self.dlc_en, self.data, self.dm = ident, xtd, idm, dlc, dlc_en, data, dm
 
 
-def receive(bits_stuffed, filters, pn_err_ign=True):
+def receive(bits_stuffed, filters):
     """Feed the stuffed bits; returns (index of the matching filter or None, reason)."""
     # destuff
     d, run, last, skip = [], 0, None, False

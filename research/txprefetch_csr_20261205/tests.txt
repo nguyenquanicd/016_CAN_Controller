@@ -1,0 +1,13 @@
+tb_sys_pnwake
+tb_sys_regp,SAF_MASK_N=2052
+tb_sys_smoke
+tb_sys_fd
+tb_sys_tt,TT_EN_N=1
+tb_sys_ttb,TT_EN_N=1
+tb_sys_ttg,TT_EN_N=1
+tb_sys_ttm,TT_EN_N=1
+tb_sys_ttn,TT_EN_N=1
+tb_sys_ttr,TT_EN_N=1
+tb_sys_ttw,TT_EN_N=1
+tb_sys_txcd,SAF_MASK_N=2304
+tb_sys_txcp,TT_EN_N=1,SAF_MASK_N=2304

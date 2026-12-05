@@ -1,0 +1,886 @@
+%Warning-PINCONNECTEMPTY: m_canfd_dcls.sv:590:6: Instance pin connected by name with empty reference: 'o_tt_ref_result_timestamp'
+  590 |     .o_tt_ref_result_timestamp (),
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.053
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: m_canfd_dcls.sv:613:6: Instance pin connected by name with empty reference: 'o_evt_crc_err'
+  613 |     .o_evt_crc_err (),
+      |      ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_dcls.sv:614:6: Instance pin connected by name with empty reference: 'o_evt_stuff_err'
+  614 |     .o_evt_stuff_err (),
+      |      ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_dcls.sv:615:6: Instance pin connected by name with empty reference: 'o_evt_form_err'
+  615 |     .o_evt_form_err (),
+      |      ^~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_dcls.sv:616:6: Instance pin connected by name with empty reference: 'o_evt_ack_err'
+  616 |     .o_evt_ack_err (),
+      |      ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_dcls.sv:617:6: Instance pin connected by name with empty reference: 'o_evt_pxe'
+  617 |     .o_evt_pxe (),
+      |      ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_dcls.sv:660:6: Instance pin connected by name with empty reference: 'o_recovery_count'
+  660 |     .o_recovery_count (),
+      |      ^~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_dcls.sv:661:6: Instance pin connected by name with empty reference: 'o_recovery_done'
+  661 |     .o_recovery_done (),
+      |      ^~~~~~~~~~~~~~~
+%Warning-PINMISSING: m_canfd_cdc.sv:391:5: Instance has missing pin: 'o_rd_blk'
+  391 |   ) u_vlsit_afifo_top (
+      |     ^~~~~~~~~~~~~~~~~
+                     ../../001_AsyncGrayFIFO/rtl\m_vlsit_afifo_top.sv:67:40: ... Location of port declaration
+   67 |   output logic                         o_rd_blk
+      |                                        ^~~~~~~~
+                     ... For warning description see https://verilator.org/warn/PINMISSING?v=5.053
+                     ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: m_canfd_cdc.sv:471:6: Instance pin connected by name with empty reference: 'o_full_thr'
+  471 |     .o_full_thr    (),
+      |      ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_cdc.sv:472:6: Instance pin connected by name with empty reference: 'o_overflow'
+  472 |     .o_overflow    (),
+      |      ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_cdc.sv:481:6: Instance pin connected by name with empty reference: 'o_empty_thr'
+  481 |     .o_empty_thr   (),
+      |      ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_cdc.sv:482:6: Instance pin connected by name with empty reference: 'o_underflow'
+  482 |     .o_underflow   ()
+      |      ^~~~~~~~~~~
+%Warning-PINMISSING: m_canfd_cdc.sv:464:5: Instance has missing pin: 'o_rd_blk'
+  464 |   ) u_vlsit_afifo_top_1 (
+      |     ^~~~~~~~~~~~~~~~~~~
+                     ../../001_AsyncGrayFIFO/rtl\m_vlsit_afifo_top.sv:67:40: ... Location of port declaration
+   67 |   output logic                         o_rd_blk
+      |                                        ^~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1235:6: Instance pin connected by name with empty reference: 'o_rx_overflow_can'
+ 1235 |     .o_rx_overflow_can             (),
+      |      ^~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1243:6: Instance pin connected by name with empty reference: 'o_rx_near_empty_bus'
+ 1243 |     .o_rx_near_empty_bus           (),
+      |      ^~~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1244:6: Instance pin connected by name with empty reference: 'o_rx_underflow_bus'
+ 1244 |     .o_rx_underflow_bus            (),
+      |      ^~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1280:6: Instance pin connected by name with empty reference: 'o_sts_ready_can'
+ 1280 |     .o_sts_ready_can               (),
+      |      ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1282:6: Instance pin connected by name with empty reference: 'o_sts_valid_bus'
+ 1282 |     .o_sts_valid_bus               (),
+      |      ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1286:6: Instance pin connected by name with empty reference: 'o_pnf_ready_bus'
+ 1286 |     .o_pnf_ready_bus               (),
+      |      ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1567:6: Instance pin connected by name with empty reference: 'o_tt_ref_result_timestamp'
+ 1567 |     .o_tt_ref_result_timestamp   (),
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1590:6: Instance pin connected by name with empty reference: 'o_evt_crc_err'
+ 1590 |     .o_evt_crc_err               (),
+      |      ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1591:6: Instance pin connected by name with empty reference: 'o_evt_stuff_err'
+ 1591 |     .o_evt_stuff_err             (),
+      |      ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1592:6: Instance pin connected by name with empty reference: 'o_evt_form_err'
+ 1592 |     .o_evt_form_err              (),
+      |      ^~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1593:6: Instance pin connected by name with empty reference: 'o_evt_ack_err'
+ 1593 |     .o_evt_ack_err               (),
+      |      ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1594:6: Instance pin connected by name with empty reference: 'o_evt_pxe'
+ 1594 |     .o_evt_pxe                   (),
+      |      ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1638:6: Instance pin connected by name with empty reference: 'o_recovery_count'
+ 1638 |     .o_recovery_count        (),
+      |      ^~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1639:6: Instance pin connected by name with empty reference: 'o_recovery_done'
+ 1639 |     .o_recovery_done         (),
+      |      ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:2050:6: Instance pin connected by name with empty reference: 'o_rx_err_cor'
+ 2050 |     .o_rx_err_cor       (),
+      |      ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:2051:6: Instance pin connected by name with empty reference: 'o_rx_err_unc'
+ 2051 |     .o_rx_err_unc       (),
+      |      ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:2059:6: Instance pin connected by name with empty reference: 'o_tx_err_cor'
+ 2059 |     .o_tx_err_cor       (),
+      |      ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:2060:6: Instance pin connected by name with empty reference: 'o_tx_err_unc'
+ 2060 |     .o_tx_err_unc       (),
+      |      ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:2085:6: Instance pin connected by name with empty reference: 'o_tx_fetch_timeout'
+ 2085 |     .o_tx_fetch_timeout (),
+      |      ^~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:2427:6: Instance pin connected by name with empty reference: 'o_saf_run_mask_bus'
+ 2427 |     .o_saf_run_mask_bus    (),
+      |      ^~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:2951:6: Instance pin connected by name with empty reference: 'o_cfd_hpm_sts_hp_vld'
+ 2951 |     .o_cfd_hpm_sts_hp_vld           (),
+      |      ^~~~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:2959:6: Instance pin connected by name with empty reference: 'o_cfd_rx_sts_ovr'
+ 2959 |     .o_cfd_rx_sts_ovr               (),
+      |      ^~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:3020:6: Instance pin connected by name with empty reference: 'o_cfd_pn_cfg_pn_err_ign'
+ 3020 |     .o_cfd_pn_cfg_pn_err_ign        (),
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:3023:6: Instance pin connected by name with empty reference: 'o_cfd_wksrc_slp_blk'
+ 3023 |     .o_cfd_wksrc_slp_blk            (),
+      |      ^~~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:3027:6: Instance pin connected by name with empty reference: 'o_cfd_wksrc_src_wuf'
+ 3027 |     .o_cfd_wksrc_src_wuf            (),
+      |      ^~~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:3030:6: Instance pin connected by name with empty reference: 'o_cfd_wksrc_src_trcv'
+ 3030 |     .o_cfd_wksrc_src_trcv           (),
+      |      ^~~~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:3033:6: Instance pin connected by name with empty reference: 'o_cfd_wksrc_src_bus'
+ 3033 |     .o_cfd_wksrc_src_bus            (),
+      |      ^~~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:3048:6: Instance pin connected by name with empty reference: 'o_cfd_tt_cfg_eecs'
+ 3048 |     .o_cfd_tt_cfg_eecs              (),
+      |      ^~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:3049:6: Instance pin connected by name with empty reference: 'o_cfd_tt_cfg_l2_sel'
+ 3049 |     .o_cfd_tt_cfg_l2_sel            (),
+      |      ^~~~~~~~~~~~~~~~~~~
+%Warning-WIDTHTRUNC: m_canfd_tt.sv:991:29: Bit extraction of var[0:0] requires 1 bit index, not 6 bits.
+                                         : ... note: In instance 'm_canfd_top.u_tt'
+  991 |                 !reg_rx_seen[w_trigger_msg]) begin
+      |                             ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.053
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:499:26: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                           : ... note: In instance 'm_canfd_top.u_txh'
+  499 |             if (i_req_vec[LPARA_TXBUF_IDX_W'(w_idx)])
+      |                          ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.053
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:755:44: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                           : ... note: In instance 'm_canfd_top.u_txh'
+  755 |                          (i_cfd_txb_req_req[reg_active_idx] |
+      |                                            ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:756:44: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                           : ... note: In instance 'm_canfd_top.u_txh'
+  756 |                           i_cfd_ttb_per_per[reg_active_idx]);
+      |                                            ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:918:45: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                           : ... note: In instance 'm_canfd_top.u_txh'
+  918 |                        i_cfd_txb_cancel_creq[reg_active_idx];
+      |                                             ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1142:36: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1142 |               reg_req_clear_pending[w_cancel_scan_idx] <= 1'b1;
+      |                                    ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1143:39: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1143 |               reg_cancel_clear_pending[w_cancel_scan_idx] <= 1'b1;
+      |                                       ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1154:28: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1154 |               reg_cdone_set[w_cancel_scan_idx] <= 1'b1;
+      |                            ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1155:40: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1155 |               if (i_cfd_txb_cie_canc_ie[w_cancel_scan_idx])
+      |                                        ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1163:38: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1163 |                 reg_req_clear_pending[w_req_scan_idx] <= 1'b1;
+      |                                      ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1165:30: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1165 |                 reg_cdone_set[w_req_scan_idx] <= 1'b1;
+      |                              ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1168:42: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1168 |                 if (i_cfd_txb_cie_canc_ie[w_req_scan_idx])
+      |                                          ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1201:42: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1201 |                 reg_confirm_clear_pending[w_selected_idx] <= 1'b1;
+      |                                          ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1199:72: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1199 |                   !reg_confirmed[w_selected_idx] && i_cfd_txb_trtx_conf[w_selected_idx]) begin
+      |                                                                        ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1205:38: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1205 |                 reg_req_clear_pending[w_selected_idx] <= 1'b1;
+      |                                      ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1206:30: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1206 |                 reg_cdone_set[w_selected_idx] <= 1'b1;
+      |                              ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1231:36: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1231 |               reg_req_clear_pending[reg_cache_idx] <= 1'b1;
+      |                                    ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1232:28: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1232 |               reg_cdone_set[reg_cache_idx] <= 1'b1;
+      |                            ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1236:40: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1236 |               if (i_cfd_txb_cie_canc_ie[reg_cache_idx])
+      |                                        ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1251:38: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1251 |                 reg_req_clear_pending[reg_cache_idx] <= 1'b1;
+      |                                      ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1252:41: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1252 |                 reg_cancel_clear_pending[reg_cache_idx] <= 1'b1;
+      |                                         ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1253:30: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1253 |                 reg_cdone_set[reg_cache_idx] <= 1'b1;
+      |                              ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1255:42: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1255 |                 if (i_cfd_txb_cie_canc_ie[reg_cache_idx])
+      |                                          ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1250:40: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1250 |               if (i_cfd_txb_cancel_creq[reg_cache_idx]) begin
+      |                                        ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1269:56: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1269 |             casez ({i_tx_ram_err, i_cfd_txb_cancel_creq[reg_cache_idx],
+      |                                                        ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1271:39: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1271 |                     (i_cfd_txb_req_req[reg_cache_idx] | i_cfd_ttb_per_per[reg_cache_idx])})
+      |                                       ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1271:74: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1271 |                     (i_cfd_txb_req_req[reg_cache_idx] | i_cfd_ttb_per_per[reg_cache_idx])})
+      |                                                                          ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1276:38: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1276 |                 reg_req_clear_pending[reg_cache_idx] <= 1'b1;
+      |                                      ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1277:30: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1277 |                 reg_cdone_set[reg_cache_idx] <= 1'b1;
+      |                              ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1281:42: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1281 |                 if (i_cfd_txb_cie_canc_ie[reg_cache_idx])
+      |                                          ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1291:38: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1291 |                 reg_req_clear_pending[reg_cache_idx] <= 1'b1;
+      |                                      ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1292:41: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1292 |                 reg_cancel_clear_pending[reg_cache_idx] <= 1'b1;
+      |                                         ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1293:30: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1293 |                 reg_cdone_set[reg_cache_idx] <= 1'b1;
+      |                              ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1295:42: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1295 |                 if (i_cfd_txb_cie_canc_ie[reg_cache_idx])
+      |                                          ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1314:69: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1314 |                                                  i_cfd_txb_trtx_conf[reg_cache_idx];
+      |                                                                     ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1326:42: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1326 |                     i_cfd_txb_cancel_creq[reg_active_idx]})
+      |                                          ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1331:38: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1331 |                 reg_req_clear_pending[reg_active_idx] <= 1'b1;
+      |                                      ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1332:30: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1332 |                 reg_cdone_set[reg_active_idx] <= 1'b1;
+      |                              ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1336:42: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1336 |                 if (i_cfd_txb_cie_canc_ie[reg_active_idx])
+      |                                          ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1351:38: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1351 |                 reg_req_clear_pending[reg_active_idx] <= 1'b1;
+      |                                      ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1352:41: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1352 |                 reg_cancel_clear_pending[reg_active_idx] <= 1'b1;
+      |                                         ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1353:30: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1353 |                 reg_cdone_set[reg_active_idx] <= 1'b1;
+      |                              ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1356:42: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1356 |                 if (i_cfd_txb_cie_canc_ie[reg_active_idx])
+      |                                          ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1386:37: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1386 |             reg_cancel_clear_pending[reg_active_idx] <= 1'b1;
+      |                                     ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1384:45: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1384 |           end else if (i_cfd_txb_cancel_creq[reg_active_idx]) begin
+      |                                             ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1396:37: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1396 |             reg_cancel_clear_pending[reg_active_idx] <= 1'b1;
+      |                                     ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1394:36: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1394 |           if (i_cfd_txb_cancel_creq[reg_active_idx]) begin
+      |                                    ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1423:38: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1423 |                 reg_req_clear_pending[reg_active_idx] <= 1'b1;
+      |                                      ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1422:37: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1422 |               if (!i_cfd_ttb_per_per[reg_active_idx])
+      |                                     ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1427:27: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1427 |               reg_done_set[reg_active_idx] <= 1'b1;
+      |                           ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1428:39: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1428 |               if (i_cfd_txb_ie_done_ie[reg_active_idx])
+      |                                       ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1454:65: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1454 |                                            i_cfd_txb_cancel_creq[reg_active_idx]) ? 2'b10 : 2'b01),
+      |                                                                 ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1468:36: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1468 |               reg_req_clear_pending[reg_active_idx] <= 1'b1;
+      |                                    ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1469:39: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1469 |               reg_cancel_clear_pending[reg_active_idx] <= 1'b1;
+      |                                       ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1472:28: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1472 |               reg_cdone_set[reg_active_idx] <= 1'b1;
+      |                            ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1473:40: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1473 |               if (i_cfd_txb_cie_canc_ie[reg_active_idx])
+      |                                        ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1483:40: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1483 |                   reg_req_clear_pending[reg_active_idx] <= 1'b1;
+      |                                        ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1484:43: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1484 |                   reg_cancel_clear_pending[reg_active_idx] <= 1'b1;
+      |                                           ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1488:32: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1488 |                   reg_cdone_set[reg_active_idx] <= 1'b1;
+      |                                ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1489:44: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1489 |                   if (i_cfd_txb_cie_canc_ie[reg_active_idx])
+      |                                            ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1502:40: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1502 |                   reg_req_clear_pending[reg_active_idx] <= 1'b1;
+      |                                        ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1506:32: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1506 |                   reg_cdone_set[reg_active_idx] <= 1'b1;
+      |                                ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1507:31: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1507 |                   reg_fail_set[reg_active_idx] <= 1'b1;
+      |                               ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1508:44: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1508 |                   if (i_cfd_txb_cie_canc_ie[reg_active_idx])
+      |                                            ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1525:38: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1525 |                 reg_req_clear_pending[reg_active_idx] <= 1'b1;
+      |                                      ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1526:41: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1526 |                 reg_cancel_clear_pending[reg_active_idx] <= 1'b1;
+      |                                         ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1530:30: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1530 |                 reg_cdone_set[reg_active_idx] <= 1'b1;
+      |                              ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1531:42: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1531 |                 if (i_cfd_txb_cie_canc_ie[reg_active_idx])
+      |                                          ^
+%Warning-WIDTHEXPAND: m_canfd_txh.sv:1522:40: Bit extraction of var[31:0] requires 5 bit index, not 3 bits.
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+ 1522 |                   i_cfd_txb_cancel_creq[reg_active_idx] || i_cfd_ctrl_dar) begin
+      |                                        ^
+%Warning-WIDTHTRUNC: m_canfd_rxh.sv:776:55: Bit extraction of array[15:0] requires 4 bit index, not 6 bits.
+                                          : ... note: In instance 'm_canfd_top.u_rxh'
+  776 |                   reg_store_generation <= reg_gen_rxf0[reg_rxf0_pidx] + 2'd1;
+      |                                                       ^
+%Warning-WIDTHTRUNC: m_canfd_rxh.sv:783:53: Bit extraction of array[15:0] requires 4 bit index, not 6 bits.
+                                          : ... note: In instance 'm_canfd_top.u_rxh'
+  783 |                 reg_store_generation <= reg_gen_rxf0[reg_rxf0_pidx] + 2'd1;
+      |                                                     ^
+%Warning-WIDTHTRUNC: m_canfd_rxh.sv:806:55: Bit extraction of array[15:0] requires 4 bit index, not 6 bits.
+                                          : ... note: In instance 'm_canfd_top.u_rxh'
+  806 |                   reg_store_generation <= reg_gen_rxf1[reg_rxf1_pidx] + 2'd1;
+      |                                                       ^
+%Warning-WIDTHTRUNC: m_canfd_rxh.sv:814:53: Bit extraction of array[15:0] requires 4 bit index, not 6 bits.
+                                          : ... note: In instance 'm_canfd_top.u_rxh'
+  814 |                 reg_store_generation <= reg_gen_rxf1[reg_rxf1_pidx] + 2'd1;
+      |                                                     ^
+%Warning-WIDTHTRUNC: m_canfd_rxh.sv:833:52: Bit extraction of array[0:0] requires 1 bit index, not 6 bits.
+                                          : ... note: In instance 'm_canfd_top.u_rxh'
+  833 |                 reg_store_generation <= reg_gen_rxb[reg_elem_buf_idx] + 2'd1;
+      |                                                    ^
+%Warning-WIDTHTRUNC: m_canfd_rxh.sv:954:31: Bit extraction of array[15:0] requires 4 bit index, not 6 bits.
+                                          : ... note: In instance 'm_canfd_top.u_rxh'
+  954 |                   reg_gen_rxf0[reg_store_idx] <= reg_store_generation;
+      |                               ^
+%Warning-WIDTHTRUNC: m_canfd_rxh.sv:977:31: Bit extraction of array[15:0] requires 4 bit index, not 6 bits.
+                                          : ... note: In instance 'm_canfd_top.u_rxh'
+  977 |                   reg_gen_rxf1[reg_store_idx] <= reg_store_generation;
+      |                               ^
+%Warning-WIDTHTRUNC: m_canfd_rxh.sv:1000:30: Bit extraction of array[0:0] requires 1 bit index, not 6 bits.
+                                           : ... note: In instance 'm_canfd_top.u_rxh'
+ 1000 |                   reg_gen_rxb[reg_store_idx] <= reg_store_generation;
+      |                              ^
+%Warning-WIDTHEXPAND: m_canfd_top.sv:2520:6: Input port connection 'i_ttb_miss_set_bus' expects 32 bits on the pin connection, but pin connection's VARREF 'w_ttb_miss_set_bus' generates 8 bits.
+                                           : ... note: In instance 'm_canfd_top'
+ 2520 |     .i_ttb_miss_set_bus       (w_ttb_miss_set_bus),
+      |      ^~~~~~~~~~~~~~~~~~
+%Warning-BLKSEQ: ../../000_Common/rtl_lib\m_vlsit_rst_sync.sv:129:19: Blocking assignment '=' in sequential logic process
+                                                                    : ... note: In instance 'm_canfd_top.u_rst.u_vlsit_rst_sync_1'
+                                                                    : ... Suggest using delayed assignment '<='
+  129 |         sim_cnt   = 0;
+      |                   ^
+                 ... For warning description see https://verilator.org/warn/BLKSEQ?v=5.053
+                 ... Use "/* verilator lint_off BLKSEQ */" and lint_on around source to disable this message.
+%Warning-BLKSEQ: ../../000_Common/rtl_lib\m_vlsit_rst_sync.sv:134:21: Blocking assignment '=' in sequential logic process
+                                                                    : ... note: In instance 'm_canfd_top.u_rst.u_vlsit_rst_sync_1'
+                                                                    : ... Suggest using delayed assignment '<='
+  134 |           sim_rs    = f_sim_next(sim_rs);
+      |                     ^
+%Warning-BLKSEQ: ../../000_Common/rtl_lib\m_vlsit_rst_sync.sv:135:21: Blocking assignment '=' in sequential logic process
+                                                                    : ... note: In instance 'm_canfd_top.u_rst.u_vlsit_rst_sync_1'
+                                                                    : ... Suggest using delayed assignment '<='
+  135 |           sim_extra = int'((sim_rs >> 7) % 3);
+      |                     ^
+%Warning-BLKSEQ: ../../000_Common/rtl_lib\m_vlsit_rst_sync.sv:141:23: Blocking assignment '=' in sequential logic process
+                                                                    : ... note: In instance 'm_canfd_top.u_rst.u_vlsit_rst_sync_1'
+                                                                    : ... Suggest using delayed assignment '<='
+  141 |             sim_cnt   = sim_extra - 1;
+      |                       ^
+%Warning-BLKSEQ: ../../000_Common/rtl_lib\m_vlsit_rst_sync.sv:149:21: Blocking assignment '=' in sequential logic process
+                                                                    : ... note: In instance 'm_canfd_top.u_rst.u_vlsit_rst_sync_1'
+                                                                    : ... Suggest using delayed assignment '<='
+  149 |             sim_cnt = sim_cnt - 1;
+      |                     ^
+%Warning-BLKSEQ: ../../000_Common/rtl_lib\m_vlsit_afifo_cell_sync.sv:181:19: Blocking assignment '=' in sequential logic process
+                                                                           : ... note: In instance 'm_canfd_top.u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.u_sync_wr_gray.gen_bit_cell[4].u_vlsit_afifo_cell_sync'
+                                                                           : ... Suggest using delayed assignment '<='
+  181 |         sim_t_now = $realtime;
+      |                   ^
+%Warning-BLKSEQ: ../../000_Common/rtl_lib\m_vlsit_afifo_cell_sync.sv:182:42: Blocking assignment '=' in sequential logic process
+                                                                           : ... note: In instance 'm_canfd_top.u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.u_sync_wr_gray.gen_bit_cell[4].u_vlsit_afifo_cell_sync'
+                                                                           : ... Suggest using delayed assignment '<='
+  182 |         if (sim_t_edge >= 0.0) sim_t_per = sim_t_now - sim_t_edge;
+      |                                          ^
+%Warning-BLKSEQ: ../../000_Common/rtl_lib\m_vlsit_afifo_cell_sync.sv:183:20: Blocking assignment '=' in sequential logic process
+                                                                           : ... note: In instance 'm_canfd_top.u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.u_sync_wr_gray.gen_bit_cell[4].u_vlsit_afifo_cell_sync'
+                                                                           : ... Suggest using delayed assignment '<='
+  183 |         sim_t_edge = sim_t_now;
+      |                    ^
+%Warning-BLKSEQ: ../../000_Common/rtl_lib\m_vlsit_afifo_cell_sync.sv:187:24: Blocking assignment '=' in sequential logic process
+                                                                           : ... note: In instance 'm_canfd_top.u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.u_sync_wr_gray.gen_bit_cell[4].u_vlsit_afifo_cell_sync'
+                                                                           : ... Suggest using delayed assignment '<='
+  187 |           sim_rs       = f_sim_next(sim_rs);
+      |                        ^
+%Warning-BLKSEQ: ../../000_Common/rtl_lib\m_vlsit_afifo_cell_sync.sv:188:24: Blocking assignment '=' in sequential logic process
+                                                                           : ... note: In instance 'm_canfd_top.u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.u_sync_wr_gray.gen_bit_cell[4].u_vlsit_afifo_cell_sync'
+                                                                           : ... Suggest using delayed assignment '<='
+  188 |           sim_pick_new = sim_rs[16];
+      |                        ^
+%Warning-BLKSEQ: ../../000_Common/rtl_lib\m_vlsit_afifo_cell_sync.sv:189:24: Blocking assignment '=' in sequential logic process
+                                                                           : ... note: In instance 'm_canfd_top.u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.u_sync_wr_gray.gen_bit_cell[4].u_vlsit_afifo_cell_sync'
+                                                                           : ... Suggest using delayed assignment '<='
+  189 |           sim_n_win    = sim_n_win + 1;
+      |                        ^
+%Warning-BLKSEQ: ../../000_Common/rtl_lib\m_vlsit_afifo_cell_sync.sv:192:24: Blocking assignment '=' in sequential logic process
+                                                                           : ... note: In instance 'm_canfd_top.u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.u_sync_wr_gray.gen_bit_cell[4].u_vlsit_afifo_cell_sync'
+                                                                           : ... Suggest using delayed assignment '<='
+  192 |             sim_n_old  = sim_n_old + 1;
+      |                        ^
+%Warning-UNUSEDSIGNAL: m_canfd_top.sv:362:35: Bits of signal are not used: 'w_rx_frame_bus'[127:96,63:54,47:32]
+                                            : ... note: In instance 'm_canfd_top'
+  362 |   logic [LPARA_CANFD_FRAME_W-1:0] w_rx_frame_bus;
+      |                                   ^~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.053
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: m_canfd_top.sv:520:9: Signal is not used: 'w_clk_chk_en_bus'
+                                           : ... note: In instance 'm_canfd_top'
+  520 |   logic w_clk_chk_en_bus;
+      |         ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_top.sv:521:16: Signal is not used: 'w_cfd_saf_clk_win_len'
+                                            : ... note: In instance 'm_canfd_top'
+  521 |   logic [15:0] w_cfd_saf_clk_win_len;
+      |                ^~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_top.sv:522:16: Signal is not used: 'w_cfd_saf_clk2_tol'
+                                            : ... note: In instance 'm_canfd_top'
+  522 |   logic [15:0] w_cfd_saf_clk2_tol;
+      |                ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_top.sv:523:16: Signal is not used: 'w_cfd_saf_clk2_exp_cnt'
+                                            : ... note: In instance 'm_canfd_top'
+  523 |   logic [15:0] w_cfd_saf_clk2_exp_cnt;
+      |                ^~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_top.sv:524:33: Signal is not used: 'w_cfg_bus_vec'
+                                            : ... note: In instance 'm_canfd_top'
+  524 |   logic [LPARA_CANFD_CFG_W-1:0] w_cfg_bus_vec;
+      |                                 ^~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_top.sv:527:9: Signal is not used: 'w_wr_blocked_apb'
+                                           : ... note: In instance 'm_canfd_top'
+  527 |   logic w_wr_blocked_apb;
+      |         ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_top.sv:635:38: Bits of signal are not used: 'w_flush'[2]
+                                            : ... note: In instance 'm_canfd_top'
+  635 |   logic [LPARA_CANFD_DMA_CH_NUM-1:0] w_flush;
+      |                                      ^~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_top.sv:1104:33: Bits of signal are not used: 'w_rxb_set_can'[63:1]
+                                             : ... note: In instance 'm_canfd_top'
+ 1104 |   logic [LPARA_CANFD_RXB_W-1:0] w_rxb_set_can;
+      |                                 ^~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_dma.sv:37:39: Bits of signal are not used: 'i_burst'[2]
+                                           : ... note: In instance 'm_canfd_top.u_dma'
+   37 |   input  wire  [LPARA_DMA_CH_NUM-1:0] i_burst,
+      |                                       ^~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_dma.sv:45:39: Signal is not used: 'i_dma_lim'
+                                           : ... note: In instance 'm_canfd_top.u_dma'
+   45 |   input  wire  [14:0]                 i_dma_lim,
+      |                                       ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_dma.sv:66:32: Bits of signal are not used: 'w_flush_active'[2]
+                                           : ... note: In instance 'm_canfd_top.u_dma'
+   66 |   logic [LPARA_DMA_CH_NUM-1:0] w_flush_active;
+      |                                ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_faddr.sv:20:23: Bits of signal are not used: 'i_mram_fault_addr'[31:16]
+                                             : ... note: In instance 'm_canfd_top.u_faddr'
+   20 |   input  wire  [31:0] i_mram_fault_addr,
+      |                       ^~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_faddr.sv:22:23: Bits of signal are not used: 'i_rxh_fault_addr'[31:16]
+                                             : ... note: In instance 'm_canfd_top.u_faddr'
+   22 |   input  wire  [31:0] i_rxh_fault_addr,
+      |                       ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_faddr.sv:24:23: Bits of signal are not used: 'i_txh_fault_addr'[31:16]
+                                             : ... note: In instance 'm_canfd_top.u_faddr'
+   24 |   input  wire  [31:0] i_txh_fault_addr,
+      |                       ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: csr\m_vlsit_csr_canfd.sv:188:51: Bits of signal are not used: 'i_apb_pprot'[2,0]
+                                                      : ... note: In instance 'm_canfd_top.u_csr'
+  188 |   input  wire  [2:0]                              i_apb_pprot,
+      |                                                   ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: csr\m_vlsit_csr_canfd.sv:1180:9: Signal is not used: 'w_rd_ack_fall'
+                                                      : ... note: In instance 'm_canfd_top.u_csr'
+ 1180 |   logic w_rd_ack_fall;
+      |         ^~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_cdc.sv:299:16: Signal is not used: 'w_rx_sig_src_can'
+                                            : ... note: In instance 'm_canfd_top.u_cdc'
+  299 |   logic [15:0] w_rx_sig_src_can;
+      |                ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_cdc.sv:300:16: Signal is not used: 'w_tx_sig_src_bus'
+                                            : ... note: In instance 'm_canfd_top.u_cdc'
+  300 |   logic [15:0] w_tx_sig_src_bus;
+      |                ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_cdc.sv:301:16: Signal is not used: 'w_tx_sig_carried_can'
+                                            : ... note: In instance 'm_canfd_top.u_cdc'
+  301 |   logic [15:0] w_tx_sig_carried_can;
+      |                ^~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_cdc.sv:302:16: Signal is not used: 'w_tx_sig_dst_can'
+                                            : ... note: In instance 'm_canfd_top.u_cdc'
+  302 |   logic [15:0] w_tx_sig_dst_can;
+      |                ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_rxh.sv:88:42: Signal is not used: 'i_rx_frame_sig'
+                                           : ... note: In instance 'm_canfd_top.u_rxh'
+   88 |   input  wire  [15:0]                    i_rx_frame_sig,
+      |                                          ^~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: m_canfd_txh.sv:44:26: Parameter is not used: 'PARA_CANFD_TX_PREFETCH'
+                                          : ... note: In instance 'm_canfd_top.u_txh'
+   44 |   parameter logic [31:0] PARA_CANFD_TX_PREFETCH = 32'd1,
+      |                          ^~~~~~~~~~~~~~~~~~~~~~
+                      ... For warning description see https://verilator.org/warn/UNUSEDPARAM?v=5.053
+                      ... Use "/* verilator lint_off UNUSEDPARAM */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: m_canfd_txh.sv:135:36: Signal is not used: 'i_txc_chk_en_bus'
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+  135 |   input  wire                      i_txc_chk_en_bus,     
+      |                                    ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_txh.sv:223:36: Signal is not used: 'reg_key_par0'
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+  223 |   logic [PARA_CANFD_TXBUF_MAX-1:0] reg_key_par0;
+      |                                    ^~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_txh.sv:224:36: Signal is not used: 'reg_key_par1'
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+  224 |   logic [PARA_CANFD_TXBUF_MAX-1:0] reg_key_par1;
+      |                                    ^~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_txh.sv:266:16: Bits of signal are not used: 'reg_active_header1'[31:27,22]
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+  266 |   logic [31:0] reg_active_header1;
+      |                ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:39:46: Signal is not used: 'i_bus_idle'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   39 |   input  wire                                i_bus_idle,
+      |                                              ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:45:46: Signal is not used: 'i_pnf_cfg_on'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   45 |   input  wire  [PARA_CANFD_PN_NUM-1:0]       i_pnf_cfg_on,
+      |                                              ^~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:46:46: Signal is not used: 'i_pnf_cfg_xtd'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   46 |   input  wire  [PARA_CANFD_PN_NUM-1:0]       i_pnf_cfg_xtd,
+      |                                              ^~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:47:46: Signal is not used: 'i_pnf_cfg_id'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   47 |   input  wire  [PARA_CANFD_PN_NUM-1:0][28:0] i_pnf_cfg_id,
+      |                                              ^~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:48:46: Signal is not used: 'i_pnf_cfg_idm'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   48 |   input  wire  [PARA_CANFD_PN_NUM-1:0][28:0] i_pnf_cfg_idm,
+      |                                              ^~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:49:46: Signal is not used: 'i_pnf_cfg_dlc_en'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   49 |   input  wire  [PARA_CANFD_PN_NUM-1:0]       i_pnf_cfg_dlc_en,
+      |                                              ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:50:46: Signal is not used: 'i_pnf_cfg_dlc'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   50 |   input  wire  [PARA_CANFD_PN_NUM-1:0][3:0]  i_pnf_cfg_dlc,
+      |                                              ^~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:51:46: Signal is not used: 'i_pnf_cfg_d0'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   51 |   input  wire  [PARA_CANFD_PN_NUM-1:0][31:0] i_pnf_cfg_d0,
+      |                                              ^~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:52:46: Signal is not used: 'i_pnf_cfg_d1'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   52 |   input  wire  [PARA_CANFD_PN_NUM-1:0][31:0] i_pnf_cfg_d1,
+      |                                              ^~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:53:46: Signal is not used: 'i_pnf_cfg_dm0'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   53 |   input  wire  [PARA_CANFD_PN_NUM-1:0][31:0] i_pnf_cfg_dm0,
+      |                                              ^~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:54:46: Signal is not used: 'i_pnf_cfg_dm1'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   54 |   input  wire  [PARA_CANFD_PN_NUM-1:0][31:0] i_pnf_cfg_dm1,
+      |                                              ^~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:57:46: Signal is not used: 'i_rx_frame_start'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   57 |   input  wire                                i_rx_frame_start,
+      |                                              ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:58:46: Signal is not used: 'i_rx_abort'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   58 |   input  wire                                i_rx_abort,
+      |                                              ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:59:46: Signal is not used: 'i_rx_id_bit_valid'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   59 |   input  wire                                i_rx_id_bit_valid,
+      |                                              ^~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:60:46: Signal is not used: 'i_rx_id_bit'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   60 |   input  wire                                i_rx_id_bit,
+      |                                              ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:62:46: Signal is not used: 'i_rx_ide_valid'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   62 |   input  wire                                i_rx_ide_valid,
+      |                                              ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:63:46: Signal is not used: 'i_rx_ide'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   63 |   input  wire                                i_rx_ide,
+      |                                              ^~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:64:46: Signal is not used: 'i_rx_rtr_valid'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   64 |   input  wire                                i_rx_rtr_valid,
+      |                                              ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:65:46: Signal is not used: 'i_rx_rtr'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   65 |   input  wire                                i_rx_rtr,
+      |                                              ^~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:66:46: Signal is not used: 'i_rx_fdf_valid'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   66 |   input  wire                                i_rx_fdf_valid,
+      |                                              ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:67:46: Signal is not used: 'i_rx_fdf'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   67 |   input  wire                                i_rx_fdf,
+      |                                              ^~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:68:46: Signal is not used: 'i_rx_dlc_bit_valid'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   68 |   input  wire                                i_rx_dlc_bit_valid,
+      |                                              ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:70:46: Signal is not used: 'i_rx_dlc_bit_idx'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   70 |   input  wire  [1:0]                         i_rx_dlc_bit_idx,
+      |                                              ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:71:46: Signal is not used: 'i_rx_data_bit_valid'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   71 |   input  wire                                i_rx_data_bit_valid,
+      |                                              ^~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:72:46: Signal is not used: 'i_rx_data_bit'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   72 |   input  wire                                i_rx_data_bit,
+      |                                              ^~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:76:46: Signal is not used: 'i_rx_crc_delim'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   76 |   input  wire                                i_rx_crc_delim,
+      |                                              ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:77:46: Signal is not used: 'i_rx_crc_ok'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   77 |   input  wire                                i_rx_crc_ok,
+      |                                              ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:78:46: Signal is not used: 'i_rx_stuff_ok'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   78 |   input  wire                                i_rx_stuff_ok,
+      |                                              ^~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:88:33: Signal is not used: 'reg_pnf_on'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   88 |   logic [PARA_CANFD_PN_NUM-1:0] reg_pnf_on;
+      |                                 ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:89:33: Signal is not used: 'reg_pnf_xtd'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   89 |   logic [PARA_CANFD_PN_NUM-1:0] reg_pnf_xtd;
+      |                                 ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:90:39: Signal is not used: 'reg_pnf_id'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   90 |   logic [PARA_CANFD_PN_NUM-1:0][28:0] reg_pnf_id;
+      |                                       ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:91:39: Signal is not used: 'reg_pnf_idm'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   91 |   logic [PARA_CANFD_PN_NUM-1:0][28:0] reg_pnf_idm;
+      |                                       ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:92:33: Signal is not used: 'reg_pnf_dlc_en'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   92 |   logic [PARA_CANFD_PN_NUM-1:0] reg_pnf_dlc_en;
+      |                                 ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:93:38: Signal is not used: 'reg_pnf_dlc'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   93 |   logic [PARA_CANFD_PN_NUM-1:0][3:0] reg_pnf_dlc;
+      |                                      ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:94:54: Signal is not used: 'reg_pnf_data'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   94 |   logic [PARA_CANFD_PN_NUM-1:0][LPARA_PN_DATA_W-1:0] reg_pnf_data;
+      |                                                      ^~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:95:54: Signal is not used: 'reg_pnf_data_mask'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   95 |   logic [PARA_CANFD_PN_NUM-1:0][LPARA_PN_DATA_W-1:0] reg_pnf_data_mask;
+      |                                                      ^~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:96:33: Signal is not used: 'reg_pnf_match'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+   96 |   logic [PARA_CANFD_PN_NUM-1:0] reg_pnf_match;
+      |                                 ^~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:97:9: Signal is not used: 'reg_frame_active'
+                                         : ... note: In instance 'm_canfd_top.u_pn'
+   97 |   logic reg_frame_active;
+      |         ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:98:9: Signal is not used: 'reg_frame_fd'
+                                         : ... note: In instance 'm_canfd_top.u_pn'
+   98 |   logic reg_frame_fd;
+      |         ^~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:104:31: Signal is not used: 'w_payload_mask'
+                                           : ... note: In instance 'm_canfd_top.u_pn'
+  104 |   logic [LPARA_PN_DATA_W-1:0] w_payload_mask;
+      |                               ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:105:15: Signal is not used: 'w_id_bit_pos'
+                                           : ... note: In instance 'm_canfd_top.u_pn'
+  105 |   logic [4:0] w_id_bit_pos;
+      |               ^~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:106:15: Signal is not used: 'w_data_bit_pos'
+                                           : ... note: In instance 'm_canfd_top.u_pn'
+  106 |   logic [5:0] w_data_bit_pos;
+      |               ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:107:9: Signal is not used: 'w_pnf_first_match'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+  107 |   logic w_pnf_first_match;
+      |         ^~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:108:30: Signal is not used: 'w_pnf_first_idx'
+                                           : ... note: In instance 'm_canfd_top.u_pn'
+  108 |   logic [LPARA_PN_IDX_W-1:0] w_pnf_first_idx;
+      |                              ^~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:109:31: Signal is not used: 'w_pnf_match_chain'
+                                           : ... note: In instance 'm_canfd_top.u_pn'
+  109 |   logic [PARA_CANFD_PN_NUM:0] w_pnf_match_chain;
+      |                               ^~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:110:51: Signal is not used: 'w_pnf_idx_chain'
+                                           : ... note: In instance 'm_canfd_top.u_pn'
+  110 |   logic [PARA_CANFD_PN_NUM:0][LPARA_PN_IDX_W-1:0] w_pnf_idx_chain;
+      |                                                   ^~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:111:9: Signal is not used: 'w_pn_filter_en'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+  111 |   logic w_pn_filter_en;
+      |         ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:112:9: Signal is not used: 'w_pnf_cfg_accept'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+  112 |   logic w_pnf_cfg_accept;
+      |         ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:113:9: Signal is not used: 'reg_pn_wake_frame'
+                                          : ... note: In instance 'm_canfd_top.u_pn'
+  113 |   logic reg_pn_wake_frame;
+      |         ^~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_pn.sv:114:15: Signal is not used: 'reg_pn_wake_idx'
+                                           : ... note: In instance 'm_canfd_top.u_pn'
+  114 |   logic [3:0] reg_pn_wake_idx;
+      |               ^~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_tt.sv:113:43: Bits of signal are not used: 'i_ref_id'[2:0]
+                                           : ... note: In instance 'm_canfd_top.u_tt'
+  113 |   input  wire  [28:0]                     i_ref_id,
+      |                                           ^~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_tt.sv:135:43: Signal is not used: 'i_trg_chk_en_can'
+                                           : ... note: In instance 'm_canfd_top.u_tt'
+  135 |   input  wire                             i_trg_chk_en_can,    
+      |                                           ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_tt.sv:153:43: Bits of signal are not used: 'i_rx_frame_can'[639:160,143:137,134,127:54,52,47:31]
+                                           : ... note: In instance 'm_canfd_top.u_tt'
+  153 |   input  wire  [LPARA_FRAME_W-1:0]        i_rx_frame_can,
+      |                                           ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_tt.sv:208:9: Signal is not used: 'reg_trigger_par'
+                                          : ... note: In instance 'm_canfd_top.u_tt'
+  208 |   logic reg_trigger_par [PARA_CANFD_TRIG_NUM-1:0];    
+      |         ^~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: ../../000_Common/rtl_lib\m_vlsit_rst_sync.sv:29:27: Parameter is not used: 'LPARA_TYPE_DFF2'
+                                                                        : ... note: In instance 'm_canfd_top.u_rst.u_vlsit_rst_sync_1'
+   29 |   localparam logic [31:0] LPARA_TYPE_DFF2  = 32'd1,
+      |                           ^~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: ../../000_Common/rtl_lib\m_vlsit_rst_sync.sv:30:27: Parameter is not used: 'LPARA_TYPE_SYNC2'
+                                                                        : ... note: In instance 'm_canfd_top.u_rst.u_vlsit_rst_sync_1'
+   30 |   localparam logic [31:0] LPARA_TYPE_SYNC2 = 32'd2,
+      |                           ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: ../../000_Common/rtl_lib\m_vlsit_rst_sync.sv:31:27: Parameter is not used: 'LPARA_TYPE_SYNC3'
+                                                                        : ... note: In instance 'm_canfd_top.u_rst.u_vlsit_rst_sync_1'
+   31 |   localparam logic [31:0] LPARA_TYPE_SYNC3 = 32'd3
+      |                           ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_bsp.sv:105:42: Bits of signal are not used: 'i_tx_frame_can'[127:54,47:32]
+                                            : ... note: In instance 'm_canfd_top.u_bsp'
+  105 |   input  wire  [LPARA_CANFD_FRAME_W-1:0] i_tx_frame_can,
+      |                                          ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_bsp.sv:112:42: Bits of signal are not used: 'i_tt_ref_frame_can'[127:54,47:31]
+                                            : ... note: In instance 'm_canfd_top.u_bsp'
+  112 |   input  wire  [LPARA_CANFD_FRAME_W-1:0] i_tt_ref_frame_can,
+      |                                          ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: ../../000_Common/rtl_lib\m_vlsit_afifo_cell_sync.sv:38:27: Parameter is not used: 'LPARA_TYPE_SYNC2'
+                                                                               : ... note: In instance 'm_canfd_top.u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.u_sync_wr_gray.gen_bit_cell[4].u_vlsit_afifo_cell_sync'
+   38 |   localparam logic [31:0] LPARA_TYPE_SYNC2  = 32'd2,
+      |                           ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: ../../000_Common/rtl_lib\m_vlsit_afifo_cell_sync.sv:39:27: Parameter is not used: 'LPARA_TYPE_SYNC3'
+                                                                               : ... note: In instance 'm_canfd_top.u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.u_sync_wr_gray.gen_bit_cell[4].u_vlsit_afifo_cell_sync'
+   39 |   localparam logic [31:0] LPARA_TYPE_SYNC3  = 32'd3
+      |                           ^~~~~~~~~~~~~~~~
+%Warning-UNSIGNED: m_canfd_tt.sv:990:36: Comparison is constant due to unsigned arithmetic
+                                       : ... note: In instance 'm_canfd_top.u_tt'
+  990 |                 (7'(w_trigger_msg) < 7'(PARA_CANFD_RXBUF_MAX)) &&
+      |                                    ^
+                   ... For warning description see https://verilator.org/warn/UNSIGNED?v=5.053
+                   ... Use "/* verilator lint_off UNSIGNED */" and lint_on around source to disable this message.
+%Warning-UNSIGNED: m_canfd_rxh.sv:830:42: Comparison is constant due to unsigned arithmetic
+                                        : ... note: In instance 'm_canfd_top.u_rxh'
+  830 |                   (32'(reg_elem_buf_idx) >= PARA_CANFD_RXBUF_MAX)) begin
+      |                                          ^~
+- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-352-gc265bd444 (mod)
+- Verilator: Built from 12.507 MB sources in 48 modules, into 17.202 MB in 20 C++ files needing 0.000 MB
+- Verilator: Walltime 2.342 s (elab=0.222, cvt=1.839, bld=0.000); cpu 0.000 s on 1 threads; allocated 172.609 MB

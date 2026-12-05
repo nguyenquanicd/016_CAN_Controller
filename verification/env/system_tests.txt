@@ -29,6 +29,7 @@ tb_sys_srst
 tb_sys_susp
 tb_sys_tout
 tb_sys_ts
+tb_sys_txr
 # Feature and safety builds:
 tb_sys_lock,SAF_LOCK_N=1
 tb_sys_saf_a,SAF_MASK_N=2056

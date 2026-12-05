@@ -38,10 +38,6 @@ module m_canfd_txh #(
   // Parameter values: 0 = disabled, 1 = enabled; default is 1.
   // Parameter unit: none
   parameter logic [31:0] PARA_CANFD_TRTX_EN = 32'd1,
-  // Parameter Description: select prefetch mode for the next Tx candidate.
-  // Parameter values: 0 = re-scan, 1 = prefetch; default is 1.
-  // Parameter unit: none
-  parameter logic [31:0] PARA_CANFD_TX_PREFETCH = 32'd1,
   // Parameter Description: build the parity of each Tx key cache entry (safety mechanism SM-12, TBD-060, REQ-SAFE-008).
   // Parameter values: 0 = not built, 1 = built; default is 0.
   // Parameter unit: none

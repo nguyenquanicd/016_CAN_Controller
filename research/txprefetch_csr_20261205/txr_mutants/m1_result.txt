@@ -1,0 +1,10 @@
+  TXR-A: frames 5, arbitration losses 3, max retry counter 3, done 1 cdone 0 fail 0
+FAIL [TXR-A] retry counter of buffer 0 reached 3, expected 0 (lost arbitration must not count)
+     TXR-A done: 1 errors so far
+  TXR-B: frames 2, injections 1, max retry counter 1, TEC 0 -> 7, done 1 cdone 0 fail 0
+     TXR-B done: 1 errors so far
+  TXR-C: frames 2, injections 2, max retry counter 1, done 0 cdone 1 fail 1
+     TXR-C done: 1 errors so far
+  TXR-D: frames 2, arbitration losses frame engine 1 / Tx handler 0, max retry counter 0, done 0 cdone 1 fail 0
+     TXR-D done: 1 errors so far
+TB FAIL: 189 checks, 1 errors

@@ -406,7 +406,9 @@ module m_canfd_cdc #(
     .o_rd_data     (w_afifo_rd_vec),
     .o_empty       (w_afifo_empty),
     .o_empty_thr   (w_afifo_empty_thr),
-    .o_underflow   (w_afifo_underflow)
+    .o_underflow   (w_afifo_underflow),
+    // Read side blocked by the FIFO software reset: not used, i_rst_n_sw is tied inactive
+    .o_rd_blk      ()
   );
 
   // SM-08: the CAN side takes the signature of the used Rx bits and sends it through the FIFO together with the frame
@@ -479,7 +481,9 @@ module m_canfd_cdc #(
     .o_rd_data     (w_tt_trigger_rd_data),
     .o_empty       (w_tt_trigger_empty),
     .o_empty_thr   (),
-    .o_underflow   ()
+    .o_underflow   (),
+    // Read side blocked by the FIFO software reset: not used, i_rst_n_sw is tied inactive
+    .o_rd_blk      ()
   );
 
   // Wait for the write-side FIFO reset state before exposing queued descriptors in BUS.

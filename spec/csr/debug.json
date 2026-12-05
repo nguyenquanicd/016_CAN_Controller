@@ -315,13 +315,13 @@ Limits: none."
                 "Bit Type": "ro",
                 "Bit Field": "[13]",
                 "Reset Value": "0x0",
-                "Description": "TTCAN level 2 support. Shows whether the global time function is built.
+                "Description": "TTCAN level 2 support. Shows whether the global time function is built. Level 2 is selected at build time by PARA_CANFD_TT_L2_EN; there is no level select bit in cfd_tt_cfg.
 
-Usage: read before software enables the global time in cfd_tt_cfg.
+Usage: software reads it to know whether the node operates in level 1 (0) or level 2 (1).
 
 Values:
-0x0 not built;
-0x1 built.
+0x0 not built (level 1);
+0x1 built (level 2).
 
 Unit: none.
 
@@ -850,7 +850,7 @@ Read-as-zero and write-ignored."
                 "Reset Value": "0x0",
                 "Description": "Overload frame enable. When set, the controller sends an overload frame if it cannot take the next frame because all transfer registers between the two clock domains are full; at most two overload frames in a row are sent as the CAN rule requires.
 
-Usage: software writes it only in the configuration state; leave it 0 for the highest bus throughput (the lost frame is then counted by ovr of cfd_rx_sts).
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; leave it 0 for the highest bus throughput (the lost frame is then counted by ovr of cfd_rx_sts).
 
 Values:
 0x0 never send an overload frame for an internal condition (reset value);
@@ -865,9 +865,9 @@ Limits: none."
                 "Bit Type": "rw",
                 "Bit Field": "[15]",
                 "Reset Value": "0x0",
-                "Description": "Transmit pause. The controller waits two extra bit times after the intermission before it starts a new transmission.
+                "Description": "Transmit pause. After the controller has itself sent a frame successfully it waits two extra bit times after the intermission before it starts the next transmission; a received frame, an error frame and a failed transmission do not start the pause.
 
-Usage: software writes it only in the configuration state.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored.
 
 Values:
 0x0 no pause;
@@ -884,7 +884,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Bus select. Chooses the active bus pair when the redundant bus is built.
 
-Usage: software writes it in the configuration state or while the bus is idle; the change waits for the bus idle.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the bus selection reaches the CAN domain with the configuration snapshot and the change waits for the bus idle.
 
 Values:
 0x0 primary bus pair o_can_tx and i_can_rx;
@@ -918,7 +918,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Edge filtering during bus integration. Two consecutive dominant time quanta are needed for the hard synchronization while the bus integration runs.
 
-Usage: software writes it only in the configuration state.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored.
 
 Values:
 0x0 no filtering;
@@ -935,7 +935,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Transmitter delay compensation enable. Switches on the secondary sample point in the data phase of transmitted FD frames.
 
-Usage: software writes it only in the configuration state; set it when the data bit time is shorter than the loop delay of the transceiver.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; set it when the data bit time is shorter than the loop delay.
 
 Values:
 0x0 the normal sample point is used;
@@ -950,9 +950,9 @@ Limits: none."
                 "Bit Type": "rw",
                 "Bit Field": "[10]",
                 "Reset Value": "0x0",
-                "Description": "Disable automatic retransmission. A frame that lost arbitration or failed is not sent again (single shot).
+                "Description": "Disable automatic retransmission. A frame that lost arbitration or failed is not sent again (single shot). After a lost arbitration the buffer is reported as cancelled (cfd_txb_cdone); after an error also as failed (cfd_txb_fail). Stopping after a lost arbitration is a design choice (DEC-181).
 
-Usage: software writes it only in the configuration state; the Tx buffer is reported as cancelled after the failure.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored.
 
 Values:
 0x0 a failed frame is sent again;
@@ -969,7 +969,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Protocol exception disable. Selects the reaction to a recessive reserved bit in an FD frame.
 
-Usage: software writes it only in the configuration state.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored.
 
 Values:
 0x0 the receiver enters the protocol exception state and waits for the bus idle;
@@ -986,7 +986,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Non-ISO format select. Selects the CAN FD format of the Bosch specification 1.0 of 2012 instead of the ISO 11898-1 format.
 
-Usage: software writes it only in the configuration state and only when niso_en of cfd_feat0 is 1; all nodes of the network must use the same format.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; write it only when niso_en of cfd_feat0 is 1; all nodes of the network must use the same format.
 
 Values:
 0x0 ISO CAN FD;
@@ -1003,7 +1003,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Bit rate switch enable. Allows the data phase of FD frames to use the data bit time of cfd_dbt.
 
-Usage: software writes it only in the configuration state; it has an effect only when fdoe is 1.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; it has an effect only when fdoe is 1.
 
 Values:
 0x0 the data phase uses the nominal bit time;
@@ -1020,7 +1020,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "CAN FD operation enable. Allows the controller to send and receive FD frames; without it an FD frame is a form error.
 
-Usage: software writes it only in the configuration state and only when fd_en of cfd_feat0 is 1.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; write it only when fd_en of cfd_feat0 is 1.
 
 Values:
 0x0 Classic CAN only;
@@ -1037,7 +1037,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "External loopback. The transmit data is fed back to the receiver, the bus pin is driven and the acknowledge comes from the bus.
 
-Usage: software uses it for a test with a transceiver; it is ignored when lbk_int is set.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; it is used for a test with a transceiver and is ignored when lbk_int is set.
 
 Values:
 0x0 no loopback;
@@ -1054,7 +1054,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Internal loopback. The transmit data is fed back to the receiver inside the IP and the bus pin stays recessive.
 
-Usage: software uses it for a self-test; it needs the mon bit set so that the controller stays silent on the bus.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; it is used for a self-test and needs the mon bit set so that the controller stays silent on the bus.
 
 Values:
 0x0 no loopback;
@@ -1071,7 +1071,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Restricted operation mode. The controller receives and acknowledges frames but does not transmit.
 
-Usage: software writes it only in the configuration state.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored.
 
 Values:
 0x0 normal operation;
@@ -1088,7 +1088,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Bus monitoring mode. The controller receives only and never drives a dominant bit, not even the acknowledge or the error flag.
 
-Usage: software writes it only in the configuration state.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored.
 
 Values:
 0x0 normal operation;
@@ -1782,7 +1782,7 @@ Read-as-zero and write-ignored."
                 "Reset Value": "0x0",
                 "Description": "Transceiver start-up delay. The time that the controller waits after it raised o_trcv_en before it takes part in the bus integration, in units of 64 CAN clock periods; it covers the wake-up time of the transceiver.
 
-Usage: software writes it before the first sleep; the delay runs after trcv_on or the automatic transceiver control has raised o_trcv_en.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; write it before the first sleep.
 
 Values:
 0x0000 no delay;
@@ -1799,7 +1799,7 @@ Limits: The value is 0 to 65535.."
                 "Reset Value": "0x00",
                 "Description": "Wake-up pattern length. The shortest dominant level on the bus, in units of 8 CAN clock periods, that counts as a wake-up by bus activity; a shorter dominant level is a glitch and is ignored.
 
-Usage: software writes it before it requests sleep; it applies to wake_bus only.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; write it before sleep is requested; it applies to wake_bus only.
 
 Values:
 0x00 any dominant sample point wakes the controller;
@@ -1816,7 +1816,7 @@ Limits: The value is 0 to 255, so up to 2040 CAN clock periods.."
                 "Reset Value": "0x0",
                 "Description": "Automatic transceiver control. The controller drives o_trcv_en from its own state: high when init is 0 and low in sleep.
 
-Usage: software sets it instead of controlling trcv_on by hand.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; set it instead of controlling trcv_on by hand.
 
 Values:
 0x0 trcv_on decides;
@@ -1833,7 +1833,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Transceiver enable request. Drives o_trcv_en high when the controller is not asleep.
 
-Usage: software sets it before it clears init.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; set it before INIT is cleared.
 
 Values:
 0x0 transceiver in standby;
@@ -1850,7 +1850,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Wake-up by bus activity. A dominant bit on the bus wakes the controller when partial networking is off.
 
-Usage: software writes it before it requests sleep.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; write it before sleep is requested.
 
 Values:
 0x0 no wake-up by a dominant bit;
@@ -5530,7 +5530,7 @@ Limits: The address is below 2 to the power of mram_aw of cfd_feat1.."
                 "Reset Value": "0x0",
                 "Description": "DMA request limit. The time that a DMA request may stay high without an acknowledge before the flag dma_wdt of cfd_saf_sts is set (SM-14); one step is 256 BUS clock periods.
 
-Usage: software writes it before it sets dma_chk_en of cfd_saf_ctrl.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; write it before dma_chk_en of cfd_saf_ctrl is set.
 
 Values:
 0x0000 watchdog off;
@@ -5547,7 +5547,7 @@ Limits: It needs saf_dma of cfd_feat0.."
                 "Reset Value": "0x0",
                 "Description": "Watchdog enable. Switches on the message RAM access watchdog (SM-02).
 
-Usage: software sets it when saf_ram of cfd_feat0 is 1; without the safety option it has no effect.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; it has an effect only when saf_ram of cfd_feat0 is 1; without the safety option it has no effect.
 
 Values:
 0x0 watchdog off;
@@ -5564,7 +5564,7 @@ Limits: none."
                 "Reset Value": "0xFFFF",
                 "Description": "Access time limit. The number of BUS clocks that a message RAM request may wait for its acknowledge.
 
-Usage: software writes it before it enables the watchdog.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; write it before the watchdog is enabled.
 
 Values:
 0x0001 to 0xFFFF clocks.
@@ -6691,9 +6691,9 @@ Read-as-zero and write-ignored."
                 "Bit Type": "rw",
                 "Bit Field": "[7:0]",
                 "Reset Value": "0x0",
-                "Description": "Global retransmission limit. The number of retransmissions that are allowed after a failed attempt (an error or a lost arbitration) for a buffer whose element has RTL = 0; when the failed attempts exceed it, the buffer is cancelled and reported as failed.
+                "Description": "Global retransmission limit. The number of retransmissions that are allowed after a failed attempt (a CAN protocol error; a lost arbitration is re-arbitration and is not counted) for a buffer whose element has RTL = 0; when the failed attempts exceed it, the buffer is cancelled and reported as failed.
 
-Usage: software writes it before it requests transmissions; it applies to the frame that is in transmission and its counter restarts when another buffer is selected.
+Usage: software writes it before it requests transmissions; each buffer has its own counter, which keeps its value while other buffers are sent and restarts after a success, a cancellation or the limit.
 
 Values:
 0x00 unlimited retransmissions (CAN rule, reset value);
@@ -7318,21 +7318,12 @@ Unit: none.
 Limits: none."
             },
             {
-                "Bit Name": "pn_err_ign",
-                "Bit Type": "rw",
+                "Bit Name": "reserved",
+                "Bit Type": "ro",
                 "Bit Field": "[1]",
                 "Reset Value": "0x0",
-                "Description": "Ignore frames with errors. A frame with an error is never a wake-up frame; this bit also ignores the bus errors counted during sleep.
-
-Usage: software sets it as the ISO 11898-2 style of wake-up requires.
-
-Values:
-0x0 frames with errors are only skipped;
-0x1 frames with errors are ignored and do not change the counters.
-
-Unit: none.
-
-Limits: none."
+                "Description": "This field is unused.
+Read-as-zero and write-ignored."
             },
             {
                 "Bit Name": "pn_on",
@@ -7819,38 +7810,12 @@ Unit: basic cycles.
 Limits: The value plus one should be a power of two (1, 2, 4, 8, 16, 32, 64).."
             },
             {
-                "Bit Name": "eecs",
-                "Bit Type": "rw",
-                "Bit Field": "[7]",
+                "Bit Name": "reserved",
+                "Bit Type": "ro",
+                "Bit Field": "[7:6]",
                 "Reset Value": "0x0",
-                "Description": "External clock synchronisation enable. The current time master may adjust the NTU length and the global time phase during operation (cfd_tt_clk, cfd_tt_gpre).
-
-Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the TT registers are copied to the CAN domain with the configuration; it needs the option PARA_CANFD_TT_EXTSYNC_EN and l2_sel.
-
-Values:
-0x0 not allowed;
-0x1 allowed.
-
-Unit: none.
-
-Limits: none."
-            },
-            {
-                "Bit Name": "l2_sel",
-                "Bit Type": "rw",
-                "Bit Field": "[6]",
-                "Reset Value": "0x0",
-                "Description": "Level 2 select. The node operates in TTCAN level 2 (global time and drift compensation); all potential masters of a network use the same level.
-
-Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the TT registers are copied to the CAN domain with the configuration; it needs tt_l2_en of cfd_feat0.
-
-Values:
-0x0 level 1;
-0x1 level 2.
-
-Unit: none.
-
-Limits: none."
+                "Description": "This field is unused.
+Read-as-zero and write-ignored."
             },
             {
                 "Bit Name": "tm_prio",
@@ -8537,7 +8502,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Set global time command. The value of cfd_tt_gpre becomes the global time phase; the next reference message carries the Disc bit.
 
-Usage: software writes cfd_tt_gpre first and then 1 here; only the current time master with eecs set.
+Usage: software writes cfd_tt_gpre first and then 1 here, only in the current time master. The command acts only when the option PARA_CANFD_TT_EXTSYNC_EN is built; the hardware does not check the time master role.
 
 Values:
 0x0 no action;
@@ -8554,7 +8519,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "External clock synchronisation command. A new numcfg of cfd_tt_turn takes effect; hardware clears the bit.
 
-Usage: software writes the new numcfg first and then 1 here; only the current time master with eecs set.
+Usage: software writes the new numcfg first and then 1 here, only in the current time master. The command acts only when the option PARA_CANFD_TT_EXTSYNC_EN is built; the hardware does not check the time master role.
 
 Values:
 0x0 no action;
@@ -8571,7 +8536,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Stop-watch source. Selects the time that i_tt_swatch_trig captures.
 
-Usage: software writes it at any time.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored.
 
 Values:
 0x0 stop-watch off;
@@ -8663,7 +8628,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Event pin enable. The level of i_tt_evt_trig controls the gap: high at the start of a reference message sends Next_is_Gap = 1, low ends a gap.
 
-Usage: software writes it in the TT configuration.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored.
 
 Values:
 0x0 pin not used;
@@ -8680,7 +8645,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Time mark gap end. The gap ends when the time reaches tmark of cfd_tt_tmark.
 
-Usage: software sets it while the node is in a gap.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; with it set the current time master ends a gap when the time selected by tm_src of cfd_tt_tmark reaches tmark.
 
 Values:
 0x0 not used;
@@ -8697,7 +8662,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Finish gap. A time master in the state in gap restarts the schedule with a reference message; hardware clears the bit.
 
-Usage: software writes 1 to end a gap.
+Usage: software writes 1 while the current time master is in a gap to end it at once: the master sends a reference message with Next_is_Gap = 0 and the schedule restarts; the command is ignored outside a gap and by a node that is not the current time master.
 
 Values:
 0x0 no action;
@@ -8714,7 +8679,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Next is gap. The time master sends Next_is_Gap = 1 in the next reference message; hardware clears the bit when it has been sent.
 
-Usage: software writes 1 to start a gap after the next basic cycle.
+Usage: software writes 1 to announce a gap; the current time master in tt_mode 3 sets Next_is_Gap in its next reference message (the command is kept until that message is sent), runs that basic cycle to its end and starts the gap after it; the command has no effect in any other node or mode.
 
 Values:
 0x0 no action;
@@ -10217,7 +10182,7 @@ Read-as-zero and write-ignored."
                 "Reset Value": "0x0",
                 "Description": "Sanity check enable. The lightweight checks of the trigger sequence, the DMA handshake and the register write count are on (SM-16).
 
-Usage: software sets it after the configuration is done; it needs saf_san of cfd_saf_bld.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; set it after the other configuration is programmed, in the same window; it needs saf_san of cfd_saf_bld.
 
 Values:
 0x0 no check;
@@ -10234,7 +10199,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Automatic enable off. Switches off every mechanism that the build enabled from the reset through PARA_CANFD_SAF_AUTO_MASK; the enable bits above then decide alone.
 
-Usage: software sets it in the configuration state when a mechanism must not run before the system has started; it needs a nonzero cfd_saf_auto.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; set it when a mechanism must not run before the system has started; it needs a nonzero cfd_saf_auto.
 
 Values:
 0x0 the automatic enables stay on;
@@ -10251,7 +10216,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Full duplication compare enable. The outputs of the duplicated CAN protocol core are compared with the main core every clock (SM-15).
 
-Usage: software sets it after the configuration is done; it needs saf_dup of cfd_feat1.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; set it after the other configuration is programmed, in the same window; it needs saf_dup of cfd_feat1.
 
 Values:
 0x0 no compare;
@@ -10268,7 +10233,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "DMA request watchdog enable. A DMA request that stays high longer than dma_lim of cfd_mram_wdt is reported (SM-14).
 
-Usage: software sets it after dma_lim is programmed; it needs saf_dma of cfd_feat0.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; set it after dma_lim is programmed; it needs saf_dma of cfd_feat0.
 
 Values:
 0x0 no watchdog;
@@ -10285,7 +10250,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Trigger cache parity enable. The parity of each TTCAN trigger cache word is checked when the trigger is read (SM-13).
 
-Usage: software sets it before the time-triggered operation starts; it needs saf_trg of cfd_feat0.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; set it before the time-triggered operation starts; it needs saf_trg of cfd_feat0.
 
 Values:
 0x0 no check;
@@ -10302,7 +10267,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Tx key cache parity enable. The parity of each Tx key cache entry is checked at every scan (SM-12).
 
-Usage: software sets it after the configuration is done; it needs saf_txc of cfd_feat0.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; set it after the other configuration is programmed, in the same window; it needs saf_txc of cfd_feat0.
 
 Values:
 0x0 no check;
@@ -10319,7 +10284,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Frame state compare enable. The duplicate frame state of the frame engine is compared with the main state (SM-07).
 
-Usage: software sets it after the configuration is done; it needs saf_fsm of cfd_feat0.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; set it after the other configuration is programmed, in the same window; it needs saf_fsm of cfd_feat0.
 
 Values:
 0x0 no compare;
@@ -10336,7 +10301,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "RAM error evaluation enable. The error inputs of the message RAM are evaluated (SM-01).
 
-Usage: software sets it when the RAM has an ECC.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; set it when the RAM has an ECC.
 
 Values:
 0x0 the error inputs are ignored;
@@ -10353,7 +10318,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Payload signature check enable. The data path signatures are compared (SM-08).
 
-Usage: software sets it after the configuration is done.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; set it after the other configuration is programmed, in the same window.
 
 Values:
 0x0 no check;
@@ -10370,7 +10335,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Counter compare enable. The duplicate bit timing counters and error counters are compared with the main counters (SM-06).
 
-Usage: software sets it after the configuration is done.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; set it after the other configuration is programmed, in the same window.
 
 Values:
 0x0 no compare;
@@ -10387,7 +10352,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Clock monitor enable. Each clock domain checks the activity of the other (SM-05).
 
-Usage: software sets it after cfd_saf_clk and cfd_saf_clk2 are programmed.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; set it after cfd_saf_clk and cfd_saf_clk2 are programmed.
 
 Values:
 0x0 no check;
@@ -10404,7 +10369,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Register parity check enable. Each configuration register is checked against its parity bit (SM-03).
 
-Usage: software sets it after the configuration is done.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; set it after the other configuration is programmed, in the same window.
 
 Values:
 0x0 no check;
@@ -10421,7 +10386,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Configuration lock. When set, the protected registers cannot be written even in INIT until the unlock key is written (SM-04).
 
-Usage: software sets it after the configuration is done; a write with the right unlock_key clears it.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; set it after the other configuration is programmed; while it is 1 a write to a protected field is refused (and counted as a lock violation) unless the right unlock_key is written with it; a write with the right unlock_key clears it.
 
 Values:
 0x0 only INIT and CCE protect the registers;
@@ -10458,7 +10423,7 @@ Read-as-zero and write-ignored."
                 "Reset Value": "0x0",
                 "Description": "Clock monitor window length. Number of BUS clocks of one monitoring window.
 
-Usage: software writes it before it sets clk_chk_en.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; write it before clk_chk_en of cfd_saf_ctrl is set.
 
 Values:
 0x0001 to 0xFFFF clocks.
@@ -10486,7 +10451,7 @@ Limits: The value 0 is treated as 1.."
                 "Reset Value": "0x0",
                 "Description": "Allowed deviation. The largest difference between the measured and the expected count that is still accepted.
 
-Usage: software writes it before it sets clk_chk_en.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; write it before clk_chk_en of cfd_saf_ctrl is set.
 
 Values:
 0x0000 to 0xFFFF counts.
@@ -10502,7 +10467,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Expected CAN clock count. The number of CAN clock edges expected in one window; software computes it from the two clock frequencies.
 
-Usage: software writes it before it sets clk_chk_en.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; write it before clk_chk_en of cfd_saf_ctrl is set.
 
 Values:
 0x0001 to 0xFFFF count.
@@ -11090,7 +11055,7 @@ Read-as-zero and write-ignored."
                 "Reset Value": "0x1",
                 "Description": "Reaction to the flag san_err of cfd_saf_sts. Selects the safe-state reaction of the controller when this fault is detected.
 
-Usage: software writes it in the configuration state; the reset value is stop.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the reset value is stop.
 
 Values:
 0x0 report only: set the flag, raise o_saf_err and the interrupt, keep running;
@@ -11107,7 +11072,7 @@ Limits: none."
                 "Reset Value": "0x1",
                 "Description": "Reaction to the flag dup_cmp of cfd_saf_sts. Selects the safe-state reaction of the controller when this fault is detected.
 
-Usage: software writes it in the configuration state; the reset value is stop for the faults that can corrupt a message and report only for the others.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the reset value is stop for the faults that can corrupt a message and report only for the others.
 
 Values:
 0x0 report only: set the flag, raise o_saf_err and the interrupt, keep running;
@@ -11124,7 +11089,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Reaction to the flag dma_wdt of cfd_saf_sts. Selects the safe-state reaction of the controller when this fault is detected.
 
-Usage: software writes it in the configuration state; the reset value is stop for the faults that can corrupt a message and report only for the others.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the reset value is stop for the faults that can corrupt a message and report only for the others.
 
 Values:
 0x0 report only: set the flag, raise o_saf_err and the interrupt, keep running;
@@ -11141,7 +11106,7 @@ Limits: none."
                 "Reset Value": "0x1",
                 "Description": "Reaction to the flag trg_par of cfd_saf_sts. Selects the safe-state reaction of the controller when this fault is detected.
 
-Usage: software writes it in the configuration state; the reset value is stop for the faults that can corrupt a message and report only for the others.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the reset value is stop for the faults that can corrupt a message and report only for the others.
 
 Values:
 0x0 report only: set the flag, raise o_saf_err and the interrupt, keep running;
@@ -11158,7 +11123,7 @@ Limits: none."
                 "Reset Value": "0x1",
                 "Description": "Reaction to the flag txc_par of cfd_saf_sts. Selects the safe-state reaction of the controller when this fault is detected.
 
-Usage: software writes it in the configuration state; the reset value is stop for the faults that can corrupt a message and report only for the others.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the reset value is stop for the faults that can corrupt a message and report only for the others.
 
 Values:
 0x0 report only: set the flag, raise o_saf_err and the interrupt, keep running;
@@ -11175,7 +11140,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Reaction to the flag lk_viol of cfd_saf_sts. Selects the safe-state reaction of the controller when this fault is detected.
 
-Usage: software writes it in the configuration state; the reset value is stop for the faults that can corrupt a message and report only for the others.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the reset value is stop for the faults that can corrupt a message and report only for the others.
 
 Values:
 0x0 report only: set the flag, raise o_saf_err and the interrupt, keep running;
@@ -11192,7 +11157,7 @@ Limits: none."
                 "Reset Value": "0x1",
                 "Description": "Reaction to the flag e2e_err of cfd_saf_sts. Selects the safe-state reaction of the controller when this fault is detected.
 
-Usage: software writes it in the configuration state; the reset value is stop for the faults that can corrupt a message and report only for the others.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the reset value is stop for the faults that can corrupt a message and report only for the others.
 
 Values:
 0x0 report only: set the flag, raise o_saf_err and the interrupt, keep running;
@@ -11209,7 +11174,7 @@ Limits: none."
                 "Reset Value": "0x1",
                 "Description": "Reaction to the flag st_cmp of cfd_saf_sts. Selects the safe-state reaction of the controller when this fault is detected.
 
-Usage: software writes it in the configuration state; the reset value is stop for the faults that can corrupt a message and report only for the others.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the reset value is stop for the faults that can corrupt a message and report only for the others.
 
 Values:
 0x0 report only: set the flag, raise o_saf_err and the interrupt, keep running;
@@ -11226,7 +11191,7 @@ Limits: none."
                 "Reset Value": "0x1",
                 "Description": "Reaction to the flag cnt_cmp of cfd_saf_sts. Selects the safe-state reaction of the controller when this fault is detected.
 
-Usage: software writes it in the configuration state; the reset value is stop for the faults that can corrupt a message and report only for the others.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the reset value is stop for the faults that can corrupt a message and report only for the others.
 
 Values:
 0x0 report only: set the flag, raise o_saf_err and the interrupt, keep running;
@@ -11243,7 +11208,7 @@ Limits: none."
                 "Reset Value": "0x1",
                 "Description": "Reaction to the flag clk_err of cfd_saf_sts. Selects the safe-state reaction of the controller when this fault is detected.
 
-Usage: software writes it in the configuration state; the reset value is stop for the faults that can corrupt a message and report only for the others.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the reset value is stop for the faults that can corrupt a message and report only for the others.
 
 Values:
 0x0 report only: set the flag, raise o_saf_err and the interrupt, keep running;
@@ -11260,7 +11225,7 @@ Limits: none."
                 "Reset Value": "0x1",
                 "Description": "Reaction to the flag reg_par of cfd_saf_sts. Selects the safe-state reaction of the controller when this fault is detected.
 
-Usage: software writes it in the configuration state; the reset value is stop for the faults that can corrupt a message and report only for the others.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the reset value is stop for the faults that can corrupt a message and report only for the others.
 
 Values:
 0x0 report only: set the flag, raise o_saf_err and the interrupt, keep running;
@@ -11277,7 +11242,7 @@ Limits: none."
                 "Reset Value": "0x1",
                 "Description": "Reaction to the flag ram_wdt of cfd_saf_sts. Selects the safe-state reaction of the controller when this fault is detected.
 
-Usage: software writes it in the configuration state; the reset value is stop for the faults that can corrupt a message and report only for the others.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the reset value is stop for the faults that can corrupt a message and report only for the others.
 
 Values:
 0x0 report only: set the flag, raise o_saf_err and the interrupt, keep running;
@@ -11294,7 +11259,7 @@ Limits: none."
                 "Reset Value": "0x1",
                 "Description": "Reaction to the flag ram_unc of cfd_saf_sts. Selects the safe-state reaction of the controller when this fault is detected.
 
-Usage: software writes it in the configuration state; the reset value is stop for the faults that can corrupt a message and report only for the others.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the reset value is stop for the faults that can corrupt a message and report only for the others.
 
 Values:
 0x0 report only: set the flag, raise o_saf_err and the interrupt, keep running;
@@ -11311,7 +11276,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Reaction to the flag ram_cor of cfd_saf_sts. Selects the safe-state reaction of the controller when this fault is detected.
 
-Usage: software writes it in the configuration state; the reset value is stop for the faults that can corrupt a message and report only for the others.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the reset value is stop for the faults that can corrupt a message and report only for the others.
 
 Values:
 0x0 report only: set the flag, raise o_saf_err and the interrupt, keep running;

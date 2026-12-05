@@ -70,7 +70,7 @@ module tb_sys_pnwake;
       n_configure(2, OPTS | 32'hC0, 2, 8'd0);
     join
     #40000;
-    // configuration window: transceiver on, no wake by a dominant level, partial networking on (pn_on, pn_err_ign)
+    // configuration window: transceiver on, no wake by a dominant level, partial networking on (pn_on; bit 1 is reserved since DEC-180, the write of 1 is ignored)
     set_ctrl(2, OPTS | 32'hC0 | 32'h3);
     n_apb_write(2, R_WAKE, TRCV_ON | (32'd10 << 12));
     n_apb_write(2, R_PN_CFG, 32'h3);

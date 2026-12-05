@@ -11,7 +11,7 @@ YOSYS = os.environ.get('YOSYS', r'C:/Tools/oss-cad-suite/bin/yosys.exe')
 MIN = dict(FD_EN=0, NISO_EN=0, RTR_EN=0, TDC_EN=0, TXEVT_EN=0, TRTX_EN=0, TS_EN=0, TOUT_EN=0, DMA_EN=0, PN_EN=0, RED_EN=0,
            IRQ_INJ_EN=0, RXFIFO_NUM=1, RXBUF_MAX=0, TXBUF_MAX=4, MRAM_AW=10, RXHOLD_DEPTH=2, DATA_MAX=8)
 FDLITE = dict(NISO_EN=0, RTR_EN=0, TRTX_EN=0, TS_W=16, DMA_EN=0, PN_EN=0, RED_EN=0, IRQ_INJ_EN=0, RXFIFO_NUM=1, RXBUF_MAX=0,
-              TXBUF_MAX=8, TXE_MAX=8, RXF_MAX=16, MRAM_AW=12, TX_PREFETCH=0)
+              TXBUF_MAX=8, TXE_MAX=8, RXF_MAX=16, MRAM_AW=12)
 CFGS = {
     'full': {},
     'full_pipe1': dict(TXH_PIPE_STAGES=1),

@@ -22,7 +22,7 @@ ENABLES = {}
 for m in re.finditer(r"parameter logic \[31:0\] (PARA_CANFD_[A-Z0-9_]+) = 32'd(\d+)",
                      (RTL / 'm_canfd_top.sv').read_text(encoding='utf-8')):
     name, val = m.group(1), int(m.group(2))
-    if (name.endswith('_EN') or name in ('PARA_CANFD_DMA_HS', 'PARA_CANFD_TX_PREFETCH')) and val in (0, 1):
+    if (name.endswith('_EN') or name in ('PARA_CANFD_DMA_HS',)) and val in (0, 1):
         ENABLES[name] = val
 
 

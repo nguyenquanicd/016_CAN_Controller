@@ -112,10 +112,6 @@ module m_canfd_top #(
   // Parameter values: Power of two, at least 2; default is 2.
   // Parameter unit: count
   parameter logic [31:0] PARA_CANFD_RXHOLD_DEPTH = 32'd2,
-  // Parameter Description: Select the Tx commit mode (DEC-027)
-  // Parameter values: 0, 1; default is 1.
-  // Parameter unit: none
-  parameter logic [31:0] PARA_CANFD_TX_PREFETCH = 32'd1,
   // Parameter Description: normal TXH arbitration pipeline boundaries.
   // Parameter values: 0, 1, 2; default is 0.
   // Parameter unit: BUS clock cycle
@@ -1923,7 +1919,6 @@ module m_canfd_top #(
     .PARA_CANFD_MRAM_AW (PARA_CANFD_MRAM_AW),
     .PARA_CANFD_TXEVT_EN (PARA_CANFD_TXEVT_EN),
     .PARA_CANFD_TRTX_EN (PARA_CANFD_TRTX_EN),
-    .PARA_CANFD_TX_PREFETCH (PARA_CANFD_TX_PREFETCH),
     .PARA_CANFD_SAF_TXC_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[8]}),
     .PARA_CANFD_TXH_PIPE_STAGES (PARA_CANFD_TXH_PIPE_STAGES)
   ) u_txh (
@@ -3017,7 +3012,6 @@ module m_canfd_top #(
     .i_hw_we_cfd_txb_fail_fail      (w_fail_hw_we),
     .o_cfd_txp_cfg_exp_en           (w_cfd_txp_cfg_exp_en),
     .o_cfd_txp_cfg_prio_mode        (w_cfd_txp_cfg_prio_mode),
-    .o_cfd_pn_cfg_pn_err_ign        (),
     .o_cfd_pn_cfg_pn_on             (w_cfd_pn_cfg_pn_on),
     .o_cfd_dom_cfg_dom_lim          (w_cfd_dom_cfg_dom_lim),
     .o_cfd_wksrc_slp_blk            (),
@@ -3045,8 +3039,6 @@ module m_canfd_top #(
     .o_cfd_pnf_dm1_pnf_dm1          (w_cfd_pnf_dm1_pnf_dm1),
     .o_cfd_tt_cfg_refo              (w_cfd_tt_cfg_refo),
     .o_cfd_tt_cfg_ccm               (w_cfd_tt_cfg_ccm),
-    .o_cfd_tt_cfg_eecs              (),
-    .o_cfd_tt_cfg_l2_sel            (),
     .o_cfd_tt_cfg_tm_prio           (w_cfd_tt_cfg_tm_prio),
     .o_cfd_tt_cfg_tm_en             (w_cfd_tt_cfg_tm_en),
     .o_cfd_tt_cfg_tt_mode           (w_cfd_tt_cfg_tt_mode),

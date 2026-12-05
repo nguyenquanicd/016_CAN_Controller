@@ -1,0 +1,20 @@
+- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-352-gc265bd444 (mod)
+- Verilator: Built from 23.555 MB sources in 108 modules, into 4.564 MB in 8 C++ files needing 0.000 MB
+- Verilator: Walltime 1.394 s (elab=0.243, cvt=0.937, bld=0.000); cpu 0.000 s on 1 threads; allocated 92.082 MB
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:3020:6: Instance pin connected by name with empty reference: 'o_cfd_pn_cfg_pn_err_ign'
+ 3020 |     .o_cfd_pn_cfg_pn_err_ign        (),
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.053
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:3048:6: Instance pin connected by name with empty reference: 'o_cfd_tt_cfg_eecs'
+ 3048 |     .o_cfd_tt_cfg_eecs              (),
+      |      ^~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:3049:6: Instance pin connected by name with empty reference: 'o_cfd_tt_cfg_l2_sel'
+ 3049 |     .o_cfd_tt_cfg_l2_sel            (),
+      |      ^~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: m_canfd_txh.sv:44:26: Parameter is not used: 'PARA_CANFD_TX_PREFETCH'
+                                          : ... note: In instance 'm_canfd_top.u_txh'
+   44 |   parameter logic [31:0] PARA_CANFD_TX_PREFETCH = 32'd1,
+      |                          ^~~~~~~~~~~~~~~~~~~~~~
+                      ... For warning description see https://verilator.org/warn/UNUSEDPARAM?v=5.053
+                      ... Use "/* verilator lint_off UNUSEDPARAM */" and lint_on around source to disable this message.
