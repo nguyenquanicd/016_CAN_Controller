@@ -1,0 +1,5 @@
+module m_canfd_rxh exit 0 13 s
+cells 7914 ff 1400
+Longest topological path in m_canfd_rxh (length=38):
+    0: \i_cfd_esz_rxf0_dsz [2]
+   ff: \reg_store_base [16] (via $auto$ff.cc:337:slice$9002)

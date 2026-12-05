@@ -1,0 +1,5 @@
+module m_canfd_pn exit 0 1 s
+cells 2708 ff 785
+Longest topological path in m_canfd_pn (length=24):
+    0: \reg_frame_rtr
+   ff: \reg_pnf_match [0] (via $auto$ff.cc:337:slice$1199)

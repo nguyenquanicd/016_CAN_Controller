@@ -7,6 +7,9 @@ module tb_txh_functions;
   logic [31:0] i_cfd_txb_req_req,reg_cache_valid,reg_confirmed,i_cfd_txb_trtx_conf;
   logic [31:0] reg_header0[0:31],reg_header1[0:31];
   logic i_cfd_txb_cfg_qmode,i_cfd_txp_cfg_exp_en,i_cfd_txp_cfg_prio_mode;
+  // Packed header views passed to the argument-only RTL functions (DEC-178, R-102).
+  logic [32*35-1:0] w_txb_key_flat;
+  logic [31:0] w_txb_hdr_trtx;
   logic [31:0] w_key_bad;  // SM-12 entry parity error (random, so that both functions are compared with bad entries too)
   function automatic logic [5:0] f_fifo_head;
     logic [5:0] w_result;
@@ -220,7 +223,7 @@ module tb_txh_functions;
     for(int unsigned d=0;d<64;d++)for(int unsigned n=0;n<64;n++)for(int unsigned g=0;g<64;g++)begin
       i_cfd_txb_cfg_ded_num=6'(d);i_cfd_txb_cfg_fifo_num=6'(n);reg_fifo_gidx=6'(g);
       seed=next_random(seed);i_cfd_txb_req_req=seed;
-      old_head=f_fifo_head();new_head=f_head_candidate();
+      old_head=f_fifo_head();new_head=f_head_candidate(reg_fifo_gidx,i_cfd_txb_cfg_fifo_num,i_cfd_txb_cfg_ded_num,i_cfd_txb_req_req);
       if(old_head!==new_head)$fatal(1,"HEAD FAIL d=%0d n=%0d g=%0d old=%h new=%h",d,n,g,old_head,new_head);
       head_checks++;
     end
@@ -242,9 +245,15 @@ module tb_txh_functions;
         seed=next_random(seed);reg_header1[i]=(v%4==0)?32'd0:seed;
       end
       old_head=f_fifo_head();
-      new_head=f_head_candidate();
+      new_head=f_head_candidate(reg_fifo_gidx,i_cfd_txb_cfg_fifo_num,i_cfd_txb_cfg_ded_num,i_cfd_txb_req_req);
       old_win=f_select_candidate(old_head[5],old_head[4:0]);
-      new_win=f_tree_candidate(new_head[5],new_head[4:0]);
+      for(int unsigned i=0;i<32;i++)begin
+        w_txb_key_flat[i*35+:35]={reg_header1[i][31:27],reg_header0[i][28:0],reg_header0[i][30]};
+        w_txb_hdr_trtx[i]=reg_header1[i][22];
+      end
+      new_win=f_tree_candidate(new_head[5],new_head[4:0],w_txb_total_cfg,i_cfd_txb_cfg_ded_num,
+        i_cfd_txb_cfg_qmode,i_cfd_txp_cfg_exp_en,i_cfd_txp_cfg_prio_mode,i_cfd_txb_req_req,
+        i_cfd_txb_trtx_conf,reg_cache_valid,w_key_bad,reg_confirmed,w_txb_hdr_trtx,w_txb_key_flat);
       if(old_win!==new_win)$fatal(1,"TREE FAIL vector=%0d old=%h new=%h",v,old_win,new_win);
       tree_checks++;
     end

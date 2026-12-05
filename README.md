@@ -76,6 +76,7 @@ Controller for Controller Area Network (CAN) communications, including verificat
 This folder contains the CAN FD Controller hardware design specification and its supporting reference material.
 
 - [`spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`](spec/VLSIT_CAN_FD_CONTROLLER_HDS.md) is the authoritative specification.
+- [`spec/VLSIT_CAN_FD_CONTROLLER_SYN.md`](spec/VLSIT_CAN_FD_CONTROLLER_SYN.md) records the generic synthesis of each configuration: resources per module, gate-size estimate, logic-depth timing risk (Tx handler path) and recommendations. No library or STA was used.
 - [`spec/CAN_FD_Controller_CSR.xlsx`](spec/CAN_FD_Controller_CSR.xlsx) is the CSR source of truth. [`spec/regs_canfd.json`](spec/regs_canfd.json) is its machine-readable mirror.
 - [`verification/models/`](verification/models/README.md) contains executable reference models. They are not RTL or an RTL testbench.
 - [`research/`](research) records protocol and reference-IP research.
@@ -91,6 +92,7 @@ This folder contains the CAN FD Controller hardware design specification and its
 Thư mục này chứa đặc tả thiết kế phần cứng CAN FD và các tài liệu tham chiếu hỗ trợ.
 
 - [`spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`](spec/VLSIT_CAN_FD_CONTROLLER_HDS.md) là đặc tả chuẩn duy nhất.
+- [`spec/VLSIT_CAN_FD_CONTROLLER_SYN.md`](spec/VLSIT_CAN_FD_CONTROLLER_SYN.md) ghi lại kết quả tổng hợp generic của từng cấu hình: tài nguyên theo module, ước lượng kích thước cổng, rủi ro timing theo độ sâu logic (đường Tx handler) và đề xuất. Chưa dùng thư viện cell hay STA.
 - [`spec/CAN_FD_Controller_CSR.xlsx`](spec/CAN_FD_Controller_CSR.xlsx) là nguồn chuẩn của bản đồ CSR. [`spec/regs_canfd.json`](spec/regs_canfd.json) là bản máy đọc được tương ứng.
 - [`verification/models/`](verification/models/README.md) chứa các model tham chiếu có thể chạy. Đây không phải RTL hoặc testbench RTL.
 - [`research/`](research) lưu kết quả nghiên cứu protocol và IP tham chiếu.

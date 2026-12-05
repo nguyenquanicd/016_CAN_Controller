@@ -1,0 +1,7 @@
+module m_canfd_btl exit 0 1 s
+cells 1647 ff 48
+Longest topological path in m_canfd_btl (length=34):
+    0: \i_cfd_nbt_nphs2 [6]
+    4: \w_nphs2_eff [0] (via $abc$7236$blif$7236$152)
+    5: \w_len2_cur [0] (via $abc$7236$blif$7236$154)
+   ff: \reg_len1 [9] (via $auto$ff.cc:337:slice$1935)

@@ -1,0 +1,13 @@
+module m_canfd_bsp exit 0 7 s
+cells 10791 ff 1442
+Longest topological path in m_canfd_bsp (length=47):
+    0: \reg_fsm_bsp_current_state [3]
+    6: \u_canfd_crc.i_crc_bit (via $abc$59287$blif$59287$5)
+   10: \w_rx_sof_start (via $abc$59319$blif$59319$155)
+   11: \u_canfd_stuf.i_dyn_stuf_en (via $abc$59296$blif$59296$5)
+   13: \u_canfd_stuf.o_rx_bit_valid (via $abc$59300$blif$59300$15)
+   16: \w_form_err (via $abc$59319$blif$59319$609)
+   21: \w_err_detect (via $abc$59283$blif$59283$9)
+   24: \w_crc_flag_start (via $abc$59284$blif$59284$5)
+   43: \w_rest_exc (via $abc$59293$blif$59293$4)
+   ff: \reg_idle_count [0] (via $auto$ff.cc:337:slice$6481)

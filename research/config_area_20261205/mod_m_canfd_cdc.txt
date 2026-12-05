@@ -1,0 +1,7 @@
+module m_canfd_cdc exit 0 27 s
+cells 14627 ff 7839
+Longest topological path in m_canfd_cdc (length=20):
+    0: \u_vlsit_afifo_top_1.u_vlsit_afifo_rd.reg_rgray [1]
+    6: \o_tt_trigger_valid_bus (via $abc$27372$blif$27372$208)
+   12: \u_vlsit_afifo_top_1.u_vlsit_afifo_rd.w_rbin_nxt [3] (via $abc$27372$blif$27372$439)
+   ff: \u_vlsit_afifo_top_1.u_vlsit_afifo_mem.gen_array.reg_rd_data [38] (via $auto$ff.cc:337:slice$26076)

@@ -1,0 +1,5 @@
+module m_canfd_dma exit 0 2 s
+cells 940 ff 126
+Longest topological path in m_canfd_dma (length=35):
+    0: \i_flush_timeout [1]
+   ff: \gen_dma_ch[0].reg_flush (via $auto$ff.cc:337:slice$2072)

@@ -9,6 +9,7 @@ README này dẫn tới các tài liệu đặc tả chính và giải thích ch
 ## Key specification documents / Tài liệu đặc tả chính
 
 - [VLSIT_CAN_FD_CONTROLLER_HDS.md](VLSIT_CAN_FD_CONTROLLER_HDS.md) — Primary Hardware Design Specification (HDS) describing architecture, interfaces, registers, and behavior. / Đặc tả thiết kế phần cứng (HDS) chính, mô tả kiến trúc, giao tiếp, thanh ghi và hành vi.
+- [VLSIT_CAN_FD_CONTROLLER_SYN.md](VLSIT_CAN_FD_CONTROLLER_SYN.md) — Generic synthesis report: configurations, resource distribution per module, NAND2-equivalent gate estimate, logic-depth timing estimate and recommendations (no library, no STA). / Báo cáo tổng hợp generic: các cấu hình, phân bổ tài nguyên theo module, ước lượng cổng tương đương NAND2, ước lượng timing theo độ sâu logic và đề xuất (chưa có thư viện, chưa STA).
 
 ## CSR and register artifacts / Tài liệu CSR và thanh ghi
 

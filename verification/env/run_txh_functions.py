@@ -13,6 +13,8 @@ s=template.read_text();r=rtl.read_text();a=r.index('  // Choose the earlier vali
 new=r[a:b]
 # The SM-12 check block (generate) lies between the two functions; the testbench drives w_key_bad itself.
 new=re.sub(r'  // SM-12: the check runs.*?  endgenerate\s*\n',lambda _:'',new,flags=re.S)
+# The packing generate of DEC-178 lies there too; the testbench builds the packed views itself.
+new=re.sub(r'  // Pack each cached key.*?  endgenerate\s*\n',lambda _:'',new,flags=re.S)
 new=new.replace('f_fifo_head','f_head_candidate').replace('f_select_candidate','f_tree_candidate')
 a=s.index('  // Choose the earlier valid');b=s.index('  logic [31:0] seed',a);s=s[:a]+new+s[b:]
 # Bind the old oracle to the actual frozen functions, too.

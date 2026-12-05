@@ -1,0 +1,5 @@
+module m_canfd_ts exit 0 1 s
+cells 442 ff 118
+Longest topological path in m_canfd_ts (length=20):
+    0: \reg_ts_count [1]
+   ff: \reg_ts_count [31] (via $auto$ff.cc:337:slice$368)

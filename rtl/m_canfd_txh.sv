@@ -223,6 +223,9 @@ module m_canfd_txh #(
   logic [PARA_CANFD_TXBUF_MAX-1:0] reg_key_par0;
   logic [PARA_CANFD_TXBUF_MAX-1:0] reg_key_par1;
   logic [PARA_CANFD_TXBUF_MAX-1:0] w_key_bad;
+  // R-102: packed per-buffer views of the cached headers, passed to the selection functions.
+  logic [PARA_CANFD_TXBUF_MAX*35-1:0] w_txb_key_flat;
+  logic [PARA_CANFD_TXBUF_MAX-1:0] w_txb_hdr_trtx;
   logic [PARA_CANFD_TXBUF_MAX-1:0] reg_cache_valid;
   logic [PARA_CANFD_TXBUF_MAX-1:0] reg_confirmed;
   logic [PARA_CANFD_TXBUF_MAX-1:0] reg_late_cancel;
@@ -380,12 +383,14 @@ module m_canfd_txh #(
   endfunction
 
   // Return the lowest-numbered request whose two-word header is not cached.
-  function automatic logic [5:0] f_first_uncached_request;
+  function automatic logic [5:0] f_first_uncached_request(
+    input logic [31:0]                   i_req_vec,
+    input logic [PARA_CANFD_TXBUF_MAX-1:0] i_cache_vld);
     logic [5:0] w_result;
     begin
       w_result = '0;
       for (int unsigned w_idx = 0; w_idx < PARA_CANFD_TXBUF_MAX; w_idx++) begin
-        if (i_cfd_txb_req_req[w_idx] && !reg_cache_valid[w_idx] && !w_result[5]) begin
+        if (i_req_vec[w_idx] && !i_cache_vld[w_idx] && !w_result[5]) begin
           w_result = {1'b1, 5'(w_idx)};
         end
       end
@@ -394,12 +399,13 @@ module m_canfd_txh #(
   endfunction
 
   // Return the lowest-numbered pending cancellation when the handler is idle.
-  function automatic logic [5:0] f_first_pending_cancel;
+  function automatic logic [5:0] f_first_pending_cancel(input logic [31:0] i_req_vec,
+                                                        input logic [31:0] i_creq_vec);
     logic [5:0] w_result;
     begin
       w_result = '0;
       for (int unsigned w_idx = 0; w_idx < PARA_CANFD_TXBUF_MAX; w_idx++) begin
-        if (i_cfd_txb_req_req[w_idx] && i_cfd_txb_cancel_creq[w_idx] && !w_result[5])
+        if (i_req_vec[w_idx] && i_creq_vec[w_idx] && !w_result[5])
           w_result = {1'b1, 5'(w_idx)};
       end
       f_first_pending_cancel = w_result;
@@ -407,24 +413,30 @@ module m_canfd_txh #(
   endfunction
 
   // Return Tx FIFO occupancy and the next put index from new requests.
-  function automatic logic [12:0] f_fifo_request_stats;
+  function automatic logic [12:0] f_fifo_request_stats(
+    input logic [5:0]  i_pidx,
+    input logic [5:0]  i_ded_num,
+    input logic [5:0]  i_fifo_num,
+    input logic [6:0]  i_total_cfg,
+    input logic [31:0] i_req_vec,
+    input logic [31:0] i_req_prev);
     logic [5:0] w_used;
     logic [5:0] w_nxt_put;
     logic w_new_req;
     begin
       w_used = '0;
-      w_nxt_put = reg_fifo_pidx;
+      w_nxt_put = i_pidx;
       w_new_req = 1'b0;
       for (int unsigned w_idx = 0; w_idx < PARA_CANFD_TXBUF_MAX; w_idx++) begin
-        if ((w_idx >= 32'(i_cfd_txb_cfg_ded_num)) &&
-            (w_idx < 32'(w_txb_total_cfg)) && i_cfd_txb_req_req[w_idx]) begin
+        if ((w_idx >= 32'(i_ded_num)) &&
+            (w_idx < 32'(i_total_cfg)) && i_req_vec[w_idx]) begin
           w_used = w_used + 6'd1;
-          if (!reg_req_prev[w_idx]) begin
+          if (!i_req_prev[w_idx]) begin
             w_new_req = 1'b1;
             // Guard above bounds this offset to 1..FIFO_NUM; only one wrap is possible.
-            w_nxt_put = ((w_idx - 32'(i_cfd_txb_cfg_ded_num) + 32'd1) ==
-                         32'(i_cfd_txb_cfg_fifo_num)) ? 6'd0 :
-                         6'(w_idx - 32'(i_cfd_txb_cfg_ded_num) + 32'd1);
+            w_nxt_put = ((w_idx - 32'(i_ded_num) + 32'd1) ==
+                         32'(i_fifo_num)) ? 6'd0 :
+                         6'(w_idx - 32'(i_ded_num) + 32'd1);
           end
         end
       end
@@ -447,14 +459,17 @@ module m_canfd_txh #(
 
   // Normalize the possibly stale pointer once, then merge head candidates in five tiers.
   // Six fixed subtract steps cover every six-bit pointer; no replicated variable divider.
-  function automatic logic [5:0] f_fifo_head;
+  function automatic logic [5:0] f_fifo_head(input logic [5:0]  i_gidx,
+                                             input logic [5:0]  i_fifo_num,
+                                             input logic [5:0]  i_ded_num,
+                                             input logic [31:0] i_req_vec);
     logic [10:0] w_rem, w_limit;
     logic [5:0] w_base, w_residue;
     logic [6:0] w_gstep, w_rstep;
     logic [4:0] w_idx;
     logic [10:0] w_node [62:0];
     begin
-      w_rem = {5'd0, reg_fifo_gidx};
+      w_rem = {5'd0, i_gidx};
       w_limit = '0;
       w_base = '0;
       w_residue = '0;
@@ -462,26 +477,26 @@ module m_canfd_txh #(
       w_rstep = '0;
       w_idx = '0;
       for (int unsigned w_i = 0; w_i < 63; w_i++) w_node[w_i] = '0;
-      if (i_cfd_txb_cfg_fifo_num != 6'd0) begin
+      if (i_fifo_num != 6'd0) begin
         for (int unsigned w_bit = 0; w_bit < 6; w_bit++) begin
-          w_limit = 11'({5'd0, i_cfd_txb_cfg_fifo_num} << (32'd5 - w_bit));
+          w_limit = 11'({5'd0, i_fifo_num} << (32'd5 - w_bit));
           if (w_rem >= w_limit)
             w_rem = 11'(w_rem - w_limit);
         end
         w_base = 6'(w_rem);
         for (int unsigned w_step = 0; w_step < PARA_CANFD_TXBUF_MAX; w_step++) begin
-          if (w_step < 32'(i_cfd_txb_cfg_fifo_num)) begin
-            w_gstep = 7'({1'b0, reg_fifo_gidx} + 7'(w_step));
+          if (w_step < 32'(i_fifo_num)) begin
+            w_gstep = 7'({1'b0, i_gidx} + 7'(w_step));
             w_rstep = 7'({1'b0, w_base} + 7'(w_step));
             // Preserve the original six-bit sum wrap, even after FIFO depth changes.
-            casez ({w_gstep[6], (w_rstep >= {1'b0, i_cfd_txb_cfg_fifo_num})})
+            casez ({w_gstep[6], (w_rstep >= {1'b0, i_fifo_num})})
               2'b1?: w_residue = w_gstep[5:0];
-              2'b01: w_residue = 6'(w_rstep - {1'b0, i_cfd_txb_cfg_fifo_num});
+              2'b01: w_residue = 6'(w_rstep - {1'b0, i_fifo_num});
               2'b00: w_residue = 6'(w_rstep);
               default: w_residue = '0;
             endcase
-            w_idx = 5'(i_cfd_txb_cfg_ded_num + w_residue);
-            if (i_cfd_txb_req_req[LPARA_TXBUF_IDX_W'(w_idx)])
+            w_idx = 5'(i_ded_num + w_residue);
+            if (i_req_vec[LPARA_TXBUF_IDX_W'(w_idx)])
               w_node[31 + w_step] = {1'b1, 5'(w_step), w_idx};
           end
         end
@@ -494,11 +509,12 @@ module m_canfd_txh #(
 
   // Compare local metadata, avoiding a header-array lookup through the previous winner.
   // Ascending rank is express first, then configured priority or CAN key, then index.
-  function automatic logic [41:0] f_win_pair(input logic [41:0] i_a, i_b);
+  function automatic logic [41:0] f_win_pair(input logic [41:0] i_a, i_b,
+                                             input logic        i_prio_mode);
     logic [35:0] w_rank_a, w_rank_b;
     begin
-      w_rank_a = {~i_a[40], (i_cfd_txp_cfg_prio_mode ? {25'd0, i_a[39:35]} : i_a[34:5]), i_a[4:0]};
-      w_rank_b = {~i_b[40], (i_cfd_txp_cfg_prio_mode ? {25'd0, i_b[39:35]} : i_b[34:5]), i_b[4:0]};
+      w_rank_a = {~i_a[40], (i_prio_mode ? {25'd0, i_a[39:35]} : i_a[34:5]), i_a[4:0]};
+      w_rank_b = {~i_b[40], (i_prio_mode ? {25'd0, i_b[39:35]} : i_b[34:5]), i_b[4:0]};
       casez ({i_a[41], i_b[41], (w_rank_a < w_rank_b)})
         3'b0??: f_win_pair = i_b;
         3'b10?: f_win_pair = i_a;
@@ -508,6 +524,19 @@ module m_canfd_txh #(
       endcase
     end
   endfunction
+
+  // Pack each cached key {header1[31:27], header0[28:0], header0[30]} and the
+  // trigger-transmit bit (header1[22]) so that the selection functions read only
+  // their arguments (R-102, COM-06).
+  generate
+    for (genvar g_hdr = 0; g_hdr < PARA_CANFD_TXBUF_MAX; g_hdr = g_hdr + 1) begin : gen_hdr_flat
+      // Arbitration key of buffer g_hdr: priority field, identifier and IDE bit.
+      assign w_txb_key_flat[g_hdr*35 +: 35] = {reg_header1[g_hdr][31:27], reg_header0[g_hdr][28:0],
+                                               reg_header0[g_hdr][30]};
+      // Trigger-transmit flag of buffer g_hdr.
+      assign w_txb_hdr_trtx[g_hdr] = reg_header1[g_hdr][22];
+    end
+  endgenerate
 
   // SM-12: the check runs at every scan of the cache; the event stays high while a requested entry is wrong
   generate
@@ -524,8 +553,21 @@ module m_canfd_txh #(
   endgenerate
 
   // Thirty-two leaves preserve all legal builds; unused leaves are invalid, never winners.
-  function automatic logic [5:0] f_select_candidate(input logic i_head_valid,
-                                                   input logic [4:0] i_head_idx);
+  function automatic logic [5:0] f_select_candidate(
+    input logic                         i_head_valid,
+    input logic [4:0]                   i_head_idx,
+    input logic [6:0]                   i_total_cfg,
+    input logic [5:0]                   i_ded_num,
+    input logic                         i_qmode,
+    input logic                         i_exp_en,
+    input logic                         i_prio_mode,
+    input logic [31:0]                  i_req_vec,
+    input logic [31:0]                  i_trtx_conf,
+    input logic [PARA_CANFD_TXBUF_MAX-1:0]    i_cache_vld,
+    input logic [PARA_CANFD_TXBUF_MAX-1:0]    i_key_bad,
+    input logic [PARA_CANFD_TXBUF_MAX-1:0]    i_confirmed,
+    input logic [PARA_CANFD_TXBUF_MAX-1:0]    i_hdr_trtx,
+    input logic [PARA_CANFD_TXBUF_MAX*35-1:0] i_key_flat);
     logic [41:0] w_node [62:0];
     logic w_candidate;
     begin
@@ -533,10 +575,10 @@ module m_canfd_txh #(
       for (int unsigned w_i = 0; w_i < 63; w_i++) w_node[w_i] = '0;
       for (int unsigned w_idx = 0; w_idx < PARA_CANFD_TXBUF_MAX; w_idx++) begin
         w_candidate = 1'b0;
-        if ((w_idx < 32'(w_txb_total_cfg)) && (w_txb_total_cfg <= 7'(PARA_CANFD_TXBUF_MAX)) &&
-            i_cfd_txb_req_req[w_idx] && reg_cache_valid[w_idx] && !w_key_bad[w_idx] &&
-            (!reg_header1[w_idx][22] || reg_confirmed[w_idx] || i_cfd_txb_trtx_conf[w_idx])) begin
-          casez ({(w_idx < 32'(i_cfd_txb_cfg_ded_num)), i_cfd_txb_cfg_qmode})
+        if ((w_idx < 32'(i_total_cfg)) && (i_total_cfg <= 7'(PARA_CANFD_TXBUF_MAX)) &&
+            i_req_vec[w_idx] && i_cache_vld[w_idx] && !i_key_bad[w_idx] &&
+            (!i_hdr_trtx[w_idx] || i_confirmed[w_idx] || i_trtx_conf[w_idx])) begin
+          casez ({(w_idx < 32'(i_ded_num)), i_qmode})
             2'b1?: w_candidate = 1'b1;
             2'b01: w_candidate = 1'b1;
             2'b00: w_candidate = i_head_valid & (i_head_idx == 5'(w_idx));
@@ -544,25 +586,29 @@ module m_canfd_txh #(
           endcase
         end
         if (w_candidate)
-          w_node[31 + w_idx] = {1'b1, (i_cfd_txp_cfg_exp_en &
-            (i_cfd_txb_cfg_ded_num != 6'd0) & (w_idx == 0)), reg_header1[w_idx][31:27],
-            reg_header0[w_idx][28:0], reg_header0[w_idx][30], 5'(w_idx)};
+          w_node[31 + w_idx] = {1'b1, (i_exp_en &
+            (i_ded_num != 6'd0) & (w_idx == 0)), i_key_flat[w_idx*35 +: 35], 5'(w_idx)};
       end
       for (int unsigned w_i = 31; w_i > 0; w_i--)
-        w_node[w_i - 1] = f_win_pair(w_node[2*w_i - 1], w_node[2*w_i]);
+        w_node[w_i - 1] = f_win_pair(w_node[2*w_i - 1], w_node[2*w_i], i_prio_mode);
       f_select_candidate = {w_node[0][41], w_node[0][4:0]};
     end
   endfunction
 
   // Build the software-visible data-request vector for pending trigger-transmit buffers.
-  function automatic logic [31:0] f_data_request_vector;
+  function automatic logic [31:0] f_data_request_vector(
+    input logic [31:0]                   i_req_vec,
+    input logic [31:0]                   i_trtx_conf,
+    input logic [PARA_CANFD_TXBUF_MAX-1:0] i_cache_vld,
+    input logic [PARA_CANFD_TXBUF_MAX-1:0] i_confirmed,
+    input logic [PARA_CANFD_TXBUF_MAX-1:0] i_hdr_trtx);
     logic [31:0] w_result;
     begin
       w_result = '0;
       for (int unsigned w_idx = 0; w_idx < PARA_CANFD_TXBUF_MAX; w_idx++) begin
-        w_result[w_idx] = i_cfd_txb_req_req[w_idx] & reg_cache_valid[w_idx] &
-                          reg_header1[w_idx][22] & ~reg_confirmed[w_idx] &
-                          ~i_cfd_txb_trtx_conf[w_idx] & (PARA_CANFD_TRTX_EN == 32'd1);
+        w_result[w_idx] = i_req_vec[w_idx] & i_cache_vld[w_idx] &
+                          i_hdr_trtx[w_idx] & ~i_confirmed[w_idx] &
+                          ~i_trtx_conf[w_idx] & (PARA_CANFD_TRTX_EN == 32'd1);
       end
       f_data_request_vector = w_result;
     end
@@ -596,10 +642,12 @@ module m_canfd_txh #(
     logic [12:0] w_fifo_stats_result;
     logic [5:0] w_fifo_head_result;
 
-    w_req_scan_result = f_first_uncached_request();
-    w_cancel_scan_result = f_first_pending_cancel();
-    w_fifo_stats_result = f_fifo_request_stats();
-    w_fifo_head_result = f_fifo_head();
+    w_req_scan_result = f_first_uncached_request(i_cfd_txb_req_req, reg_cache_valid);
+    w_cancel_scan_result = f_first_pending_cancel(i_cfd_txb_req_req, i_cfd_txb_cancel_creq);
+    w_fifo_stats_result = f_fifo_request_stats(reg_fifo_pidx, i_cfd_txb_cfg_ded_num,
+      i_cfd_txb_cfg_fifo_num, w_txb_total_cfg, i_cfd_txb_req_req, reg_req_prev);
+    w_fifo_head_result = f_fifo_head(reg_fifo_gidx, i_cfd_txb_cfg_fifo_num, i_cfd_txb_cfg_ded_num,
+      i_cfd_txb_req_req);
     w_req_scan_valid = w_req_scan_result[5];
     w_req_scan_idx = LPARA_TXBUF_IDX_W'(w_req_scan_result[4:0]);
     w_cancel_scan_valid = w_cancel_scan_result[5];
@@ -635,7 +683,10 @@ module m_canfd_txh #(
     if (PARA_CANFD_TXH_PIPE_STAGES == 32'd0) begin : gen_pipe_none
       // Derive this stage from the current coherent arbitration generation.
       always_comb begin : p_com_normal_candidate
-        w_normal_candidate = f_select_candidate(w_fifo_head_valid, 5'(w_fifo_head_idx));
+        w_normal_candidate = f_select_candidate(w_fifo_head_valid, 5'(w_fifo_head_idx),
+          w_txb_total_cfg, i_cfd_txb_cfg_ded_num, i_cfd_txb_cfg_qmode, i_cfd_txp_cfg_exp_en,
+          i_cfd_txp_cfg_prio_mode, i_cfd_txb_req_req, i_cfd_txb_trtx_conf,
+          reg_cache_valid, w_key_bad, reg_confirmed, w_txb_hdr_trtx, w_txb_key_flat);
       end
     end else if (PARA_CANFD_TXH_PIPE_STAGES <= 32'd2) begin : gen_pipe
       logic [LPARA_SIG_W-1:0] w_signature, reg_head_sig, reg_win_sig;
@@ -657,7 +708,10 @@ module m_canfd_txh #(
                      {w_fifo_head_valid, 5'(w_fifo_head_idx)};
       // Derive this stage from the current coherent arbitration generation.
       always_comb begin : p_com_pipeline_candidate
-        w_winner = f_select_candidate(w_head[5], w_head[4:0]);
+        w_winner = f_select_candidate(w_head[5], w_head[4:0], w_txb_total_cfg,
+          i_cfd_txb_cfg_ded_num, i_cfd_txb_cfg_qmode, i_cfd_txp_cfg_exp_en,
+          i_cfd_txp_cfg_prio_mode, i_cfd_txb_req_req, i_cfd_txb_trtx_conf,
+          reg_cache_valid, w_key_bad, reg_confirmed, w_txb_hdr_trtx, w_txb_key_flat);
       end
       // Admit a result only while its captured generation still matches.
       assign w_normal_candidate = (w_run & reg_win_valid & (reg_win_sig == w_signature)) ?
@@ -820,7 +874,8 @@ module m_canfd_txh #(
     o_cdone_hw_wdata = reg_srst_clear ? 32'd0 : (i_cfd_txb_cdone_cdn | reg_cdone_set);
     o_fail_hw_we = (|reg_fail_set) | reg_srst_clear;
     o_fail_hw_wdata = reg_srst_clear ? 32'd0 : (i_cfd_txb_fail_fail | reg_fail_set);
-    o_cfd_txb_dreq_data_req = f_data_request_vector();
+    o_cfd_txb_dreq_data_req = f_data_request_vector(i_cfd_txb_req_req, i_cfd_txb_trtx_conf,
+      reg_cache_valid, reg_confirmed, w_txb_hdr_trtx);
     o_cfd_txf_sts_full = (i_cfd_txb_cfg_fifo_num != 6'd0) & (w_fifo_free_count == 6'd0);
     o_cfd_txf_sts_pidx = 5'(reg_fifo_pidx);
     o_cfd_txf_sts_gidx = 5'(reg_fifo_gidx);

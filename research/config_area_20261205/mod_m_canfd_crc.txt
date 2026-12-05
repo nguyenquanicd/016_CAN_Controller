@@ -1,0 +1,5 @@
+module m_canfd_crc exit 0 1 s
+cells 131 ff 53
+Longest topological path in m_canfd_crc (length=3):
+    0: \i_crc_bit
+   ff: \reg_crc15 [14] (via $auto$ff.cc:337:slice$164)

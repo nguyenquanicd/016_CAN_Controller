@@ -1,0 +1,32 @@
+
+4. Printing statistics.
+
+=== m_canfd_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    70444 wires
+   147342 wire bits
+     8550 public wires
+    73417 public wire bits
+       50 ports
+      241 port bits
+    85821 cells
+     3600   $_ANDNOT_
+    24300   $_AND_
+        4   $_DFFE_PN0N_
+    11837   $_DFFE_PN0P_
+      131   $_DFFE_PN1P_
+     1213   $_DFFE_PP_
+     2565   $_DFF_PN0_
+       10   $_DFF_PN1_
+      582   $_DFF_P_
+     8542   $_MUX_
+    16080   $_NAND_
+     3099   $_NOR_
+     1343   $_NOT_
+     3263   $_ORNOT_
+     5987   $_OR_
+     1205   $_XNOR_
+     2060   $_XOR_
+

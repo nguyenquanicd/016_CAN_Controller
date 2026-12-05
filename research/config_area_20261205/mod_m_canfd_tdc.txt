@@ -1,0 +1,6 @@
+module m_canfd_tdc exit 0 1 s
+cells 2245 ff 594
+Longest topological path in m_canfd_tdc (length=42):
+    0: \i_cfd_tdc_tdco [1]
+   23: \w_tdc_delay_valid (via $abc$3812$blif$3812$68)
+   ff: \reg_tdc_err_pending (via $auto$ff.cc:337:slice$510)

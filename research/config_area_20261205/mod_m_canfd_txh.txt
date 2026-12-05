@@ -1,0 +1,8 @@
+module m_canfd_txh exit 0 26 s
+cells 36248 ff 3643
+Longest topological path in m_canfd_txh (length=255):
+    0: \i_cfd_txb_cfg_fifo_num [5]
+   83: \p_com_tx_req_scan.w_fifo_head_result [1] (via $abc$221401$blif$221401$147)
+  209: \w_selected_idx [0] (via $abc$221322$blif$221322$290)
+  235: \w_selected_base_ext [14] (via $abc$221324$blif$221324$496)
+   ff: \reg_req_clear_pending [30] (via $auto$ff.cc:337:slice$37135)
