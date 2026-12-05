@@ -117,3 +117,38 @@ The RTL defect of 2.2 no longer shows: N0 loses the arbitration instead of sendi
 - Error and overload flags that start after a PHASE_SEG2 restart, and FD frames, were not analysed separately; they are covered only by the builds of the suite that passed.
 - No formal proof, synthesis or gate count of the change.
 - `tb_sys_rand_big` was not run.
+
+## 6. Resolution of section 3 (2026-12-05, DEC-176)
+
+The designer ordered on 2026-12-05 the changes of section 3, groups A to E. No RTL was changed. Committed in `926a0c5` (merged `3bab4e9`); the results below were measured after that commit, on the same files.
+
+### 6.1 Changes
+
+| Group | Change | Files |
+|---|---|---|
+| A | Scoreboard declaration with a content rule: `sb_declare_tt_ref(ref_id, rdlc, ncycles, why)` accepts, after the declaration, a Classic base frame with identifier bits [10:3] = `ref_id[10:3]`, not RTR, DLC = rdlc, byte 0 bit 6 = 0, Cycle_Count < ncycles, other bytes 0 (REQ-TT-003). The nine TT builds declare ref_id 0, rdlc 1, 4 cycles | `sys_env.svh`; `tb_sys_{tt,ttm,ttw,ttb,ttn,trgp,ttg,ttr,san}.sv` |
+| B | `sb_declare_corrupt(id, max_bits, why)` accepts a frame with that identifier whose header equals a Tx element and whose data differ in 1 to max_bits bits, until `sb_declare_close`; the test checks with `sb_decl_hits` that exactly one frame used it. `sb_allow_unmatched` is no longer used | `sys_env.svh`; `tb_sys_e2e.sv` (E0, E1, E2), `tb_sys_dcls.sv` (D5) |
+| C | `bus.mon.abort(on, why)` excuses every finding of the frame in progress and of frames starting while it is on, and counts them | `can_bus_monitor.sv`; `tb_sys_initx.sv`, `tb_sys_rvstop.sv` (S1, S2) |
+| D | dmad, ttx0, sand commented out of the list (files kept, header line "NOT IN THE REGRESSION"); 59 builds | `system_tests.txt`; `tb_sys_{dmad,ttx0,sand}.sv` |
+| E | One `TXB_REQ` write of 0x7; identifier bit 2 of key-cache entry 0 flipped in the bus clock in which entries 0 and 1 are both valid (TXH re-offers after an arbitration loss and scans new requests only in IDLE, so the earlier "flip before selection" never met two valid entries); checks: parity event, frame of buffer 2 (0x006) sent, no frame 0x104 | `tb_sys_txcd.sv` |
+
+### 6.2 Results
+
+| Run | Result | Evidence |
+|---|---|---|
+| Builds of groups A to C and E (15 builds), first run | all pass except txcd (precondition "both entries valid" never met; analysis led to the E change above) | suites `system_suite_20261204T202256_530809Z`, `_202259_096229Z`, `_202301_127430Z` |
+| Declared frames vs. unmatched frames of 2026-12-04 | equal in every build: tt 27, ttm 8, ttw 7, ttb 13, ttn 13, trgp 10, ttg 15, ttr 12, san 5, e2e 1+1+1, dcls 1 (both builds) | run.log `BUSMON-SB DECLARATION` lines |
+| Abort-excused findings vs. monitor failures of 2026-12-04 | equal: initx 2, rvstop 3 | run.log `excused by the declared abort` lines |
+| `tb_sys_txcd` with the E change | pass, 8 checks; frames 4 x 0x000, 0x050, 0x101; flip at 702146 ns | `tb_sys_txcd_20261204T210048_647430Z` |
+| `tb_sys_txcd` against a mutant of `m_canfd_txh` (`!w_key_bad[w_idx]` replaced by 1 in the selection) | fails: 7 frames, a frame 0x104 is sent; caught by the new check and by the scoreboard (the old 0x100 check would not have caught it). RTL restored | scratch run (folder deleted) |
+| Bus monitor qualification | pass: 384 rows, 77754 of 77754 flips detected | `busmon_qual_tbfix.log` |
+| System suite, 59 builds | **59 pass, 0 fail**, 7844 checks; every build monitor fail=0, scoreboard unmatched=0 | `system_suite_tbfix_g{1,2,3}.log`; `research/doc_generators/tests_results_20261205.md` |
+| `tb_sys_bfm`, `tb_sys_bfm5` | both pass, 4446 checks each; monitor 0 findings (129 and 130 frames, 3 excused by declared allowances each), scoreboard 127 of 127 and 128 of 128 matched | `bfm_tbfix.log`, `bfm5_tbfix.log` |
+
+### 6.3 Not checked
+
+- No negative qualification of the new declaration rules beyond the equal counts and the txcd mutant (for example a TT reference message with a wrong Cycle_Count, a corrupt frame with more than max_bits different bits, a finding outside the abort window).
+- The level-2 TT reference message layout is not covered by `sb_declare_tt_ref` (all builds use level 1).
+- The unit regression was not rerun (no RTL change since 2026-12-04).
+- The DV specification still describes 62 builds (snapshot of 2026-12-04).
+- `tb_sys_rand_big` was not run.
