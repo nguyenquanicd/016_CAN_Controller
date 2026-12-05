@@ -11,8 +11,8 @@ Inputs (edit these, never the generated md):
   bug_narrative.py                     authored text per phase (context, how found, root-cause analysis)
   bug_basis.csv                        ISO clauses stated by the cited sources (written by extract_bug_basis.py)
   tests_inventory.md                   test descriptions and unit regression row names (results of 2026-12-03, DV snapshot)
-  tests_results_20261204.md            results used here: system suite, reference-node tests and unit regression of
-                                       2026-12-04 after DEC-174 (RD below)
+  tests_results_20261205.md            results used here: system suite and reference-node tests of 2026-12-05 after
+                                       DEC-176 (59 builds), unit regression of 2026-12-04 after DEC-174 (RD below)
   spec/VLSIT_CAN_FD_CONTROLLER_HDS.md  TEST rows (TEST-nnn and SYS-C-nn to testbench names)
   spec/figures/bug_report/bug_fix_data.csv  phase, fix date, module, category per bug (chart data)
 
@@ -33,8 +33,8 @@ from bug_rows import read_rows  # noqa: E402
 INV_P = os.path.join(HERE, 'bug_inventory.md')
 INV = open(INV_P, encoding='utf-8').read()
 TINV = open(os.path.join(HERE, 'tests_inventory.md'), encoding='utf-8').read()
-RD = '2026-12-04'   # date of the results in TRES
-TRES = open(os.path.join(HERE, 'tests_results_20261204.md'), encoding='utf-8').read()
+RD = '2026-12-05'   # date of the results in TRES
+TRES = open(os.path.join(HERE, 'tests_results_20261205.md'), encoding='utf-8').read()
 HDS = open(os.path.join(IP, 'spec', 'VLSIT_CAN_FD_CONTROLLER_HDS.md'), encoding='utf-8').read().replace('\r\n', '\n')
 CSVF = os.path.join(IP, 'spec', 'figures', 'bug_report', 'bug_fix_data.csv')
 OUT1 = os.path.join(IP, 'spec', 'VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md')
@@ -113,15 +113,15 @@ BKCNT = {}
 for r in ROWS:
     BKCNT[r['basis_kind']] = BKCNT.get(r['basis_kind'], 0) + 1
 
-# ---------------------------------------------------------------- test results of RD (tests_results_20261204.md)
+# ---------------------------------------------------------------- test results of RD (tests_results_20261205.md)
 RES = {}   # tb name -> list of (config, status)
 for m in re.finditer(r'^\| (tb_sys_\w+) \| ([^|]+) \| (pass|simulation_failed) \| ', TRES, re.M):
     RES.setdefault(m.group(1), []).append((m.group(2).strip(), 'PASS' if m.group(3) == 'pass' else 'FAIL'))
-assert 'tb_sys_bfm' in RES and 'tb_sys_bfm5' in RES, 'reference-node results missing in tests_results_20261204.md'
+assert 'tb_sys_bfm' in RES and 'tb_sys_bfm5' in RES, 'reference-node results missing in tests_results_20261205.md'
 unit_sec = section(TINV, r'^### 4\.1 ', r'^### 4\.2 ')
 for m in re.finditer(r'^\| [\d-]+ \| [\w/]+ \| (tb_\w+) \|', unit_sec, re.M):
     RES.setdefault(m.group(1), [('unit regression', 'PASS')])
-assert sum(len(v) for k, v in RES.items() if k.startswith('tb_sys_') and k not in ('tb_sys_bfm', 'tb_sys_bfm5')) == 62
+assert sum(len(v) for k, v in RES.items() if k.startswith('tb_sys_') and k not in ('tb_sys_bfm', 'tb_sys_bfm5')) == 59
 assert 'REGRESSION PASS: 51 of 51 passed' in TRES
 TBFILES = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(IP, 'verification', '**', 'tb_*.sv'),
                                                                          recursive=True)
@@ -273,7 +273,7 @@ def head(title, doc, companion, status):
         '| IP | VLSIT CAN FD controller (`VLSIT_OPEN_IP_CORE/016_CAN_Controller`) |',
         '| RTL baseline | Commit `2424964` (2026-12-04): merge `bb84fff` of the VLSIT_BK protocol fixes plus DEC-173 |',
         '| Period covered | 2026-11-09 (first RTL review) to 2026-12-04 (DEC-174) |',
-        '| Date | 2026-12-04 |',
+        '| Date | 2026-12-05 |',
         '| Companion documents | `spec/%s`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md` (design specification, DEC and TBD tables), '
         '`spec/VLSIT_CAN_FD_CONTROLLER_DV_SPEC.md` (verification environment and test status) |' % companion,
         '| Status | %s |' % status, ''])
@@ -332,7 +332,7 @@ def tests_cell(r):
 # ================================================================ FILE 1: findings + verification
 o = [head('RTL Bug Report (findings and verification)', F1, F2,
           'Draft for the designer\'s review. Every fact is taken from a project record and carries a citation key '
-          '(Appendix A); test results are those of the regression of %s after DEC-174 (`tests_results_20261204.md`)' % RD)]
+          '(Appendix A); test results are those of the regression of %s after DEC-176 (`tests_results_20261205.md`)' % RD)]
 o.append('''This document states, for each of the 102 RTL bugs, what was observed, the analysis of the cause and the basis of
 the finding (a clause of ISO 11898-1:2024 named by the record, the HDS, or an inference), and, after the fix, which
 test checks it and whether that test passed. The confirmation of each bug and the fix itself (what was changed, where
@@ -344,16 +344,16 @@ and when) are in the companion document `%s`.
 - **Basis of the finding** (section 2.3): %d cite a clause of ISO 11898-1:2024 in the record; %d are protocol violations
   whose record names no clause; %d rests on an HDS requirement that is not an ISO rule; %d are inferences from the HDS
   behavior and design intent (robustness, data loss, safety, cosmetic).
-- **Verification after the fix** (section 16), using the results of 2026-12-04 (after DEC-174):
+- **Verification after the fix** (section 16), using the results of 2026-12-05 (after DEC-176):
 
 | Status | Bugs |
 |---|---|
 %s
 
-- 18 of the 62 system builds fail on 2026-12-04, the same 18 as on 2026-12-03 (before DEC-174). The triage of
-  2026-12-04 (TR) traces 17 of them to testbench or test faults and `tb_sys_txcd` to the RTL defect TBD-077 (P13,
-  fixed by DEC-174) plus two faults of the test; after DEC-174 the bus-monitor failure of `tb_sys_txcd` is gone and
-  it still fails on the test faults. A bug whose only guard is one of these builds is marked NOT CONFIRMED, not "fixed".
+- All 59 system builds pass on 2026-12-05. On 2026-12-04, 18 of the then 62 builds failed; the triage of 2026-12-04
+  (TR) traced 17 of them to testbench or test faults and `tb_sys_txcd` to the RTL defect TBD-077 (P13, fixed by
+  DEC-174) plus two faults of the test. The testbench and test changes of TR section 3 (DEC-176) removed the three
+  debug copies from the list and corrected the other 15; no RTL was changed for them.
 - Before 2026-12-03 every system result was DUT-to-DUT only (OH:3611, OH:1473): a defect shared by the transmitter and
   the receiver of the DUT passes such a test.
 ''' % (F2, BKCNT.get('Standard, clause stated', 0), BKCNT.get('Standard, no clause in the records', 0),
@@ -383,19 +383,19 @@ The standard itself was not re-read for this report: a clause is listed only whe
 The guard tests of a bug are the testbenches named in the "Guard; old-RTL evidence" and "Root cause -> fix" columns of
 the record, with TEST-nnn and SYS-C-nn resolved through the TEST table of the HDS and unit regression names (for example
 `irq_event_map`) resolved to their testbench. A record that says "same as X" or "as above" takes the tests of that row. Each is looked up in the results of
-2026-12-04 after DEC-174 (`tests_results_20261204.md`): the system suite (62 builds), `tb_sys_bfm` and `tb_sys_bfm5`,
-and the 44 testbench rows of the unit regression (51 of 51 rows pass).
+2026-12-05 after DEC-176 (`tests_results_20261205.md`): the system suite (59 builds), `tb_sys_bfm` and `tb_sys_bfm5`,
+and the 44 testbench rows of the unit regression of 2026-12-04 (51 of 51 rows pass; the RTL has not changed since).
 
 | Status | Rule |
 |---|---|
 ''' + '\n'.join('| %s | %s |' % (ST_TEXT[k], v) for k, v in [
-    ('VERIFIED', 'Every guard test that ran on 2026-12-04 passed, and the record shows that a guard test fails on the old RTL (E3 or E2)'),
+    ('VERIFIED', 'Every guard test that ran on 2026-12-05 passed, and the record shows that a guard test fails on the old RTL (E3 or E2)'),
     ('PASS-E1', 'Every guard test that ran passed; the only old-RTL evidence is that the new test failed on its first run (E1)'),
     ('PASS-E0', 'Every guard test that ran passed; the fix was made after code reading and no test was shown to detect the bug (E0)'),
-    ('PARTLY', 'At least one guard test passed and at least one failed on 2026-12-04'),
-    ('NOT CONFIRMED', 'Every guard test that ran failed on 2026-12-04 (the failure is untriaged; it may be unrelated to this bug)'),
-    ('NOT RE-RUN', 'The guard tests exist but were not part of the 2026-12-04 runs (for example `tb_sys_rand_big`)'),
-    ('STATIC', 'The record names only a static check (lint, slang, equivalence or register-rule script) and no simulation test; whether that check was re-run on 2026-12-04 is not recorded'),
+    ('PARTLY', 'At least one guard test passed and at least one failed on 2026-12-05'),
+    ('NOT CONFIRMED', 'Every guard test that ran failed on 2026-12-05 (the failure is untriaged; it may be unrelated to this bug)'),
+    ('NOT RE-RUN', 'The guard tests exist but were not part of the 2026-12-05 runs (for example `tb_sys_rand_big`)'),
+    ('STATIC', 'The record names only a static check (lint, slang, equivalence or register-rule script) and no simulation test; whether that check was re-run on 2026-12-05 is not recorded'),
     ('NO TEST', 'The record names no guard test')]) + '\n')
 o.append('## 3. Timeline of the findings\n\nSections 4 to 15 give, per phase, the context, how the bugs were found, the '
          'root-cause analysis and the findings table.\n\n' + TIMELINE + '\n\n### 3.1 Statistics per phase\n\n' + STATS + '\n')
@@ -417,10 +417,10 @@ for i, (p, title) in enumerate(TITLES):
                 cell(r['cause'] or 'Not recorded separately; the symptom column states the defect'), r['basis']))
     o.append('')
 o.append('## 16. Verification of the fixes\n')
-o.append('One row per bug. "Result" is the result of each guard test on 2026-12-04; "Evidence" is the level of section '
+o.append('One row per bug. "Result" is the result of each guard test on 2026-12-05; "Evidence" is the level of section '
          '2.4; "Status" follows the rule of section 2.5. The old-RTL evidence of each bug is the "Guard" column of the '
          'record, repeated in the last column.\n')
-o.append('| ID | Phase | Guard tests and result on 2026-12-04 | Evidence | Status | Old-RTL evidence (record) |')
+o.append('| ID | Phase | Guard tests and result on 2026-12-05 | Evidence | Status | Old-RTL evidence (record) |')
 o.append('|---|---|---|---|---|---|')
 for r in ROWS:
     o.append('| %s | %s | %s | %s | %s | %s |' % (cell(short(r)), r['phase'], tests_cell(r), r['ev'], ST_TEXT[r['status']],
@@ -428,21 +428,24 @@ for r in ROWS:
 fails = sorted({tb for r in ROWS for tb, k, _ in r['tests'] if k in ('FAIL', 'MIXED')})
 notrun = sorted({tb for r in ROWS for tb, k, _ in r['tests'] if k == 'NOTRUN'})
 missing = sorted({tb for r in ROWS for tb, k, _ in r['tests'] if k == 'MISSING'})
-o.append('\n### 16.1 Guard tests that did not pass on 2026-12-04\n')
-o.append('| Test | Result | Bugs that it guards |')
-o.append('|---|---|---|')
+o.append('\n### 16.1 Guard tests that did not pass on 2026-12-05\n')
+if not (fails + notrun + missing):
+    o.append('None: every guard test named by the records passed (system and reference-node tests on %s, unit tests in the regression of 2026-12-04).' % RD)
+else:
+    o.append('| Test | Result | Bugs that it guards |')
+    o.append('|---|---|---|')
 for tb in fails + notrun + missing:
     k, txt = result_of(tb)
     o.append('| `%s` | %s | %s |' % (tb, txt, ', '.join(short(r) for r in ROWS if tb in [t[0] for t in r['tests']])))
 o.append('''
-The causes of the system-build failures are listed in section 18 and in the triage of 2026-12-04 (TR). The triage
-traced one failure, the bus-monitor failure of `tb_sys_txcd`, to TBD-077 (P13), which DEC-174 fixed; with DEC-174 that
-failure is gone. The other failures are testbench or test faults, not one of the bugs above.
+The system-build failures of 2026-12-04 are analysed in the triage of 2026-12-04 (TR). The triage traced one failure,
+the bus-monitor failure of `tb_sys_txcd`, to TBD-077 (P13), which DEC-174 fixed. The other failures were testbench or
+test faults, not one of the bugs above; DEC-176 corrected them and all 59 builds pass on 2026-12-05.
 
 ### 16.2 Limits of this verification
 
-1. The status is derived from the test names in the records and the results of the regression of 2026-12-04, run
-   after DEC-174 (not for a single bug). No test was checked to exercise the exact scenario of each bug.
+1. The status is derived from the test names in the records and the results of the regression of 2026-12-05, run
+   after DEC-176 (not for a single bug). No test was checked to exercise the exact scenario of each bug.
 2. A PASS shows the current RTL passes the test; it shows detection of the bug only where the evidence level is E3 or E2.
 3. Mutation runs of the BK fixes (P8 to P10) were made in the BK copy and were not repeated in OPEN after the merge (GO).
 4. The bus monitor and the reference node (DEC-172) check the bus independently only in the tests run after
@@ -481,7 +484,7 @@ verification of each fix after the change are in `%s`.
   disposition of the 2026-11-11 ISO review.
 - **Reproduced before the fix:** %d by mutation or fix-undo (E3), %d by a before/after measurement (E2), %d by a new
   test that failed before the fix (E1); %d were confirmed by code reading only (E0).
-- **Not confirmed as RTL bugs:** the 18 system builds that fail on 2026-12-04 (section 16; txcd fails on test faults after DEC-174) and the DEC and TBD rows
+- **Not confirmed as RTL bugs:** the 17 system-build failures of 2026-12-04 that the triage traced to testbench or test faults (corrected by DEC-176) and the DEC and TBD rows
   that the records classify as decisions, features or testbench defects (Appendix A).
 
 ![Figure 1 - Cumulative RTL bug fixes](figures/bug_report/bug_cumulative.svg)
