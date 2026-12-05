@@ -1,0 +1,11 @@
+tb_sys_tt,TT_EN_N=1,SAF_MASK_N=12287
+tb_sys_tt,TT_EN_N=1
+tb_sys_ttb,TT_EN_N=1
+tb_sys_ttg,TT_EN_N=1
+tb_sys_ttm,TT_EN_N=1
+tb_sys_ttn,TT_EN_N=1
+tb_sys_ttr,TT_EN_N=1
+tb_sys_ttw,TT_EN_N=1
+tb_sys_san,TT_EN_N=1,SAF_MASK_N=10240
+tb_sys_trgp,TT_EN_N=1,SAF_MASK_N=2560
+tb_sys_txcp,TT_EN_N=1,SAF_MASK_N=2304

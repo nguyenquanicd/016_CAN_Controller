@@ -1,0 +1,9 @@
+tb_sys_san,TT_EN_N=1,SAF_MASK_N=10240
+tb_sys_dcls,SAF_MASK_N=4096
+tb_sys_dcls_sync,SAF_MASK_N=4096,DCLS_HELD_N=1
+tb_sys_e2e,SAF_MASK_N=128
+tb_sys_txcd,SAF_MASK_N=2304
+tb_sys_tt,TT_EN_N=1
+tb_sys_ttm,TT_EN_N=1
+tb_sys_ttw,TT_EN_N=1
+tb_sys_txcp,TT_EN_N=1,SAF_MASK_N=2304

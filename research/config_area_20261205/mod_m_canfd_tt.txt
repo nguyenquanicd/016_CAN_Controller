@@ -1,0 +1,10 @@
+module m_canfd_tt exit 0 9 s
+cells 8436 ff 2560
+Longest topological path in m_canfd_tt (length=49):
+    0: \i_denom [1]
+   32: \w_micro_tick (via $abc$23681$blif$23681$192)
+   33: \w_ntu_tick (via $abc$23681$blif$23681$2459)
+   37: \w_trigger_tick (via $abc$23681$blif$23681$2534)
+   38: \w_gap_start_trig (via $abc$23681$blif$23681$2651)
+   44: \o_tt_ref_frame_valid_can (via $abc$23599$blif$23599$5)
+   ff: \reg_irq_event [6] (via $auto$ff.cc:337:slice$7679)

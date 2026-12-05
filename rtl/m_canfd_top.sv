@@ -251,6 +251,8 @@ module m_canfd_top #(
   localparam logic [31:0] LPARA_CANFD_PNF_ON_W = 32'd1 * PARA_CANFD_PN_NUM,
   localparam logic [31:0] LPARA_CANFD_PNF_ON_LSB = 32'd0 * PARA_CANFD_PN_NUM,
   localparam logic [31:0] LPARA_CANFD_RXB_W = 32'd64,
+  // Width of the Rx new-data vector given to m_canfd_tt: at least one bit so that PARA_CANFD_RXBUF_MAX = 0 elaborates (the bit is 0)
+  localparam logic [31:0] LPARA_CANFD_RXB_TT_W = (PARA_CANFD_RXBUF_MAX == 32'd0) ? 32'd1 : PARA_CANFD_RXBUF_MAX,
   localparam logic [31:0] LPARA_CANFD_FAULT_W = 32'd14,
   localparam logic [31:0] LPARA_CANFD_CMD_DONE_W = 32'd6,
   localparam logic [31:0] LPARA_CANFD_DATA_MAX_CODE = (PARA_CANFD_DATA_MAX == 32'd8) ? 32'd0 : (PARA_CANFD_DATA_MAX == 32'd12) ? 32'd1 : (PARA_CANFD_DATA_MAX == 32'd16) ? 32'd2 : (PARA_CANFD_DATA_MAX == 32'd20) ? 32'd3 : (PARA_CANFD_DATA_MAX == 32'd24) ? 32'd4 : (PARA_CANFD_DATA_MAX == 32'd32) ? 32'd5 : (PARA_CANFD_DATA_MAX == 32'd48) ? 32'd6 : 32'd7,
@@ -2294,7 +2296,7 @@ module m_canfd_top #(
     .i_tt_ram_err_unc_can         (w_tt_ram_err_unc_can),
     .i_rx_frame_valid_can         (w_rx_frame_valid_can),
     .i_rx_frame_can               (w_rx_frame_can),
-    .i_rx_new_data_can            (w_rxb_set_can[PARA_CANFD_RXBUF_MAX-1:0]),
+    .i_rx_new_data_can            ((PARA_CANFD_RXBUF_MAX == 32'd0) ? LPARA_CANFD_RXB_TT_W'(0) : w_rxb_set_can[LPARA_CANFD_RXB_TT_W-1:0]),
     .i_sof_sample_can             (w_sof_sample_can),
     .i_tt_evt_trig                (i_tt_evt_trig),
     .i_tt_swatch_trig             (i_tt_swatch_trig),

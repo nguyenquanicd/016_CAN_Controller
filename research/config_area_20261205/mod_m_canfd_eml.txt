@@ -1,0 +1,5 @@
+module m_canfd_eml exit 0 1 s
+cells 444 ff 38
+Longest topological path in m_canfd_eml (length=31):
+    0: \reg_tec [2]
+   ff: \reg_tec [7] (via $auto$ff.cc:337:slice$799)

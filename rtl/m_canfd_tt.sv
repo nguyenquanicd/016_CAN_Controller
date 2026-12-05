@@ -57,6 +57,10 @@ module m_canfd_tt #(
                                              32'd1 : $clog2(PARA_CANFD_TRIG_NUM),
   localparam logic [31:0] LPARA_TTB_IDX_W = (PARA_CANFD_TXBUF_MAX <= 32'd2) ?
                                             32'd1 : $clog2(PARA_CANFD_TXBUF_MAX),
+  // Width of the per-buffer Rx activity vector: at least one bit, so that PARA_CANFD_RXBUF_MAX = 0 (no dedicated Rx buffer,
+  // a legal value) elaborates; with 0 the bit is tied to 0 by the top and never read (the Rx trigger check needs a buffer index
+  // below PARA_CANFD_RXBUF_MAX)
+  localparam logic [31:0] LPARA_RXB_SEEN_W = (PARA_CANFD_RXBUF_MAX == 32'd0) ? 32'd1 : PARA_CANFD_RXBUF_MAX,
   localparam logic [31:0] LPARA_TRIG_TX_REF = 32'd0,
   localparam logic [31:0] LPARA_TRIG_TX_REF_GAP = 32'd1,
   localparam logic [31:0] LPARA_TRIG_TX_SINGLE = 32'd2,
@@ -147,7 +151,7 @@ module m_canfd_tt #(
   // Completed CAN frame and per-buffer new-data indications
   input  wire                             i_rx_frame_valid_can,
   input  wire  [LPARA_FRAME_W-1:0]        i_rx_frame_can,
-  input  wire  [PARA_CANFD_RXBUF_MAX-1:0] i_rx_new_data_can,
+  input  wire  [LPARA_RXB_SEEN_W-1:0]     i_rx_new_data_can,
   input  wire                             i_sof_sample_can,
 
   // Time-triggered pins and start permission from the power controller
@@ -268,7 +272,7 @@ module m_canfd_tt #(
   logic [15:0] reg_stopwatch;
   logic reg_swatch_armed;
   logic reg_swatch_d;
-  logic [PARA_CANFD_RXBUF_MAX-1:0] reg_rx_seen;
+  logic [LPARA_RXB_SEEN_W-1:0] reg_rx_seen;
   logic [15:0] reg_irq_event;
   logic [PARA_CANFD_TXBUF_MAX-1:0] reg_ttb_miss;
   logic [63:0] reg_ttr_miss;

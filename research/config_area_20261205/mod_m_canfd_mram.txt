@@ -1,0 +1,7 @@
+module m_canfd_mram exit 0 1 s
+cells 631 ff 190
+Longest topological path in m_canfd_mram (length=26):
+    0: \reg_rr_ptr [1]
+    4: \w_rot_req_vector [1] (via $abc$2904$blif$2904$3)
+   13: \w_gnt_addr [17] (via $abc$2904$blif$2904$74)
+   ff: \reg_active_client [2] (via $auto$ff.cc:337:slice$2022)

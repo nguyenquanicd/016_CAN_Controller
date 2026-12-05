@@ -1,0 +1,6 @@
+module m_vlsit_csr_canfd exit 0 15 s
+cells 13148 ff 2296
+Longest topological path in m_vlsit_csr_canfd (length=17):
+    0: \reg_addr [15]
+   17: \w_rdata_nxt [0] (via $abc$27411$blif$27411$354)
+   ff: \reg_rdata [0] (via $auto$ff.cc:337:slice$1491)

@@ -1,0 +1,13 @@
+# SAF level 2 without DCLS (SAF_MASK_N=11775 = 0x2DFF, the build set of PARA_CANFD_SAF_LEVEL=2 without TT); DUP (bit 12) off
+tb_sys_smoke,SAF_MASK_N=11775
+tb_sys_arb,SAF_MASK_N=11775
+tb_sys_fd,SAF_MASK_N=11775
+tb_sys_err,SAF_MASK_N=11775
+tb_sys_fifo,SAF_MASK_N=11775
+tb_sys_boff,SAF_MASK_N=11775
+tb_sys_irq,SAF_MASK_N=11775
+tb_sys_dma,SAF_MASK_N=11775
+tb_sys_prot,SAF_MASK_N=11775
+tb_sys_saf,SAF_MASK_N=11775
+# level 2 with TT, no DCLS (0x2FFF)
+tb_sys_tt,TT_EN_N=1,SAF_MASK_N=12287

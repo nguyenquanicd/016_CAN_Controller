@@ -1,0 +1,6 @@
+module m_canfd_irq exit 0 1 s
+cells 460 ff 49
+Longest topological path in m_canfd_irq (length=9):
+    0: \i_irq_raw [31]
+    1: \o_irq_sts [31] (via $abc$650$blif$650$44)
+    9: \o_irq_1 (via $abc$650$blif$650$164)

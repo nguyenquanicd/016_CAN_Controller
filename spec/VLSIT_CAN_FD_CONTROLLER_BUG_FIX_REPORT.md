@@ -63,7 +63,7 @@ Findings and analysis: `VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md` section 5. Verifi
 | F3 (11-11) | Yes | ISO review 2026-11-11, disposition in RV Appendix E (RV:578-585) | Yes - the new test failed before the fix | Was: Fixed slot raised `o_rx_stuff_err`. Now: own `o_rx_form_err` output (RV:623, RV:657) | m_canfd_stuf, m_canfd_bsp | 2026-11-11 | common_rtl/012_CAN_Controller |
 | F4 (11-11) | Yes | ISO review 2026-11-11, disposition in RV Appendix E (RV:578-585) | Yes - guard test fails with the fix removed | second CRC delimiter bit for the transmitter, ACK phase up to two bits, ISO FD only (RV:658) | m_canfd_bsp | 2026-11-11 | common_rtl/012_CAN_Controller |
 | F8 (11-11) | Yes | ISO review 2026-11-11, disposition in RV Appendix E (RV:578-585) | Yes - the new test failed before the fix | `reg_tx_fixed` registered at the transmit point steps the field (RV:631) | m_canfd_bsp | 2026-11-11 | common_rtl/012_CAN_Controller |
-| F5 (11-11) / DEC-104 | Yes | OPEN DEC-104 | Yes - measured before and after | counts tq.min (one `i_clk_can`); port `o_min_tq_tick` removed (OH:4511; RV:660) | m_canfd_tdc, m_canfd_btl, m_canfd_bsp, m_canfd_top | 2026-11-11 | common_rtl/012_CAN_Controller |
+| F5 (11-11) / DEC-104 | Yes | OPEN DEC-104 | Yes - measured before and after | counts tq.min (one `i_clk_can`); port `o_min_tq_tick` removed (OH:4513; RV:660) | m_canfd_tdc, m_canfd_btl, m_canfd_bsp, m_canfd_top | 2026-11-11 | common_rtl/012_CAN_Controller |
 | F9 (11-11) / DEC-106 | Yes | OPEN DEC-106 | Yes - the new test failed before the fix | Was: Transmit stuffing run did not count the SOF bit (clear and SOF transmit point coincide). Now: fixed in stuf (RV:663) | m_canfd_stuf | 2026-11-11 | common_rtl/012_CAN_Controller |
 | F10 (11-11) / DEC-106 | Yes | OPEN DEC-106 | Yes - the new test failed before the fix | only transmitter, ACK, error/overload flags drive the pin (RV:664) | m_canfd_bsp | 2026-11-11 | common_rtl/012_CAN_Controller |
 | F11 (11-11) / DEC-106 | Yes | OPEN DEC-106 | Yes - the new test failed before the fix | Was: DLC→DATA decision used the length register one clock before it was written. Now: fixed (RV:665) | m_canfd_bsp | 2026-11-11 | common_rtl/012_CAN_Controller |
@@ -133,15 +133,15 @@ Findings and analysis: `VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md` section 8. Verifi
 
 | ID | Confirmed | Confirmed by | Reproduced before fix | Fix | Module | Fixed on | Where |
 |---|---|---|---|---|---|---|---|
-| TBD-061 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | Was: Index wrapped to first element at once. Now: `reg_list_done` (OH:4597) | m_canfd_tt | 2026-11-16 | OPEN copy |
-| TBD-062 = RV-001 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | `w_bsp_tx_permit` = power AND TT (OH:4598); later AND pause-ok (OH:1472) | m_canfd_top | 2026-11-16 | OPEN copy |
-| TBD-063 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | Was: Permission closed outside window. Now: high at Tx_Ref_Trigger, `reg_ref_hold` (OH:4599) | m_canfd_tt | 2026-11-16 | OPEN copy |
-| TBD-064 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | Was: Ordinary candidate active in TT mode. Now: off with `i_tt_mode_act_bus` (OH:4600) | m_canfd_txh | 2026-11-16 | OPEN copy |
-| TBD-065 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | periodic counts as requested, not cleared (OH:4601) | m_canfd_txh | 2026-11-16 | OPEN copy |
-| TBD-066 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | Was: Count check ran in partial matrix. Now: `reg_matrix_ok` (OH:4602) | m_canfd_tt | 2026-11-16 | OPEN copy |
+| TBD-061 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | Was: Index wrapped to first element at once. Now: `reg_list_done` (OH:4599) | m_canfd_tt | 2026-11-16 | OPEN copy |
+| TBD-062 = RV-001 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | `w_bsp_tx_permit` = power AND TT (OH:4600); later AND pause-ok (OH:1472) | m_canfd_top | 2026-11-16 | OPEN copy |
+| TBD-063 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | Was: Permission closed outside window. Now: high at Tx_Ref_Trigger, `reg_ref_hold` (OH:4601) | m_canfd_tt | 2026-11-16 | OPEN copy |
+| TBD-064 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | Was: Ordinary candidate active in TT mode. Now: off with `i_tt_mode_act_bus` (OH:4602) | m_canfd_txh | 2026-11-16 | OPEN copy |
+| TBD-065 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | periodic counts as requested, not cleared (OH:4603) | m_canfd_txh | 2026-11-16 | OPEN copy |
+| TBD-066 / DEC-151 | Yes | OPEN DEC-151 | Yes - the new test failed before the fix | Was: Count check ran in partial matrix. Now: `reg_matrix_ok` (OH:4604) | m_canfd_tt | 2026-11-16 | OPEN copy |
 | TBD-068 / DEC-156 | Yes | OPEN DEC-156 | Yes - the new test failed before the fix | `reg_gap_pending`, gap at Tx_Ref_Trigger / Watch trigger, `reg_gap_end_req` (OH:1457) | m_canfd_tt | 2026-11-17 | OPEN copy |
 | DEC-156 (4) | Yes | OPEN DEC-156 | Yes - the new test failed before the fix | Was: NiG taken from pin level at result time. Now: `reg_ref_nig_tx` (bit actually sent) (OH:1457) | m_canfd_tt | 2026-11-17 | OPEN copy |
-| TBD-069 / DEC-155 | Yes | OPEN DEC-155 | Yes - the new test failed before the fix | Was: `reg_rx_seen` sampled only in frame-valid clock; event arrives later from BUS. Now: collected every clock (OH:4605) | m_canfd_tt | 2026-11-17 | OPEN copy |
+| TBD-069 / DEC-155 | Yes | OPEN DEC-155 | Yes - the new test failed before the fix | Was: `reg_rx_seen` sampled only in frame-valid clock; event arrives later from BUS. Now: collected every clock (OH:4607) | m_canfd_tt | 2026-11-17 | OPEN copy |
 | TBD-070 / DEC-158 | Yes | OPEN DEC-158 | Yes - the new test failed before the fix | Was: Pulse command read as level. Now: `reg_nig_req` (OH:1459) | m_canfd_tt | 2026-11-17 | OPEN copy |
 | TBD-072 / DEC-161 | Yes | OPEN DEC-161 | Yes - guard test fails with the fix removed | forced recessive in INIT / CDC not ready (OH:1462) | m_canfd_bsp | 2026-11-18 | OPEN copy |
 
@@ -151,7 +151,7 @@ Findings and analysis: `VLSIT_CAN_FD_CONTROLLER_BUG_REPORT.md` section 9. Verifi
 
 | ID | Confirmed | Confirmed by | Reproduced before fix | Fix | Module | Fixed on | Where |
 |---|---|---|---|---|---|---|---|
-| TBD-073 / OPEN DEC-163 | Yes | OPEN DEC-163 | Yes - the new test failed before the fix | Was: `i_level` tied to `PARA_CANFD_DMA_HS[0]`. Now: real service conditions (OH:4609) | m_canfd_top, m_canfd_dma | 2026-11-18 | OPEN copy |
+| TBD-073 / OPEN DEC-163 | Yes | OPEN DEC-163 | Yes - the new test failed before the fix | Was: `i_level` tied to `PARA_CANFD_DMA_HS[0]`. Now: real service conditions (OH:4611) | m_canfd_top, m_canfd_dma | 2026-11-18 | OPEN copy |
 
 ## 9. Phase P7 - Integration review closure, 2026-12-01 (DEC-171; review dated 2026-11-14, leaf items of 2026-11-09)
 
