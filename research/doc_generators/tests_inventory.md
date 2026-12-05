@@ -42,63 +42,63 @@ Column meanings:
 
 | Build (defines) | SYS id(s) | Purpose (header) | Checks listed in header | Reqs | Env | Disturbance | VCD | Result 2026-12-03 |
 |---|---|---|---|---|---|---|---|---|
-| tb_sys_arb | SYS-C-04, 05, 06 (tb_sys_arb.sv:10) | Arbitration of 2 and 3 nodes; contenders request during a blocker frame so they share one SOF (:10-12) | No C-list; cases at :48 "SYS-C-04/05" and :85 "SYS-C-06" | No TEST row; HDS SYS-C-04..06 list REQ-FUNC-004, REQ-FUNC-016 (HDS:3889-3891) | E | none; equal clocks (:5-9) | no | pass, 360 checks |
-| tb_sys_boff | SYS-C-12, SYS-C-13 (:9), case SYS-C-13b (:119) | Error states up to bus-off, recovery, recovery with glitches | No C-list | TEST-089 names its SYS-C-13b result (HDS:3691, REQ-BTL-010); SYS-C-12/13: REQ-ERR-002/003 (HDS:3897-3898) | E, ERR | inj kind 3 every frame; inj_dom pulses (:139-141) | no | pass, 60 |
-| tb_sys_clkm (SAF_MASK_N=2064) | SYS-C-36 (:5) | Clock monitor SM-05 (:5-9) | No flag in a clean run; clk_err within two windows with the CAN clock forced low; stays clear after recovery and clear; no flag while the check is off (:8-9) | TEST-120 (HDS:3722) REQ-SAFE-004 | E, ERR | `force n0.clk_can = 0` (:26, :45) | no | pass, 5 |
-| tb_sys_dcls (SAF_MASK_N=4096) and (…,DCLS_HELD_N=1) | SYS-C-38 (:9) | Dual-core lockstep SM-15 | Clean runs give no flag; D1 to D5 and D8 faults flag in N0; check off gives no flag (:12-21) | TEST-123 (HDS:3725) REQ-SAFE-010 | E, ERR, dcls_wave.svh | DUT-flip (:76, 161, 175, 190, 214, 243); inj kind 2 | optional `dcls.vcd` with -DVCD_N=1 (:10); not set in system_tests.txt | **fail** in both builds (177 checks, TB PASS; SB unmatched 1) |
-| tb_sys_dcls_sync (4096) and (…,DCLS_HELD_N=1) | SYS-C-39 (:9) | Lockstep and the Rx level synchronizer (DEC-169) | C1 no flag or difference; D6 sync flop flip gives NO flag; C2 clean frame after D6 (:13-16) | TEST-124 (HDS:3726) REQ-SAFE-010 | E, ERR | DUT-flip of the sync flop | no | pass, 142 in both builds |
+| tb_sys_arb | SYS-C-04, 05, 06 (tb_sys_arb.sv:10) | Arbitration of 2 and 3 nodes; contenders request during a blocker frame so they share one SOF (:10-12) | No C-list; cases at :48 "SYS-C-04/05" and :85 "SYS-C-06" | No TEST row; HDS SYS-C-04..06 list REQ-FUNC-004, REQ-FUNC-016 (HDS:3891-3893) | E | none; equal clocks (:5-9) | no | pass, 360 checks |
+| tb_sys_boff | SYS-C-12, SYS-C-13 (:9), case SYS-C-13b (:119) | Error states up to bus-off, recovery, recovery with glitches | No C-list | TEST-089 names its SYS-C-13b result (HDS:3693, REQ-BTL-010); SYS-C-12/13: REQ-ERR-002/003 (HDS:3899-3900) | E, ERR | inj kind 3 every frame; inj_dom pulses (:139-141) | no | pass, 60 |
+| tb_sys_clkm (SAF_MASK_N=2064) | SYS-C-36 (:5) | Clock monitor SM-05 (:5-9) | No flag in a clean run; clk_err within two windows with the CAN clock forced low; stays clear after recovery and clear; no flag while the check is off (:8-9) | TEST-120 (HDS:3724) REQ-SAFE-004 | E, ERR | `force n0.clk_can = 0` (:26, :45) | no | pass, 5 |
+| tb_sys_dcls (SAF_MASK_N=4096) and (…,DCLS_HELD_N=1) | SYS-C-38 (:9) | Dual-core lockstep SM-15 | Clean runs give no flag; D1 to D5 and D8 faults flag in N0; check off gives no flag (:12-21) | TEST-123 (HDS:3727) REQ-SAFE-010 | E, ERR, dcls_wave.svh | DUT-flip (:76, 161, 175, 190, 214, 243); inj kind 2 | optional `dcls.vcd` with -DVCD_N=1 (:10); not set in system_tests.txt | **fail** in both builds (177 checks, TB PASS; SB unmatched 1) |
+| tb_sys_dcls_sync (4096) and (…,DCLS_HELD_N=1) | SYS-C-39 (:9) | Lockstep and the Rx level synchronizer (DEC-169) | C1 no flag or difference; D6 sync flop flip gives NO flag; C2 clean frame after D6 (:13-16) | TEST-124 (HDS:3728) REQ-SAFE-010 | E, ERR | DUT-flip of the sync flop | no | pass, 142 in both builds |
 | tb_sys_delerr | SYS-F-DEL, review F-8 (:3) | Dominant bit in the error delimiter is a form error; dominant last bit gives an overload | C1-C7 (:13-21), C7 = dom_stk REQ-ERR-008 | No TEST row | E | inj_dom (:93-107, :164-170); DUT write (3 lines) | no ("bus edge record in the log", :27) | pass, 113 |
-| tb_sys_dma (SAF_MASK_N=3072) | SYS-C-30 (:5) | Rx FIFO 0 DMA request and request watchdog SM-14 | (1)-(4) (:8-10) | TEST-116 (HDS:3718) REQ-SAFE-009, REQ-IF-008 | E, ERR | DMA ack driven by the test | no | pass, 10 |
+| tb_sys_dma (SAF_MASK_N=3072) | SYS-C-30 (:5) | Rx FIFO 0 DMA request and request watchdog SM-14 | (1)-(4) (:8-10) | TEST-116 (HDS:3720) REQ-SAFE-009, REQ-IF-008 | E, ERR | DMA ack driven by the test | no | pass, 10 |
 | tb_sys_dmad (3072) | SYS-C-30 (header identical to dma, :5-10) | same as dma | same as dma | not named in any TEST row | E, ERR | same as dma | no | **fail**, 4 errors |
-| tb_sys_e2e (SAF_MASK_N=128) | SYS-C-37 (:5) | End-to-end signature SM-08 | E1-E6 fault points; clean and enable-off runs (:9-15) | TEST-121 (HDS:3723) REQ-SAFE-004 | E, ERR, e2e_wave.svh | DUT-flip (:63, 105, 127, 167, 185, 203) | optional `e2e.vcd` with -DVCD_N=1 (:6); not set | **fail** (110 checks TB PASS; SB unmatched 3) |
-| tb_sys_err | SYS-C-09, 11, 10 (:9) | Errors with retransmission, single shot, ACK error | No C-list | No TEST row; SYS-C-09..11 (HDS:3894-3896) | E, ERR | inj kind 3 | no | pass, 170 |
+| tb_sys_e2e (SAF_MASK_N=128) | SYS-C-37 (:5) | End-to-end signature SM-08 | E1-E6 fault points; clean and enable-off runs (:9-15) | TEST-121 (HDS:3725) REQ-SAFE-004 | E, ERR, e2e_wave.svh | DUT-flip (:63, 105, 127, 167, 185, 203) | optional `e2e.vcd` with -DVCD_N=1 (:6); not set | **fail** (110 checks TB PASS; SB unmatched 3) |
+| tb_sys_err | SYS-C-09, 11, 10 (:9) | Errors with retransmission, single shot, ACK error | No C-list | No TEST row; SYS-C-09..11 (HDS:3896-3898) | E, ERR | inj kind 3 | no | pass, 170 |
 | tb_sys_esi | SYS-F-ESI, review F-7 (:3) | ESI of the Tx element and of the error state | C1-C5 (:11-15) | No TEST row; header oracle ISO 6.6.11.3 | E | DUT write (2 lines, TEC made 140 per :10) | no (:19) | pass, 159 |
-| tb_sys_fd | SYS-C-03, SYS-F-01..03 (:2); cases SYS-C-03 (:83), SYS-F-02/03 (:101) | Extended and remote frames; FD frames of every DLC, with and without BRS, 2 Mbit/s, no TDC | No C-list | No TEST row; SYS-F-02/03 (HDS:3912-3913) | E | none; plusarg +TDCO (:73) | no | pass, 1171 |
+| tb_sys_fd | SYS-C-03, SYS-F-01..03 (:2); cases SYS-C-03 (:83), SYS-F-02/03 (:101) | Extended and remote frames; FD frames of every DLC, with and without BRS, 2 Mbit/s, no TDC | No C-list | No TEST row; SYS-F-02/03 (HDS:3914-3915) | E | none; plusarg +TDCO (:73) | no | pass, 1171 |
 | tb_sys_fd5 | SYS-F-03 at 5 Mbit/s (:2) | TDC on, bus delay 60 ns per port, tdco 6 (:2-12) | (as fd) | No TEST row | E (via fd) | none | no | pass, 1020 |
 | tb_sys_fderr | SYS-F-ERR, review F-16 (:3) | Error in the FD data phase gives a nominal-rate flag, a repeat and one stored copy | C1-C6 (:13-18) | No TEST row | E | rxd0 or inj_dom for 4 us (:80-82) | no (:23) | pass, 404 |
 | tb_sys_fdrep | TBD-043, DEC-131 (:8); case "SYS-C-fdrep" (:38) | FD frame damaged in the CRC field; the first repeat must be acknowledged | Header: frame count on the bus not checked (:11-12) | No TEST row | E, ERR | inj kind 3 | no | pass, 63 |
-| tb_sys_fifo | SYS-C-15 (:8) | Rx FIFO 0 and 1 in blocking and overwrite mode | fill, full, lost, IRQ flags, o_irq_0, put and get index, generation at every step (:12-13) | No TEST row; SYS-C-15 (HDS:3900) | E, RX | none | no | pass, 1234 |
-| tb_sys_flt | SYS-C-14 (:8) | Rx filtering of N1 | C1, C2 (:12-14); "Not checked": ACK of a rejected frame, dedicated Rx buffers, FIFO overflow (:15-17) | No TEST row; SYS-C-14 (HDS:3899) | E, RX | none | no | pass, 234 |
-| tb_sys_fsmc (SAF_MASK_N=2112) | SYS-C-34 (:5) | Frame state compare SM-07 | Flag only while the check is on; clean run gives no flag (:7-8) | TEST-119 (HDS:3721) | E, ERR | DUT write (2 lines) | no | pass, 15 |
-| tb_sys_initx | SYS-C-29 (:5) | INIT set in the middle of a transmission; the bus must recover | Pin recessive within 30 us; bus idle; other nodes keep communicating (:6-8) | TEST-115 (HDS:3717) REQ-ERR-007 | E | software INIT in mid-frame | no | **fail** (12 checks TB PASS; BUSMON fail=2) |
-| tb_sys_integ | DEC-129 (:8); case "SYS-C-integ" (:57) | Bus integration count restart by a short synchronizing pulse | No C-list | TEST-089 (HDS:3691) REQ-BTL-010 | E, ERR | inj_dom 400 ns pulses (:33, :36) | no | pass, 3 |
-| tb_sys_irq | SYS-C-16 (:12) | Interrupt flags, enables, line select, injection, W1C, real causes | No C-list | TEST-090 (HDS:3692) REQ-IF-004 | E, ERR | inj kind 3 | no | pass, 126 |
-| tb_sys_lbkfd | SYS-C-18l (cases :55, 74, 88) | Internal and external loopback of FD frames with BRS (:22-24) | No C-list | TEST-101 (HDS:3703) REQ-FUNC-019 | E, ERR | none | no | pass, 221 |
+| tb_sys_fifo | SYS-C-15 (:8) | Rx FIFO 0 and 1 in blocking and overwrite mode | fill, full, lost, IRQ flags, o_irq_0, put and get index, generation at every step (:12-13) | No TEST row; SYS-C-15 (HDS:3902) | E, RX | none | no | pass, 1234 |
+| tb_sys_flt | SYS-C-14 (:8) | Rx filtering of N1 | C1, C2 (:12-14); "Not checked": ACK of a rejected frame, dedicated Rx buffers, FIFO overflow (:15-17) | No TEST row; SYS-C-14 (HDS:3901) | E, RX | none | no | pass, 234 |
+| tb_sys_fsmc (SAF_MASK_N=2112) | SYS-C-34 (:5) | Frame state compare SM-07 | Flag only while the check is on; clean run gives no flag (:7-8) | TEST-119 (HDS:3723) | E, ERR | DUT write (2 lines) | no | pass, 15 |
+| tb_sys_initx | SYS-C-29 (:5) | INIT set in the middle of a transmission; the bus must recover | Pin recessive within 30 us; bus idle; other nodes keep communicating (:6-8) | TEST-115 (HDS:3719) REQ-ERR-007 | E | software INIT in mid-frame | no | **fail** (12 checks TB PASS; BUSMON fail=2) |
+| tb_sys_integ | DEC-129 (:8); case "SYS-C-integ" (:57) | Bus integration count restart by a short synchronizing pulse | No C-list | TEST-089 (HDS:3693) REQ-BTL-010 | E, ERR | inj_dom 400 ns pulses (:33, :36) | no | pass, 3 |
+| tb_sys_irq | SYS-C-16 (:12) | Interrupt flags, enables, line select, injection, W1C, real causes | No C-list | TEST-090 (HDS:3694) REQ-IF-004 | E, ERR | inj kind 3 | no | pass, 126 |
+| tb_sys_lbkfd | SYS-C-18l (cases :55, 74, 88) | Internal and external loopback of FD frames with BRS (:22-24) | No C-list | TEST-101 (HDS:3705) REQ-FUNC-019 | E, ERR | none | no | pass, 221 |
 | tb_sys_lbkfd5 | as lbkfd at 5 Mbit/s, TDC on, delay 60 ns (:1-9) | | | TEST-101 | E, ERR | none | no | pass, 221 |
-| tb_sys_lock (SAF_LOCK_N=1) | wrapper of prot (:1-3) | Lock variant of tb_sys_prot | C5 of prot | TEST-098 (HDS:3700) REQ-SAFE-003 | E, ERR | none | no | pass, 124 |
-| tb_sys_mode | SYS-C-18 (:8) | Bus monitoring N2, restricted N1, loopback N0 | C1-C4 (:10-19); "Not checked" (:20-22) | TEST-087 (HDS:3689) | E, ERR | inj kind 3 and kind 2 (12 us); plusarg +LBK=int/ext (:186) | no | pass, 168 |
-| tb_sys_monitor | (ISO 6.6.20) cases "SYS-C-18m" (:56..129) | Bus monitoring mode of N2 (:8-11) | No C-list | TEST-095 (HDS:3697) | E, ERR | rxd2 (:32-34); inj kind 2 | no | pass, 337 |
-| tb_sys_ovl | TBD-042, DEC-127 (:8); cases "SYS-C-ovl" | Frame count after an overload condition | No C-list | TEST-088 (HDS:3690) | E, ERR | inj kinds 3 and 2 | no | pass, 188 |
-| tb_sys_pnwake | REQ-PN-001, REQ-PWR-005 (:8); cases "SYS-C-19p" | Wake-up by a matching frame | No C-list | TEST-099 (HDS:3701) | E, ERR | none | no | pass, 60 |
-| tb_sys_prot | SYS-C-20 (:8) | Protected writes; software reset during traffic | C1-C5 (:11-20); "Not checked" (:21-23) | TEST-096 (HDS:3698) | E, ERR | none | no | pass, 112 |
-| tb_sys_pwr | SYS-C-19 (:8) | Sleep, wake-up and clock stop of N2 | No C-list (8 cases :83-218) | TEST-094 (HDS:3696) | E, ERR | inj_dom 3 us and 6 us (:203, :208); trcv_wake2; stop_req2 | no | pass, 75 |
-| tb_sys_regp (SAF_MASK_N=2052) | SYS-C-35 (:5) | Configuration register parity SM-03 | No flag for normal writes; flag on a flipped bit; set again after a clear; a rewrite clears it (:7-9) | TEST-119 (HDS:3721) | E, ERR | DUT write | no | pass, 16 |
-| tb_sys_rv | SYS-C-40 (:8) | Integration review closure checks | A, B, C, E, F, G, H (:9-15); the code also has case C2 (:165) | TEST-125 (HDS:3727) | E, ERR | bus_clk_en, ram_extra=400, rxd2 650 ns, stop_req2, trcv_wake2 (:97-131, :301) | no | pass, 44 |
-| tb_sys_rvinj (IRQ_INJ_N=1) and (IRQ_INJ_N=0) | SYS-C-41 (:8) | Interrupt injection build option | Header :9-11 | TEST-126 (HDS:3728) REQ-IF-004 | E, ERR | none | no | pass, 16 in each build |
-| tb_sys_rvstop (SAF_MASK_N=4096) | SYS-C-42 (:8) | Stop reaction of a CAN-domain fault, also with the BUS clock stopped | Measured latencies (:11-14) | TEST-127 (HDS:3729) REQ-SAFE-006 | E, ERR | DUT-flip TEC (:40-42); bus_clk_en (:104-115) | no | **fail** (18 checks TB PASS; BUSMON fail=3) |
-| tb_sys_saf (no define) | SYS-C-20s (:8) | Each safety flag forced only when its mechanism is built | C1 (:13); "Not checked" (:14-16) | TEST-100 names only _a/_b/_c (HDS:3702) | E, ERR | saf_inj pin (:50-65) | no | pass, 14 |
+| tb_sys_lock (SAF_LOCK_N=1) | wrapper of prot (:1-3) | Lock variant of tb_sys_prot | C5 of prot | TEST-098 (HDS:3702) REQ-SAFE-003 | E, ERR | none | no | pass, 124 |
+| tb_sys_mode | SYS-C-18 (:8) | Bus monitoring N2, restricted N1, loopback N0 | C1-C4 (:10-19); "Not checked" (:20-22) | TEST-087 (HDS:3691) | E, ERR | inj kind 3 and kind 2 (12 us); plusarg +LBK=int/ext (:186) | no | pass, 168 |
+| tb_sys_monitor | (ISO 6.6.20) cases "SYS-C-18m" (:56..129) | Bus monitoring mode of N2 (:8-11) | No C-list | TEST-095 (HDS:3699) | E, ERR | rxd2 (:32-34); inj kind 2 | no | pass, 337 |
+| tb_sys_ovl | TBD-042, DEC-127 (:8); cases "SYS-C-ovl" | Frame count after an overload condition | No C-list | TEST-088 (HDS:3692) | E, ERR | inj kinds 3 and 2 | no | pass, 188 |
+| tb_sys_pnwake | REQ-PN-001, REQ-PWR-005 (:8); cases "SYS-C-19p" | Wake-up by a matching frame | No C-list | TEST-099 (HDS:3703) | E, ERR | none | no | pass, 60 |
+| tb_sys_prot | SYS-C-20 (:8) | Protected writes; software reset during traffic | C1-C5 (:11-20); "Not checked" (:21-23) | TEST-096 (HDS:3700) | E, ERR | none | no | pass, 112 |
+| tb_sys_pwr | SYS-C-19 (:8) | Sleep, wake-up and clock stop of N2 | No C-list (8 cases :83-218) | TEST-094 (HDS:3698) | E, ERR | inj_dom 3 us and 6 us (:203, :208); trcv_wake2; stop_req2 | no | pass, 75 |
+| tb_sys_regp (SAF_MASK_N=2052) | SYS-C-35 (:5) | Configuration register parity SM-03 | No flag for normal writes; flag on a flipped bit; set again after a clear; a rewrite clears it (:7-9) | TEST-119 (HDS:3723) | E, ERR | DUT write | no | pass, 16 |
+| tb_sys_rv | SYS-C-40 (:8) | Integration review closure checks | A, B, C, E, F, G, H (:9-15); the code also has case C2 (:165) | TEST-125 (HDS:3729) | E, ERR | bus_clk_en, ram_extra=400, rxd2 650 ns, stop_req2, trcv_wake2 (:97-131, :301) | no | pass, 44 |
+| tb_sys_rvinj (IRQ_INJ_N=1) and (IRQ_INJ_N=0) | SYS-C-41 (:8) | Interrupt injection build option | Header :9-11 | TEST-126 (HDS:3730) REQ-IF-004 | E, ERR | none | no | pass, 16 in each build |
+| tb_sys_rvstop (SAF_MASK_N=4096) | SYS-C-42 (:8) | Stop reaction of a CAN-domain fault, also with the BUS clock stopped | Measured latencies (:11-14) | TEST-127 (HDS:3731) REQ-SAFE-006 | E, ERR | DUT-flip TEC (:40-42); bus_clk_en (:104-115) | no | **fail** (18 checks TB PASS; BUSMON fail=3) |
+| tb_sys_saf (no define) | SYS-C-20s (:8) | Each safety flag forced only when its mechanism is built | C1 (:13); "Not checked" (:14-16) | TEST-100 names only _a/_b/_c (HDS:3704) | E, ERR | saf_inj pin (:50-65) | no | pass, 14 |
 | tb_sys_saf_a / _b / _c (2056 / 2152 / 2192) | wrappers (:1-3) | as saf | as saf | TEST-100 REQ-SAFE-005 | E, ERR | as saf | no | pass, 14 each |
-| tb_sys_safev (SAF_MASK_N=33) | SYS-C-20v (:8) | Counter compare and message RAM errors | C1-C4 (:12-16); "Not checked" (:17-20) | TEST-102 (HDS:3704) | E, ERR | mram_err_cor/unc (:97-121); DUT write TEC | no | pass, 24 |
-| tb_sys_san (TT_EN_N=1, SAF_MASK_N=10240) | SYS-C-33 (:8) | Sanity checks SM-16, phases A-E | Phases A-E (:10-14) | TEST-118 (HDS:3720) REQ-SAFE-012 | E, ERR | force reg_dma_req (:152-154), force o_apb_pwrite (:162-164); DUT write | no | **fail** (8 checks TB PASS; SB unmatched 5) |
+| tb_sys_safev (SAF_MASK_N=33) | SYS-C-20v (:8) | Counter compare and message RAM errors | C1-C4 (:12-16); "Not checked" (:17-20) | TEST-102 (HDS:3706) | E, ERR | mram_err_cor/unc (:97-121); DUT write TEC | no | pass, 24 |
+| tb_sys_san (TT_EN_N=1, SAF_MASK_N=10240) | SYS-C-33 (:8) | Sanity checks SM-16, phases A-E | Phases A-E (:10-14) | TEST-118 (HDS:3722) REQ-SAFE-012 | E, ERR | force reg_dma_req (:152-154), force o_apb_pwrite (:162-164); DUT write | no | **fail** (8 checks TB PASS; SB unmatched 5) |
 | tb_sys_sand (TT_EN_N=1, SAF_MASK_N=10240) | SYS-C-33 (header identical to san) | same as san | same as san | not named in any TEST row | E, ERR | same as san | no | **fail** (1 check error; SB unmatched 4) |
 | tb_sys_smoke | "SMOKE" (:10) | Bring-up and one Classic frame (case title; the file has no header comment) | none in a header | No TEST row | E | none | no | pass, 22 |
-| tb_sys_srst | SYS-C-20 (:8) | Flags cleared by the software reset | C1-C4 (:10-13); "Not checked" (:14-16) | TEST-097 (HDS:3699) | E, ERR | none | no | pass, 11 |
+| tb_sys_srst | SYS-C-20 (:8) | Flags cleared by the software reset | C1-C4 (:10-13); "Not checked" (:14-16) | TEST-097 (HDS:3701) | E, ERR | none | no | pass, 11 |
 | tb_sys_susp | "SUSP" (:50, :85) | Suspend transmission after an error-passive transmitter. Header: "Review probe (2026-11-30), not part of the retained regression" (:8) | A, B (:11-14) | No TEST row | E, ERR | DUT write (1 line) | no | pass, 8 |
-| tb_sys_tout | REQ-TS-003 (:8); cases "SYS-C-tout" | Timeout counter | No C-list | TEST-093 (HDS:3695) | E, ERR, RX | none | no | pass, 40 |
-| tb_sys_ts | SYS-C-17 (:8) | Timestamp counter, Rx and Tx stamp, wrap | No C-list | TEST-091 (HDS:3693) | E, ERR | DUT write (1 line) | no | pass, 22 |
-| tb_sys_tsx (TS_EXT_N=1) | SYS-C-17 second part (:8) | External timestamp vector | No C-list | TEST-092 (HDS:3694) | E, ERR | ts_ext driven | no | pass, 15 |
+| tb_sys_tout | REQ-TS-003 (:8); cases "SYS-C-tout" | Timeout counter | No C-list | TEST-093 (HDS:3697) | E, ERR, RX | none | no | pass, 40 |
+| tb_sys_ts | SYS-C-17 (:8) | Timestamp counter, Rx and Tx stamp, wrap | No C-list | TEST-091 (HDS:3695) | E, ERR | DUT write (1 line) | no | pass, 22 |
+| tb_sys_tsx (TS_EXT_N=1) | SYS-C-17 second part (:8) | External timestamp vector | No C-list | TEST-092 (HDS:3696) | E, ERR | ts_ext driven | no | pass, 15 |
 | tb_sys_tsx16 (TS_EXT_N=1, TS_W_N=16) | wrapper (:1-3) | 16-bit counter | | TEST-092 | E, ERR | | no | pass, 16 |
-| tb_sys_tt (TT_EN_N=1) | SYS-C-21, SYS-C-22 (:8, case :196) | Time-triggered start-up and schedule; soft reset of the time master | No C-list | TEST-106, TEST-107 (HDS:3708-3709) | E, ERR | none | no | **fail** (21 checks TB PASS; SB unmatched 27) |
-| tb_sys_ttb (TT_EN_N=1) | SYS-C-28 (:8) | Backup time master | Phases A, B (:13-15) | TEST-114 (HDS:3716) REQ-TT-003 | E, ERR | none | no | **fail** (9; SB unmatched 13) |
-| tb_sys_ttg (TT_EN_N=1) | SYS-C-24 (:8) | Event-synchronised mode and gap | Phases A, B/C (:12-13) | TEST-109, TEST-111 (HDS:3711, 3708) | E, ERR | tt_evt pin | no | **fail** (16; SB unmatched 15) |
-| tb_sys_ttm (TT_EN_N=1) | SYS-C-27 (:8) | Gap ended by the time mark `tmg` | No C-list | TEST-113 (HDS:3715) | E, ERR | none | no | **fail** (3; SB unmatched 8) |
-| tb_sys_ttn (TT_EN_N=1) | SYS-C-26 (:8) | Gap commands nig and fgp | Phases 1, 2 (:10-12) | TEST-112 (HDS:3714) | E, ERR | none | no | **fail** (9; SB unmatched 13) |
-| tb_sys_ttr (TT_EN_N=1) | SYS-C-25 (:8) | Rx triggers and miss flags | Expected miss and new-data bits (:17-19) | TEST-110 (HDS:3712) | E, ERR | none | no | **fail** (8; SB unmatched 12) |
-| tb_sys_ttw (TT_EN_N=1) | SYS-C-23 (:8) | Arbitrating and merged windows | Expected order 0x104, 0x102, 0x105, 0x103 (:13-17) | TEST-108 (HDS:3710) | E, ERR | none | no | **fail** (6; SB unmatched 7) |
+| tb_sys_tt (TT_EN_N=1) | SYS-C-21, SYS-C-22 (:8, case :196) | Time-triggered start-up and schedule; soft reset of the time master | No C-list | TEST-106, TEST-107 (HDS:3710-3711) | E, ERR | none | no | **fail** (21 checks TB PASS; SB unmatched 27) |
+| tb_sys_ttb (TT_EN_N=1) | SYS-C-28 (:8) | Backup time master | Phases A, B (:13-15) | TEST-114 (HDS:3718) REQ-TT-003 | E, ERR | none | no | **fail** (9; SB unmatched 13) |
+| tb_sys_ttg (TT_EN_N=1) | SYS-C-24 (:8) | Event-synchronised mode and gap | Phases A, B/C (:12-13) | TEST-109, TEST-111 (HDS:3713, 3708) | E, ERR | tt_evt pin | no | **fail** (16; SB unmatched 15) |
+| tb_sys_ttm (TT_EN_N=1) | SYS-C-27 (:8) | Gap ended by the time mark `tmg` | No C-list | TEST-113 (HDS:3717) | E, ERR | none | no | **fail** (3; SB unmatched 8) |
+| tb_sys_ttn (TT_EN_N=1) | SYS-C-26 (:8) | Gap commands nig and fgp | Phases 1, 2 (:10-12) | TEST-112 (HDS:3716) | E, ERR | none | no | **fail** (9; SB unmatched 13) |
+| tb_sys_ttr (TT_EN_N=1) | SYS-C-25 (:8) | Rx triggers and miss flags | Expected miss and new-data bits (:17-19) | TEST-110 (HDS:3714) | E, ERR | none | no | **fail** (8; SB unmatched 12) |
+| tb_sys_ttw (TT_EN_N=1) | SYS-C-23 (:8) | Arbitrating and merged windows | Expected order 0x104, 0x102, 0x105, 0x103 (:13-17) | TEST-108 (HDS:3712) | E, ERR | none | no | **fail** (6; SB unmatched 7) |
 | tb_sys_ttx0 (TT_EN_N=1) | SYS-C-28 (header identical to ttb) | same as ttb | same as ttb | not named in any TEST row | E, ERR | none | no | **fail** (1 check error; SB unmatched 12; BUSMON fail=2) |
-| tb_sys_trgp (TT_EN_N=1, SAF_MASK_N=2560) | SYS-C-31 (:8) | Trigger cache parity SM-13 | Phases A, B (:11-13) | TEST-117 (HDS:3719) REQ-SAFE-008 | E, ERR | DUT write (1 line) | no | **fail** (7; SB unmatched 10) |
+| tb_sys_trgp (TT_EN_N=1, SAF_MASK_N=2560) | SYS-C-31 (:8) | Trigger cache parity SM-13 | Phases A, B (:11-13) | TEST-117 (HDS:3721) REQ-SAFE-008 | E, ERR | DUT write (1 line) | no | **fail** (7; SB unmatched 10) |
 | tb_sys_txcd (SAF_MASK_N=2304, no TT) | SYS-C-32 (:5) | Tx key cache parity with N1 holding the bus (:6-10) | txc_par set; buffer 0 never sent; buffer 1 sent after the frames of N1 and buffer 2; clean run has no flag (:8-10) | not named in any TEST row | E, ERR | DUT write (1 line) | no | **fail** (2 check errors; BUSMON fail=1) |
-| tb_sys_txcp (TT_EN_N=1, SAF_MASK_N=2304) | SYS-C-32 (:5) | Tx key cache parity in TT configuration mode | Header :8-10 | TEST-117 (HDS:3719) | E, ERR | DUT write (2 lines) | no | pass, 7 |
+| tb_sys_txcp (TT_EN_N=1, SAF_MASK_N=2304) | SYS-C-32 (:5) | Tx key cache parity in TT configuration mode | Header :8-10 | TEST-117 (HDS:3721) | E, ERR | DUT write (2 lines) | no | pass, 7 |
 
 ### 1.3 tb_sys_bfm / tb_sys_bfm5 (reference node tests; not in system_tests.txt)
 
@@ -131,7 +131,7 @@ Other properties:
 - **Plusarg.** `+FROM_CASE=n` (:137).
 - **Waveform.** Not captured (:36).
 - **Variant.** `tb_sys_bfm5.sv:1-9` runs at `DATA_MBIT 5` with bus delays 0, because the reference node has no TDC.
-- **TEST row.** TEST-128 (HDS:3730), REQ-FUNC-022 and REQ-FUNC-001.
+- **TEST row.** TEST-128 (HDS:3732), REQ-FUNC-022 and REQ-FUNC-001.
 
 ### 1.4 tb_sys_rand_big (not in system_tests.txt)
 
@@ -169,7 +169,7 @@ Counted from the `status` field of each suite's `verification/sim/<suite>/summar
 | system_suite_20261203T150007_886354Z | 21 | 16 | 5 (dcls 4096, dmad, ttg, ttr, san) |
 | **Total** | **62** | **44** | **18** |
 
-This matches "44 pass, 18 fail" in HDS:3970 and in research/tbd076_pre_fix/regression_compare_20261203.md.
+This matches "44 pass, 18 fail" in HDS:3972 and in research/tbd076_pre_fix/regression_compare_20261203.md.
 
 Per-build rows (from each `summary.json`; fields test, defines, status, checks, run_id, elapsed_s):
 
@@ -324,7 +324,7 @@ Cases run in the order B1, B2, B3, B8, B4, B5, B6, B7.
 
 **Do the 2026-12-01 records name them?**
 
-- The paragraph "Regression record of 2026-12-01" (HDS:3968) lists 51 builds by name or mask:
+- The paragraph "Regression record of 2026-12-01" (HDS:3970) lists 51 builds by name or mask:
   - The TT group is tt, ttb, ttg, ttm, ttn, ttr, ttw, san 10240, trgp 2560, txcp 2304.
   - The safety group includes 3072 and 2304 by mask only, where 2304 is named as txcp.
 - The paragraph does **not** name dmad, txcd, ttx0 or sand. Counting its items gives exactly 51 builds with one build per mask. The 11 builds of system_tests.txt that are missing from it are:
@@ -333,7 +333,7 @@ Cases run in the order B1, B2, B3, B8, B4, B5, B6, B7.
   - esi, delerr, fderr, susp, saf (default).
 - No TEST row names any of the four (section 1.2, Reqs column).
 
-**What the HDS says about them.** HDS:3970 lists them as the 4 builds that fail on checks of the test itself. It then says: "These four passed in the record of 2026-12-01; the difference between the two runs is the environment of DEC-172 … so the cause is not yet known." That contradicts HDS:3968, which does not name them.
+**What the HDS says about them.** HDS:3972 lists them as the 4 builds that fail on checks of the test itself. It then says: "These four passed in the record of 2026-12-01; the difference between the two runs is the environment of DEC-172 … so the cause is not yet known." That contradicts HDS:3970, which does not name them.
 
 **Do any documents call them canonical?**
 
@@ -442,7 +442,7 @@ Pass rule per test: `check_pass(pattern)` needs the pattern and no "FAIL" anywhe
 - run_regression.py prints the summary `REGRESSION …: n of m passed` only to stdout (:210-214), and no file in `verification/sim` contains "REGRESSION".
 - `verification/sim/param_elab/` holds 36 log files, all of size 0 bytes (dated 2026-12-04 00:34 local).
 
-The claim "51 of 51" is therefore **verifiable from files for the 44 TESTS rows only**. For the other 7 it is unknown. HDS TEST-105 (HDS:3707) cites an older "unit regression 44 of 44".
+The claim "51 of 51" is therefore **verifiable from files for the 44 TESTS rows only**. For the other 7 it is unknown. HDS TEST-105 (HDS:3709) cites an older "unit regression 44 of 44".
 
 ### 4.3 Unit testbench header purposes (`verification/tests/unit/*.sv`)
 
@@ -573,7 +573,7 @@ The earlier monitor runs `…T114135_812542Z` (clkdev fail=987) and `…T121807_
 
 - Six mutants also have a second folder with the same stamp ±2 ms and no run.log.
 - The aggregated log `verification/sim/busmon_pkgmut_rest.log:211-212` reads "PKG MUTANTS: 4 killed of 10" followed by "BUSMON QUAL: PASS {'iso_pkg_mutants': True}". With the current code (:81-82) that combination is impossible, so that log came from a partial run (`PKGMUT` subset of 4) under a different script version. This is unknown.
-- HDS:3854 reports "10 of 10 killed".
+- HDS:3856 reports "10 of 10 killed".
 
 ---
 
@@ -659,7 +659,7 @@ Users were found by grep in env/, tests/ and the Makefile.
 | can_dma_waves.py | WF-059..064 | none |
 | can_pn_model.py | Bit-serial wake-up filter and power FSM; 16 checks | none |
 | can_pn_waves.py | WF-065..068 | none |
-| can_safety_model.py | Option resolution, cfd_saf_rct, FMEDA formula check (assumed inputs) | none (HDS:4234) |
+| can_safety_model.py | Option resolution, cfd_saf_rct, FMEDA formula check (assumed inputs) | none (HDS:4236) |
 | can_safety_fmeda_xlsx.py | Writes safety/CAN_FD_FMEDA_Worksheet.xlsx (assumptions) | none |
 | can_logic_diagrams.py, can_module_diagrams.py | SVG diagrams from the spec | none |
 
@@ -696,24 +696,24 @@ The self-test counts above come from `verification/models/README.md`.
 - No coverage percentage of the RTL appears in the HDS.
 - **Latest coverage numbers: unknown.**
 
-### 7.2 HDS coverage and assertion section (15.3, HDS:3753-3800)
+### 7.2 HDS coverage and assertion section (15.3, HDS:3755-3802)
 
-- HDS:3755 states: "The acceptance criteria below describe future regression results; they are not recorded results. No regression has run for this package."
+- HDS:3757 states: "The acceptance criteria below describe future regression results; they are not recorded results. No regression has run for this package."
 - **COV list:** COV-001..COV-013.
   - COV-001 is in the SVA-001 row (:3753). The others are at :3762-3767 and :3789-3794.
   - Criteria are "All hit" (COV-013 "Planned").
   - None is implemented: the rtl/ and verification/ trees contain no `covergroup` and no `cover property`.
-- **HDS 15.5.5 (HDS:3957):** "Functional coverage … Not done as listed; line and toggle coverage of the RTL is measured separately (run_sys_coverage.py)". HDS:3959: "The coverage goals above are not part of the pass rule."
-- **The only coverage-style counters in a test** are the join counters of tb_sys_bfm (:99-105, check :226), reported in TEST-128 (HDS:3730).
-- **SVA list:** SVA-001..SVA-030 (HDS:3759-3794). States as written:
+- **HDS 15.5.5 (HDS:3959):** "Functional coverage … Not done as listed; line and toggle coverage of the RTL is measured separately (run_sys_coverage.py)". HDS:3961: "The coverage goals above are not part of the pass rule."
+- **The only coverage-style counters in a test** are the join counters of tb_sys_bfm (:99-105, check :226), reported in TEST-128 (HDS:3732).
+- **SVA list:** SVA-001..SVA-030 (HDS:3761-3796). States as written:
   - "Verification backlog / Not run": SVA-005, 008, 009, 025.
   - "Measured in TEST-127 (simulation checks, not a formal assertion)": SVA-030.
   - "Verification / No failure": the rest.
 - **SVA in code: none.**
   - `grep 'assert property'` over rtl/ and verification/ gives 0 hits.
   - The IDs SVA-015 and SVA-030 appear only as comments in tb_sys_mode.sv:9 and tb_sys_rvstop.sv:8.
-  - HDS 15.5.5 (HDS:3955): assertions in the bus model "Not as SVA"; "X check: Not done" (HDS:3956).
-- **Section 19** (HDS:4263 onward) is the requirement-to-verification table (REQ → TEST/SVA/COV). Numbers of requirements checked, exercised or with none: **unknown**. No count is stated, and no test_req_map.csv exists.
+  - HDS 15.5.5 (HDS:3957): assertions in the bus model "Not as SVA"; "X check: Not done" (HDS:3958).
+- **Section 19** (HDS:4265 onward) is the requirement-to-verification table (REQ → TEST/SVA/COV). Numbers of requirements checked, exercised or with none: **unknown**. No count is stated, and no test_req_map.csv exists.
 
 ### 7.3 Verification plan and traceability files
 
@@ -887,7 +887,7 @@ Other printed lines: `BUSMON NOTE: …` for different data rates and for allowan
 
 - Coding is excused while an injection episode is open. Structure and timing are excused only for a forced bus (:14-18).
 - The non-ISO decoder is "as recalled, NOT from ISO 11898-1:2024 and not qualified" (can_iso_pkg.sv:160-162).
-- HDS:3857 adds: the monitor checks the wire, not node state, and does not judge which node had to flag.
+- HDS:3859 adds: the monitor checks the wire, not node state, and does not judge which node had to flag.
 
 ### 8.4 can_bfm.sv: reference node
 
@@ -1130,20 +1130,20 @@ Stated rationale: "The RAM is the testbench model, so the check does not read th
 ## 9. Inconsistencies found
 
 1. **Build and source counts.**
-   - HDS:3611 says "61 test sources" and "66 builds in system_tests.txt". There are 62 `tb_sys_*.sv` files, and system_tests.txt has 66 lines of which 62 are build entries.
-   - HDS:3613 and HDS:3868 also say "43 of the 61 test sources". The count of 43 is right, of 62 files.
-2. **HDS 15.5.6 contradicts itself on the four drafts.** HDS:3970 says dmad, txcd, ttx0 and sand "passed in the record of 2026-12-01". The record paragraph HDS:3968 does not name them, and its 51-build count leaves no room for them.
-3. **Unmatched TT reference messages.** sys_env.svh:85-88 requires tests whose frames are built by hardware (TT reference message) to call `sb_allow_unmatched`. No TT test (tt, ttb, ttg, ttm, ttn, ttr, ttw, ttx0, san, sand, trgp, txcp) calls it. This matches the unmatched dlc-1 frames with id 0x001 or 0x000 in 11 failing builds. HDS:3970 says the cause is "not yet checked".
-4. **The scoreboard FAIL text says "not acknowledged".** The scoreboard runs when the monitor record is created at CRC time, before `valid` is set (sys_env.svh:146 vs can_bus_monitor.sv:227-233, 194-200). So the text is not evidence of a missing ACK, yet HDS:3970 reads the e2e and dcls cases as "frames that were not acknowledged".
-5. **The scoreboard searches the whole RAM.** It matches against every 32-bit word address of the node RAM, not only the Tx buffer section (sys_env.svh:127). The comment and HDS:3827 say "a Tx element".
-6. **Legal overload conditions count as findings.** The monitor reports a reactive overload after a valid frame, an overload in intermission bits 1-2, and a dominant last delimiter bit as non-structural findings (can_bus_monitor.sv:252-255, 267-269, 297-299). These fail unless an injection episode or an allowance is open. HDS:3845 says only that "overload frames are counted".
+   - HDS:3613 says "61 test sources" and "66 builds in system_tests.txt". There are 62 `tb_sys_*.sv` files, and system_tests.txt has 66 lines of which 62 are build entries.
+   - HDS:3615 and HDS:3870 also say "43 of the 61 test sources". The count of 43 is right, of 62 files.
+2. **HDS 15.5.6 contradicts itself on the four drafts.** HDS:3972 says dmad, txcd, ttx0 and sand "passed in the record of 2026-12-01". The record paragraph HDS:3970 does not name them, and its 51-build count leaves no room for them.
+3. **Unmatched TT reference messages.** sys_env.svh:85-88 requires tests whose frames are built by hardware (TT reference message) to call `sb_allow_unmatched`. No TT test (tt, ttb, ttg, ttm, ttn, ttr, ttw, ttx0, san, sand, trgp, txcp) calls it. This matches the unmatched dlc-1 frames with id 0x001 or 0x000 in 11 failing builds. HDS:3972 says the cause is "not yet checked".
+4. **The scoreboard FAIL text says "not acknowledged".** The scoreboard runs when the monitor record is created at CRC time, before `valid` is set (sys_env.svh:146 vs can_bus_monitor.sv:227-233, 194-200). So the text is not evidence of a missing ACK, yet HDS:3972 reads the e2e and dcls cases as "frames that were not acknowledged".
+5. **The scoreboard searches the whole RAM.** It matches against every 32-bit word address of the node RAM, not only the Tx buffer section (sys_env.svh:127). The comment and HDS:3829 say "a Tx element".
+6. **Legal overload conditions count as findings.** The monitor reports a reactive overload after a valid frame, an overload in intermission bits 1-2, and a dominant last delimiter bit as non-structural findings (can_bus_monitor.sv:252-255, 267-269, 297-299). These fail unless an injection episode or an allowance is open. HDS:3847 says only that "overload frames are counted".
 7. **The receipt always says no waveform.** run_system.py:69 writes `waveform: not_captured: existing test has no dump instrumentation` in every receipt, also for builds with `VCD_N=1` (dcls, e2e) or `RB_TRACE` (rand_big).
 8. **TEST rows cite paths that do not exist.** These directories are missing:
    - `verification/sys/` (TEST-087..TEST-127);
    - `verification/tb/` (TEST-083..085, TEST-067, TEST-100..105);
-   - `verification/model/can_frame_model.py` (HDS:3610, TEST-085; also verification/README.md and tb_bsp_frame_cosim.sv:2);
-   - `verification/env/legacy_sys` (HDS:3968).
-   HDS:3964 acknowledges the `sys` and `legacy_sys` renames only.
+   - `verification/model/can_frame_model.py` (HDS:3612, TEST-085; also verification/README.md and tb_bsp_frame_cosim.sv:2);
+   - `verification/env/legacy_sys` (HDS:3970).
+   HDS:3966 acknowledges the `sys` and `legacy_sys` renames only.
 9. **TEST rows still say "Pass" for builds that failed on 2026-12-03** with the monitor and scoreboard: TEST-106/107 (tt), 108 (ttw), 109/111 (ttg), 110 (ttr), 112 (ttn), 113 (ttm), 114 (ttb), 115 (initx), 117 (trgp; txcp passes), 118 (san), 121 (e2e), 123 (dcls), 127 (rvstop). The new results are given only in 15.5.6.
 10. **TEST-row check counts differ from 2026-12-03.**
 
@@ -1160,11 +1160,11 @@ Stated rationale: "The RAM is the testbench model, so the check does not read th
 14. **tb_sys_ttm** case title "gap commands nig and fgp" (tb_sys_ttm.sv:92) is copied from ttn. The header says the test is the gap end by the time mark `tmg` (:8).
 15. **tb_sys_rv header** lists cases A, B, C, E, F, G, H (:9-15). The code also runs case C2 (:165).
 16. **tb_sys_smoke has no header** (purpose, checks, requirements), unlike the template used by the other files.
-17. **Coverage claims have no results.** HDS 15.5.5 (HDS:3957) says RTL line and toggle coverage "is measured separately (run_sys_coverage.py)". No coverage output (`syscov_*`, `cov_bsp_*`, `cov.dat`) exists in the IP tree. HDS:3755 also says "No regression has run for this package", which conflicts with 15.5.6, which records regressions.
-18. **SVA rows marked "Verification / No failure"** (SVA-001..004, 006, 007, 010-024, 026-029) have no SVA in rtl/ or verification/. HDS:3755 calls the criteria "planned; not measured", but the column value "No failure" reads like a result.
+17. **Coverage claims have no results.** HDS 15.5.5 (HDS:3959) says RTL line and toggle coverage "is measured separately (run_sys_coverage.py)". No coverage output (`syscov_*`, `cov_bsp_*`, `cov.dat`) exists in the IP tree. HDS:3757 also says "No regression has run for this package", which conflicts with 15.5.6, which records regressions.
+18. **SVA rows marked "Verification / No failure"** (SVA-001..004, 006, 007, 010-024, 026-029) have no SVA in rtl/ or verification/. HDS:3757 calls the criteria "planned; not measured", but the column value "No failure" reads like a result.
 19. **The unit regression "51 of 51" is evidenced for 44 rows only.** No stored summary exists for the 7 model and elaboration rows, and `sim/param_elab/*.log` are empty files. HDS TEST-105 still cites "unit regression 44 of 44".
-20. **busmon_pkgmut_rest.log:211-212** prints "PKG MUTANTS: 4 killed of 10" followed by "BUSMON QUAL: PASS". The current run_busmon_qual.py:81-82 cannot produce that combination. HDS:3854 claims 10 of 10. The per-mutant folders do show all 10 killed.
-21. **The clkdev finding count** in HDS:3855 is "987". The latest monitor qualification (`…T144948_937874Z`) gives 983; 987 is from `…T114135_812542Z`.
+20. **busmon_pkgmut_rest.log:211-212** prints "PKG MUTANTS: 4 killed of 10" followed by "BUSMON QUAL: PASS". The current run_busmon_qual.py:81-82 cannot produce that combination. HDS:3856 claims 10 of 10. The per-mutant folders do show all 10 killed.
+21. **The clkdev finding count** in HDS:3857 is "987". The latest monitor qualification (`…T144948_937874Z`) gives 983; 987 is from `…T114135_812542Z`.
 22. **check_txh_pipeline.py** needs `txh_pipe_before_0_*` runs and writes to `review/reference/...` and `lint/txh_pipeline_matrix`. None of these exists, so the script cannot pass with the retained evidence.
 23. **The models README links a wrong path.** `verification/models/README.md` links `../VLSIT_CAN_FD_CONTROLLER_HDS.md`, which would be `verification/VLSIT_…`. The HDS is in `spec/`.
 24. **tb_sys_fdrep** notes that the bus edge recorder does not count frames after an error frame with a gap under 15 µs (:11-12). `can_bus.sv` closes a frame after 18 µs recessive (FRAME_GAP_NS, :44), so the 15 µs in the comment and the 18 µs in the code differ.

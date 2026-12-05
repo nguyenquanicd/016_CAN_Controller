@@ -10,6 +10,7 @@ README này dẫn tới các tài liệu đặc tả chính và giải thích ch
 
 - [VLSIT_CAN_FD_CONTROLLER_HDS.md](VLSIT_CAN_FD_CONTROLLER_HDS.md) — Primary Hardware Design Specification (HDS) describing architecture, interfaces, registers, and behavior. / Đặc tả thiết kế phần cứng (HDS) chính, mô tả kiến trúc, giao tiếp, thanh ghi và hành vi.
 - [VLSIT_CAN_FD_CONTROLLER_SYN.md](VLSIT_CAN_FD_CONTROLLER_SYN.md) — Generic synthesis report: configurations, resource distribution per module, NAND2-equivalent gate estimate, logic-depth timing estimate and recommendations (no library, no STA). / Báo cáo tổng hợp generic: các cấu hình, phân bổ tài nguyên theo module, ước lượng cổng tương đương NAND2, ước lượng timing theo độ sâu logic và đề xuất (chưa có thư viện, chưa STA).
+- [VLSIT_CAN_FD_CONTROLLER_LINT.md](VLSIT_CAN_FD_CONTROLLER_LINT.md) — Lint report: history of the lint, elaboration and equivalence-read runs and the RTL fixes they caused, current Verilator/slang results for 13 configurations, and a fix / waive / open disposition with a reason for every warning group (raw outputs in `lint/lint_20261205/`).
 
 ## CSR and register artifacts / Tài liệu CSR và thanh ghi
 

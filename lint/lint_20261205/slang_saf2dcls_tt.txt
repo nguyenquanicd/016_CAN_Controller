@@ -1,0 +1,11 @@
+Top level design units:
+    m_canfd_top
+
+
+Build succeeded: 0 errors, 2 warnings
+m_canfd_cdc.sv:391:5: warning: output port 'o_rd_blk' has no connection [-Wunconnected-output-port]
+  ) u_vlsit_afifo_top (
+    ^
+m_canfd_cdc.sv:464:5: warning: output port 'o_rd_blk' has no connection [-Wunconnected-output-port]
+  ) u_vlsit_afifo_top_1 (
+    ^

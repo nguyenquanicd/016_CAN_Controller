@@ -162,7 +162,7 @@ UNITNAME = {}
 for m in re.finditer(r'^\| \d+ \| (\w+) \| (tb_\w+) \|', section(TINV, r'^### 4\.1 ', r'^### 4\.2 '), re.M):
     UNITNAME[m.group(1)] = m.group(2)
 # guard tests that a row names only indirectly; each entry gives the record that names the test
-GUARD_EXTRA = {'TBD-043 b': (['tb_sys_fdrep'], 'DEC-131 (OH:1432) names `tb_sys_fdrep` as the reproducer of TBD-043')}
+GUARD_EXTRA = {'TBD-043 b': (['tb_sys_fdrep'], 'DEC-131 (OH:1431) names `tb_sys_fdrep` as the reproducer of TBD-043')}
 STATIC = re.compile(r'slang|lint|check_top_equiv|dead_reg_check|rule check|vlsit_rtl_check|elaboration|Design Compiler',
                     re.I)
 
@@ -354,7 +354,7 @@ and when) are in the companion document `%s`.
   (TR) traced 17 of them to testbench or test faults and `tb_sys_txcd` to the RTL defect TBD-077 (P13, fixed by
   DEC-174) plus two faults of the test. The testbench and test changes of TR section 3 (DEC-176) removed the three
   debug copies from the list and corrected the other 15; no RTL was changed for them.
-- Before 2026-12-03 every system result was DUT-to-DUT only (OH:3613, OH:1473): a defect shared by the transmitter and
+- Before 2026-12-03 every system result was DUT-to-DUT only (OH:3615, OH:1472): a defect shared by the transmitter and
   the receiver of the DUT passes such a test.
 ''' % (F2, BKCNT.get('Standard, clause stated', 0), BKCNT.get('Standard, no clause in the records', 0),
        BKCNT.get('HDS requirement', 0), BKCNT.get('Inference', 0),

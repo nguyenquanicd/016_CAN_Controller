@@ -70,7 +70,7 @@ All parameters not listed keep the default of `m_canfd_top` (HDS section 8). The
 | full_pipe1 | TXH_PIPE_STAGES 1 | full with one register stage after the Tx arbitration (section 6.4) |
 | full_pipe2 | TXH_PIPE_STAGES 2 | full with registers after the FIFO-head search and after the arbitration |
 | min (CFG-MIN) | FD_EN 0, NISO_EN 0, RTR_EN 0, TDC_EN 0, TXEVT_EN 0, TRTX_EN 0, TS_EN 0, TOUT_EN 0, DMA_EN 0, PN_EN 0, RED_EN 0, IRQ_INJ_EN 0, RXFIFO_NUM 1, RXBUF_MAX 0, TXBUF_MAX 4, MRAM_AW 10, RXHOLD_DEPTH 2, DATA_MAX 8 | Smallest Classic CAN node: 4 Tx buffers, 1 Rx FIFO, no dedicated Rx buffers |
-| fdlite | NISO_EN 0, RTR_EN 0, TRTX_EN 0, TS_W 16, DMA_EN 0, PN_EN 0, RED_EN 0, IRQ_INJ_EN 0, RXFIFO_NUM 1, RXBUF_MAX 0, TXBUF_MAX 8, TXE_MAX 8, RXF_MAX 16, MRAM_AW 12, TX_PREFETCH 0 | ISO CAN FD with 64-byte data, TDC, 16-bit timestamp, Tx event FIFO, timeout; 8 Tx buffers, 1 Rx FIFO of 16 elements |
+| fdlite | NISO_EN 0, RTR_EN 0, TRTX_EN 0, TS_W 16, DMA_EN 0, PN_EN 0, RED_EN 0, IRQ_INJ_EN 0, RXFIFO_NUM 1, RXBUF_MAX 0, TXBUF_MAX 8, TXE_MAX 8, RXF_MAX 16, MRAM_AW 12 (the column TX_PREFETCH 0 of the run of 2026-12-05 is gone: the parameter was not read and was removed by DEC-180) | ISO CAN FD with 64-byte data, TDC, 16-bit timestamp, Tx event FIFO, timeout; 8 Tx buffers, 1 Rx FIFO of 16 elements |
 | fdlite_d16 | fdlite and DATA_MAX 16 | As fdlite, at most 16 data bytes per frame |
 | tt (CFG-TT) | TT_EN 1, TT_L2_EN 1, TRIG_NUM 32 | full plus TTCAN level 1 and 2 (ISO 11898-4) |
 | saf1 | SAF_LEVEL 1 | full plus RAM, WDT, REG, LOCK, INJ mechanisms |
