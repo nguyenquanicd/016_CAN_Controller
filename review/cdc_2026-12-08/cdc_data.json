@@ -1,0 +1,519 @@
+{
+ "design": "m_canfd_top",
+ "date": "2026-12-08",
+ "counts": {
+  "domains": 2,
+  "crossings": 31,
+  "pulse": 2,
+  "level": 29,
+  "mechanisms": 7,
+  "claimed": 0,
+  "violations": 0,
+  "active": 0,
+  "waived": 0,
+  "groups": 7,
+  "findings": 7
+ },
+ "verdicts": {
+  "fix RTL": 5,
+  "fix SDC": 1,
+  "waive": 1,
+  "not CDC": 0
+ },
+ "mechanisms": [
+  {
+   "name": "sync_2ff",
+   "figure": "svg/01_sync_2ff.svg",
+   "crossings": [
+    "X-01",
+    "X-02",
+    "X-03",
+    "X-04",
+    "X-05",
+    "X-07",
+    "X-08",
+    "X-09",
+    "X-11",
+    "X-12",
+    "X-13",
+    "X-14",
+    "X-15",
+    "X-16",
+    "X-17"
+   ],
+   "claimed": 0,
+   "evidence": [
+    "m_canfd_top.sv:1360, m_canfd_pwr.sv:143",
+    "m_canfd_wake.sv:48",
+    "m_canfd_wake.sv:48",
+    "m_canfd_tt.sv"
+   ]
+  },
+  {
+   "name": "pulse_toggle",
+   "figure": "svg/02_pulse_toggle.svg",
+   "crossings": [
+    "X-28",
+    "X-29"
+   ],
+   "claimed": 0,
+   "evidence": [
+    "m_canfd_cdc.sv:741",
+    "m_canfd_cdc.sv:973"
+   ]
+  },
+  {
+   "name": "handshake",
+   "figure": "svg/03_handshake.svg",
+   "crossings": [
+    "X-18",
+    "X-19",
+    "X-20",
+    "X-21",
+    "X-22",
+    "X-23",
+    "X-24",
+    "X-25"
+   ],
+   "claimed": 0,
+   "evidence": [
+    "m_canfd_sync_hsk.sv:95",
+    "m_canfd_cdc.sv:680",
+    "m_canfd_cdc.sv:715",
+    "m_canfd_cdc.sv:651"
+   ]
+  },
+  {
+   "name": "async_fifo",
+   "figure": "svg/04_async_fifo.svg",
+   "crossings": [
+    "X-26",
+    "X-27"
+   ],
+   "claimed": 0,
+   "evidence": [
+    "m_canfd_cdc.sv:391",
+    "m_canfd_cdc.sv:466"
+   ]
+  },
+  {
+   "name": "gray_counter",
+   "figure": "svg/05_gray_counter.svg",
+   "crossings": [
+    "X-30"
+   ],
+   "claimed": 0,
+   "evidence": [
+    "m_canfd_clkmon.sv:53"
+   ]
+  },
+  {
+   "name": "mux_datapath",
+   "figure": "svg/06_mux_datapath.svg",
+   "crossings": [
+    "X-10"
+   ],
+   "claimed": 0,
+   "evidence": [
+    "m_canfd_cdc.sv:361"
+   ]
+  },
+  {
+   "name": "none",
+   "figure": "svg/07_none.svg",
+   "crossings": [
+    "X-06",
+    "X-31"
+   ],
+   "claimed": 0,
+   "evidence": [
+    "m_canfd_safe.sv:213",
+    "m_canfd_top.sv:2990"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "G-01",
+   "finding": "F-01",
+   "root_cause": "cfd_ts_cnt reads the CAN binary counter without synchroniser",
+   "verdict": "fix RTL",
+   "severity": "High",
+   "members": [
+    "F-01"
+   ]
+  },
+  {
+   "id": "G-02",
+   "finding": "F-02",
+   "root_cause": "reference SDC object patterns match no RTL object; most crossings unconstrained",
+   "verdict": "fix SDC",
+   "severity": "High",
+   "members": [
+    "F-02"
+   ]
+  },
+  {
+   "id": "G-03",
+   "finding": "F-03",
+   "root_cause": "configuration snapshot carries run-time fields (pn_on, dom_lim, tmark, tm_src, bo_cnt)",
+   "verdict": "fix RTL",
+   "severity": "Medium",
+   "members": [
+    "F-03"
+   ]
+  },
+  {
+   "id": "G-04",
+   "finding": "F-04",
+   "root_cause": "i_saf_inj enters BUS logic without synchroniser",
+   "verdict": "fix RTL",
+   "severity": "Medium",
+   "members": [
+    "F-04"
+   ]
+  },
+  {
+   "id": "G-05",
+   "finding": "F-05",
+   "root_cause": "combinational logic before synchronisers (cmd gating, tx_permit decode)",
+   "verdict": "fix RTL",
+   "severity": "Low",
+   "members": [
+    "F-05"
+   ]
+  },
+  {
+   "id": "G-06",
+   "finding": "F-06",
+   "root_cause": "bus wake-up samples i_can_rx only, ignores bus_sel",
+   "verdict": "fix RTL",
+   "severity": "Low",
+   "members": [
+    "F-06"
+   ]
+  },
+  {
+   "id": "G-07",
+   "finding": "F-07",
+   "root_cause": "receive pin mux before the receive synchroniser",
+   "verdict": "waive",
+   "severity": "Low",
+   "members": [
+    "F-07"
+   ]
+  }
+ ],
+ "crossings": [
+  {
+   "id": "X-01",
+   "signal": "i_can_rx / i_can_rx_b (mux by bus_sel)",
+   "from": "pin (async)",
+   "to": "u_canfd_sync_bit_rx, CLK_CAN",
+   "function": "CAN receive level",
+   "kind": "level",
+   "mechanism": "sync_2ff",
+   "evidence": "m_canfd_top.sv:1360, m_canfd_pwr.sv:143"
+  },
+  {
+   "id": "X-02",
+   "signal": "i_can_rx",
+   "from": "pin (async)",
+   "to": "u_wake.u_canfd_sync_bit_rx, CLK_CAN",
+   "function": "bus wake-up detect (dominant length)",
+   "kind": "level",
+   "mechanism": "sync_2ff",
+   "evidence": "m_canfd_wake.sv:48"
+  },
+  {
+   "id": "X-03",
+   "signal": "i_trcv_wake",
+   "from": "pin (async)",
+   "to": "u_wake.u_canfd_sync_bit_trcv, CLK_CAN",
+   "function": "transceiver wake (edge detect after sync)",
+   "kind": "level",
+   "mechanism": "sync_2ff",
+   "evidence": "m_canfd_wake.sv:48"
+  },
+  {
+   "id": "X-04",
+   "signal": "i_tt_evt_trig",
+   "from": "pin (async)",
+   "to": "u_tt.u_canfd_sync_bit_0, CLK_CAN",
+   "function": "TTCAN event trigger level",
+   "kind": "level",
+   "mechanism": "sync_2ff",
+   "evidence": "m_canfd_tt.sv"
+  },
+  {
+   "id": "X-05",
+   "signal": "i_tt_swatch_trig",
+   "from": "pin (async)",
+   "to": "u_tt.u_canfd_sync_bit_1, CLK_CAN",
+   "function": "stop-watch trigger (edge detect after sync)",
+   "kind": "level",
+   "mechanism": "sync_2ff",
+   "evidence": "m_canfd_tt.sv"
+  },
+  {
+   "id": "X-06",
+   "signal": "i_saf_inj",
+   "from": "pin (async, ASM-008 static)",
+   "to": "u_safe -> CSR fault/irq/init flops, CLK_BUS",
+   "function": "safety fault injection enable",
+   "kind": "level",
+   "mechanism": "none",
+   "evidence": "m_canfd_safe.sv:213"
+  },
+  {
+   "id": "X-07",
+   "signal": "i_clk_stop_req",
+   "from": "pin (CLK_BUS input delay)",
+   "to": "u_cdc.u_canfd_sync_bit_stop_req, CLK_CAN",
+   "function": "clock stop request",
+   "kind": "level",
+   "mechanism": "sync_2ff",
+   "evidence": "m_canfd_cdc.sv:791"
+  },
+  {
+   "id": "X-08",
+   "signal": "clock stop acknowledge",
+   "from": "u_pwr, CLK_CAN",
+   "to": "u_cdc.u_canfd_sync_bit_stop_ack, CLK_BUS",
+   "function": "clock stop acknowledge",
+   "kind": "level",
+   "mechanism": "sync_2ff",
+   "evidence": "m_canfd_cdc.sv:800"
+  },
+  {
+   "id": "X-09",
+   "signal": "cfd_ctrl.init",
+   "from": "CSR, CLK_BUS",
+   "to": "u_cdc.u_canfd_sync_bit_0, CLK_CAN",
+   "function": "INIT level, strobes the configuration copy",
+   "kind": "level",
+   "mechanism": "sync_2ff",
+   "evidence": "m_canfd_cdc.sv:353"
+  },
+  {
+   "id": "X-10",
+   "signal": "configuration bundle w_cfg_bus_vec (bit timing, modes, TT, wake, pn_on, bo_cnt, dom_lim, tmark)",
+   "from": "CSR, CLK_BUS",
+   "to": "u_cdc.reg_cfg_can, CLK_CAN",
+   "function": "quasi-static configuration copy on INIT edges",
+   "kind": "level",
+   "mechanism": "mux_datapath",
+   "evidence": "m_canfd_cdc.sv:361"
+  },
+  {
+   "id": "X-11",
+   "signal": "command/enable vector i_cmd_bus[32:0] gated by cdc_ready",
+   "from": "CSR, CLK_BUS",
+   "to": "u_cdc.gen_cmd_level[*], CLK_CAN",
+   "function": "safety enables, reactions, rwi commands (sleep_req, kick, nig, fgp, ecs)",
+   "kind": "level",
+   "mechanism": "sync_2ff",
+   "evidence": "m_canfd_cdc.sv:735"
+  },
+  {
+   "id": "X-12",
+   "signal": "cfd_ctrl.tx_pause",
+   "from": "CSR, CLK_BUS",
+   "to": "u_canfd_sync_bit_txpause, CLK_CAN",
+   "function": "transmit pause (protected, quasi-static)",
+   "kind": "level",
+   "mechanism": "sync_2ff",
+   "evidence": "m_canfd_top.sv:1449"
+  },
+  {
+   "id": "X-13",
+   "signal": "reg_txreq_pend_bus",
+   "from": "top, CLK_BUS",
+   "to": "u_canfd_sync_bit_txreq, CLK_CAN",
+   "function": "Tx request pending level (power/stop condition)",
+   "kind": "level",
+   "mechanism": "sync_2ff",
+   "evidence": "m_canfd_top.sv:1146"
+  },
+  {
+   "id": "X-14",
+   "signal": "w_tx_permit",
+   "from": "u_pwr state decode, CLK_CAN",
+   "to": "u_canfd_sync_bit_txperm, CLK_BUS",
+   "function": "Tx admission level",
+   "kind": "level",
+   "mechanism": "sync_2ff",
+   "evidence": "m_canfd_pwr.sv:151"
+  },
+  {
+   "id": "X-15",
+   "signal": "ready levels",
+   "from": "u_rst, CLK_BUS / CLK_CAN",
+   "to": "u_rst.u_canfd_sync_bit_0/1",
+   "function": "CDC readiness exchange",
+   "kind": "level",
+   "mechanism": "sync_2ff",
+   "evidence": "m_canfd_rst.sv:106"
+  },
+  {
+   "id": "X-16",
+   "signal": "wake level i_wake_can",
+   "from": "CLK_CAN",
+   "to": "u_cdc.u_canfd_sync_bit_1, CLK_BUS",
+   "function": "wake-up status level (held until ack)",
+   "kind": "level",
+   "mechanism": "sync_2ff",
+   "evidence": "m_canfd_cdc.sv:963"
+  },
+  {
+   "id": "X-17",
+   "signal": "AFIFO sw-reset busy (Rx, trigger)",
+   "from": "CLK_CAN",
+   "to": "u_cdc.u_canfd_sync_bit_2/3, CLK_BUS",
+   "function": "FIFO reset busy",
+   "kind": "level",
+   "mechanism": "sync_2ff",
+   "evidence": "m_canfd_cdc.sv:437"
+  },
+  {
+   "id": "X-18",
+   "signal": "Tx frame bundle (hsk_0)",
+   "from": "u_cdc.u_canfd_sync_hsk_0.reg_data_src, CLK_BUS",
+   "to": "reg_data_dst, CLK_CAN",
+   "function": "frame to transmit (CDC-006)",
+   "kind": "level",
+   "mechanism": "handshake",
+   "evidence": "m_canfd_sync_hsk.sv:95"
+  },
+  {
+   "id": "X-19",
+   "signal": "status snapshot (hsk_1)",
+   "from": "CLK_CAN",
+   "to": "CLK_BUS",
+   "function": "error counters, state, LEC (CDC-004)",
+   "kind": "level",
+   "mechanism": "handshake",
+   "evidence": "m_canfd_cdc.sv:680"
+  },
+  {
+   "id": "X-20",
+   "signal": "PN filter bundle (hsk_2)",
+   "from": "CLK_BUS",
+   "to": "CLK_CAN",
+   "function": "wake-up frame filters (CDC-012)",
+   "kind": "level",
+   "mechanism": "handshake",
+   "evidence": "m_canfd_cdc.sv:715"
+  },
+  {
+   "id": "X-21",
+   "signal": "Tx result record (hsk_3)",
+   "from": "CLK_CAN",
+   "to": "CLK_BUS",
+   "function": "Tx result, timestamp (CDC-013)",
+   "kind": "level",
+   "mechanism": "handshake",
+   "evidence": "m_canfd_cdc.sv:651"
+  },
+  {
+   "id": "X-22",
+   "signal": "TT RAM request / response (hsk_4, hsk_5)",
+   "from": "CLK_CAN / CLK_BUS",
+   "to": "CLK_BUS / CLK_CAN",
+   "function": "trigger cache read (CDC-014)",
+   "kind": "level",
+   "mechanism": "handshake",
+   "evidence": "m_canfd_cdc.sv:986"
+  },
+  {
+   "id": "X-23",
+   "signal": "SGT preset (hsk_6)",
+   "from": "CLK_BUS",
+   "to": "CLK_CAN",
+   "function": "global time preset with command (CDC-008)",
+   "kind": "level",
+   "mechanism": "handshake",
+   "evidence": "m_canfd_cdc.sv:904"
+  },
+  {
+   "id": "X-24",
+   "signal": "TT miss masks (hsk_7)",
+   "from": "CLK_CAN",
+   "to": "CLK_BUS",
+   "function": "Tx/Rx trigger miss masks (CDC-015)",
+   "kind": "level",
+   "mechanism": "handshake",
+   "evidence": "m_canfd_cdc.sv:941"
+  },
+  {
+   "id": "X-25",
+   "signal": "TT window sequence (hsk_8)",
+   "from": "CLK_CAN",
+   "to": "CLK_BUS",
+   "function": "current window sequence (CDC-017)",
+   "kind": "level",
+   "mechanism": "handshake",
+   "evidence": "m_canfd_cdc.sv:533"
+  },
+  {
+   "id": "X-26",
+   "signal": "Rx frame AFIFO (u_vlsit_afifo_top)",
+   "from": "CLK_CAN write",
+   "to": "CLK_BUS read",
+   "function": "received frames (CDC-005)",
+   "kind": "level",
+   "mechanism": "async_fifo",
+   "evidence": "m_canfd_cdc.sv:391"
+  },
+  {
+   "id": "X-27",
+   "signal": "Tx trigger AFIFO (u_vlsit_afifo_top_1)",
+   "from": "CLK_CAN write",
+   "to": "CLK_BUS read",
+   "function": "TT trigger descriptors (CDC-016)",
+   "kind": "level",
+   "mechanism": "async_fifo",
+   "evidence": "m_canfd_cdc.sv:466"
+  },
+  {
+   "id": "X-28",
+   "signal": "event vectors CAN->BUS (event_sync_0,3,4,5,6,7,8)",
+   "from": "CLK_CAN",
+   "to": "CLK_BUS",
+   "function": "interrupts, TT irq, TDC timeout, cmd done, INIT set, faults, Rx overrun",
+   "kind": "pulse",
+   "mechanism": "pulse_toggle",
+   "evidence": "m_canfd_cdc.sv:741"
+  },
+  {
+   "id": "X-29",
+   "signal": "event vectors BUS->CAN (event_sync_2, 9)",
+   "from": "CLK_BUS",
+   "to": "CLK_CAN",
+   "function": "wake ack, Rx buffer new-data",
+   "kind": "pulse",
+   "mechanism": "pulse_toggle",
+   "evidence": "m_canfd_cdc.sv:973"
+  },
+  {
+   "id": "X-30",
+   "signal": "CAN clock activity counter (SAF_CLK)",
+   "from": "gen_clkmon.u_clkmon.reg_can_gray, CLK_CAN",
+   "to": "u_sync_gray, CLK_BUS",
+   "function": "clock monitor (SM-05)",
+   "kind": "level",
+   "mechanism": "gray_counter",
+   "evidence": "m_canfd_clkmon.sv:53"
+  },
+  {
+   "id": "X-31",
+   "signal": "timestamp counter cfd_ts_cnt (and i_ts_ext)",
+   "from": "u_ts.reg_ts_count, CLK_CAN",
+   "to": "u_csr o_apb_prdata, CLK_BUS",
+   "function": "software read of the timestamp",
+   "kind": "level",
+   "mechanism": "none",
+   "evidence": "m_canfd_top.sv:2990"
+  }
+ ]
+}

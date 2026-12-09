@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="30" y="34" text-anchor="start" font-family="Helvetica,Arial" font-size="20">Reset mechanism: async_assert_sync_deassert</text>
+<text x="30" y="56" text-anchor="start" font-family="Helvetica,Arial" font-size="12">crossings: D-01, D-02</text>
+<rect x="120" y="110" width="220" height="60" fill="#ffffff" stroke="#000" stroke-width="2"/><text x="230" y="145" text-anchor="middle" font-family="Helvetica,Arial" font-size="13">reset synchroniser module</text>
+<line x1="80" y1="140" x2="120" y2="140" stroke="#000" stroke-width="2"/>
+<text x="150" y="100" text-anchor="start" font-family="Helvetica,Arial" font-size="12">reset in</text>
+<line x1="340" y1="140" x2="420" y2="140" stroke="#000" stroke-width="2"/>
+<text x="350" y="170" text-anchor="start" font-family="Helvetica,Arial" font-size="12">o_rst_sync to both domains</text>
+<rect x="420" y="200" width="120" height="60" fill="#ffffff" stroke="#000" stroke-width="2"/><text x="480" y="235" text-anchor="middle" font-family="Helvetica,Arial" font-size="13">domain A flops</text>
+<rect x="600" y="200" width="120" height="60" fill="#ffffff" stroke="#000" stroke-width="2"/><text x="660" y="235" text-anchor="middle" font-family="Helvetica,Arial" font-size="13">domain B flops</text>
+<line x1="480" y1="140" x2="480" y2="200" stroke="#000" stroke-width="2"/>
+<line x1="660" y1="140" x2="660" y2="200" stroke="#000" stroke-width="2"/>
+<text x="30" y="320" text-anchor="start" font-family="Helvetica,Arial" font-size="12">one synchronised reset feeds both domains, so both leave reset on the same edge</text>
+<text x="30" y="380" text-anchor="start" font-family="Helvetica,Arial" font-size="11">evidence: m_canfd_rst.sv:48, m_canfd_rst.sv:48</text>
+</svg>

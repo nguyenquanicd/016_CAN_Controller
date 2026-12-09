@@ -1,0 +1,271 @@
+%Warning-PINCONNECTEMPTY: m_canfd_dcls.sv:590:6: Instance pin connected by name with empty reference: 'o_tt_ref_result_timestamp'
+  590 |     .o_tt_ref_result_timestamp (),
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.053
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: m_canfd_dcls.sv:613:6: Instance pin connected by name with empty reference: 'o_evt_crc_err'
+  613 |     .o_evt_crc_err (),
+      |      ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_dcls.sv:614:6: Instance pin connected by name with empty reference: 'o_evt_stuff_err'
+  614 |     .o_evt_stuff_err (),
+      |      ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_dcls.sv:615:6: Instance pin connected by name with empty reference: 'o_evt_form_err'
+  615 |     .o_evt_form_err (),
+      |      ^~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_dcls.sv:616:6: Instance pin connected by name with empty reference: 'o_evt_ack_err'
+  616 |     .o_evt_ack_err (),
+      |      ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_dcls.sv:617:6: Instance pin connected by name with empty reference: 'o_evt_pxe'
+  617 |     .o_evt_pxe (),
+      |      ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_dcls.sv:660:6: Instance pin connected by name with empty reference: 'o_recovery_count'
+  660 |     .o_recovery_count (),
+      |      ^~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_dcls.sv:661:6: Instance pin connected by name with empty reference: 'o_recovery_done'
+  661 |     .o_recovery_done (),
+      |      ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_cdc.sv:412:6: Instance pin connected by name with empty reference: 'o_rd_blk'
+  412 |     .o_rd_blk      ()
+      |      ^~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_cdc.sv:474:6: Instance pin connected by name with empty reference: 'o_full_thr'
+  474 |     .o_full_thr    (),
+      |      ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_cdc.sv:475:6: Instance pin connected by name with empty reference: 'o_overflow'
+  475 |     .o_overflow    (),
+      |      ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_cdc.sv:484:6: Instance pin connected by name with empty reference: 'o_empty_thr'
+  484 |     .o_empty_thr   (),
+      |      ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_cdc.sv:485:6: Instance pin connected by name with empty reference: 'o_underflow'
+  485 |     .o_underflow   (),
+      |      ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_cdc.sv:487:6: Instance pin connected by name with empty reference: 'o_rd_blk'
+  487 |     .o_rd_blk      ()
+      |      ^~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1240:6: Instance pin connected by name with empty reference: 'o_rx_overflow_can'
+ 1240 |     .o_rx_overflow_can             (),
+      |      ^~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1248:6: Instance pin connected by name with empty reference: 'o_rx_near_empty_bus'
+ 1248 |     .o_rx_near_empty_bus           (),
+      |      ^~~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1249:6: Instance pin connected by name with empty reference: 'o_rx_underflow_bus'
+ 1249 |     .o_rx_underflow_bus            (),
+      |      ^~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1285:6: Instance pin connected by name with empty reference: 'o_sts_ready_can'
+ 1285 |     .o_sts_ready_can               (),
+      |      ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1287:6: Instance pin connected by name with empty reference: 'o_sts_valid_bus'
+ 1287 |     .o_sts_valid_bus               (),
+      |      ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1291:6: Instance pin connected by name with empty reference: 'o_pnf_ready_bus'
+ 1291 |     .o_pnf_ready_bus               (),
+      |      ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1572:6: Instance pin connected by name with empty reference: 'o_tt_ref_result_timestamp'
+ 1572 |     .o_tt_ref_result_timestamp   (),
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1595:6: Instance pin connected by name with empty reference: 'o_evt_crc_err'
+ 1595 |     .o_evt_crc_err               (),
+      |      ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1596:6: Instance pin connected by name with empty reference: 'o_evt_stuff_err'
+ 1596 |     .o_evt_stuff_err             (),
+      |      ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1597:6: Instance pin connected by name with empty reference: 'o_evt_form_err'
+ 1597 |     .o_evt_form_err              (),
+      |      ^~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1598:6: Instance pin connected by name with empty reference: 'o_evt_ack_err'
+ 1598 |     .o_evt_ack_err               (),
+      |      ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1599:6: Instance pin connected by name with empty reference: 'o_evt_pxe'
+ 1599 |     .o_evt_pxe                   (),
+      |      ^~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1643:6: Instance pin connected by name with empty reference: 'o_recovery_count'
+ 1643 |     .o_recovery_count        (),
+      |      ^~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:1644:6: Instance pin connected by name with empty reference: 'o_recovery_done'
+ 1644 |     .o_recovery_done         (),
+      |      ^~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:2054:6: Instance pin connected by name with empty reference: 'o_rx_err_cor'
+ 2054 |     .o_rx_err_cor       (),
+      |      ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:2055:6: Instance pin connected by name with empty reference: 'o_rx_err_unc'
+ 2055 |     .o_rx_err_unc       (),
+      |      ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:2063:6: Instance pin connected by name with empty reference: 'o_tx_err_cor'
+ 2063 |     .o_tx_err_cor       (),
+      |      ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:2064:6: Instance pin connected by name with empty reference: 'o_tx_err_unc'
+ 2064 |     .o_tx_err_unc       (),
+      |      ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:2089:6: Instance pin connected by name with empty reference: 'o_tx_fetch_timeout'
+ 2089 |     .o_tx_fetch_timeout (),
+      |      ^~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:2456:6: Instance pin connected by name with empty reference: 'o_saf_run_mask_bus'
+ 2456 |     .o_saf_run_mask_bus    (),
+      |      ^~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:2991:6: Instance pin connected by name with empty reference: 'o_cfd_hpm_sts_hp_vld'
+ 2991 |     .o_cfd_hpm_sts_hp_vld           (),
+      |      ^~~~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:2999:6: Instance pin connected by name with empty reference: 'o_cfd_rx_sts_ovr'
+ 2999 |     .o_cfd_rx_sts_ovr               (),
+      |      ^~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:3064:6: Instance pin connected by name with empty reference: 'o_cfd_wksrc_slp_blk'
+ 3064 |     .o_cfd_wksrc_slp_blk            (),
+      |      ^~~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:3068:6: Instance pin connected by name with empty reference: 'o_cfd_wksrc_src_wuf'
+ 3068 |     .o_cfd_wksrc_src_wuf            (),
+      |      ^~~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:3071:6: Instance pin connected by name with empty reference: 'o_cfd_wksrc_src_trcv'
+ 3071 |     .o_cfd_wksrc_src_trcv           (),
+      |      ^~~~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: m_canfd_top.sv:3074:6: Instance pin connected by name with empty reference: 'o_cfd_wksrc_src_bus'
+ 3074 |     .o_cfd_wksrc_src_bus            (),
+      |      ^~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_top.sv:360:33: Bits of signal are not used: 'w_cfg_can'[117]
+                                            : ... note: In instance 'm_canfd_top'
+  360 |   logic [LPARA_CANFD_CFG_W-1:0] w_cfg_can;
+      |                                 ^~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.053
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: m_canfd_top.sv:364:35: Bits of signal are not used: 'w_rx_frame_bus'[127:96,63:54,47:32]
+                                            : ... note: In instance 'm_canfd_top'
+  364 |   logic [LPARA_CANFD_FRAME_W-1:0] w_rx_frame_bus;
+      |                                   ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_top.sv:522:9: Signal is not used: 'w_clk_chk_en_bus'
+                                           : ... note: In instance 'm_canfd_top'
+  522 |   logic w_clk_chk_en_bus;
+      |         ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_top.sv:523:16: Signal is not used: 'w_cfd_saf_clk_win_len'
+                                            : ... note: In instance 'm_canfd_top'
+  523 |   logic [15:0] w_cfd_saf_clk_win_len;
+      |                ^~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_top.sv:524:16: Signal is not used: 'w_cfd_saf_clk2_tol'
+                                            : ... note: In instance 'm_canfd_top'
+  524 |   logic [15:0] w_cfd_saf_clk2_tol;
+      |                ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_top.sv:525:16: Signal is not used: 'w_cfd_saf_clk2_exp_cnt'
+                                            : ... note: In instance 'm_canfd_top'
+  525 |   logic [15:0] w_cfd_saf_clk2_exp_cnt;
+      |                ^~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_top.sv:526:33: Signal is not used: 'w_cfg_bus_vec'
+                                            : ... note: In instance 'm_canfd_top'
+  526 |   logic [LPARA_CANFD_CFG_W-1:0] w_cfg_bus_vec;
+      |                                 ^~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_top.sv:529:9: Signal is not used: 'w_wr_blocked_apb'
+                                           : ... note: In instance 'm_canfd_top'
+  529 |   logic w_wr_blocked_apb;
+      |         ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_top.sv:637:38: Bits of signal are not used: 'w_flush'[2]
+                                            : ... note: In instance 'm_canfd_top'
+  637 |   logic [LPARA_CANFD_DMA_CH_NUM-1:0] w_flush;
+      |                                      ^~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_txh.sv:131:36: Signal is not used: 'i_txc_chk_en_bus'
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+  131 |   input  wire                      i_txc_chk_en_bus,     
+      |                                    ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_txh.sv:219:36: Signal is not used: 'reg_key_par0'
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+  219 |   logic [PARA_CANFD_TXBUF_MAX-1:0] reg_key_par0;
+      |                                    ^~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_txh.sv:220:36: Signal is not used: 'reg_key_par1'
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+  220 |   logic [PARA_CANFD_TXBUF_MAX-1:0] reg_key_par1;
+      |                                    ^~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_txh.sv:262:16: Bits of signal are not used: 'reg_active_header1'[31:27,22]
+                                            : ... note: In instance 'm_canfd_top.u_txh'
+  262 |   logic [31:0] reg_active_header1;
+      |                ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_dma.sv:37:39: Bits of signal are not used: 'i_burst'[2]
+                                           : ... note: In instance 'm_canfd_top.u_dma'
+   37 |   input  wire  [LPARA_DMA_CH_NUM-1:0] i_burst,
+      |                                       ^~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_dma.sv:45:39: Signal is not used: 'i_dma_lim'
+                                           : ... note: In instance 'm_canfd_top.u_dma'
+   45 |   input  wire  [14:0]                 i_dma_lim,
+      |                                       ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_dma.sv:66:32: Bits of signal are not used: 'w_flush_active'[2]
+                                           : ... note: In instance 'm_canfd_top.u_dma'
+   66 |   logic [LPARA_DMA_CH_NUM-1:0] w_flush_active;
+      |                                ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_faddr.sv:20:23: Bits of signal are not used: 'i_mram_fault_addr'[31:16]
+                                             : ... note: In instance 'm_canfd_top.u_faddr'
+   20 |   input  wire  [31:0] i_mram_fault_addr,
+      |                       ^~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_faddr.sv:22:23: Bits of signal are not used: 'i_rxh_fault_addr'[31:16]
+                                             : ... note: In instance 'm_canfd_top.u_faddr'
+   22 |   input  wire  [31:0] i_rxh_fault_addr,
+      |                       ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_faddr.sv:24:23: Bits of signal are not used: 'i_txh_fault_addr'[31:16]
+                                             : ... note: In instance 'm_canfd_top.u_faddr'
+   24 |   input  wire  [31:0] i_txh_fault_addr,
+      |                       ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: csr\m_vlsit_csr_canfd.sv:188:51: Bits of signal are not used: 'i_apb_pprot'[2,0]
+                                                      : ... note: In instance 'm_canfd_top.u_csr'
+  188 |   input  wire  [2:0]                              i_apb_pprot,
+      |                                                   ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: csr\m_vlsit_csr_canfd.sv:1178:9: Signal is not used: 'w_rd_ack_fall'
+                                                      : ... note: In instance 'm_canfd_top.u_csr'
+ 1178 |   logic w_rd_ack_fall;
+      |         ^~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_cdc.sv:299:16: Signal is not used: 'w_rx_sig_src_can'
+                                            : ... note: In instance 'm_canfd_top.u_cdc'
+  299 |   logic [15:0] w_rx_sig_src_can;
+      |                ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_cdc.sv:300:16: Signal is not used: 'w_tx_sig_src_bus'
+                                            : ... note: In instance 'm_canfd_top.u_cdc'
+  300 |   logic [15:0] w_tx_sig_src_bus;
+      |                ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_cdc.sv:301:16: Signal is not used: 'w_tx_sig_carried_can'
+                                            : ... note: In instance 'm_canfd_top.u_cdc'
+  301 |   logic [15:0] w_tx_sig_carried_can;
+      |                ^~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_cdc.sv:302:16: Signal is not used: 'w_tx_sig_dst_can'
+                                            : ... note: In instance 'm_canfd_top.u_cdc'
+  302 |   logic [15:0] w_tx_sig_dst_can;
+      |                ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_rxh.sv:88:42: Signal is not used: 'i_rx_frame_sig'
+                                           : ... note: In instance 'm_canfd_top.u_rxh'
+   88 |   input  wire  [15:0]                    i_rx_frame_sig,
+      |                                          ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_tt.sv:113:43: Bits of signal are not used: 'i_ref_id'[2:0]
+                                           : ... note: In instance 'm_canfd_top.u_tt'
+  113 |   input  wire  [28:0]                     i_ref_id,
+      |                                           ^~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_tt.sv:135:43: Signal is not used: 'i_trg_chk_en_can'
+                                           : ... note: In instance 'm_canfd_top.u_tt'
+  135 |   input  wire                             i_trg_chk_en_can,    
+      |                                           ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_tt.sv:153:43: Bits of signal are not used: 'i_rx_frame_can'[639:160,143:137,134,127:54,52,47:31]
+                                           : ... note: In instance 'm_canfd_top.u_tt'
+  153 |   input  wire  [LPARA_FRAME_W-1:0]        i_rx_frame_can,
+      |                                           ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_tt.sv:208:9: Signal is not used: 'reg_trigger_par'
+                                          : ... note: In instance 'm_canfd_top.u_tt'
+  208 |   logic reg_trigger_par [PARA_CANFD_TRIG_NUM-1:0];    
+      |         ^~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_bsp.sv:105:42: Bits of signal are not used: 'i_tx_frame_can'[127:54,47:32]
+                                            : ... note: In instance 'm_canfd_top.u_bsp'
+  105 |   input  wire  [LPARA_CANFD_FRAME_W-1:0] i_tx_frame_can,
+      |                                          ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: m_canfd_bsp.sv:112:42: Bits of signal are not used: 'i_tt_ref_frame_can'[127:54,47:31]
+                                            : ... note: In instance 'm_canfd_top.u_bsp'
+  112 |   input  wire  [LPARA_CANFD_FRAME_W-1:0] i_tt_ref_frame_can,
+      |                                          ^~~~~~~~~~~~~~~~~~
+%Warning-SYNCASYNCNET: C:/HQuan/102_MyGithub/VLSIT_OPEN_IP_CORE/000_Common/rtl_cells\VLSIT_CELL_SYNC_2FF_RN.sv:31:32: Signal flopped as both synchronous and async: 'm_canfd_top.u_rst.u_vlsit_rst_sync_1.gen_sync2.u_dont_touch_sync2ff.reg_chain'
+                       C:/HQuan/102_MyGithub/VLSIT_OPEN_IP_CORE/000_Common/rtl_cells\VLSIT_CELL_SYNC_2FF_RN.sv:31:32: ... Location of async usage
+   31 |   logic [LPARA_CELL_STAGE-1:0] reg_chain;
+      |                                ^~~~~~~~~
+                       C:/HQuan/102_MyGithub/VLSIT_OPEN_IP_CORE/000_Common/rtl_cells\VLSIT_CELL_SYNC_2FF_RN.sv:39:21: ... Location of sync usage
+   39 |       reg_chain <= {reg_chain[LPARA_CELL_STAGE-2:0], D};
+      |                     ^~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/SYNCASYNCNET?v=5.053
+                       ... Use "/* verilator lint_off SYNCASYNCNET */" and lint_on around source to disable this message.
+%Warning-SYNCASYNCNET: C:/HQuan/102_MyGithub/VLSIT_OPEN_IP_CORE/000_Common/rtl_cells\VLSIT_CELL_SYNC_2FF_RN.sv:31:32: Signal flopped as both synchronous and async: 'm_canfd_top.u_rst.u_vlsit_rst_sync_0.gen_sync2.u_dont_touch_sync2ff.reg_chain'
+                       C:/HQuan/102_MyGithub/VLSIT_OPEN_IP_CORE/000_Common/rtl_cells\VLSIT_CELL_SYNC_2FF_RN.sv:31:32: ... Location of async usage
+   31 |   logic [LPARA_CELL_STAGE-1:0] reg_chain;
+      |                                ^~~~~~~~~
+                       C:/HQuan/102_MyGithub/VLSIT_OPEN_IP_CORE/000_Common/rtl_cells\VLSIT_CELL_SYNC_2FF_RN.sv:39:21: ... Location of sync usage
+   39 |       reg_chain <= {reg_chain[LPARA_CELL_STAGE-2:0], D};
+      |                     ^~~~~~~~~
+- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-352-gc265bd444 (mod)
+- Verilator: Built from 22.065 MB sources in 109 modules, into 4.559 MB in 8 C++ files needing 0.000 MB
+- Verilator: Walltime 2.021 s (elab=0.327, cvt=1.300, bld=0.000); cpu 1.828 s on 1 threads; allocated 93.641 MB

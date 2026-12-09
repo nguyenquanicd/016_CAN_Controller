@@ -1,0 +1,2 @@
+after_default: storage 2623 {'CAN': 1030, 'BUS': 1593}, crossing destination groups 110, by class {'sync_first': 58, 'sync_logic': 1, 'cfg_snap': 1, 'hsk_bundle': 8, 'afifo': 42}
+  sync_logic u_canfd_sync_bit_rx.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_sn.u_dont_touch_dff_0.Q <- PIN:i_can_rx, PIN:i_can_rx_b (1 cells, 2 sources)

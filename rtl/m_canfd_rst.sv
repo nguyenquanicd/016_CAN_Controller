@@ -4,8 +4,10 @@
  * AI Flow      : VLSIT RTL Generator AI Automation Flow
  * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
  * Date         : 2026-11-08
- * Description  : Generates independently synchronized CAN and BUS resets, withholds CDC readiness
- *                until both domains are ready and sequences the BUS-side soft reset after drain.
+ * Description  : Generates the synchronized CAN and BUS resets, withholds CDC readiness until both
+ *                domains are ready and sequences the BUS-side soft reset after drain. Either reset
+ *                pin asserts both domain resets asynchronously; each release is synchronized to
+ *                its own clock (DEC-182, RDC review 2026-12-08 G-01).
  */
 `timescale 1ns/1ps
 
@@ -40,12 +42,20 @@ module m_canfd_rst #(
   output logic o_soft_rst_done_bus
 );
 
+  logic w_rst_n_any;
+
+  // Either pin resets both domains: no CDC primitive keeps one half running against a reset other
+  // half (spurious event pulses, false FIFO levels, torn handshake bundles). The release of each
+  // domain stays synchronized by its own synchronizer, so the release skew of REQ-RESET-002 is
+  // unchanged.
+  assign w_rst_n_any = i_rst_n_can & i_rst_n_bus;
+
   // Local reset release from the shared reset synchronizer.
   m_vlsit_rst_sync #(
     .PARA_RST_SYNC_TYPE (LPARA_RST_SYNC_TYPE_2)
   ) u_vlsit_rst_sync_0 (
     .i_clk_dst   (i_clk_can),
-    .i_rst_n_src (i_rst_n_can),
+    .i_rst_n_src (w_rst_n_any),
     .o_rst_n_dst (o_rst_n_can)
   );
 
@@ -53,7 +63,7 @@ module m_canfd_rst #(
     .PARA_RST_SYNC_TYPE (LPARA_RST_SYNC_TYPE_2)
   ) u_vlsit_rst_sync_1 (
     .i_clk_dst   (i_clk_bus),
-    .i_rst_n_src (i_rst_n_bus),
+    .i_rst_n_src (w_rst_n_any),
     .o_rst_n_dst (o_rst_n_bus)
   );
 

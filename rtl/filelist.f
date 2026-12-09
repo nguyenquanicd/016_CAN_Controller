@@ -8,6 +8,7 @@
 ../../000_Common/rtl_lib/m_vlsit_rst_sync.sv
 ../../000_Common/rtl_lib/m_vlsit_event_sync.sv
 ../../000_Common/rtl_lib/m_vlsit_afifo_ram_macro.sv
+../../000_Common/rtl_lib/m_vlsit_tie.sv
 ../../001_AsyncGrayFIFO/rtl/m_vlsit_afifo_mem.sv
 ../../001_AsyncGrayFIFO/rtl/m_vlsit_afifo_sync.sv
 ../../001_AsyncGrayFIFO/rtl/m_vlsit_afifo_rd.sv

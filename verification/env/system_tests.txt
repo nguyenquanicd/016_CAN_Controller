@@ -30,6 +30,12 @@ tb_sys_susp
 tb_sys_tout
 tb_sys_ts
 tb_sys_txr
+# CDC/RDC fixes of DEC-182 (review 2026-12-08): S15 partial networking at run time (F-03), wake-up on the selected
+# pair (F-06), reset of one domain (G-01), cfd_ts_cnt through the status snapshot (F-01):
+tb_sys_pnwake_s15
+tb_sys_wakeb
+tb_sys_rst1
+tb_sys_tscnt
 # Feature and safety builds:
 tb_sys_lock,SAF_LOCK_N=1
 tb_sys_saf_a,SAF_MASK_N=2056

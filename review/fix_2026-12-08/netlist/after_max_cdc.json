@@ -1,0 +1,1164 @@
+{
+ "tag": "after_max",
+ "G": [
+  "PARA_CANFD_TT_EN=1",
+  "PARA_CANFD_TT_L2_EN=1",
+  "PARA_CANFD_TT_EXTSYNC_EN=1",
+  "PARA_CANFD_TS_EXT_EN=1",
+  "PARA_CANFD_SAF_LEVEL=2",
+  "PARA_CANFD_SAF_DUP_EN=1"
+ ],
+ "storage_cells": 2910,
+ "domains": {
+  "BUS": 1702,
+  "CAN": 1208
+ },
+ "destination_groups": 112,
+ "by_class": {
+  "sync_first": 61,
+  "sync_logic": 1,
+  "cfg_snap": 1,
+  "hsk_bundle": 9,
+  "afifo": 40
+ },
+ "groups": [
+  {
+   "domain": "BUS",
+   "destination": "gen_clkmon.u_clkmon.gen_sync[*].u_sync_gray.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 16,
+   "sources": [
+    "CAN:gen_clkmon.u_clkmon.gen_sync[*].u_sync_gray.i_data"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_canfd_sync_bit_safinj.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "PIN:i_saf_inj"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_canfd_sync_bit_txperm.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "CAN:reg_tx_permit_can"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.gen_e2e_tx_src.u_e2e_sig_tx_src.i_data",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.i_tx_trigger_buf_bus",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.i_tx_trigger_window_seq_bus",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.o_sts_bus",
+   "class": "hsk_bundle",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_canfd_sync_hsk_1.reg_data_src"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.o_tt_ram_addr_bus",
+   "class": "hsk_bundle",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_canfd_sync_hsk_4.reg_data_src"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.o_ttb_miss_set_bus",
+   "class": "hsk_bundle",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_canfd_sync_hsk_7.reg_data_src"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.o_tx_res_trig_expired_bus",
+   "class": "hsk_bundle",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_canfd_sync_hsk_3.reg_data_src"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_canfd_sync_bit_1.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "CAN:o_wake_req"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_canfd_sync_bit_2.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_canfd_sync_bit_2.i_data"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_canfd_sync_bit_3.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_canfd_sync_bit_3.i_data"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_canfd_sync_bit_stop_ack.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.i_clk_stop_ack_can"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_canfd_sync_hsk_0.u_canfd_sync_bit_1.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_canfd_sync_hsk_0.reg_ack_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_canfd_sync_hsk_1.u_canfd_sync_bit_0.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_canfd_sync_hsk_1.reg_req_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_canfd_sync_hsk_2.u_canfd_sync_bit_1.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_canfd_sync_hsk_2.reg_ack_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_canfd_sync_hsk_3.u_canfd_sync_bit_0.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_canfd_sync_hsk_3.reg_req_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_canfd_sync_hsk_4.u_canfd_sync_bit_0.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_canfd_sync_hsk_4.reg_req_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_canfd_sync_hsk_5.u_canfd_sync_bit_1.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_canfd_sync_hsk_5.reg_ack_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_canfd_sync_hsk_6.u_canfd_sync_bit_1.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_canfd_sync_hsk_6.reg_ack_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_canfd_sync_hsk_7.u_canfd_sync_bit_0.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_canfd_sync_hsk_7.reg_req_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_canfd_sync_hsk_8.o_data_dst",
+   "class": "hsk_bundle",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_canfd_sync_hsk_8.reg_data_src"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_canfd_sync_hsk_8.u_canfd_sync_bit_0.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_canfd_sync_hsk_8.reg_req_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_vlsit_afifo_top.u_vlsit_afifo_rd.u_sync_req.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_vlsit_afifo_top.u_vlsit_afifo_rd.i_req_wr"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_vlsit_afifo_top.u_vlsit_afifo_rd.u_sync_wr_gray.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 2,
+   "sources": [
+    "CAN:u_cdc.u_vlsit_afifo_top.u_vlsit_afifo_rd.i_wr_gray"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.o_rd_gray",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.reg_rbin",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.u_sync_req.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.i_req_wr"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.u_sync_wr_gray.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 5,
+   "sources": [
+    "CAN:u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.i_wr_gray"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_vlsit_event_sync_0.gen_event[*].u_vlsit_afifo_cell_sync_1.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 32,
+   "sources": [
+    "CAN:u_cdc.u_vlsit_event_sync_0.gen_event[*].reg_req_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_vlsit_event_sync_2.gen_event[*].u_vlsit_afifo_cell_sync_0.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_vlsit_event_sync_2.gen_event[*].reg_ack_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_vlsit_event_sync_3.gen_event[*].u_vlsit_afifo_cell_sync_1.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 16,
+   "sources": [
+    "CAN:u_cdc.u_vlsit_event_sync_3.gen_event[*].reg_req_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_vlsit_event_sync_4.gen_event[*].u_vlsit_afifo_cell_sync_1.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_vlsit_event_sync_4.gen_event[*].reg_req_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_vlsit_event_sync_5.gen_event[*].u_vlsit_afifo_cell_sync_1.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 6,
+   "sources": [
+    "CAN:u_cdc.u_vlsit_event_sync_5.gen_event[*].reg_req_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_vlsit_event_sync_6.gen_event[*].u_vlsit_afifo_cell_sync_1.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_vlsit_event_sync_6.gen_event[*].reg_req_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_vlsit_event_sync_7.gen_event[*].u_vlsit_afifo_cell_sync_1.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 14,
+   "sources": [
+    "CAN:u_cdc.u_vlsit_event_sync_7.gen_event[*].reg_req_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_vlsit_event_sync_8.gen_event[*].u_vlsit_afifo_cell_sync_1.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.u_vlsit_event_sync_8.gen_event[*].reg_req_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_cdc.u_vlsit_event_sync_9.gen_event[*].u_vlsit_afifo_cell_sync_0.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 64,
+   "sources": [
+    "CAN:u_cdc.u_vlsit_event_sync_9.gen_event[*].reg_ack_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_faddr.i_txh_fault_addr",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_faddr.i_txh_fault_event",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_irq.i_event_local_bus",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_rst.u_canfd_sync_bit_1.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "CAN:u_rst.reg_ready_can_local"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_rxh.gen_e2e_rx.reg_e2e_ref",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_rx_frame_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_rxh.gen_e2e_rx.u_e2e_sig_rx.i_data",
+   "class": "afifo",
+   "cells": 4,
+   "sources": [
+    "CAN:u_cdc.o_rx_frame_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_rxh.reg_anmf",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_rx_frame_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_rxh.reg_elem_action",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_rx_frame_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_rxh.reg_filter_count",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_rx_frame_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_rxh.reg_filter_idx",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_rx_frame_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_rxh.reg_filter_start",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_rx_frame_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_rxh.reg_filter_xtd",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_rx_frame_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_rxh.reg_state",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_rx_frame_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_rxh.reg_store_filter_idx",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_rx_frame_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_tt_miss.i_ttb_miss_local_set_bus",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_txh.reg_active_header0",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_txh.reg_active_header1",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_txh.reg_active_tt_merged",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_txh.reg_active_tt_started",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_txh.reg_active_tt_trigger",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_txh.reg_cache_idx",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_txh.reg_cache_valid",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_txh.reg_cdone_set",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_txh.reg_confirm_clear_pending",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_txh.reg_confirmed",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_txh.reg_element_base",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_txh.reg_payload_word_idx",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_txh.reg_payload_words",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_txh.reg_req_clear_pending",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_txh.reg_state",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_txh.reg_tt_trigger_buf",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_txh.reg_tt_trigger_merged",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_txh.reg_tt_trigger_pending",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "BUS",
+   "destination": "u_txh.reg_tt_trigger_seq",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "CAN:u_cdc.o_tt_trigger_buf_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "gen_dcls.u_dcls.gen_in_wide_dly.u_dly_in_wide.i_data",
+   "class": "hsk_bundle",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.u_canfd_sync_hsk_0.reg_data_src"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "gen_dcls.u_dcls.i_x_w_cfg_can_0",
+   "class": "cfg_snap",
+   "cells": 1,
+   "sources": [
+    "BUS:gen_regpar.u_regpar.i_cfg_vec"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_canfd_sync_bit_pnon.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "BUS:gen_regpar.u_regpar.i_cfg_vec"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_canfd_sync_bit_rx.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_sn.u_dont_touch_dff_0.Q",
+   "class": "sync_logic",
+   "cells": 1,
+   "sources": [
+    "PIN:i_can_rx",
+    "PIN:i_can_rx_b"
+   ],
+   "source_count": 2
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_canfd_sync_bit_txpause.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "BUS:u_canfd_sync_bit_txpause.i_data"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_canfd_sync_bit_txreq.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "BUS:reg_txreq_pend_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.gen_cmd_level[*].u_canfd_sync_bit_cmd.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 32,
+   "sources": [
+    "BUS:u_cdc.gen_cmd_level[*].u_canfd_sync_bit_cmd.i_data"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.o_pnf_can",
+   "class": "hsk_bundle",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.u_canfd_sync_hsk_2.reg_data_src"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.o_rx_frame_bus",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.i_cdc_ready_bus",
+    "BUS:u_cdc.i_rx_frame_pop_bus",
+    "BUS:u_cdc.u_vlsit_afifo_top.u_vlsit_afifo_rd.o_rd_gray",
+    "BUS:u_cdc.u_vlsit_afifo_top.u_vlsit_afifo_rd.reg_fsm_srst_current_state",
+    "BUS:u_cdc.u_vlsit_afifo_top.u_vlsit_afifo_rd.reg_rbin",
+    "BUS:u_cdc.u_vlsit_afifo_top.u_vlsit_afifo_rd.u_sync_req.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_1.Q",
+    "BUS:u_cdc.u_vlsit_afifo_top.u_vlsit_afifo_rd.u_sync_wr_gray.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_1.Q"
+   ],
+   "source_count": 7
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.o_tt_gpre_can",
+   "class": "hsk_bundle",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.u_canfd_sync_hsk_6.reg_data_src"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.o_tt_ram_rdata_can",
+   "class": "hsk_bundle",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.u_canfd_sync_hsk_5.reg_data_src"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.o_tt_trigger_buf_bus",
+   "class": "afifo",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.i_cdc_ready_bus",
+    "BUS:u_cdc.o_tt_window_seq_bus",
+    "BUS:u_cdc.o_tt_window_seq_valid_bus",
+    "BUS:u_cdc.u_canfd_sync_bit_3.o_data",
+    "BUS:u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.o_rd_gray",
+    "BUS:u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.reg_fsm_srst_current_state",
+    "BUS:u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.reg_rbin",
+    "BUS:u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.u_sync_req.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_1.Q",
+    "BUS:u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.u_sync_wr_gray.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_1.Q",
+    "BUS:u_rst.reg_srst_state",
+    "BUS:u_txh.reg_active_tt_trigger",
+    "BUS:u_txh.reg_srst_pend"
+   ],
+   "source_count": 14
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_canfd_sync_bit_0.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.i_init_bus"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_canfd_sync_hsk_0.u_canfd_sync_bit_0.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.u_canfd_sync_hsk_0.reg_req_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_canfd_sync_hsk_1.u_canfd_sync_bit_1.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.u_canfd_sync_hsk_1.reg_ack_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_canfd_sync_hsk_2.u_canfd_sync_bit_0.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.u_canfd_sync_hsk_2.reg_req_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_canfd_sync_hsk_3.u_canfd_sync_bit_1.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.u_canfd_sync_hsk_3.reg_ack_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_canfd_sync_hsk_4.u_canfd_sync_bit_1.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.u_canfd_sync_hsk_4.reg_ack_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_canfd_sync_hsk_5.u_canfd_sync_bit_0.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.u_canfd_sync_hsk_5.reg_req_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_canfd_sync_hsk_6.u_canfd_sync_bit_0.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.u_canfd_sync_hsk_6.reg_req_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_canfd_sync_hsk_7.u_canfd_sync_bit_1.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.u_canfd_sync_hsk_7.reg_ack_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_canfd_sync_hsk_8.u_canfd_sync_bit_1.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.u_canfd_sync_hsk_8.reg_ack_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_vlsit_afifo_top.u_vlsit_afifo_wr.u_sync_ack.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.u_vlsit_afifo_top.u_vlsit_afifo_rd.o_ack_rd"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_vlsit_afifo_top.u_vlsit_afifo_wr.u_sync_rd_gray.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 2,
+   "sources": [
+    "BUS:u_cdc.u_vlsit_afifo_top.u_vlsit_afifo_rd.o_rd_gray"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_wr.u_sync_ack.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.o_ack_rd"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_wr.u_sync_rd_gray.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 5,
+   "sources": [
+    "BUS:u_cdc.u_vlsit_afifo_top_1.u_vlsit_afifo_rd.o_rd_gray"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_vlsit_event_sync_0.gen_event[*].u_vlsit_afifo_cell_sync_0.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 32,
+   "sources": [
+    "BUS:u_cdc.u_vlsit_event_sync_0.gen_event[*].reg_ack_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_vlsit_event_sync_2.gen_event[*].u_vlsit_afifo_cell_sync_1.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.u_vlsit_event_sync_2.gen_event[*].reg_req_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_vlsit_event_sync_3.gen_event[*].u_vlsit_afifo_cell_sync_0.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 16,
+   "sources": [
+    "BUS:u_cdc.u_vlsit_event_sync_3.gen_event[*].reg_ack_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_vlsit_event_sync_4.gen_event[*].u_vlsit_afifo_cell_sync_0.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.u_vlsit_event_sync_4.gen_event[*].reg_ack_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_vlsit_event_sync_5.gen_event[*].u_vlsit_afifo_cell_sync_0.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 6,
+   "sources": [
+    "BUS:u_cdc.u_vlsit_event_sync_5.gen_event[*].reg_ack_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_vlsit_event_sync_6.gen_event[*].u_vlsit_afifo_cell_sync_0.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.u_vlsit_event_sync_6.gen_event[*].reg_ack_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_vlsit_event_sync_7.gen_event[*].u_vlsit_afifo_cell_sync_0.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 14,
+   "sources": [
+    "BUS:u_cdc.u_vlsit_event_sync_7.gen_event[*].reg_ack_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_vlsit_event_sync_8.gen_event[*].u_vlsit_afifo_cell_sync_0.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "BUS:u_cdc.u_vlsit_event_sync_8.gen_event[*].reg_ack_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_cdc.u_vlsit_event_sync_9.gen_event[*].u_vlsit_afifo_cell_sync_1.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 64,
+   "sources": [
+    "BUS:u_cdc.u_vlsit_event_sync_9.gen_event[*].reg_req_tgl"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_rst.u_canfd_sync_bit_0.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "BUS:u_rst.reg_ready_bus_local"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_tt.u_canfd_sync_bit_0.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "PIN:i_tt_evt_trig"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_tt.u_canfd_sync_bit_1.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "PIN:i_tt_swatch_trig"
+   ],
+   "source_count": 1
+  },
+  {
+   "domain": "CAN",
+   "destination": "u_wake.u_canfd_sync_bit_trcv.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_rn.u_dont_touch_dff_0.Q",
+   "class": "sync_first",
+   "cells": 1,
+   "sources": [
+    "PIN:i_trcv_wake"
+   ],
+   "source_count": 1
+  }
+ ]
+}

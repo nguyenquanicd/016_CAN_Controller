@@ -4,8 +4,29 @@
   "async": 0,
   "registers": [
     {
-      "name": "cfd_feat0",
+      "name": "cfd_version",
       "offset": "0x000",
+      "description": "CAN FD version register. Shows the major and the minor version number of this IP.",
+      "fields": [
+        {
+          "name": "ver_major",
+          "bits": "[31:16]",
+          "type": "ro",
+          "reset": "0x0001",
+          "description": "Major version number. Shows the major version of the controller; it changes when the register layout or the behavior changes incompatibly.\n\nUsage: read by the driver to select the register layout it supports.\n\nValues:\n0x0001 major version 1 of this specification.\n\nUnit: none.\n\nLimits: The value changes only with a new release of the IP; it is tied by tie cells, not by a register."
+        },
+        {
+          "name": "ver_minor",
+          "bits": "[15:0]",
+          "type": "ro",
+          "reset": "0x0000",
+          "description": "Minor version number. Shows the minor version of the controller; it changes with compatible additions and fixes.\n\nUsage: read by the driver to know the compatible revision of the major version.\n\nValues:\n0x0000 minor version 0 of this specification.\n\nUnit: none.\n\nLimits: The value changes only with a new release of the IP; it is tied by tie cells, not by a register."
+        }
+      ]
+    },
+    {
+      "name": "cfd_feat0",
+      "offset": "0x008",
       "description": "CAN FD option flags register. Shows which optional features this build contains.",
       "fields": [
         {
@@ -294,20 +315,6 @@
           "type": "ro",
           "reset": "0x0",
           "description": "Safety full duplication support. Shows whether the duplicated CAN protocol core with its compare is built (PARA_CANFD_SAF_DUP_EN).\n\nUsage: read before software uses dup_chk_en in cfd_saf_ctrl.\n\nValues:\n0x0 not built;\n0x1 built.\n\nUnit: none.\n\nLimits: none."
-        }
-      ]
-    },
-    {
-      "name": "cfd_ver",
-      "offset": "0x008",
-      "description": "CAN FD version register. Shows the version of this IP.",
-      "fields": [
-        {
-          "name": "ip_ver",
-          "bits": "[15:0]",
-          "type": "ro",
-          "reset": "0x0100",
-          "description": "IP version. Shows the version of the controller as two hexadecimal digits for the major and the minor number.\n\nUsage: read by the driver to select the register layout it supports.\n\nValues:\n0x0100 version 1.0 of this specification.\n\nUnit: none.\n\nLimits: The value changes only with a new release of the IP.."
         }
       ]
     },
@@ -4798,5 +4805,9 @@
         }
       ]
     }
-  ]
+  ],
+  "ip_version": {
+    "major": 1,
+    "minor": 0
+  }
 }

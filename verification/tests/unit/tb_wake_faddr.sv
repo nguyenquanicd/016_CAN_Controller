@@ -10,7 +10,7 @@ module tb_wake_faddr;
   logic en = 0, rx = 1, trcv = 0;
   logic [7:0] len = 8'd6;
   logic bus_ev, trcv_ev;
-  m_canfd_wake w_dut (.i_clk_can(clk), .i_rst_n_can(rst_n), .i_wake_bus_en(en), .i_wup_len(len), .i_can_rx(rx),
+  m_canfd_wake w_dut (.i_clk_can(clk), .i_rst_n_can(rst_n), .i_wake_bus_en(en), .i_wup_len(len), .i_rx_sync(rx),
                       .i_trcv_wake(trcv), .o_wake_bus_event(bus_ev), .o_wake_trcv_event(trcv_ev));
   int bus_cnt = 0, trcv_cnt = 0;
   always @(posedge clk) begin
