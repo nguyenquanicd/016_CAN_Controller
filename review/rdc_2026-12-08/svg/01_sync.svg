@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="30" y="34" text-anchor="start" font-family="Helvetica,Arial" font-size="20">Reset mechanism: sync</text>
+<text x="30" y="56" text-anchor="start" font-family="Helvetica,Arial" font-size="12">crossings: D-12</text>
+<rect x="120" y="120" width="170" height="60" fill="#ffffff" stroke="#000" stroke-width="2"/><text x="205" y="155" text-anchor="middle" font-family="Helvetica,Arial" font-size="13">flop 1 (async assert)</text>
+<rect x="340" y="120" width="170" height="60" fill="#ffffff" stroke="#000" stroke-width="2"/><text x="425" y="155" text-anchor="middle" font-family="Helvetica,Arial" font-size="13">flop 2 (sync deassert)</text>
+<line x1="290" y1="150" x2="340" y2="150" stroke="#000" stroke-width="2"/>
+<text x="150" y="110" text-anchor="start" font-family="Helvetica,Arial" font-size="12">reset in</text>
+<line x1="80" y1="150" x2="120" y2="150" stroke="#000" stroke-width="2"/>
+<text x="360" y="210" text-anchor="start" font-family="Helvetica,Arial" font-size="12">dest clock</text>
+<line x1="425" y1="200" x2="425" y2="180" stroke="#000" stroke-width="2"/>
+<line x1="425" y1="200" x2="460" y2="220" stroke="#000" stroke-width="2"/>
+<text x="30" y="300" text-anchor="start" font-family="Helvetica,Arial" font-size="12">deassertion leaves the second stage on a dest-clock edge; assertion is asynchronous</text>
+<text x="30" y="380" text-anchor="start" font-family="Helvetica,Arial" font-size="11">evidence: m_canfd_cdc.sv:735</text>
+</svg>

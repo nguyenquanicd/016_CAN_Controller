@@ -211,7 +211,13 @@ module m_canfd_top #(
   localparam logic [31:0] LPARA_CANFD_EVENT_W = 32'd32,
   localparam logic [31:0] LPARA_CANFD_CMD_W = 32'd33,
   localparam logic [31:0] LPARA_CANFD_CFG_W = 32'd306,
-  localparam logic [31:0] LPARA_CANFD_STS_W = 32'd133,
+  // Status bundle CAN to BUS (CDC-004): bits 132:0 the status fields, bits 164:133 the timestamp
+  // counter value read as cfd_ts_cnt (DEC-182, CDC review 2026-12-08 F-01)
+  localparam logic [31:0] LPARA_CANFD_STS_W = 32'd165,
+  // IP version read in cfd_version at offset 0x0 (DEC-183): major number in bits 31:16,
+  // minor number in bits 15:0
+  localparam logic [31:0] LPARA_CANFD_VER = {16'h0001, 16'h0000},
+  localparam logic [31:0] LPARA_CANFD_VER_W = 32'd32,
   // Safety mechanisms that are built (the same expression as in m_canfd_safe; bit order RAM, WDT, REG, LOCK, CLK, CNT, FSM, E2E,
   // TXC, TRG, DMA, INJ, DUP, SAN); the producers of the fault events take their build bit from here (TBD-060)
   localparam logic [31:0] LPARA_CANFD_SAF_EXPLICIT = {
@@ -942,6 +948,9 @@ module m_canfd_top #(
   logic w_cfd_txp_cfg_exp_en;
   logic w_cfd_txp_cfg_prio_mode;
   logic w_cfd_pn_cfg_pn_on;
+  logic w_pn_on_can;
+  logic w_saf_inj_bus;
+  logic reg_tx_permit_can;
   logic [7:0] w_cfd_dom_cfg_dom_lim;
   logic [PARA_CANFD_PN_NUM-1:0] w_cfd_pnf_id_pnf_on;
   logic [PARA_CANFD_PN_NUM-1:0] w_cfd_pnf_id_pnf_xtd;
@@ -1274,7 +1283,7 @@ module m_canfd_top #(
     .o_tx_res_trig_expired_bus     (w_tx_res_trig_expired_bus),
     .i_sts_valid_can               (1'b1),
     .o_sts_ready_can               (),
-    .i_sts_can                     ({w_tt_master_st_can, w_wake_src_bus, w_wake_src_trcv, w_wake_src_wuf, w_sleep_blocked, w_tt_in_gap_can, w_bus_sel, w_cfg_fix, w_tt_qcs_can, w_tt_qgtp_can, w_tt_stopwatch_can, w_tt_local_time_can, w_tt_global_time_can, w_tt_cycle_time_can, w_tt_sync_state_can, w_tt_cycle_count_can, w_tt_err_level_can, w_tt_fail_can, w_pn_wake_idx, w_dlec, w_lec, w_rec, w_tec, w_wake_pend, w_sleep, w_bus_off, w_err_passive, w_err_warning, w_sts_act, w_sts_init_ack, w_sts_resi, w_sts_rbrs, w_sts_rfdf, w_sts_pxe, w_sts_dom_stk, w_tdcv}),
+    .i_sts_can                     ({w_ts_count, w_tt_master_st_can, w_wake_src_bus, w_wake_src_trcv, w_wake_src_wuf, w_sleep_blocked, w_tt_in_gap_can, w_bus_sel, w_cfg_fix, w_tt_qcs_can, w_tt_qgtp_can, w_tt_stopwatch_can, w_tt_local_time_can, w_tt_global_time_can, w_tt_cycle_time_can, w_tt_sync_state_can, w_tt_cycle_count_can, w_tt_err_level_can, w_tt_fail_can, w_pn_wake_idx, w_dlec, w_lec, w_rec, w_tec, w_wake_pend, w_sleep, w_bus_off, w_err_passive, w_err_warning, w_sts_act, w_sts_init_ack, w_sts_resi, w_sts_rbrs, w_sts_rfdf, w_sts_pxe, w_sts_dom_stk, w_tdcv}),
     .o_sts_valid_bus               (),
     .i_sts_ready_bus               (1'b1),
     .o_sts_bus                     (w_sts_bus),
@@ -2185,6 +2194,19 @@ module m_canfd_top #(
     .i_event_local_bus       ({w_cfd_irq_hpm, 1'b0, w_saf_irq_event_bus, 4'd0, w_wake_bus, w_tout_event, 1'b0, w_ram_fault_cause, 5'd0, w_evt_txe_lost, w_evt_txe_full, w_evt_txe_watermark, w_evt_txe_new, 1'b0, w_evt_tx_can, w_evt_tx_done, 1'b0, w_cfd_irq_rx1_lst, w_cfd_irq_rx1_ful, w_cfd_irq_rx1_wm, w_cfd_irq_rx1_new, w_cfd_irq_rx0_lst, w_cfd_irq_rx0_ful, w_cfd_irq_rx0_wm, w_cfd_irq_rx0_new})
   );
 
+  // cfd_pn_cfg.pn_on is a run-time field (not write-protected): the sleep sequence S15 sets it with
+  // INIT = 0, when the configuration snapshot (CDC-003) is not taken. It crosses on its own as a
+  // quasi-static level (CDC-021, CDC review 2026-12-08 F-03, DEC-182), so the filter and the CAN
+  // clock-stop acknowledge follow it at run time.
+  m_canfd_sync_bit #(
+    .PARA_CANFD_CELL_TYPE (PARA_CANFD_CELL_TYPE)
+  ) u_canfd_sync_bit_pnon (
+    .i_clk_dst   (i_clk_can),
+    .i_rst_n_dst (w_rst_n_can),
+    .i_data      (w_cfd_pn_cfg_pn_on),
+    .o_data      (w_pn_on_can)
+  );
+
   // Compares Classical CAN receive fields against the programmable wake filters
   m_canfd_pn #(
     .PARA_CANFD_PN_EN (PARA_CANFD_PN_EN),
@@ -2193,7 +2215,7 @@ module m_canfd_top #(
     .i_clk_can           (i_clk_can),
     .i_rst_n_can         (w_rst_n_can),
     .i_sleep_active      (w_sleep),
-    .i_pn_on             (w_cfg_can[117]),
+    .i_pn_on             (w_pn_on_can),
     .i_bus_idle          (w_bus_idle),
     .o_pn_active         (w_pn_active),
     .i_pnf_cfg_valid     (w_pnf_valid_can),
@@ -2383,6 +2405,18 @@ module m_canfd_top #(
     .o_wake_ack_done    (w_wake_ack_done)
   );
 
+  // The fault-injection pin is asynchronous (CDC-011): one two-flop synchronizer in the BUS domain
+  // feeds every injection qualifier, so all flags see the same value (CDC review 2026-12-08 F-04,
+  // DEC-182).
+  m_canfd_sync_bit #(
+    .PARA_CANFD_CELL_TYPE (PARA_CANFD_CELL_TYPE)
+  ) u_canfd_sync_bit_safinj (
+    .i_clk_dst   (i_clk_bus),
+    .i_rst_n_dst (w_rst_n_bus),
+    .i_data      (i_saf_inj),
+    .o_data      (w_saf_inj_bus)
+  );
+
   // Resolves safety feature masks, qualifies fault and injection events, and generates CSR fla
   m_canfd_safe #(
     .PARA_CANFD_SAF_LEVEL (PARA_CANFD_SAF_LEVEL),
@@ -2411,7 +2445,7 @@ module m_canfd_top #(
     .i_saf_reaction_bus    ({w_cfd_saf_rct_r_san_err, w_cfd_saf_rct_r_dup_cmp, w_cfd_saf_rct_r_dma_wdt, w_cfd_saf_rct_r_trg_par, w_cfd_saf_rct_r_txc_par, w_cfd_saf_rct_r_lk_viol, w_cfd_saf_rct_r_e2e_err, w_cfd_saf_rct_r_st_cmp, w_cfd_saf_rct_r_cnt_cmp, w_cfd_saf_rct_r_clk_err, w_cfd_saf_rct_r_reg_par, w_cfd_saf_rct_r_ram_wdt, w_cfd_saf_rct_r_ram_unc, w_cfd_saf_rct_r_ram_cor}),
     .i_saf_reaction_can    (w_cmd_can[32:19]),
     .i_saf_inj_field       ({w_cfd_saf_inj_inj_san_err, w_cfd_saf_inj_inj_dup_cmp, w_cfd_saf_inj_inj_dma_wdt, w_cfd_saf_inj_inj_trg_par, w_cfd_saf_inj_inj_txc_par, w_cfd_saf_inj_inj_lk_viol, w_cfd_saf_inj_inj_e2e_err, w_cfd_saf_inj_inj_st_cmp, w_cfd_saf_inj_inj_cnt_cmp, w_cfd_saf_inj_inj_clk_err, w_cfd_saf_inj_inj_reg_par, w_cfd_saf_inj_inj_ram_wdt, w_cfd_saf_inj_inj_ram_unc, w_cfd_saf_inj_inj_ram_cor}),
-    .i_saf_inj_pin         (i_saf_inj),
+    .i_saf_inj_pin         (w_saf_inj_bus),
     .i_saf_unlock_key      (w_cfd_saf_ctrl_unlock_key),
     .i_saf_sts_bus         ({w_cfd_saf_sts_san_err, w_cfd_saf_sts_dup_cmp, w_cfd_saf_sts_dma_wdt, w_cfd_saf_sts_trg_par, w_cfd_saf_sts_txc_par, w_cfd_saf_sts_lk_viol, w_cfd_saf_sts_e2e_err, w_cfd_saf_sts_st_cmp, w_cfd_saf_sts_cnt_cmp, w_cfd_saf_sts_clk_err, w_cfd_saf_sts_reg_par, w_cfd_saf_sts_ram_wdt, w_cfd_saf_sts_ram_unc, w_cfd_saf_sts_ram_cor}),
     .i_fault_event_bus     ({w_dma_san_event | w_apb_san_event, 1'b0, w_dma_wdt_event, 1'b0, w_txc_par_event_bus, w_lock_violation, w_mram_e2e_event_bus | w_rxh_e2e_event_bus, 2'd0, w_clk_err_event, w_reg_par_event, w_ram_wdt_event, w_ecc_unc_event, w_ecc_cor_event}),
@@ -2527,6 +2561,16 @@ module m_canfd_top #(
     .o_cfd_ttr_miss1_we       (w_cfd_ttr_miss1_we)
   );
 
+  // IP version constant of cfd_version (DEC-183): m_vlsit_tie puts one library tie cell per bit (tie-high for 1,
+  // tie-low for 0) in the synthesis branch, so the constant is a physical cell that an ECO can change
+  logic [LPARA_CANFD_VER_W-1:0] w_ver_tie;
+  m_vlsit_tie #(
+    .PARA_TIE_WIDTH (LPARA_CANFD_VER_W),
+    .PARA_TIE_VALUE (LPARA_CANFD_VER)
+  ) u_vlsit_tie_ver (
+    .o_tie (w_ver_tie)
+  );
+
   // APB4 CSR register interface with configurable access and CDC mode
   m_vlsit_csr_canfd #(
     .PARA_ASYNCHRONOUS (32'd0),
@@ -2592,7 +2636,8 @@ module m_canfd_top #(
     .i_cfd_feat1_trig_num           (PARA_CANFD_TRIG_NUM[6:0]),
     .i_cfd_feat1_rxbuf_max          (PARA_CANFD_RXBUF_MAX[6:0]),
     .i_cfd_feat1_txbuf_max          (PARA_CANFD_TXBUF_MAX[5:0]),
-    .i_cfd_ver_ip_ver               (16'h0001),
+    .i_cfd_version_ver_major        (w_ver_tie[31:16]),
+    .i_cfd_version_ver_minor        (w_ver_tie[15:0]),
     .o_cfd_nbt2_nsjw                (w_cfd_nbt2_nsjw),
     .o_cfd_nbt2_dsjw                (w_cfd_nbt2_dsjw),
     .o_cfd_ctrl_ovl_en              (w_cfd_ctrl_ovl_en),
@@ -2987,7 +3032,9 @@ module m_canfd_top #(
     .o_cfd_txr_cfg_retry_max        (w_cfd_txr_cfg_retry_max),
     .o_cfd_ts_cfg_ts_pres           (w_cfd_ts_cfg_ts_pres),
     .o_cfd_ts_cfg_ts_sel            (w_cfd_ts_cfg_ts_sel),
-    .i_cfd_ts_cnt_ts_val            (w_ts_count),
+    // the timestamp counter of the CAN domain, read through the status snapshot (CDC-004): no
+    // direct crossing
+    .i_cfd_ts_cnt_ts_val            (w_sts_bus[164:133]),
     .o_cfd_tout_cfg_tout_per        (w_cfd_tout_cfg_tout_per),
     .o_cfd_tout_cfg_tout_sel        (w_cfd_tout_cfg_tout_sel),
     .o_cfd_tout_cfg_tout_on         (w_cfd_tout_cfg_tout_on),
@@ -3322,7 +3369,7 @@ module m_canfd_top #(
     .i_rst_n_can       (w_rst_n_can),
     .i_wake_bus_en     (w_cfg_can[118]),
     .i_wup_len         (w_cfg_can[144:137]),
-    .i_can_rx          (i_can_rx),
+    .i_rx_sync         (w_rx_sync),
     .i_trcv_wake       (i_trcv_wake),
     .o_wake_bus_event  (w_wake_bus_event),
     .o_wake_trcv_event (w_wake_trcv_event)
@@ -3331,12 +3378,22 @@ module m_canfd_top #(
   // Transmit permission of the power module (CAN domain) as a level for the BUS-domain transmit handler:
   // admission only. The authoritative start gate stays in the CAN domain (w_bsp_tx_permit), so the
   // synchronization delay cannot start a frame outside its window (RV-010, DEC-171)
+  // The permission is a decode of the power state and INIT: it is registered in the CAN domain
+  // before the synchronizer (no gate in front of the first stage, CDC review 2026-12-08 F-05,
+  // DEC-182); the CAN-domain start gate keeps the unregistered permission
+  always_ff @(posedge i_clk_can, negedge w_rst_n_can) begin : p_ff_tx_permit_can
+    if (!w_rst_n_can)
+      reg_tx_permit_can <= 1'b0;
+    else
+      reg_tx_permit_can <= w_tx_permit;
+  end
+
   m_canfd_sync_bit #(
     .PARA_CANFD_CELL_TYPE (PARA_CANFD_CELL_TYPE)
   ) u_canfd_sync_bit_txperm (
     .i_clk_dst   (i_clk_bus),
     .i_rst_n_dst (w_rst_n_bus),
-    .i_data      (w_tx_permit),
+    .i_data      (reg_tx_permit_can),
     .o_data      (w_tx_permit_bus)
   );
 

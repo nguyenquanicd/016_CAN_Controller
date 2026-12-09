@@ -1,0 +1,259 @@
+{
+ "design": "m_canfd_top",
+ "date": "2026-12-08",
+ "counts": {
+  "domains": 3,
+  "crossings": 12,
+  "pulse": 2,
+  "level": 10,
+  "mechanisms": 5,
+  "claimed": 0,
+  "violations": 0,
+  "active": 0,
+  "waived": 0,
+  "groups": 2
+ },
+ "verdicts": {
+  "fix RTL": 0,
+  "fix SDC": 1,
+  "waive": 1,
+  "not RDC": 0
+ },
+ "mechanisms": [
+  {
+   "name": "sync",
+   "figure": "svg/01_sync.svg",
+   "crossings": [
+    "D-12"
+   ],
+   "claimed": false,
+   "evidence": [
+    "m_canfd_cdc.sv:735"
+   ]
+  },
+  {
+   "name": "async_assert_sync_deassert",
+   "figure": "svg/02_async_assert_sync_deassert.svg",
+   "crossings": [
+    "D-01",
+    "D-02"
+   ],
+   "claimed": false,
+   "evidence": [
+    "m_canfd_rst.sv:48",
+    "m_canfd_rst.sv:48"
+   ]
+  },
+  {
+   "name": "sequencer",
+   "figure": "svg/03_sequencer.svg",
+   "crossings": [
+    "D-03",
+    "D-04"
+   ],
+   "claimed": false,
+   "evidence": [
+    "m_canfd_rst.sv:95",
+    "m_canfd_dcls.sv:365"
+   ]
+  },
+  {
+   "name": "crossing_flop",
+   "figure": "svg/04_crossing_flop.svg",
+   "crossings": [
+    "D-11"
+   ],
+   "claimed": false,
+   "evidence": [
+    "m_canfd_cdc.sv:361"
+   ]
+  },
+  {
+   "name": "none",
+   "figure": "svg/05_none.svg",
+   "crossings": [
+    "D-05",
+    "D-06",
+    "D-07",
+    "D-08",
+    "D-09",
+    "D-10"
+   ],
+   "claimed": false,
+   "evidence": [
+    "m_canfd_cdc.sv:741",
+    "m_canfd_cdc.sv:973",
+    "m_canfd_cdc.sv:447",
+    "m_canfd_cdc.sv:391"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "G-01",
+   "root_cause": "single-domain or skewed reset assertion: toggle, pointer and bundle crossings have no reset-side protection",
+   "members": [
+    "D-05",
+    "D-06",
+    "D-07",
+    "D-08",
+    "D-09",
+    "D-10"
+   ],
+   "verdict": "waive",
+   "severity": "Medium",
+   "mechanism": "none (relies on REQ-RESET-002: both resets assert together)",
+   "risk": "spurious interrupts, safety fault flags, command-done, and garbage Rx FIFO or handshake data in the domain that stays out of reset",
+   "invalidation": "the SoC asserts one reset alone (warm or partial reset) or skews the two assertions by more than two cycles of the faster clock",
+   "owner": "SoC integrator"
+  },
+  {
+   "id": "G-02",
+   "root_cause": "reset false path names a nonexistent instance (u_canfd_rst)",
+   "members": [
+    "D-01",
+    "D-02"
+   ],
+   "verdict": "fix SDC",
+   "severity": "Medium",
+   "mechanism": "async_assert_sync_deassert",
+   "risk": "reset pins timed against an arbitrary clock or the exception dropped",
+   "sdc_command": "set_false_path -from [get_ports {i_rst_n_can i_rst_n_bus}] -to [get_pins -hierarchical {u_rst/u_vlsit_rst_sync_*/*}]",
+   "owner": "SDC owner"
+  }
+ ],
+ "crossings": [
+  {
+   "id": "D-01",
+   "signal": "i_rst_n_can",
+   "from": "pin",
+   "to": "u_rst.u_vlsit_rst_sync_0, RST-CAN",
+   "function": "asynchronous assertion, synchronised release of the CAN domain",
+   "kind": "level",
+   "relationship": "async (pin)",
+   "mechanism": "async_assert_sync_deassert",
+   "evidence": "m_canfd_rst.sv:48"
+  },
+  {
+   "id": "D-02",
+   "signal": "i_rst_n_bus",
+   "from": "pin",
+   "to": "u_rst.u_vlsit_rst_sync_1, RST-BUS",
+   "function": "asynchronous assertion, synchronised release of the BUS domain",
+   "kind": "level",
+   "relationship": "async (pin)",
+   "mechanism": "async_assert_sync_deassert",
+   "evidence": "m_canfd_rst.sv:48"
+  },
+  {
+   "id": "D-03",
+   "signal": "readiness levels reg_ready_*_local",
+   "from": "u_rst, RST-CAN / RST-BUS",
+   "to": "u_rst.u_canfd_sync_bit_0/1, peer domain",
+   "function": "two-way ready exchange that blocks CDC traffic until both domains are out of reset",
+   "kind": "level",
+   "relationship": "asynchronous",
+   "mechanism": "sequencer",
+   "evidence": "m_canfd_rst.sv:95"
+  },
+  {
+   "id": "D-04",
+   "signal": "DCLS inputs and w_rst_n_shadow",
+   "from": "main core, RST-CAN",
+   "to": "gen_dcls shadow core, RST-SHADOW",
+   "function": "shadow core released PARA_CANFD_DCLS_DLY clocks after the main core, compare enabled one clock later",
+   "kind": "level",
+   "relationship": "synchronous (same clock, sequenced)",
+   "mechanism": "sequencer",
+   "evidence": "m_canfd_dcls.sv:365"
+  },
+  {
+   "id": "D-05",
+   "signal": "event toggles reg_req_tgl (event_sync 0, 3, 4, 5, 6, 7, 8)",
+   "from": "RST-CAN",
+   "to": "reg_req_seen / reg_event_pulse, RST-BUS",
+   "function": "interrupt, TT irq, TDC timeout, command done, INIT set, fault and overrun events",
+   "kind": "pulse",
+   "relationship": "asynchronous",
+   "mechanism": "none",
+   "evidence": "m_canfd_cdc.sv:741"
+  },
+  {
+   "id": "D-06",
+   "signal": "event toggles (event_sync 2, 9)",
+   "from": "RST-BUS",
+   "to": "RST-CAN",
+   "function": "wake acknowledge and Rx-buffer new-data events",
+   "kind": "pulse",
+   "relationship": "asynchronous",
+   "mechanism": "none",
+   "evidence": "m_canfd_cdc.sv:973"
+  },
+  {
+   "id": "D-07",
+   "signal": "AFIFO write Gray pointers (Rx, trigger)",
+   "from": "RST-CAN",
+   "to": "u_sync_wr_gray, RST-BUS",
+   "function": "fill level seen by the read side",
+   "kind": "level",
+   "relationship": "asynchronous",
+   "mechanism": "none",
+   "evidence": "m_canfd_cdc.sv:447"
+  },
+  {
+   "id": "D-08",
+   "signal": "AFIFO read Gray pointers (Rx, trigger)",
+   "from": "RST-BUS",
+   "to": "u_sync_rd_gray, RST-CAN",
+   "function": "free space seen by the write side",
+   "kind": "level",
+   "relationship": "asynchronous",
+   "mechanism": "none",
+   "evidence": "m_canfd_cdc.sv:391"
+  },
+  {
+   "id": "D-09",
+   "signal": "handshake request and bundle (hsk 1, 3, 4, 7, 8)",
+   "from": "RST-CAN",
+   "to": "reg_data_dst, RST-BUS",
+   "function": "status, Tx result, TT address, miss masks, window sequence",
+   "kind": "level",
+   "relationship": "asynchronous",
+   "mechanism": "none",
+   "evidence": "m_canfd_sync_hsk.sv:95"
+  },
+  {
+   "id": "D-10",
+   "signal": "handshake request and bundle (hsk 0, 2, 5, 6)",
+   "from": "RST-BUS",
+   "to": "reg_data_dst, RST-CAN",
+   "function": "Tx frame, PN filters, TT RAM response, SGT preset",
+   "kind": "level",
+   "relationship": "asynchronous",
+   "mechanism": "none",
+   "evidence": "m_canfd_sync_hsk.sv:95"
+  },
+  {
+   "id": "D-11",
+   "signal": "INIT and configuration bundle",
+   "from": "u_csr, RST-BUS",
+   "to": "u_cdc.reg_cfg_can, RST-CAN",
+   "function": "INIT resets to 1, the CAN copy is taken two CAN clocks later from stable reset values",
+   "kind": "level",
+   "relationship": "asynchronous",
+   "mechanism": "crossing_flop",
+   "evidence": "m_canfd_cdc.sv:361"
+  },
+  {
+   "id": "D-12",
+   "signal": "level synchronisers (cmd, stop request/ack, txreq, txperm, wake, tx_pause)",
+   "from": "RST-BUS / RST-CAN",
+   "to": "peer domain 2FF",
+   "function": "levels fall to their reset value, which is the inactive value of each function",
+   "kind": "level",
+   "relationship": "asynchronous",
+   "mechanism": "sync",
+   "evidence": "m_canfd_cdc.sv:735"
+  }
+ ]
+}

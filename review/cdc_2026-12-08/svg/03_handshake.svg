@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="30" y="34" text-anchor="start" font-family="Helvetica,Arial" font-size="20">CDC mechanism: handshake</text>
+<text x="30" y="56" text-anchor="start" font-family="Helvetica,Arial" font-size="12">crossings: X-18, X-19, X-20, X-21, X-22, X-23, X-24, X-25</text>
+<rect x="100" y="100" width="160" height="60" fill="#fff" stroke="#000" stroke-width="2"/><text x="180" y="135" text-anchor="middle" font-family="Helvetica,Arial" font-size="12">requester A</text>
+<rect x="500" y="100" width="160" height="60" fill="#fff" stroke="#000" stroke-width="2"/><text x="580" y="135" text-anchor="middle" font-family="Helvetica,Arial" font-size="12">completer B</text>
+<line x1="260" y1="120" x2="500" y2="120" stroke="#000" stroke-width="2"/>
+<text x="300" y="110" text-anchor="start" font-family="Helvetica,Arial" font-size="12">req (A to B)</text>
+<line x1="500" y1="250" x2="260" y2="250" stroke="#000" stroke-width="2"/>
+<text x="300" y="240" text-anchor="start" font-family="Helvetica,Arial" font-size="12">ack (B to A)</text>
+<text x="30" y="330" text-anchor="start" font-family="Helvetica,Arial" font-size="12">req and ack each cross through a two-flop synchroniser; the ack closes the handshake</text>
+<text x="30" y="380" text-anchor="start" font-family="Helvetica,Arial" font-size="11">evidence: m_canfd_sync_hsk.sv:95, m_canfd_cdc.sv:680, m_canfd_cdc.sv:715, m_canfd_cdc.sv:651</text>
+</svg>

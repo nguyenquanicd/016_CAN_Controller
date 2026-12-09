@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="30" y="34" text-anchor="start" font-family="Helvetica,Arial" font-size="20">CDC mechanism: pulse_toggle</text>
+<text x="30" y="56" text-anchor="start" font-family="Helvetica,Arial" font-size="12">crossings: X-28, X-29</text>
+<rect x="120" y="120" width="160" height="60" fill="#fff" stroke="#000" stroke-width="2"/><text x="200" y="155" text-anchor="middle" font-family="Helvetica,Arial" font-size="12">pulse A</text>
+<rect x="380" y="120" width="160" height="60" fill="#fff" stroke="#000" stroke-width="2"/><text x="460" y="155" text-anchor="middle" font-family="Helvetica,Arial" font-size="12">toggle A</text>
+<rect x="640" y="120" width="160" height="60" fill="#fff" stroke="#000" stroke-width="2"/><text x="720" y="155" text-anchor="middle" font-family="Helvetica,Arial" font-size="12">sync + edge B</text>
+<line x1="280" y1="150" x2="380" y2="150" stroke="#000" stroke-width="2"/>
+<line x1="540" y1="150" x2="640" y2="150" stroke="#000" stroke-width="2"/>
+<text x="30" y="300" text-anchor="start" font-family="Helvetica,Arial" font-size="12">a pulse becomes a toggle, crosses two flops and is turned back into a pulse</text>
+<text x="30" y="380" text-anchor="start" font-family="Helvetica,Arial" font-size="11">evidence: m_canfd_cdc.sv:741, m_canfd_cdc.sv:973</text>
+</svg>

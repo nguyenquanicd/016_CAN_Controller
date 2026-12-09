@@ -1,0 +1,2 @@
+after_max: storage 2910 {'BUS': 1702, 'CAN': 1208}, crossing destination groups 112, by class {'sync_first': 61, 'sync_logic': 1, 'cfg_snap': 1, 'hsk_bundle': 9, 'afifo': 40}
+  sync_logic u_canfd_sync_bit_rx.u_vlsit_afifo_sync.gen_bit_cell[*].u_vlsit_afifo_cell_sync.gen_dff2.gen_sn.u_dont_touch_dff_0.Q <- PIN:i_can_rx, PIN:i_can_rx_b (1 cells, 2 sources)

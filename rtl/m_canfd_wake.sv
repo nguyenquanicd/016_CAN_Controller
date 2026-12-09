@@ -6,8 +6,10 @@
  * Date         : 2026-11-11
  * Description  : Detects the wake-up causes of the power controller in the CAN domain: a dominant
  *                level on the bus of at least wup_len x 8 CAN clocks when the bus wake-up is on,
- *                and a rising edge of the transceiver wake pin; both pins use two-flop sync.
- * DEC IDs      : DEC-113, DEC-138
+ *                and a rising edge of the transceiver wake pin. The bus level is the receive level
+ *                of the selected pair (cfd_ctrl.bus_sel), already synchronized by the top
+ *                (u_canfd_sync_bit_rx); the transceiver pin uses a two-flop synchronizer here.
+ * DEC IDs      : DEC-113, DEC-138, DEC-182
  * Unit         : wup_len counts 8 CAN clock periods (REQ-PWR-005); 0 is one clock.
  */
 `timescale 1ns/1ps
@@ -22,10 +24,11 @@ module m_canfd_wake #(
   input  wire        i_clk_can,
   input  wire        i_rst_n_can,
 
-  // Configuration and pins
+  // Configuration, synchronized receive level of the selected pair (CLK-CAN) and the transceiver
+  // pin
   input  wire        i_wake_bus_en,
   input  wire  [7:0] i_wup_len,
-  input  wire        i_can_rx,
+  input  wire        i_rx_sync,
   input  wire        i_trcv_wake,
 
   // One-clock wake-up events
@@ -42,15 +45,9 @@ module m_canfd_wake #(
   logic       reg_wake_trcv_event;
   logic [10:0] w_wup_limit;
 
-  // Bring both pins to the CAN clock.
-  m_canfd_sync_bit #(
-    .PARA_CANFD_CELL_TYPE (PARA_CANFD_CELL_TYPE)
-  ) u_canfd_sync_bit_rx (
-    .i_clk_dst   (i_clk_can),
-    .i_rst_n_dst (i_rst_n_can),
-    .i_data      (i_can_rx),
-    .o_data      (w_rx_sync)
-  );
+  // The receive level is already synchronized and selected by the top (one synchronizer per pin,
+  // CDC review 2026-12-08 F-06); bring the transceiver wake pin to the CAN clock.
+  assign w_rx_sync = i_rx_sync;
 
   m_canfd_sync_bit #(
     .PARA_CANFD_CELL_TYPE (PARA_CANFD_CELL_TYPE)

@@ -79,6 +79,7 @@ module can_node #(
   logic        saf_inj = 1'b0;       // the fault injection pin of the safety block, driven by a test
   logic        dma_ack_rx0 = 1'b0;   // the acknowledge of the DMA request of Rx FIFO 0, driven by a test
   logic        mram_err_cor = 1'b0, mram_err_unc = 1'b0;   // the error inputs of the message RAM, driven by a test
+  logic        can_rx_b = 1'b1;     // the receive pin of the redundant bus pair B, recessive unless a test drives it
 
   m_canfd_top #(.PARA_CANFD_TXH_PIPE_STAGES(TXH_PIPE_STAGES), .PARA_CANFD_IRQ_INJ_EN(`IRQ_INJ_N), .PARA_CANFD_TT_EN(`TT_EN_N), .PARA_CANFD_TS_W(`TS_W_N), .PARA_CANFD_TS_EXT_EN(`TS_EXT_N),
                   .PARA_CANFD_SAF_LOCK_EN(`SAF_LOCK_N | ((`SAF_MASK_N >> 3) & 1)),
@@ -99,7 +100,7 @@ module can_node #(
     .o_dma_req_rx0(o_dma_req_rx0), .o_dma_req_rx1(o_dma_req_rx1), .o_dma_req_tx(o_dma_req_tx),
     .o_dma_req_txe(o_dma_req_txe), .i_dma_ack_rx0(dma_ack_rx0), .i_dma_ack_rx1(1'b0), .i_dma_ack_tx(1'b0),
     .i_dma_ack_txe(1'b0),
-    .o_can_tx(o_can_tx), .i_can_rx(i_can_rx), .o_can_tx_b(o_can_tx_b), .i_can_rx_b(1'b1),
+    .o_can_tx(o_can_tx), .i_can_rx(i_can_rx), .o_can_tx_b(o_can_tx_b), .i_can_rx_b(can_rx_b),
     .o_trcv_en(o_trcv_en), .i_trcv_wake(i_trcv_wake),
     .o_irq_0(o_irq_0), .o_irq_1(o_irq_1),
     .i_clk_stop_req(i_clk_stop_req), .o_clk_stop_ack(o_clk_stop_ack), .o_clkc_stop_ack(o_clkc_stop_ack),

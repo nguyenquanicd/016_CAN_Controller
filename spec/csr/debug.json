@@ -23,8 +23,52 @@
     ],
     "Table - Register Definition": [
         {
-        "Register Name": "cfd_feat0",
+        "Register Name": "cfd_version",
         "Offset": "0x0000",
+        "Repeat Mode": "NONE",
+        "Count or Default": "1",
+        "Offset Stride": "4",
+        "Maximum Count": "1",
+        "Reset Value": "0x00010000",
+        "Descriprtion": "CAN FD version register. Shows the major and the minor version number of this IP.",
+        "Bits": [
+            {
+                "Bit Name": "ver_major",
+                "Bit Type": "ro",
+                "Bit Field": "[31:16]",
+                "Reset Value": "0x0001",
+                "Description": "Major version number. Shows the major version of the controller; it changes when the register layout or the behavior changes incompatibly.
+
+Usage: read by the driver to select the register layout it supports.
+
+Values:
+0x0001 major version 1 of this specification.
+
+Unit: none.
+
+Limits: The value changes only with a new release of the IP; it is tied by tie cells, not by a register."
+            },
+            {
+                "Bit Name": "ver_minor",
+                "Bit Type": "ro",
+                "Bit Field": "[15:0]",
+                "Reset Value": "0x0000",
+                "Description": "Minor version number. Shows the minor version of the controller; it changes with compatible additions and fixes.
+
+Usage: read by the driver to know the compatible revision of the major version.
+
+Values:
+0x0000 minor version 0 of this specification.
+
+Unit: none.
+
+Limits: The value changes only with a new release of the IP; it is tied by tie cells, not by a register."
+            }
+          ]
+        },
+        {
+        "Register Name": "cfd_feat0",
+        "Offset": "0x0008",
         "Repeat Mode": "NONE",
         "Count or Default": "1",
         "Offset Stride": "4",
@@ -692,42 +736,6 @@ Values:
 Unit: buffers.
 
 Limits: The value is 1 to 32.."
-            }
-          ]
-        },
-        {
-        "Register Name": "cfd_ver",
-        "Offset": "0x0008",
-        "Repeat Mode": "NONE",
-        "Count or Default": "1",
-        "Offset Stride": "4",
-        "Maximum Count": "1",
-        "Reset Value": "0x00000100",
-        "Descriprtion": "CAN FD version register. Shows the version of this IP.",
-        "Bits": [
-            {
-                "Bit Name": "reserved",
-                "Bit Type": "ro",
-                "Bit Field": "[31:16]",
-                "Reset Value": "0x0",
-                "Description": "This field is unused.
-Read-as-zero and write-ignored."
-            },
-            {
-                "Bit Name": "ip_ver",
-                "Bit Type": "ro",
-                "Bit Field": "[15:0]",
-                "Reset Value": "0x0100",
-                "Description": "IP version. Shows the version of the controller as two hexadecimal digits for the major and the minor number.
-
-Usage: read by the driver to select the register layout it supports.
-
-Values:
-0x0100 version 1.0 of this specification.
-
-Unit: none.
-
-Limits: The value changes only with a new release of the IP.."
             }
           ]
         },

@@ -310,6 +310,7 @@ module m_canfd_cdc #(
   logic [15:0] w_tt_irq_event_can_gated;
   logic w_tdc_timeout_event_can_gated;
   logic [PARA_CANFD_CMD_W-1:0] w_cmd_bus_gated;
+  logic [PARA_CANFD_CMD_W-1:0] reg_cmd_bus_gated;
   logic w_wake_ack_bus_gated;
   logic reg_tt_sgt_cmd_bus_d;
   logic reg_tt_sgt_pending_bus;
@@ -773,6 +774,16 @@ module m_canfd_cdc #(
     .o_event_dst (o_tdc_timeout_event_bus)
   );
 
+  // The gated command levels are registered in the BUS domain, so that each synchronizer samples a
+  // flop output and no gate (CDC review 2026-12-08 F-05, DEC-182); one BUS clock of latency on a
+  // held level.
+  always_ff @(posedge i_clk_bus, negedge i_rst_n_bus) begin : p_ff_cmd_gated
+    if (!i_rst_n_bus)
+      reg_cmd_bus_gated <= '0;
+    else
+      reg_cmd_bus_gated <= w_cmd_bus_gated;
+  end
+
   // Done pulses of the commands and the clock-stop INIT request cross from CAN to BUS as events
   for (genvar gi_cmd = 0; gi_cmd < PARA_CANFD_CMD_W; gi_cmd++) begin : gen_cmd_level
     m_canfd_sync_bit #(
@@ -780,7 +791,7 @@ module m_canfd_cdc #(
     ) u_canfd_sync_bit_cmd (
       .i_clk_dst   (i_clk_can),
       .i_rst_n_dst (i_rst_n_can),
-      .i_data      (w_cmd_bus_gated[gi_cmd]),
+      .i_data      (reg_cmd_bus_gated[gi_cmd]),
       .o_data      (o_cmd_can[gi_cmd])
     );
   end
