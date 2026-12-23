@@ -58,14 +58,22 @@ module m_canfd_cdc #(
   // Parameter values: 0 = not built; 1 = built; default is 0.
   // Parameter unit: none
   parameter logic [31:0] PARA_CANFD_SAF_E2E_BUILD = 32'd0,
+  // Parameter Description: build the TTCAN crossings (trigger queue, window sequence, trigger RAM
+  // handshake, TT events).
+  // Parameter values: 0 = not built, outputs tied to 0 (REQ-PARAM-001, BUG-412); 1 = built;
+  // default is 1.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_CANFD_TT_EN = 32'd1,
   // Shared CAN/BUS record has four metadata words; both directions place payload at word 4.
   localparam logic [31:0] LPARA_CANFD_RXW = 32'd4 + (PARA_CANFD_DATA_MAX / 32'd4),
   localparam logic [31:0] LPARA_CANFD_FRAME_W = LPARA_CANFD_RXW * 32'd32,
   localparam logic [31:0] LPARA_E2E_SIG_W = 32'd16,
   localparam logic [31:0] LPARA_E2E_EXTRA_W = (PARA_CANFD_SAF_E2E_BUILD == 32'd1) ? LPARA_E2E_SIG_W : 32'd0,
-  // Bits of the Tx record that the frame engine uses: word 0 bits 30:0, flags and DLC bits 53:48 and the payload from word 4
+  // Bits of the Tx record that the frame engine uses: word 0 bits 30:0, flags and DLC bits 53:48
+  // and the payload from word 4
   localparam logic [31:0] LPARA_E2E_TX_W = 32'd31 + 32'd6 + (LPARA_CANFD_FRAME_W - 32'd128),
-  // Bits of the Rx record that the Rx handler uses: word 0, flags and DLC, time stamp and the payload
+  // Bits of the Rx record that the Rx handler uses: word 0, flags and DLC, time stamp and the
+  // payload
   localparam logic [31:0] LPARA_E2E_RX_W = 32'd32 + 32'd6 + 32'd32 + (LPARA_CANFD_FRAME_W - 32'd128),
   localparam logic [31:0] LPARA_TX_FRAME_CDC_W = LPARA_CANFD_FRAME_W + 32'd39 + LPARA_E2E_EXTRA_W,
   localparam logic [31:0] LPARA_AFIFO_DATA_W = LPARA_CANFD_FRAME_W + LPARA_E2E_EXTRA_W,
@@ -98,6 +106,7 @@ module m_canfd_cdc #(
   localparam logic [31:0] LPARA_AFIFO_RST_N_INACTIVE = 32'd1,
   localparam logic [31:0] LPARA_INIT_HOLD_CLK = 32'd3,
   localparam logic [31:0] LPARA_CMD_DONE_W = 32'd6,
+  localparam logic [31:0] LPARA_TT_NUMCFG_W = 32'd16,
   localparam logic [31:0] LPARA_FAULT_W = 32'd14,
   localparam logic [31:0] LPARA_RXB_W = 32'd64
 ) (
@@ -119,7 +128,6 @@ module m_canfd_cdc #(
   // Payload starts at word 4; BUS-only filter and generation fields remain zero until Rx handling.
   input  wire                            i_rx_frame_valid_can,
   input  wire  [LPARA_CANFD_FRAME_W-1:0] i_rx_frame_can,
-  output logic                           o_rx_overflow_can,
   output logic                           o_rx_full_can,
   input  wire                            i_rx_frame_pop_bus,
   output logic                           o_rx_frame_valid_bus,
@@ -127,8 +135,6 @@ module m_canfd_cdc #(
   output logic [LPARA_CANFD_FRAME_W-1:0] o_rx_frame_bus,
   output logic [15:0]                    o_rx_sig_bus,
   output logic                           o_tx_e2e_event_can,
-  output logic                           o_rx_near_empty_bus,
-  output logic                           o_rx_underflow_bus,
 
   // Tx bundle words 0-1 mirror the Tx RAM headers; words 2-3 are zero and payload starts at word 4.
   input  wire                            i_tx_frame_valid_bus,
@@ -170,15 +176,12 @@ module m_canfd_cdc #(
 
   // CAN status snapshot into BUS
   input  wire                            i_sts_valid_can,
-  output logic                           o_sts_ready_can,
   input  wire  [PARA_CANFD_STS_W-1:0]    i_sts_can,
-  output logic                           o_sts_valid_bus,
   input  wire                            i_sts_ready_bus,
   output logic [PARA_CANFD_STS_W-1:0]    o_sts_bus,
 
   // Runtime partial-networking filter update from BUS to CAN
   input  wire                            i_pnf_valid_bus,
-  output logic                           o_pnf_ready_bus,
   output logic                           o_pnf_done_bus,
   input  wire  [PARA_CANFD_PNF_W-1:0]    i_pnf_bus,
   output logic                           o_pnf_valid_can,
@@ -227,6 +230,12 @@ module m_canfd_cdc #(
   input  wire  [15:0]                    i_tt_gpre_bus,
   output logic                           o_tt_sgt_cmd_can,
   output logic [15:0]                    o_tt_gpre_can,
+
+  // Runtime TTCAN external clock-synchronization command (ECS) and the NumCfg it applies (BUG-316)
+  input  wire                            i_tt_ecs_cmd_bus,
+  input  wire  [15:0]                    i_tt_numcfg_bus,
+  output logic                           o_tt_ecs_cmd_can,
+  output logic [15:0]                    o_tt_numcfg_can,
 
   // Wake-up request held in CAN until the synchronized BUS acknowledge arrives
   input  wire                            i_wake_can,
@@ -290,20 +299,20 @@ module m_canfd_cdc #(
   logic w_afifo_full;
   logic w_afifo_full_thr;
   logic w_afifo_empty;
-  logic w_afifo_empty_thr;
+  logic w_unused_afifo_blk;
   logic w_afifo_sw_rst_busy;
   logic w_afifo_sw_rst_busy_bus;
   logic [LPARA_CANFD_FRAME_W-1:0] w_afifo_rd_data;
   logic [LPARA_AFIFO_DATA_W-1:0] w_afifo_wr_vec;
   logic [LPARA_AFIFO_DATA_W-1:0] w_afifo_rd_vec;
-  logic [15:0] w_rx_sig_src_can;
-  logic [15:0] w_tx_sig_src_bus;
-  logic [15:0] w_tx_sig_carried_can;
-  logic [15:0] w_tx_sig_dst_can;
   logic [LPARA_TX_FRAME_CDC_W-1:0] w_tx_frame_cdc_bus;
   logic [LPARA_TX_FRAME_CDC_W-1:0] w_tx_frame_cdc_can;
+  logic w_pnf_ready_bus;
   logic w_afifo_overflow;
-  logic w_afifo_underflow;
+  logic w_unused_afifo_udf;
+  logic w_unused_afifo_ethr;
+  logic w_unused_sts_ready;
+  logic w_unused_sts_valid;
   logic w_rx_frame_wr_en;
   logic w_rx_frame_rd_en;
   logic [PARA_CANFD_EVENT_W-1:0] w_event_can_gated;
@@ -318,35 +327,18 @@ module m_canfd_cdc #(
   logic w_tt_sgt_hsk_ready_bus;
   logic w_tt_sgt_hsk_valid_can;
   logic [LPARA_TT_GPRE_W-1:0] w_tt_gpre_hsk_can;
+  logic reg_tt_ecs_cmd_bus_d;
+  logic reg_tt_ecs_pending_bus;
+  logic [15:0] reg_tt_numcfg_hold_bus;
+  logic w_tt_ecs_hsk_ready_bus;
+  logic w_tt_ecs_hsk_valid_can;
+  logic [15:0] w_tt_numcfg_hsk_can;
   logic [LPARA_TX_RESULT_W-1:0] w_tx_result_can;
   logic [LPARA_TX_RESULT_W-1:0] w_tx_result_bus;
-  logic [LPARA_TT_RAM_REQ_W-1:0] w_tt_ram_req_bus;
-  logic w_tt_ram_req_valid_bus;
-  logic w_tt_ram_req_ready_bus;
-  logic [LPARA_TT_RAM_RSP_W-1:0] reg_tt_ram_rsp_bus;
-  logic reg_tt_ram_rsp_valid_bus;
-  logic w_tt_ram_rsp_ready_bus;
-  logic [LPARA_TT_RAM_RSP_W-1:0] w_tt_ram_rsp_can;
   logic [LPARA_TT_MISS_W-1:0] reg_tt_miss_pending_can;
   logic [LPARA_TT_MISS_W-1:0] w_tt_miss_data_bus;
   logic w_tt_miss_hsk_ready_can;
   logic w_tt_miss_valid_bus;
-  logic w_tt_trigger_full;
-  logic w_tt_trigger_empty;
-  logic w_tt_trigger_sw_rst_busy;
-  logic w_tt_trigger_sw_rst_busy_bus;
-  logic w_tt_trigger_wr_en;
-  logic w_tt_trigger_rd_en;
-  logic [LPARA_TT_TRIGGER_W-1:0] w_tt_trigger_wr_data;
-  logic [LPARA_TT_TRIGGER_W-1:0] w_tt_trigger_rd_data;
-  logic [31:0] reg_tt_window_seq_hold_can;
-  logic [31:0] reg_tt_window_seq_last_can;
-  logic reg_tt_window_seq_pending_can;
-  logic w_tt_window_seq_hsk_ready_can;
-  logic w_tt_window_seq_valid_bus;
-  logic [31:0] w_tt_window_seq_hsk_bus;
-  logic [31:0] reg_tt_window_seq_bus;
-  logic reg_tt_window_seq_valid_bus;
 
   // Synchronize INIT; the CAN domain captures the stable configuration when INIT changes.
   m_canfd_sync_bit #(
@@ -378,7 +370,9 @@ module m_canfd_cdc #(
   end
 
   // Expose the synchronized mode and its stable configuration snapshot to the CAN blocks.
-  assign o_init_can = w_init_can_sync | (reg_init_hold_cnt != 2'd0);
+  // BUG-422: reg_init_can_d covers the clock where the synchronized INIT has fallen and the hold
+  // count is not loaded yet
+  assign o_init_can = w_init_can_sync | reg_init_can_d | (reg_init_hold_cnt != 2'd0);
   assign o_cfg_can = reg_cfg_can;
 
   // Enqueue each completed CAN frame once and preserve the shared FIFO's overflow indication.
@@ -406,26 +400,30 @@ module m_canfd_cdc #(
     .i_empty_thr   (LPARA_AFIFO_PTR_W'(LPARA_AFIFO_EMPTY_THR)),
     .o_rd_data     (w_afifo_rd_vec),
     .o_empty       (w_afifo_empty),
-    .o_empty_thr   (w_afifo_empty_thr),
-    .o_underflow   (w_afifo_underflow),
+    .o_empty_thr   (w_unused_afifo_ethr),
+    .o_underflow   (w_unused_afifo_udf),
     // Read side blocked by the FIFO software reset: not used, i_rst_n_sw is tied inactive
-    .o_rd_blk      ()
+    .o_rd_blk      (w_unused_afifo_blk)
   );
 
-  // SM-08: the CAN side takes the signature of the used Rx bits and sends it through the FIFO together with the frame
+  // SM-08: the CAN side takes the signature of the used Rx bits and sends it through the FIFO
+  // together with the frame
   generate
     if (PARA_CANFD_SAF_E2E_BUILD == 32'd1) begin : gen_e2e_rx
+      logic [LPARA_E2E_SIG_W-1:0] w_rx_sig_src_can;
       m_canfd_e2e_sig #(
         .PARA_CANFD_E2E_W (LPARA_E2E_RX_W)
       ) u_e2e_sig_rx_src (
         .i_data ({i_rx_frame_can[LPARA_CANFD_FRAME_W-1:128], i_rx_frame_can[95:64], i_rx_frame_can[53:48], i_rx_frame_can[31:0]}),
         .o_sig  (w_rx_sig_src_can)
       );
+
+      // The signature travels next to the frame through the FIFO.
       assign w_afifo_wr_vec = {w_rx_sig_src_can, i_rx_frame_can};
       assign w_afifo_rd_data = w_afifo_rd_vec[LPARA_CANFD_FRAME_W-1:0];
-      assign o_rx_sig_bus = w_afifo_rd_vec[LPARA_CANFD_FRAME_W +: 16];
+      assign o_rx_sig_bus = w_afifo_rd_vec[LPARA_CANFD_FRAME_W +: LPARA_E2E_SIG_W];
     end else begin : gen_no_e2e_rx
-      assign w_rx_sig_src_can = 16'd0;
+      // Without the signature the FIFO carries the frame alone.
       assign w_afifo_wr_vec = i_rx_frame_can;
       assign w_afifo_rd_data = w_afifo_rd_vec;
       assign o_rx_sig_bus = 16'd0;
@@ -443,144 +441,188 @@ module m_canfd_cdc #(
   );
 
   // Report FIFO occupancy events and present the first unread frame to the BUS consumer.
-  assign o_rx_overflow_can = w_afifo_overflow;
   assign o_rx_full_can = w_afifo_full | w_afifo_full_thr;
   assign o_rx_frame_valid_bus = i_cdc_ready_bus & ~w_afifo_empty & ~w_afifo_sw_rst_busy_bus;
   assign o_rx_fifo_empty_bus = w_afifo_empty & ~w_afifo_sw_rst_busy_bus;
   assign o_rx_frame_bus = w_afifo_rd_data;
-  assign o_rx_near_empty_bus = w_afifo_empty_thr;
-  assign o_rx_underflow_bus = w_afifo_underflow;
 
-  // Queue ordinary TTCAN trigger descriptors in schedule order across the two clocks.
-  assign o_tt_trigger_ready_can = i_cdc_ready_can & ~w_tt_trigger_full;
-  assign w_tt_trigger_wr_en = i_tt_trigger_valid_can & o_tt_trigger_ready_can;
-  assign w_tt_trigger_wr_data = {i_tt_trigger_window_seq_can,
-                                 i_tt_trigger_merged_can,
-                                 i_tt_trigger_buf_can};
-  // Remove an entry only when TXH accepts the descriptor at the BUS endpoint.
-  assign w_tt_trigger_rd_en = i_tt_trigger_ready_bus & o_tt_trigger_valid_bus;
+  // BUG-412 (REQ-PARAM-001): the TT crossings exist only with PARA_CANFD_TT_EN = 1.
+  generate
+  if (PARA_CANFD_TT_EN == 32'd1) begin : gen_tt_trigger
+    logic w_unused_trig_fthr;
+    logic w_unused_trig_ovf;
+    logic w_unused_trig_ethr;
+    logic w_unused_trig_udf;
+    logic w_unused_trig_blk;
 
-  m_vlsit_afifo_top #(
-    .PARA_AFIFO_DEPTH         (LPARA_TT_TRIGGER_DEPTH),
-    .PARA_AFIFO_DATA_W        (LPARA_TT_TRIGGER_W),
-    .PARA_AFIFO_CELL_TYPE     (LPARA_AFIFO_CELL_TYPE)
-  ) u_vlsit_afifo_top_1 (
-    .i_clk_wr      (i_clk_can),
-    .i_rst_n_wr    (i_rst_n_can),
-    .i_wr_en       (w_tt_trigger_wr_en),
-    .i_wr_data     (w_tt_trigger_wr_data),
-    .i_full_thr    (LPARA_TT_TRIGGER_PTR_W'(LPARA_TT_TRIGGER_FULL_THR)),
-    .o_full        (w_tt_trigger_full),
-    .o_full_thr    (),
-    .o_overflow    (),
-    .i_rst_n_sw    (LPARA_AFIFO_RST_N_INACTIVE[0]),
-    .o_sw_rst_busy (w_tt_trigger_sw_rst_busy),
-    .i_clk_rd      (i_clk_bus),
-    .i_rst_n_rd    (i_rst_n_bus),
-    .i_rd_en       (w_tt_trigger_rd_en),
-    .i_empty_thr   (LPARA_TT_TRIGGER_PTR_W'(LPARA_TT_TRIGGER_EMPTY_THR)),
-    .o_rd_data     (w_tt_trigger_rd_data),
-    .o_empty       (w_tt_trigger_empty),
-    .o_empty_thr   (),
-    .o_underflow   (),
-    // Read side blocked by the FIFO software reset: not used, i_rst_n_sw is tied inactive
-    .o_rd_blk      ()
-  );
+    // Trigger descriptor: window sequence, merged flag and buffer number.
+    logic w_tt_trigger_full;
+    logic w_tt_trigger_empty;
+    logic w_tt_trigger_sw_rst_busy;
+    logic w_tt_trigger_sw_rst_busy_bus;
+    logic w_tt_trigger_wr_en;
+    logic w_tt_trigger_rd_en;
+    logic [LPARA_TT_TRIGGER_W-1:0] w_tt_trigger_wr_data;
+    logic [LPARA_TT_TRIGGER_W-1:0] w_tt_trigger_rd_data;
+    logic [31:0] reg_tt_window_seq_hold_can;
+    logic [31:0] reg_tt_window_seq_last_can;
+    logic reg_tt_window_seq_pending_can;
+    logic w_tt_window_seq_hsk_ready_can;
+    logic w_tt_window_seq_valid_bus;
+    logic [31:0] w_tt_window_seq_hsk_bus;
+    logic [31:0] reg_tt_window_seq_bus;
+    logic reg_tt_window_seq_valid_bus;
+    // Queue ordinary TTCAN trigger descriptors in schedule order across the two clocks.
+    assign o_tt_trigger_ready_can = i_cdc_ready_can & ~w_tt_trigger_full;
+    assign w_tt_trigger_wr_en = i_tt_trigger_valid_can & o_tt_trigger_ready_can;
+    assign w_tt_trigger_wr_data = {i_tt_trigger_window_seq_can,
+                                   i_tt_trigger_merged_can,
+                                   i_tt_trigger_buf_can};
+    // Remove an entry only when TXH accepts the descriptor at the BUS endpoint.
+    assign w_tt_trigger_rd_en = i_tt_trigger_ready_bus & o_tt_trigger_valid_bus;
 
-  // Wait for the write-side FIFO reset state before exposing queued descriptors in BUS.
-  m_canfd_sync_bit #(
-    .PARA_CANFD_CELL_TYPE (PARA_CANFD_CELL_TYPE)
-  ) u_canfd_sync_bit_3 (
-    .i_clk_dst   (i_clk_bus),
-    .i_rst_n_dst (i_rst_n_bus),
-    .i_data      (w_tt_trigger_sw_rst_busy),
-    .o_data      (w_tt_trigger_sw_rst_busy_bus)
-  );
+    m_vlsit_afifo_top #(
+      .PARA_AFIFO_DEPTH         (LPARA_TT_TRIGGER_DEPTH),
+      .PARA_AFIFO_DATA_W        (LPARA_TT_TRIGGER_W),
+      .PARA_AFIFO_CELL_TYPE     (LPARA_AFIFO_CELL_TYPE)
+    ) u_vlsit_afifo_top_1 (
+      .i_clk_wr      (i_clk_can),
+      .i_rst_n_wr    (i_rst_n_can),
+      .i_wr_en       (w_tt_trigger_wr_en),
+      .i_wr_data     (w_tt_trigger_wr_data),
+      .i_full_thr    (LPARA_TT_TRIGGER_PTR_W'(LPARA_TT_TRIGGER_FULL_THR)),
+      .o_full        (w_tt_trigger_full),
+      .o_full_thr    (w_unused_trig_fthr),
+      .o_overflow    (w_unused_trig_ovf),
+      .i_rst_n_sw    (LPARA_AFIFO_RST_N_INACTIVE[0]),
+      .o_sw_rst_busy (w_tt_trigger_sw_rst_busy),
+      .i_clk_rd      (i_clk_bus),
+      .i_rst_n_rd    (i_rst_n_bus),
+      .i_rd_en       (w_tt_trigger_rd_en),
+      .i_empty_thr   (LPARA_TT_TRIGGER_PTR_W'(LPARA_TT_TRIGGER_EMPTY_THR)),
+      .o_rd_data     (w_tt_trigger_rd_data),
+      .o_empty       (w_tt_trigger_empty),
+      .o_empty_thr   (w_unused_trig_ethr),
+      .o_underflow   (w_unused_trig_udf),
+      // Read side blocked by the FIFO software reset: not used, i_rst_n_sw is tied inactive
+      .o_rd_blk      (w_unused_trig_blk)
+    );
 
-  // Expose the oldest queued trigger only after both FIFO domains are CDC-ready.
-  assign o_tt_trigger_valid_bus = i_cdc_ready_bus & ~w_tt_trigger_empty &
-                                  ~w_tt_trigger_sw_rst_busy_bus;
-  // Keep trigger fields aligned with the FIFO's oldest descriptor.
-  assign {o_tt_trigger_window_seq_bus,
-          o_tt_trigger_merged_bus,
-          o_tt_trigger_buf_bus} = w_tt_trigger_rd_data;
+    // Wait for the write-side FIFO reset state before exposing queued descriptors in BUS.
+    m_canfd_sync_bit #(
+      .PARA_CANFD_CELL_TYPE (PARA_CANFD_CELL_TYPE)
+    ) u_canfd_sync_bit_3 (
+      .i_clk_dst   (i_clk_bus),
+      .i_rst_n_dst (i_rst_n_bus),
+      .i_data      (w_tt_trigger_sw_rst_busy),
+      .o_data      (w_tt_trigger_sw_rst_busy_bus)
+    );
 
-  // Hold each current window sequence stable until the BUS endpoint captures it.
-  always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_tt_window_seq_src
-    if (!i_rst_n_can) begin
-      reg_tt_window_seq_hold_can <= '0;
-      reg_tt_window_seq_last_can <= '0;
-      reg_tt_window_seq_pending_can <= 1'b0;
-    end else if (!i_cdc_ready_can) begin
-      reg_tt_window_seq_hold_can <= '0;
-      reg_tt_window_seq_last_can <= '0;
-      reg_tt_window_seq_pending_can <= 1'b0;
-    end else begin
-      if (reg_tt_window_seq_pending_can && w_tt_window_seq_hsk_ready_can) begin
-        reg_tt_window_seq_last_can <= reg_tt_window_seq_hold_can;
+    // Expose the oldest queued trigger only after both FIFO domains are CDC-ready.
+    assign o_tt_trigger_valid_bus = i_cdc_ready_bus & ~w_tt_trigger_empty &
+                                    ~w_tt_trigger_sw_rst_busy_bus;
+    // Keep trigger fields aligned with the FIFO's oldest descriptor.
+    assign {o_tt_trigger_window_seq_bus,
+            o_tt_trigger_merged_bus,
+            o_tt_trigger_buf_bus} = w_tt_trigger_rd_data;
+
+    // Hold each current window sequence stable until the BUS endpoint captures it.
+    always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_tt_window_seq_src
+      if (!i_rst_n_can) begin
+        reg_tt_window_seq_hold_can <= '0;
+        reg_tt_window_seq_last_can <= '0;
         reg_tt_window_seq_pending_can <= 1'b0;
-      end
-      if (!reg_tt_window_seq_pending_can &&
-          (i_tt_window_seq_can != reg_tt_window_seq_last_can)) begin
-        reg_tt_window_seq_hold_can <= i_tt_window_seq_can;
-        reg_tt_window_seq_pending_can <= 1'b1;
+      end else if (!i_cdc_ready_can) begin
+        reg_tt_window_seq_hold_can <= '0;
+        reg_tt_window_seq_last_can <= '0;
+        reg_tt_window_seq_pending_can <= 1'b0;
+      end else begin
+        if (reg_tt_window_seq_pending_can && w_tt_window_seq_hsk_ready_can) begin
+          reg_tt_window_seq_last_can <= reg_tt_window_seq_hold_can;
+          reg_tt_window_seq_pending_can <= 1'b0;
+        end
+        if (!reg_tt_window_seq_pending_can &&
+            (i_tt_window_seq_can != reg_tt_window_seq_last_can)) begin
+          reg_tt_window_seq_hold_can <= i_tt_window_seq_can;
+          reg_tt_window_seq_pending_can <= 1'b1;
+        end
       end
     end
-  end
 
-  m_canfd_sync_hsk #(
-    .PARA_CANFD_DATA_W     (LPARA_TT_WINDOW_SEQ_W),
-    .PARA_CANFD_CELL_TYPE  (PARA_CANFD_CELL_TYPE)
-  ) u_canfd_sync_hsk_8 (
-    .i_clk_src        (i_clk_can),
-    .i_rst_n_src      (i_rst_n_can),
-    .i_cdc_ready_src  (i_cdc_ready_can),
-    .i_valid_src      (reg_tt_window_seq_pending_can),
-    .o_ready_src      (w_tt_window_seq_hsk_ready_can),
-    .i_data_src       (reg_tt_window_seq_hold_can),
-    .i_clk_dst        (i_clk_bus),
-    .i_rst_n_dst      (i_rst_n_bus),
-    .i_cdc_ready_dst  (i_cdc_ready_bus),
-    .o_valid_dst      (w_tt_window_seq_valid_bus),
-    .i_ready_dst      (1'b1),
-    .o_data_dst       (w_tt_window_seq_hsk_bus)
-  );
+    m_canfd_sync_hsk #(
+      .PARA_CANFD_DATA_W     (LPARA_TT_WINDOW_SEQ_W),
+      .PARA_CANFD_CELL_TYPE  (PARA_CANFD_CELL_TYPE)
+    ) u_canfd_sync_hsk_8 (
+      .i_clk_src        (i_clk_can),
+      .i_rst_n_src      (i_rst_n_can),
+      .i_cdc_ready_src  (i_cdc_ready_can),
+      .i_valid_src      (reg_tt_window_seq_pending_can),
+      .o_ready_src      (w_tt_window_seq_hsk_ready_can),
+      .i_data_src       (reg_tt_window_seq_hold_can),
+      .i_clk_dst        (i_clk_bus),
+      .i_rst_n_dst      (i_rst_n_bus),
+      .i_cdc_ready_dst  (i_cdc_ready_bus),
+      .o_valid_dst      (w_tt_window_seq_valid_bus),
+      .i_ready_dst      (1'b1),
+      .o_data_dst       (w_tt_window_seq_hsk_bus)
+    );
 
-  // Retain the most recently captured window sequence for BUS-domain tag comparison.
-  always_ff @(posedge i_clk_bus, negedge i_rst_n_bus) begin : p_ff_tt_window_seq_dst
-    if (!i_rst_n_bus) begin
-      reg_tt_window_seq_bus <= '0;
-      reg_tt_window_seq_valid_bus <= 1'b0;
-    end else if (!i_cdc_ready_bus) begin
-      reg_tt_window_seq_bus <= '0;
-      reg_tt_window_seq_valid_bus <= 1'b0;
-    end else if (w_tt_window_seq_valid_bus) begin
-      reg_tt_window_seq_bus <= w_tt_window_seq_hsk_bus;
-      reg_tt_window_seq_valid_bus <= 1'b1;
+    // Retain the most recently captured window sequence for BUS-domain tag comparison.
+    always_ff @(posedge i_clk_bus, negedge i_rst_n_bus) begin : p_ff_tt_window_seq_dst
+      if (!i_rst_n_bus) begin
+        reg_tt_window_seq_bus <= '0;
+        reg_tt_window_seq_valid_bus <= 1'b0;
+      end else if (!i_cdc_ready_bus) begin
+        reg_tt_window_seq_bus <= '0;
+        reg_tt_window_seq_valid_bus <= 1'b0;
+      end else if (w_tt_window_seq_valid_bus) begin
+        reg_tt_window_seq_bus <= w_tt_window_seq_hsk_bus;
+        reg_tt_window_seq_valid_bus <= 1'b1;
+      end
     end
-  end
 
-  // Export the stable sequence snapshot and its post-reset validity indication.
-  assign o_tt_window_seq_bus = reg_tt_window_seq_bus;
-  assign o_tt_window_seq_valid_bus = reg_tt_window_seq_valid_bus;
+    // Export the stable sequence snapshot and its post-reset validity indication.
+    assign o_tt_window_seq_bus = reg_tt_window_seq_bus;
+    assign o_tt_window_seq_valid_bus = reg_tt_window_seq_valid_bus;
+  end else begin : gen_no_tt_trigger
+    // Without TTCAN the inputs of the trigger queue have no reader.
+    logic w_unused_tt_trigger;
+
+    // Named sink of the unread inputs.
+    assign w_unused_tt_trigger = ^{i_tt_trigger_valid_can, i_tt_trigger_buf_can,
+                                   i_tt_trigger_merged_can, i_tt_trigger_window_seq_can,
+                                   i_tt_trigger_ready_bus, i_tt_window_seq_can};
+
+    // Outputs of the absent trigger queue.
+    assign o_tt_trigger_ready_can = 1'b0;
+    assign o_tt_trigger_valid_bus = 1'b0;
+    assign {o_tt_trigger_window_seq_bus, o_tt_trigger_merged_bus, o_tt_trigger_buf_bus} = '0;
+    assign o_tt_window_seq_bus = '0;
+    assign o_tt_window_seq_valid_bus = 1'b0;
+  end
+  endgenerate
 
   // Transfer the bus-side Tx frame using a held bundle and a four-phase handshake.
-  // SM-08: the BUS side takes the signature of the used Tx bits and sends it in the held bundle; the CAN side takes it again
+  // SM-08: the BUS side takes the signature of the used Tx bits and sends it in the held bundle;
+  // the CAN side takes it again
   generate
     if (PARA_CANFD_SAF_E2E_BUILD == 32'd1) begin : gen_e2e_tx_src
+      logic [LPARA_E2E_SIG_W-1:0] w_tx_sig_src_bus;
       m_canfd_e2e_sig #(
         .PARA_CANFD_E2E_W (LPARA_E2E_TX_W)
       ) u_e2e_sig_tx_src (
         .i_data ({i_tx_frame_bus[LPARA_CANFD_FRAME_W-1:128], i_tx_frame_bus[53:48], i_tx_frame_bus[30:0]}),
         .o_sig  (w_tx_sig_src_bus)
       );
+
+      // The signature is the top part of the held bundle.
       assign w_tx_frame_cdc_bus = {w_tx_sig_src_bus,
                                    i_tx_trigger_window_seq_bus,
                                    i_tx_trigger_buf_bus,
                                    i_tx_trigger_tag_valid_bus,
                                    i_tx_frame_bus};
     end else begin : gen_no_e2e_tx_src
-      assign w_tx_sig_src_bus = 16'd0;
+      // Without the signature the held bundle is the trigger tag and the frame.
       assign w_tx_frame_cdc_bus = {i_tx_trigger_window_seq_bus,
                                    i_tx_trigger_buf_bus,
                                    i_tx_trigger_tag_valid_bus,
@@ -607,6 +649,11 @@ module m_canfd_cdc #(
   // Decode the accepted CDC record without changing its payload layout.
   generate
     if (PARA_CANFD_SAF_E2E_BUILD == 32'd1) begin : gen_e2e_tx_dst
+      logic [LPARA_E2E_SIG_W-1:0] w_tx_sig_carried_can;
+      logic [LPARA_E2E_SIG_W-1:0] w_tx_sig_dst_can;
+      logic reg_tx_e2e_event_can;
+
+      // Split the bundle; the carried signature is compared with a new one.
       assign {w_tx_sig_carried_can,
               o_tx_trigger_window_seq_can,
               o_tx_trigger_buf_can,
@@ -621,17 +668,22 @@ module m_canfd_cdc #(
       // The held bundle is checked once, in the clock in which the frame engine takes it
       always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_e2e_tx_event
         if (!i_rst_n_can)
-          o_tx_e2e_event_can <= 1'b0;
+          reg_tx_e2e_event_can <= 1'b0;
         else
-          o_tx_e2e_event_can <= o_tx_frame_valid_can & i_tx_frame_ready_can & (w_tx_sig_dst_can != w_tx_sig_carried_can);
+          reg_tx_e2e_event_can <= o_tx_frame_valid_can & i_tx_frame_ready_can &
+                                  (w_tx_sig_dst_can != w_tx_sig_carried_can);
       end
+
+      // Fault event of the transmit direction.
+      assign o_tx_e2e_event_can = reg_tx_e2e_event_can;
     end else begin : gen_no_e2e_tx_dst
+      // Split the bundle; there is no signature to check.
       assign {o_tx_trigger_window_seq_can,
               o_tx_trigger_buf_can,
               o_tx_trigger_tag_valid_can,
               o_tx_frame_can} = w_tx_frame_cdc_can;
-      assign w_tx_sig_carried_can = 16'd0;
-      assign w_tx_sig_dst_can = 16'd0;
+
+      // No signature check, no fault event.
       assign o_tx_e2e_event_can = 1'b0;
     end
   endgenerate
@@ -683,12 +735,12 @@ module m_canfd_cdc #(
     .i_rst_n_src      (i_rst_n_can),
     .i_cdc_ready_src  (i_cdc_ready_can),
     .i_valid_src      (i_sts_valid_can),
-    .o_ready_src      (o_sts_ready_can),
+    .o_ready_src      (w_unused_sts_ready),
     .i_data_src       (i_sts_can),
     .i_clk_dst        (i_clk_bus),
     .i_rst_n_dst      (i_rst_n_bus),
     .i_cdc_ready_dst  (i_cdc_ready_bus),
-    .o_valid_dst      (o_sts_valid_bus),
+    .o_valid_dst      (w_unused_sts_valid),
     .i_ready_dst      (i_sts_ready_bus),
     .o_data_dst       (o_sts_bus)
   );
@@ -697,15 +749,15 @@ module m_canfd_cdc #(
   always_ff @(posedge i_clk_bus, negedge i_rst_n_bus) begin : p_ff_pnf_busy
     if (!i_rst_n_bus) begin
       reg_pnf_busy_bus <= 1'b0;
-    end else if (o_pnf_ready_bus && w_pnf_valid_src) begin
+    end else if (w_pnf_ready_bus && w_pnf_valid_src) begin
       reg_pnf_busy_bus <= 1'b1;
-    end else if (o_pnf_ready_bus) begin
+    end else if (w_pnf_ready_bus) begin
       reg_pnf_busy_bus <= 1'b0;
     end
   end
 
   // One-clock pulse when the bundle is copied to the CAN domain; it clears cfd_pn_cfg.pnf_upd.
-  assign o_pnf_done_bus = reg_pnf_busy_bus & o_pnf_ready_bus;
+  assign o_pnf_done_bus = reg_pnf_busy_bus & w_pnf_ready_bus;
   // A held request is not taken again in the clock of the done pulse, before the bit is cleared.
   assign w_pnf_valid_src = i_pnf_valid_bus & ~reg_pnf_busy_bus;
 
@@ -718,7 +770,7 @@ module m_canfd_cdc #(
     .i_rst_n_src      (i_rst_n_bus),
     .i_cdc_ready_src  (i_cdc_ready_bus),
     .i_valid_src      (w_pnf_valid_src),
-    .o_ready_src      (o_pnf_ready_bus),
+    .o_ready_src      (w_pnf_ready_bus),
     .i_data_src       (i_pnf_bus),
     .i_clk_dst        (i_clk_can),
     .i_rst_n_dst      (i_rst_n_can),
@@ -748,18 +800,29 @@ module m_canfd_cdc #(
     .o_event_dst (o_event_bus)
   );
 
-  // Preserve the detailed TTCAN event causes in their separate CSR interrupt bank.
-  m_vlsit_event_sync #(
-    .PARA_EVENT_SYNC_W         (LPARA_TT_IRQ_W),
-    .PARA_EVENT_SYNC_CELL_TYPE (LPARA_EVENT_CELL_TYPE)
-  ) u_vlsit_event_sync_3 (
-    .i_clk_src   (i_clk_can),
-    .i_rst_n_src (i_rst_n_can),
-    .i_clk_dst   (i_clk_bus),
-    .i_rst_n_dst (i_rst_n_bus),
-    .i_event_src (w_tt_irq_event_can_gated),
-    .o_event_dst (o_tt_irq_event_bus)
-  );
+  generate
+  if (PARA_CANFD_TT_EN == 32'd1) begin : gen_tt_irq
+    // Preserve the detailed TTCAN event causes in their separate CSR interrupt bank.
+    m_vlsit_event_sync #(
+      .PARA_EVENT_SYNC_W         (LPARA_TT_IRQ_W),
+      .PARA_EVENT_SYNC_CELL_TYPE (LPARA_EVENT_CELL_TYPE)
+    ) u_vlsit_event_sync_3 (
+      .i_clk_src   (i_clk_can),
+      .i_rst_n_src (i_rst_n_can),
+      .i_clk_dst   (i_clk_bus),
+      .i_rst_n_dst (i_rst_n_bus),
+      .i_event_src (w_tt_irq_event_can_gated),
+      .o_event_dst (o_tt_irq_event_bus)
+    );
+  end else begin : gen_no_tt_irq
+    // Without TTCAN no detailed TT interrupt cause exists.
+    logic w_unused_tt_irq;
+
+    // Named sink of the unread inputs; the output is 0.
+    assign w_unused_tt_irq = ^w_tt_irq_event_can_gated;
+    assign o_tt_irq_event_bus = '0;
+  end
+  endgenerate
 
   // Transfer the dedicated TDC timeout event to its separate CSR interrupt group.
   m_vlsit_event_sync #(
@@ -931,6 +994,51 @@ module m_canfd_cdc #(
   assign o_tt_sgt_cmd_can = w_tt_sgt_hsk_valid_can;
   assign o_tt_gpre_can = w_tt_gpre_hsk_can;
 
+  // Capture NumCfg on the ECS command edge and carry it with the command as one bundle (same
+  // scheme as SGT);
+  // the CSR command remains asserted until TT gives its done pulse through CDC-007.
+  always_ff @(posedge i_clk_bus, negedge i_rst_n_bus) begin : p_ff_tt_ecs_src
+    if (!i_rst_n_bus) begin
+      reg_tt_ecs_cmd_bus_d <= 1'b0;
+      reg_tt_ecs_pending_bus <= 1'b0;
+      reg_tt_numcfg_hold_bus <= '0;
+    end else if (!i_cdc_ready_bus) begin
+      reg_tt_ecs_cmd_bus_d <= 1'b0;
+      reg_tt_ecs_pending_bus <= 1'b0;
+      reg_tt_numcfg_hold_bus <= '0;
+    end else begin
+      reg_tt_ecs_cmd_bus_d <= i_tt_ecs_cmd_bus;
+      if (i_tt_ecs_cmd_bus && !reg_tt_ecs_cmd_bus_d && !reg_tt_ecs_pending_bus) begin
+        reg_tt_ecs_pending_bus <= 1'b1;
+        reg_tt_numcfg_hold_bus <= i_tt_numcfg_bus;
+      end else if (reg_tt_ecs_pending_bus && w_tt_ecs_hsk_ready_bus) begin
+        reg_tt_ecs_pending_bus <= 1'b0;
+      end
+    end
+  end
+
+  m_canfd_sync_hsk #(
+    .PARA_CANFD_DATA_W     (LPARA_TT_NUMCFG_W),
+    .PARA_CANFD_CELL_TYPE  (PARA_CANFD_CELL_TYPE)
+  ) u_canfd_sync_hsk_9 (
+    .i_clk_src        (i_clk_bus),
+    .i_rst_n_src      (i_rst_n_bus),
+    .i_cdc_ready_src  (i_cdc_ready_bus),
+    .i_valid_src      (reg_tt_ecs_pending_bus),
+    .o_ready_src      (w_tt_ecs_hsk_ready_bus),
+    .i_data_src       (reg_tt_numcfg_hold_bus),
+    .i_clk_dst        (i_clk_can),
+    .i_rst_n_dst      (i_rst_n_can),
+    .i_cdc_ready_dst  (i_cdc_ready_can),
+    .o_valid_dst      (w_tt_ecs_hsk_valid_can),
+    .i_ready_dst      (1'b1),
+    .o_data_dst       (w_tt_numcfg_hsk_can)
+  );
+
+  // ECS command pulse and its NumCfg in the CAN domain.
+  assign o_tt_ecs_cmd_can = w_tt_ecs_hsk_valid_can;
+  assign o_tt_numcfg_can = w_tt_numcfg_hsk_can;
+
   // Accumulate distinct miss bits while a prior bitmap update crosses to CLK-BUS.
   always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_tt_miss_pending_can
     if (!i_rst_n_can) begin
@@ -990,74 +1098,100 @@ module m_canfd_cdc #(
     .o_event_dst (o_wake_ack_can)
   );
 
-  // Transfer one full trigger word address to BUS; hold the request until its RAM read completes.
-  m_canfd_sync_hsk #(
-    .PARA_CANFD_DATA_W     (LPARA_TT_RAM_REQ_W),
-    .PARA_CANFD_CELL_TYPE  (PARA_CANFD_CELL_TYPE)
-  ) u_canfd_sync_hsk_4 (
-    .i_clk_src        (i_clk_can),
-    .i_rst_n_src      (i_rst_n_can),
-    .i_cdc_ready_src  (i_cdc_ready_can),
-    .i_valid_src      (i_tt_ram_req_can),
-    .o_ready_src      (o_tt_ram_req_ready_can),
-    .i_data_src       (i_tt_ram_addr_can),
-    .i_clk_dst        (i_clk_bus),
-    .i_rst_n_dst      (i_rst_n_bus),
-    .i_cdc_ready_dst  (i_cdc_ready_bus),
-    .o_valid_dst      (w_tt_ram_req_valid_bus),
-    .i_ready_dst      (w_tt_ram_req_ready_bus),
-    .o_data_dst       (w_tt_ram_req_bus)
-  );
+  generate
+  if (PARA_CANFD_TT_EN == 32'd1) begin : gen_tt_ram
+    logic [LPARA_TT_RAM_REQ_W-1:0] w_tt_ram_req_bus;
+    logic w_tt_ram_req_valid_bus;
+    logic w_tt_ram_req_ready_bus;
+    logic [LPARA_TT_RAM_RSP_W-1:0] reg_tt_ram_rsp_bus;
+    logic reg_tt_ram_rsp_valid_bus;
+    logic w_tt_ram_rsp_ready_bus;
+    logic [LPARA_TT_RAM_RSP_W-1:0] w_tt_ram_rsp_can;
+    // Transfer one full trigger word address to BUS; hold the request until its RAM read completes.
+    m_canfd_sync_hsk #(
+      .PARA_CANFD_DATA_W     (LPARA_TT_RAM_REQ_W),
+      .PARA_CANFD_CELL_TYPE  (PARA_CANFD_CELL_TYPE)
+    ) u_canfd_sync_hsk_4 (
+      .i_clk_src        (i_clk_can),
+      .i_rst_n_src      (i_rst_n_can),
+      .i_cdc_ready_src  (i_cdc_ready_can),
+      .i_valid_src      (i_tt_ram_req_can),
+      .o_ready_src      (o_tt_ram_req_ready_can),
+      .i_data_src       (i_tt_ram_addr_can),
+      .i_clk_dst        (i_clk_bus),
+      .i_rst_n_dst      (i_rst_n_bus),
+      .i_cdc_ready_dst  (i_cdc_ready_bus),
+      .o_valid_dst      (w_tt_ram_req_valid_bus),
+      .i_ready_dst      (w_tt_ram_req_ready_bus),
+      .o_data_dst       (w_tt_ram_req_bus)
+    );
 
-  // Present the stable request to Message-RAM and retire it only on its matching acknowledge.
-  assign o_tt_ram_req_bus = w_tt_ram_req_valid_bus;
-  assign o_tt_ram_addr_bus = w_tt_ram_req_bus;
-  assign w_tt_ram_req_ready_bus = w_tt_ram_req_valid_bus & i_tt_ram_ack_bus;
+    // Present the stable request to Message-RAM and retire it only on its matching acknowledge.
+    assign o_tt_ram_req_bus = w_tt_ram_req_valid_bus;
+    assign o_tt_ram_addr_bus = w_tt_ram_req_bus;
+    assign w_tt_ram_req_ready_bus = w_tt_ram_req_valid_bus & i_tt_ram_ack_bus;
 
-  // Capture the response at the BUS-side acknowledge, then hold it through the return handshake.
-  always_ff @(posedge i_clk_bus, negedge i_rst_n_bus) begin : p_ff_tt_ram_rsp_bus
-    if (!i_rst_n_bus) begin
-      reg_tt_ram_rsp_bus       <= '0;
-      reg_tt_ram_rsp_valid_bus <= 1'b0;
-    end else if (!i_cdc_ready_bus) begin
-      reg_tt_ram_rsp_bus       <= '0;
-      reg_tt_ram_rsp_valid_bus <= 1'b0;
-    end else begin
-      if (reg_tt_ram_rsp_valid_bus && w_tt_ram_rsp_ready_bus)
+    // Capture the response at the BUS-side acknowledge, then hold it through the return handshake.
+    always_ff @(posedge i_clk_bus, negedge i_rst_n_bus) begin : p_ff_tt_ram_rsp_bus
+      if (!i_rst_n_bus) begin
+        reg_tt_ram_rsp_bus       <= '0;
         reg_tt_ram_rsp_valid_bus <= 1'b0;
-      if (w_tt_ram_req_ready_bus) begin
-        reg_tt_ram_rsp_bus       <= {i_tt_ram_err_unc_bus,
-                                     i_tt_ram_err_cor_bus,
-                                     i_tt_ram_err_bus,
-                                     i_tt_ram_rdata_bus};
-        reg_tt_ram_rsp_valid_bus <= 1'b1;
+      end else if (!i_cdc_ready_bus) begin
+        reg_tt_ram_rsp_bus       <= '0;
+        reg_tt_ram_rsp_valid_bus <= 1'b0;
+      end else begin
+        if (reg_tt_ram_rsp_valid_bus && w_tt_ram_rsp_ready_bus)
+          reg_tt_ram_rsp_valid_bus <= 1'b0;
+        if (w_tt_ram_req_ready_bus) begin
+          reg_tt_ram_rsp_bus       <= {i_tt_ram_err_unc_bus,
+                                       i_tt_ram_err_cor_bus,
+                                       i_tt_ram_err_bus,
+                                       i_tt_ram_rdata_bus};
+          reg_tt_ram_rsp_valid_bus <= 1'b1;
+        end
       end
     end
+
+    // Return the captured data and all error qualifiers as one atomic CAN-domain record.
+    m_canfd_sync_hsk #(
+      .PARA_CANFD_DATA_W     (LPARA_TT_RAM_RSP_W),
+      .PARA_CANFD_CELL_TYPE  (PARA_CANFD_CELL_TYPE)
+    ) u_canfd_sync_hsk_5 (
+      .i_clk_src        (i_clk_bus),
+      .i_rst_n_src      (i_rst_n_bus),
+      .i_cdc_ready_src  (i_cdc_ready_bus),
+      .i_valid_src      (reg_tt_ram_rsp_valid_bus),
+      .o_ready_src      (w_tt_ram_rsp_ready_bus),
+      .i_data_src       (reg_tt_ram_rsp_bus),
+      .i_clk_dst        (i_clk_can),
+      .i_rst_n_dst      (i_rst_n_can),
+      .i_cdc_ready_dst  (i_cdc_ready_can),
+      .o_valid_dst      (o_tt_ram_rsp_valid_can),
+      .i_ready_dst      (i_tt_ram_rsp_ready_can),
+      .o_data_dst       (w_tt_ram_rsp_can)
+    );
+
+    // Expose the returned error qualifiers and data from the same captured response word.
+    assign {o_tt_ram_err_unc_can,
+            o_tt_ram_err_cor_can,
+            o_tt_ram_err_can,
+            o_tt_ram_rdata_can} = w_tt_ram_rsp_can;
+  end else begin : gen_no_tt_ram
+    // Without TTCAN the trigger RAM handshake has no reader.
+    logic w_unused_tt_ram;
+
+    // Named sink of the unread inputs.
+    assign w_unused_tt_ram = ^{i_tt_ram_req_can, i_tt_ram_addr_can, i_tt_ram_ack_bus,
+                               i_tt_ram_rdata_bus, i_tt_ram_err_bus, i_tt_ram_err_cor_bus,
+                               i_tt_ram_err_unc_bus, i_tt_ram_rsp_ready_can};
+
+    // Outputs of the absent trigger RAM path.
+    assign o_tt_ram_req_ready_can = 1'b0;
+    assign o_tt_ram_req_bus = 1'b0;
+    assign o_tt_ram_addr_bus = '0;
+    assign o_tt_ram_rsp_valid_can = 1'b0;
+    assign {o_tt_ram_err_unc_can, o_tt_ram_err_cor_can, o_tt_ram_err_can, o_tt_ram_rdata_can} = '0;
   end
-
-  // Return the captured data and all error qualifiers as one atomic CAN-domain record.
-  m_canfd_sync_hsk #(
-    .PARA_CANFD_DATA_W     (LPARA_TT_RAM_RSP_W),
-    .PARA_CANFD_CELL_TYPE  (PARA_CANFD_CELL_TYPE)
-  ) u_canfd_sync_hsk_5 (
-    .i_clk_src        (i_clk_bus),
-    .i_rst_n_src      (i_rst_n_bus),
-    .i_cdc_ready_src  (i_cdc_ready_bus),
-    .i_valid_src      (reg_tt_ram_rsp_valid_bus),
-    .o_ready_src      (w_tt_ram_rsp_ready_bus),
-    .i_data_src       (reg_tt_ram_rsp_bus),
-    .i_clk_dst        (i_clk_can),
-    .i_rst_n_dst      (i_rst_n_can),
-    .i_cdc_ready_dst  (i_cdc_ready_can),
-    .o_valid_dst      (o_tt_ram_rsp_valid_can),
-    .i_ready_dst      (i_tt_ram_rsp_ready_can),
-    .o_data_dst       (w_tt_ram_rsp_can)
-  );
-
-  // Expose the returned error qualifiers and data from the same captured response word.
-  assign {o_tt_ram_err_unc_can,
-          o_tt_ram_err_cor_can,
-          o_tt_ram_err_can,
-          o_tt_ram_rdata_can} = w_tt_ram_rsp_can;
+  endgenerate
 
 endmodule

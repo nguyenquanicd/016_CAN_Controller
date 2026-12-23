@@ -1,0 +1,56 @@
+== rtl\csr\m_vlsit_csr_canfd.sv (16)
+  572: output logic [7:0]                              o_cfd_sf_cfg_sf_num,
+  576: output logic [6:0]                              o_cfd_ef_cfg_ef_num,
+  1561: logic [7:0] reg_cfd_sf_cfg_sf_num;
+  1562: logic [7:0] w_cfd_sf_cfg_sf_num_nxt;
+  1567: logic [6:0] reg_cfd_ef_cfg_ef_num;
+  1568: logic [6:0] w_cfd_ef_cfg_ef_num_nxt;
+  4040: assign w_cfd_sf_cfg_sf_num_nxt = (w_we_cfd_sf_cfg & (|w_wmask[23:16])) ? ((reg_wdata[23:16] & w_wmas
+  4048: reg_cfd_sf_cfg_sf_num <= 8'h0;
+  4051: reg_cfd_sf_cfg_sf_num <= w_cfd_sf_cfg_sf_num_nxt;
+  4057: assign o_cfd_sf_cfg_sf_num = reg_cfd_sf_cfg_sf_num;
+  4063: w_cfd_sf_cfg_value[23:16] = reg_cfd_sf_cfg_sf_num;
+  4068: assign w_cfd_ef_cfg_ef_num_nxt = (w_we_cfd_ef_cfg & (|w_wmask[22:16])) ? ((reg_wdata[22:16] & w_wmas
+== rtl\m_canfd_rxh.sv (47)
+  100: input  wire  [7:0]                     i_cfd_sf_cfg_sf_num,
+  102: input  wire  [6:0]                     i_cfd_ef_cfg_ef_num,
+  236: logic [7:0] reg_filter_count;
+  237: logic [6:0] reg_filter_idx;
+  354: function automatic logic [5:0] f_index_inc(input logic [5:0] i_index, input logic [6:0] i_num);
+  356: if ((i_num == 7'd0) || ({1'b0, i_index} + 7'd1 >= i_num))
+  363: function automatic logic [6:0] f_ack_count(input logic [5:0] i_gidx, input logic [5:0] i_ack_idx, in
+  397: w_ack0_count = f_ack_count(reg_rxf0_gidx, i_cfd_rxf0_ack_ack_idx, i_cfd_rxf0_cfg_num);
+  398: w_ack1_count = f_ack_count(reg_rxf1_gidx, i_cfd_rxf1_ack_ack_idx, i_cfd_rxf1_cfg_num);
+  490: assign o_cfd_rxf0_sts_full = (i_cfd_rxf0_cfg_num != 7'd0) & (reg_rxf0_fill >= i_cfd_rxf0_cfg_num);
+  497: (reg_rxf1_fill >= i_cfd_rxf1_cfg_num);
+  519: reg_filter_count <= '0;
+== rtl\m_canfd_top.sv (19)
+  886: logic [7:0] w_cfd_sf_cfg_sf_num;
+  888: logic [6:0] w_cfd_ef_cfg_ef_num;
+  1855: .i_cfd_sf_cfg_sf_num      (w_cfd_sf_cfg_sf_num),
+  1857: .i_cfd_ef_cfg_ef_num      (w_cfd_ef_cfg_ef_num),
+  1859: .i_cfd_rxf0_cfg_num       (w_cfd_rxf0_cfg_num),
+  1863: .i_cfd_rxf1_cfg_num       (w_cfd_rxf1_cfg_num),
+  1867: .i_cfd_rxb_cfg_num        (w_cfd_rxb_cfg_num),
+  1941: .i_cfd_txb_cfg_fifo_num      (w_cfd_txb_cfg_fifo_num),
+  1942: .i_cfd_txb_cfg_ded_num       (w_cfd_txb_cfg_ded_num),
+  1946: .i_cfd_txe_cfg_num           (w_cfd_txe_cfg_num),
+  2931: .o_cfd_sf_cfg_sf_num            (w_cfd_sf_cfg_sf_num),
+  2933: .o_cfd_ef_cfg_ef_num            (w_cfd_ef_cfg_ef_num),
+== rtl\m_canfd_tt.sv (2)
+  402: assign w_idx_bad = (7'(reg_sched_idx) >= reg_loaded_num);
+  773: if ((i_trig_num == 7'd0) || (i_trig_num > 7'(PARA_CANFD_TRIG_NUM)) ||
+== rtl\m_canfd_txh.sv (14)
+  427: if ((w_idx >= 32'(i_ded_num)) &&
+  433: w_nxt_put = ((w_idx - 32'(i_ded_num) + 32'd1) ==
+  434: 32'(i_fifo_num)) ? 6'd0 :
+  435: 6'(w_idx - 32'(i_ded_num) + 32'd1);
+  484: if (w_step < 32'(i_fifo_num)) begin
+  577: casez ({(w_idx < 32'(i_ded_num)), i_qmode})
+  798: (i_cfd_txe_ack_ack_idx < i_cfd_txe_cfg_num);
+  803: ((reg_txe_fill < i_cfd_txe_cfg_num) | w_event_pop_valid);
+  879: o_cfd_txe_sts_full = w_txe_cfg_valid & (reg_txe_fill >= i_cfd_txe_cfg_num);
+  953: (33'(i_cfd_txe_cfg_num) * 33'd3);
+  1426: if ((6'(reg_active_idx) >= i_cfd_txb_cfg_ded_num) && !i_cfd_txb_cfg_qmode &&
+  1428: if ((6'(reg_active_idx) - i_cfd_txb_cfg_ded_num + 6'd1) >= i_cfd_txb_cfg_fifo_num)
+RESULT: 98 hits in 37 files

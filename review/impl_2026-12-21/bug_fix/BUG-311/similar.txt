@@ -1,0 +1,6 @@
+== rtl\m_canfd_tt.sv (4)
+  618: reg_tx_window_left <= '0;
+  704: reg_tx_window_left <= '0;
+  979: reg_tx_window_left <= {8'd0, i_tx_en_window};
+  1086: reg_tx_window_left <= reg_tx_window_left - 16'd1;
+RESULT: 4 hits in 37 files

@@ -1,0 +1,21 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-203_before_1",
+      "test": "b2_rxh_203",
+      "config": "W2_vl5054",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-203_after_1",
+      "test": "b2_rxh_203",
+      "config": "W2_vl5054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

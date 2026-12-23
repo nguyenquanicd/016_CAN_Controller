@@ -1,0 +1,49 @@
+### pattern: rtr
+== rtl\csr\m_vlsit_csr_canfd.sv (2)
+  229: input  wire                                     i_cfd_feat0_rtr_en,
+  2525: w_cfd_feat0_value[2] = i_cfd_feat0_rtr_en;
+== rtl\m_canfd_bsp.sv (21)
+  128: output logic                           o_rx_rtr_valid,
+  129: output logic                           o_rx_rtr,
+  282: logic reg_tx_rtr;
+  284: logic reg_rx_rtr;
+  347: logic reg_rx_frame_rtr;
+  534: assign w_rx_len_calc = (reg_rx_rtr & ~reg_frame_fd) ? 7'd0 : f_dlc_len(w_rx_dlc_nxt, reg_frame_fd);
+  686: ENUM_ST_RTR1: w_tx_logic_bit = reg_tx_xtd ? 1'b1 : reg_tx_rtr;
+  692: ENUM_ST_RTR2: w_tx_logic_bit = reg_frame_fd ? 1'b0 : reg_tx_rtr;
+  753: reg_rx_frame_rtr, reg_rx_id};
+  836: o_rx_rtr_valid = i_sample & w_rx_bit_valid & ~reg_tx_role &
+  839: o_rx_rtr = (reg_fsm_bsp_current_state == ENUM_ST_IDE) ? reg_rx_rtr : w_rx_bit;
+  994: ~(reg_rx_rtr & ~reg_frame_fd & (PARA_CANFD_RTR_EN != 32'd1));
+== rtl\m_canfd_dcls.sv (8)
+  119: input  wire i_m_w_rx_rtr_valid,
+  120: input  wire i_m_w_rx_rtr,
+  316: logic s_w_rx_rtr;
+  317: logic s_w_rx_rtr_valid;
+  409: assign w_out_vec = {i_m_w_sample, i_m_w_sample_val, i_m_w_tx_point, i_m_w_sync_edge, i_m_w_data_phas
+  419: assign w_sh_vec = {s_w_sample, s_w_sample_val, s_w_tx_point, s_w_sync_edge, s_w_data_phase, s_w_timi
+  556: .o_rx_rtr_valid (s_w_rx_rtr_valid),
+  557: .o_rx_rtr (s_w_rx_rtr),
+== rtl\m_canfd_pn.sv (11)
+  64: input  wire                                i_rx_rtr_valid,
+  65: input  wire                                i_rx_rtr,
+  99: logic reg_frame_rtr;
+  131: casez ({reg_frame_rtr, w_rx_dlc_nxt[3]})
+  202: reg_frame_rtr <= 1'b0;
+  212: reg_frame_rtr <= 1'b0;
+  219: reg_frame_rtr <= 1'b0;
+  244: if (i_rx_rtr_valid)
+  245: reg_frame_rtr <= i_rx_rtr;
+  303: reg_frame_rtr <= 1'b0;
+  319: reg_frame_rtr <= 1'b0;
+== rtl\m_canfd_top.sv (9)
+  433: logic w_rx_rtr_valid;
+  434: logic w_rx_rtr;
+  1538: .o_rx_rtr_valid              (w_rx_rtr_valid),
+  1539: .o_rx_rtr                    (w_rx_rtr),
+  1736: .i_m_w_rx_rtr_valid (w_rx_rtr_valid),
+  1737: .i_m_w_rx_rtr (w_rx_rtr),
+  2240: .i_rx_rtr_valid      (w_rx_rtr_valid),
+  2241: .i_rx_rtr            (w_rx_rtr),
+  2628: .i_cfd_feat0_rtr_en             (PARA_CANFD_RTR_EN[0]),
+RESULT: 51 hits in 37 files

@@ -18,12 +18,12 @@ module tb_init_pnf;
     .i_fault_event_can_bus('0), .i_init_bo_event_bus(bo_ev), .i_init_bo_en_bus(bo_en), .o_init_set_bus(init_set));
 
   // ---- CDC filter handshake
-  logic pnf_valid = 0, pnf_ready, pnf_done, pnf_valid_can, pnf_ready_can = 0;
+  logic pnf_valid = 0, pnf_done, pnf_valid_can, pnf_ready_can = 0;
   logic [7:0] pnf_bus = 8'h5A, pnf_can;
   m_canfd_cdc #(.PARA_CANFD_PNF_W(8)) c_dut (
     .i_clk_can(clk_c), .i_rst_n_can(rst_n), .i_cdc_ready_can(1'b1),
     .i_clk_bus(clk_b), .i_rst_n_bus(rst_n), .i_cdc_ready_bus(1'b1),
-    .i_pnf_valid_bus(pnf_valid), .o_pnf_ready_bus(pnf_ready), .o_pnf_done_bus(pnf_done), .i_pnf_bus(pnf_bus),
+    .i_pnf_valid_bus(pnf_valid), .o_pnf_done_bus(pnf_done), .i_pnf_bus(pnf_bus),
     .o_pnf_valid_can(pnf_valid_can), .i_pnf_ready_can(pnf_ready_can), .o_pnf_can(pnf_can));
 
   int done_cnt = 0, take_cnt = 0;

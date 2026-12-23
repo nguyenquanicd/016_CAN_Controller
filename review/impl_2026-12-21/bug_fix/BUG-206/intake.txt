@@ -1,0 +1,8 @@
+Testcase:              With `TXBUF_MAX=8` write bit 20 of `cfd_txb_req`; check that `reg_txreq_pend_bus` stays 1 and that a soft reset does not clear the bit.
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       rtl/m_canfd_top.sv:924, rtl/m_canfd_txh.sv:398
+RESULT: READY BUG-206 (Fix RTL)

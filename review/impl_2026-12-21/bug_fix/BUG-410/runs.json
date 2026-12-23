@@ -1,0 +1,29 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-410_before_1",
+      "test": "tb_sys_b4_cfg:B4-410",
+      "config": "sys default",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "tb_sys_b4_cfg_20261222T191339_912581Z",
+      "test": "tb_sys_b4_cfg:B4-410",
+      "config": "sys default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "tb_sys_b4_cfg_20261222T191339_959756Z",
+      "test": "tb_sys_b4_cfg:B4-410",
+      "config": "sys default",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    }
+  ]
+}

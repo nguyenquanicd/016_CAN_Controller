@@ -1,0 +1,8 @@
+== rtl\m_canfd_tt.sv (6)
+  777: reg_irq_event[LPARA_EVT_CFE] <= 1'b1;
+  805: reg_irq_event[LPARA_EVT_CFE] <= 1'b1;
+  957: reg_irq_event[LPARA_EVT_CFE] <= 1'b1;
+  983: reg_irq_event[LPARA_EVT_CFE] <= 1'b1;
+  1013: reg_irq_event[LPARA_EVT_CFE] <= 1'b1;
+  1030: reg_irq_event[LPARA_EVT_CFE] <= 1'b1;
+RESULT: 6 hits in 37 files

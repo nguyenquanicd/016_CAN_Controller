@@ -1,0 +1,44 @@
+== rtl\m_canfd_dma.sv (7)
+  32: input  wire                         i_soft_reset,
+  153: end else if (i_soft_reset || (reg_wait_service && w_service_done_ch) || !w_fill_present ||
+  180: end else if (i_soft_reset) begin
+  233: else if (i_soft_reset)
+  247: end else if (i_soft_reset | ~o_req[g_wd] | i_ack[g_wd]) begin
+  276: assign w_fall_bad = reg_req_d & ~o_req & ~reg_ack_d & ~i_ack & ~reg_flush_d & ~{LPARA_DMA_CH_NUM{reg
+  287: reg_srst_d <= i_soft_reset;
+== rtl\m_canfd_irq.sv (5)
+  36: input  wire                              i_srst_req_bus,
+  95: assign w_srst_clr = {LPARA_CANFD_EVENT_W{i_srst_req_bus}} & LPARA_SRST_RAW_MASK[PARA_CANFD_EVENT_W-1
+  138: end else if (i_srst_req_bus) begin
+  149: end else if (i_srst_req_bus) begin
+  160: end else if (i_srst_req_bus) begin
+== rtl\m_canfd_rst.sv (2)
+  37: input  wire  i_srst_req_bus,
+  133: if (i_srst_req_bus)
+== rtl\m_canfd_rxh.sv (5)
+  80: input  wire                            i_srst_req_bus,
+  435: assign w_e2e_latch = (reg_state == ENUM_STATE_IDLE) & ~i_srst_req_bus & ~i_cfd_rxf0_ack_ack_go &
+  461: ~i_srst_req_bus & i_cfd_rxf0_ack_ack_go;
+  463: ~i_srst_req_bus & ~i_cfd_rxf0_ack_ack_go &
+  601: casez ({i_srst_req_bus, i_cfd_rxf0_ack_ack_go,
+== rtl\m_canfd_top.sv (7)
+  1174: .i_srst_req_bus       (w_cfd_srst_soft_rst),
+  1839: .i_srst_req_bus           (w_soft_rst_pulse_bus),
+  1937: .i_srst_req_bus              (w_soft_rst_pulse_bus),
+  1938: .i_srst_busy_bus             (w_soft_rst_busy_bus),
+  2115: .i_soft_reset    (w_soft_rst_pulse_bus),
+  2134: .i_soft_reset    (w_soft_rst_pulse_bus),
+  2166: .i_srst_req_bus          (w_soft_rst_pulse_bus),
+== rtl\m_canfd_ts.sv (2)
+  56: input  wire         i_soft_reset,
+  147: end else if (i_soft_reset) begin
+== rtl\m_canfd_txh.sv (8)
+  73: input  wire                      i_srst_req_bus,
+  74: input  wire                      i_srst_busy_bus,
+  698: assign w_run = (reg_state == ENUM_STATE_IDLE) & i_cdc_ready_bus & ~i_srst_req_bus &
+  699: ~i_srst_busy_bus & ~reg_srst_pend & ~i_cfd_ctrl_init & ~i_cfd_ctrl_mon &
+  901: w_tx_gate = i_cdc_ready_bus & ~i_srst_req_bus & ~i_srst_busy_bus & ~reg_srst_pend & ~i_cfd_ctrl_init
+  919: ~reg_active_tt_trigger & ~i_srst_req_bus & ~reg_srst_pend &
+  1031: if (i_srst_req_bus)
+  1098: casez ({(i_srst_req_bus | reg_srst_pend), (reg_active_tt_trigger & w_tt_active_expired),
+RESULT: 36 hits in 37 files

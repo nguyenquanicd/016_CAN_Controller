@@ -43,6 +43,8 @@ module m_canfd_tt_miss (
   logic w_miss_commit;
   logic [31:0] reg_ttb_miss_pending_local;
   logic [31:0] w_ttb_miss_local_pending;
+  logic [31:0] w_ttb_cdc_set;
+  logic [63:0] w_ttr_cdc_set;
 
   // Defer the CDC handshake during APB access so a concurrent W1C completes first.
   assign o_miss_ready_bus = ~(i_apb_psel & i_apb_penable);
@@ -51,6 +53,12 @@ module m_canfd_tt_miss (
   assign w_miss_commit = o_miss_ready_bus &
                          (i_miss_valid_bus | (|w_ttb_miss_local_pending));
 
+  // The CDC destination keeps its last bundle after valid falls: use the masks only with their
+  // valid level.
+  assign w_ttb_cdc_set = i_miss_valid_bus ? i_ttb_miss_set_bus : 32'd0;
+  assign w_ttr_cdc_set = i_miss_valid_bus ? i_ttr_miss_set_bus : 64'd0;
+
+  // Hold the local miss events until they are written to the CSR.
   always_ff @(posedge i_clk_bus, negedge i_rst_n_bus) begin : p_ff_local_miss_pending
     if (!i_rst_n_bus) begin
       reg_ttb_miss_pending_local <= '0;
@@ -63,15 +71,16 @@ module m_canfd_tt_miss (
 
   // Preserve existing sticky bits while setting each newly reported buffer miss.
   assign o_cfd_ttb_miss_wdata = $bits(o_cfd_ttb_miss_wdata)'(
-                                  i_cfd_ttb_miss_csr | i_ttb_miss_set_bus |
+                                  i_cfd_ttb_miss_csr | w_ttb_cdc_set |
                                   w_ttb_miss_local_pending);
   // Keep the hardware update lower priority than the software clear only for ordering;
   // the CDC valid is held until the APB access ends, then this field gets the merged result.
   assign o_cfd_ttb_miss_we = w_miss_commit &
-                             (|i_ttb_miss_set_bus | |w_ttb_miss_local_pending);
-  assign o_cfd_ttr_miss0_wdata = i_cfd_ttr_miss0_csr | i_ttr_miss_set_bus[31:0];
-  assign o_cfd_ttr_miss0_we = w_miss_commit & (|i_ttr_miss_set_bus[31:0]);
-  assign o_cfd_ttr_miss1_wdata = i_cfd_ttr_miss1_csr | i_ttr_miss_set_bus[63:32];
-  assign o_cfd_ttr_miss1_we = w_miss_commit & (|i_ttr_miss_set_bus[63:32]);
+                             (|w_ttb_cdc_set | |w_ttb_miss_local_pending);
+  // Merge the Rx trigger misses of the CDC into both sticky status words.
+  assign o_cfd_ttr_miss0_wdata = i_cfd_ttr_miss0_csr | w_ttr_cdc_set[31:0];
+  assign o_cfd_ttr_miss0_we = w_miss_commit & (|w_ttr_cdc_set[31:0]);
+  assign o_cfd_ttr_miss1_wdata = i_cfd_ttr_miss1_csr | w_ttr_cdc_set[63:32];
+  assign o_cfd_ttr_miss1_we = w_miss_commit & (|w_ttr_cdc_set[63:32]);
 
 endmodule

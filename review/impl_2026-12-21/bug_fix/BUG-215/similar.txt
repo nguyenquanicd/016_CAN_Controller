@@ -1,0 +1,3 @@
+== rtl\m_canfd_txh.sv (1)
+  734: end else begin : gen_pipe_invalid
+RESULT: 1 hits in 37 files

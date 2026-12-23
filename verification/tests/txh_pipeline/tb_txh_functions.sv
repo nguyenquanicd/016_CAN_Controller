@@ -2,6 +2,8 @@
 module tb_txh_functions;
   localparam logic [31:0] PARA_CANFD_TXBUF_MAX=32;
   localparam logic [31:0] LPARA_TXBUF_IDX_W=5;
+  localparam logic [31:0] LPARA_KEY_W = 32'd35;
+  localparam logic [31:0] LPARA_DIV_STEP_MSB = 32'd5;
   logic [5:0] i_cfd_txb_cfg_ded_num,i_cfd_txb_cfg_fifo_num,reg_fifo_gidx;
   logic [6:0] w_txb_total_cfg;
   logic [31:0] i_cfd_txb_req_req,reg_cache_valid,reg_confirmed,i_cfd_txb_trtx_conf;

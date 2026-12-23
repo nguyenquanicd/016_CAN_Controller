@@ -37,7 +37,7 @@ module tb_sys_dmad;
     f = mk_std(11'h123, 4'd2, 1'b0);
     send_frame(0, 0, f, 16'h0001);
     #20000;
-    rd(2, 16'h80, v); $display("  RXF0_STS %h fill %0d, cfd_dma_cfg ?", v, v[18:12]); rd(2, 16'hE0, v); $display("  dma_cfg %h", v); $display("  fill sig %0d lvl %b", n2.dut.w_cfd_rxf0_sts_fill, n2.dut.u_dma.i_level);
+    rd(2, 16'h80, v); $display("  RXF0_STS %h fill %0d, cfd_dma_cfg ?", v, v[18:12]); rd(2, 16'hE0, v); $display("  dma_cfg %h", v); $display("  fill sig %0d lvl %b", n2.dut.w_cfd_rxf0_sts_fill, n2.dut.gen_dma.u_dma.i_level);
     chk(n2.o_dma_req_rx0 === 1'b1, "the request of Rx FIFO 0 rises when a frame is stored");
     // case (4): no enable, no flag, the request is kept
     #30000;

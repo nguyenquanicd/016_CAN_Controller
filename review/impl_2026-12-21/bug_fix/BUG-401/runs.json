@@ -1,0 +1,21 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-401_before_1",
+      "test": "tb_sys_b4_cfg:B4-401",
+      "config": "sys SAF_MASK_N=1",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "tb_sys_b4_cfg_20261222T191339_912581Z",
+      "test": "tb_sys_b4_cfg:B4-401",
+      "config": "sys SAF_MASK_N=1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

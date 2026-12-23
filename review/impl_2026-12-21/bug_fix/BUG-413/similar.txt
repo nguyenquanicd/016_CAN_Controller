@@ -1,0 +1,51 @@
+### similar /PARA_CANFD_SAF_(LEVEL|AUTO_MASK)/ (rc=0)
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_safe.sv (37)
+  17: parameter logic [31:0] PARA_CANFD_SAF_LEVEL = 32'd0,
+  77: parameter logic [31:0] PARA_CANFD_SAF_AUTO_MASK = 32'd0,
+  86: localparam logic [31:0] LPARA_CANFD_SAF_LEVEL1_MASK = 32'h0000_080F,
+  87: localparam logic [31:0] LPARA_CANFD_SAF_LEVEL2_MASK = 32'h0000_2FFF,
+  88: localparam logic [31:0] LPARA_CANFD_SAF_LEVEL_EXT = 32'd2,
+  90: (PARA_CANFD_SAF_LEVEL == 32'd1) ? LPARA_CANFD_SAF_LEVEL1_MASK :
+  91: ((PARA_CANFD_SAF_LEVEL == LPARA_CANFD_SAF_LEVEL_EXT) ?
+  92: LPARA_CANFD_SAF_LEVEL2_MASK : 32'd0),
+  176: w_saf_build[13] & (i_saf_run_en_bus[12] | (PARA_CANFD_SAF_AUTO_MASK[13] & ~i_saf_auto_off_bus)),
+  177: w_saf_build[12] & (i_saf_run_en_bus[11] | (PARA_CANFD_SAF_AUTO_MASK[12] & ~i_saf_auto_off_bus)),
+  178: w_saf_build[10] & (i_saf_run_en_bus[10] | (PARA_CANFD_SAF_AUTO_MASK[10] & ~i_saf_auto_off_bus)),
+  179: w_saf_build[9]  & (i_saf_run_en_bus[9]  | (PARA_CANFD_SAF_AUTO_MASK[9]  & ~i_saf_auto_off_bus)),
+  180: w_saf_build[8]  & (i_saf_run_en_bus[8]  | (PARA_CANFD_SAF_AUTO_MASK[8]  & ~i_saf_auto_off_bus)),
+  181: w_saf_build[3]  & (i_saf_run_en_bus[3]  | (PARA_CANFD_SAF_AUTO_MASK[3]  & ~i_saf_auto_off_bus)),
+  182: w_saf_build[7]  & (i_saf_run_en_bus[7]  | (PARA_CANFD_SAF_AUTO_MASK[7]  & ~i_saf_auto_off_bus)),
+  183: w_saf_build[6]  & (i_saf_run_en_bus[6]  | (PARA_CANFD_SAF_AUTO_MASK[6]  & ~i_saf_auto_off_bus)),
+  184: w_saf_build[5]  & (i_saf_run_en_bus[5]  | (PARA_CANFD_SAF_AUTO_MASK[5]  & ~i_saf_auto_off_bus)),
+  185: w_saf_build[4]  & (i_saf_run_en_bus[4]  | (PARA_CANFD_SAF_AUTO_MASK[4]  & ~i_saf_auto_off_bus)),
+  186: w_saf_build[2]  & (i_saf_run_en_bus[2]  | (PARA_CANFD_SAF_AUTO_MASK[2]  & ~i_saf_auto_off_bus)),
+  187: w_saf_build[1]  & (i_saf_run_en_bus[1]  | (PARA_CANFD_SAF_AUTO_MASK[1]  & ~i_saf_auto_off_bus)),
+  188: w_saf_build[0]  & (i_saf_run_en_bus[0]  | (PARA_CANFD_SAF_AUTO_MASK[0]  & ~i_saf_auto_off_bus)),
+  189: w_saf_build[0]  & (i_saf_run_en_bus[0]  | (PARA_CANFD_SAF_AUTO_MASK[0]  & ~i_saf_auto_off_bus))
+  194: w_saf_build[13] & (i_saf_run_en_can[12] | (PARA_CANFD_SAF_AUTO_MASK[13] & ~i_saf_auto_off_can)),
+  195: w_saf_build[12] & (i_saf_run_en_can[11] | (PARA_CANFD_SAF_AUTO_MASK[12] & ~i_saf_auto_off_can)),
+  196: w_saf_build[10] & (i_saf_run_en_can[10] | (PARA_CANFD_SAF_AUTO_MASK[10] & ~i_saf_auto_off_can)),
+  197: w_saf_build[9]  & (i_saf_run_en_can[9]  | (PARA_CANFD_SAF_AUTO_MASK[9]  & ~i_saf_auto_off_can)),
+  198: w_saf_build[8]  & (i_saf_run_en_can[8]  | (PARA_CANFD_SAF_AUTO_MASK[8]  & ~i_saf_auto_off_can)),
+  199: w_saf_build[3]  & (i_saf_run_en_can[3]  | (PARA_CANFD_SAF_AUTO_MASK[3]  & ~i_saf_auto_off_can)),
+  200: w_saf_build[7]  & (i_saf_run_en_can[7]  | (PARA_CANFD_SAF_AUTO_MASK[7]  & ~i_saf_auto_off_can)),
+  201: w_saf_build[6]  & (i_saf_run_en_can[6]  | (PARA_CANFD_SAF_AUTO_MASK[6]  & ~i_saf_auto_off_can)),
+  202: w_saf_build[5]  & (i_saf_run_en_can[5]  | (PARA_CANFD_SAF_AUTO_MASK[5]  & ~i_saf_auto_off_can)),
+  203: w_saf_build[4]  & (i_saf_run_en_can[4]  | (PARA_CANFD_SAF_AUTO_MASK[4]  & ~i_saf_auto_off_can)),
+  204: w_saf_build[2]  & (i_saf_run_en_can[2]  | (PARA_CANFD_SAF_AUTO_MASK[2]  & ~i_saf_auto_off_can)),
+  205: w_saf_build[1]  & (i_saf_run_en_can[1]  | (PARA_CANFD_SAF_AUTO_MASK[1]  & ~i_saf_auto_off_can)),
+  206: w_saf_build[0]  & (i_saf_run_en_can[0]  | (PARA_CANFD_SAF_AUTO_MASK[0]  & ~i_saf_auto_off_can)),
+  207: w_saf_build[0]  & (i_saf_run_en_can[0]  | (PARA_CANFD_SAF_AUTO_MASK[0]  & ~i_saf_auto_off_can))
+  220: assign o_saf_auto_mask_bus = w_saf_build & PARA_CANFD_SAF_AUTO_MASK[13:0];
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_top.sv (9)
+  138: parameter logic [31:0] PARA_CANFD_SAF_LEVEL = 32'd0,
+  208: parameter logic [31:0] PARA_CANFD_SAF_AUTO_MASK = 32'd0,
+  231: (PARA_CANFD_SAF_LEVEL == 32'd1) ? 32'h0000_080F : ((PARA_CANFD_SAF_LEVEL == 32'd2) ? 32'h0000_2FFF :
+  2422: .PARA_CANFD_SAF_LEVEL (PARA_CANFD_SAF_LEVEL),
+  2437: .PARA_CANFD_SAF_AUTO_MASK (PARA_CANFD_SAF_AUTO_MASK),
+  2492: assign w_clk_chk_en_bus = LPARA_CANFD_SAF_BUILD[4] & (w_cfd_saf_ctrl_clk_chk_en | (PARA_CANFD_SAF_AU
+  2537: assign w_txc_chk_en_bus = LPARA_CANFD_SAF_BUILD[8] & (w_cfd_saf_ctrl_txc_chk_en | (PARA_CANFD_SAF_AU
+  2540: assign w_trg_chk_en_can = LPARA_CANFD_SAF_BUILD[9] & (w_cmd_can[5 + 9] | (PARA_CANFD_SAF_AUTO_MASK[9
+  2633: .i_cfd_feat1_saf_level          (PARA_CANFD_SAF_LEVEL[1:0]),
+RESULT: 46 hits in 37 files
+

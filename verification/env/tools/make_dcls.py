@@ -19,13 +19,13 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RTL = os.path.abspath(os.path.join(HERE, '..', 'rtl'))
+RTL = os.path.abspath(os.path.join(HERE, '..', '..', '..', 'rtl'))   # the tools moved to verification/env/tools
 CORE = ['btl', 'tdc', 'bsp', 'eml']
 CORE_FILES = ['m_canfd_%s' % m for m in CORE]
 NOT_COMPARED = {'o_st_cmp_event', 'o_e2e_event_can', 'o_saf_fault'}
 WIDE_VALID = {'w_rx_frame_can': 'w_rx_frame_valid_can'}   # wide output -> its valid net (compared when the shadow valid is 1)
 SYNC_MODULES = ('m_canfd_sync_bit', 'm_canfd_sync_hsk', 'm_vlsit_afifo_sync', 'm_vlsit_afifo_cell_sync', 'm_vlsit_rst_sync')
-BEGIN = '  // BEGIN GENERATED DCLS (tools/make_dcls.py)'
+BEGIN = '  // BEGIN GENERATED DCLS (verification/env/tools/make_dcls.py)'
 END = '  // END GENERATED DCLS'
 
 
@@ -49,7 +49,7 @@ def module_ports(name):
 
 
 def instance_block(top, mod):
-    m = re.search(r'^  m_canfd_%s\s*(#\(.*?\))?\s*u_%s \(\n(.*?)^  \);' % (mod, mod), top, re.S | re.M)
+    m = re.search(r'^ *m_canfd_%s\s*(#\(.*?\))?\s*u_%s \(\n(.*?)^ *\);' % (mod, mod), top, re.S | re.M)
     if not m:
         raise SystemExit('instance of m_canfd_%s not found in m_canfd_top.sv' % mod)
     return m.group(1) or '', m.group(2)
@@ -60,7 +60,8 @@ def connections(body):
     for ln in body.split('\n'):
         m = re.match(r'^\s*\.(\w+)\s*\((.*)\)\s*,?\s*$', ln)
         if m:
-            out.append((m.group(1), m.group(2).strip()))
+            e = m.group(2).strip()
+            out.append((m.group(1), '' if e.startswith('w_unused_') else e))   # named open output
     return out
 
 
@@ -84,6 +85,46 @@ def wtxt(n, k):
 
 def decl(wt):
     return '' if wt is None else wt + ' '
+
+
+def bare(net):
+    return re.sub(r'^w_', '', net)
+
+
+def shadow(net):
+    return 'w_s_' + bare(net)
+
+
+def main_port(net):
+    return 'i_m_' + bare(net)
+
+
+def concat(indent, head, items, tail):
+    """Concatenation broken into lines of at most 100 characters."""
+    out = []
+    line = indent + head
+    for k, it in enumerate(items):
+        piece = it + (', ' if k < len(items) - 1 else tail)
+        if len(line) + len(piece.rstrip()) > 100:
+            out.append(line.rstrip())
+            line = indent + '  ' + piece
+        else:
+            line += piece
+    return out + [line.rstrip()]
+
+
+def port_lines(groups):
+    """Port declarations in groups with aligned columns (FIL-05, FIL-06)."""
+    rows = [r for _, g in groups for r in g]
+    wmax = max(len(r[2] or '') for r in rows)
+    out = []
+    for k, (title, g) in enumerate(groups):
+        if k:
+            out.append('')
+        out.append('  // ' + title)
+        out += [('  %-6s %-5s %-*s %s' % (d, t, wmax, w or '', n)) + ',' for d, t, w, n in g]
+    out[-1] = out[-1][:-1]
+    return out
 
 
 def check_no_sync():
@@ -131,6 +172,7 @@ def main():
     ext_order = []
     shadow_conn = {mod: [] for mod in CORE}
     outs = []           # (net, width text)
+    open_outs = []      # outputs of the shadow without a reader
     for mod in CORE:
         ports, order, params, conns = info[mod]
         for p, e in conns:
@@ -141,21 +183,22 @@ def main():
                 shadow_conn[mod].append((p, 'w_rst_n_shadow'))
             elif d == 'input':
                 if e in int_nets:
-                    shadow_conn[mod].append((p, 's_' + e))
+                    shadow_conn[mod].append((p, shadow(e)))
                 elif re.match(r"^\d+'[bdh]\w+$", e):
                     shadow_conn[mod].append((p, e))
                 else:
                     if e not in ext:
-                        ext[e] = ('i_x_' + re.sub(r'\W+', '_', e).strip('_'), wt)
+                        ext[e] = ('i_x_' + re.sub(r'^w_', '', re.sub(r'\W+', '_', e).strip('_')), wt)
                         ext_order.append(e)
-                    shadow_conn[mod].append((p, 'd_' + ext[e][0][4:]))
+                    shadow_conn[mod].append((p, 'w_d_' + ext[e][0][4:]))
             else:
                 if e and re.match(r'^\w+$', e):
-                    shadow_conn[mod].append((p, 's_' + e))
+                    shadow_conn[mod].append((p, shadow(e)))
                     if p not in NOT_COMPARED:
                         outs.append((e, wt))
                 else:
-                    shadow_conn[mod].append((p, ''))
+                    shadow_conn[mod].append((p, 'w_unused_s_' + p[2:].replace('timestamp', 'ts')))
+                    open_outs.append((p, wt))
     # the wide frame bundles (LPARA_CANFD_FRAME_W bits) are handled apart from the narrow nets: they are held by their producer, so the parameter
     # PARA_CANFD_DCLS_HELD can leave them without the delay line (DEC-170)
     is_wide = lambda wt: width_of(wt)[1] > 0
@@ -206,11 +249,14 @@ def main():
     a(' * AI Flow      : VLSIT RTL Generator AI Automation Flow')
     a(' * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model')
     a(' * Date         : 2026-11-18')
-    a(' * Description  : Safety mechanism SM-15: dual-core lockstep. A shadow copy of the CAN core (m_canfd_btl, m_canfd_tdc, m_canfd_bsp,')
-    a(' *                m_canfd_eml) gets the inputs of the main core delayed by PARA_CANFD_DCLS_DLY clocks and its reset released that many')
-    a(' *                clocks later; the outputs of the main core, delayed by the same number of clocks, are compared with the outputs of the')
-    a(' *                shadow in every clock. A difference raises the event o_dcls_event_can.')
-    a(' *                GENERATED by tools/make_dcls.py from the ports of the four blocks and their connection in m_canfd_top.sv: do not edit.')
+    a(' * Description  : Safety mechanism SM-15: dual-core lockstep. A shadow copy of the CAN core')
+    a(' *                (m_canfd_btl, m_canfd_tdc, m_canfd_bsp, m_canfd_eml) gets the inputs of the')
+    a(' *                main core delayed by PARA_CANFD_DCLS_DLY clocks and its reset released that')
+    a(' *                many clocks later. The outputs of the main core, delayed by the same number of')
+    a(' *                clocks, are compared with the outputs of the shadow in every clock; a')
+    a(' *                difference raises the event o_dcls_event_can.')
+    a(' *                GENERATED by verification/env/tools/make_dcls.py from the ports of the four')
+    a(' *                blocks and their connection in m_canfd_top.sv: do not edit.')
     a(' * Decision     : TBD-060, REQ-SAFE-007')
     a(' */')
     a('`timescale 1ns/1ps')
@@ -221,63 +267,86 @@ def main():
         a('  // Parameter values: as in m_canfd_top.')
         a('  // Parameter unit: as in m_canfd_top.')
         a("  parameter logic [31:0] %s = 32'd%d," % (n, {'PARA_CANFD_DATA_MAX': 64, 'PARA_CANFD_FD_EN': 1, 'PARA_CANFD_NISO_EN': 1, 'PARA_CANFD_RTR_EN': 1}.get(n, 0)))
-    a('  // Parameter Description: the wide frame bundles (the Tx frame and the TT reference frame in, the Rx frame out) are held by their producer')
-    a('  // for more clocks than the delay. 1 = they get no delay line: the shadow reads the same held bundle DLY clocks later and the Rx frame is')
-    a('  // compared when the valid of the shadow is 1 (about 2300 flip-flops fewer at 64 data bytes, measured by generic synthesis); 0 = they are delayed and compared in every clock.')
+    a('  // Parameter Description: the wide frame bundles (the Tx frame and the TT reference frame in, the')
+    a('  // Rx frame out) are held by their producer for more clocks than the delay. 1 = they get no delay')
+    a('  // line: the shadow reads the same held bundle DLY clocks later and the Rx frame is compared when')
+    a('  // the valid of the shadow is 1 (about 2300 flip-flops fewer at 64 data bytes, measured by')
+    a('  // generic synthesis); 0 = they are delayed and compared in every clock.')
     a('  // Parameter values: 0, 1; default is 0.')
     a('  // Parameter unit: none')
     a("  parameter logic [31:0] PARA_CANFD_DCLS_HELD = 32'd0,")
-    a('  // Parameter Description: delay of the shadow core against the main core (common-cause protection: a transient on a shared input or a')
-    a('  // shared clock edge hits the two cores in different clocks).')
-    a('  // Parameter values: 1 to 4; default is 2.')
+    a('  // Parameter Description: delay of the shadow core against the main core (common-cause')
+    a('  // protection: a transient on a shared input or a shared clock edge hits the two cores in')
+    a('  // different clocks).')
+    a('  // Parameter values: 2 to 4; default is 2.')
     a('  // Parameter unit: clock')
     a("  parameter logic [31:0] PARA_CANFD_DCLS_DLY = 32'd2,")
     a("  localparam logic [31:0] LPARA_CANFD_FRAME_W = 32'd32 * (32'd4 + PARA_CANFD_DATA_MAX / 32'd4),")
+    a("  localparam logic [31:0] LPARA_DCLS_REL_W = PARA_CANFD_DCLS_DLY - 32'd1,")
+    a("  localparam logic [31:0] LPARA_DCLS_WIDE_IN_W = 32'd%d * LPARA_CANFD_FRAME_W," % len(ext_wide))
+    a("  localparam logic [31:0] LPARA_DCLS_WIDE_OUT_W = 32'd%d * LPARA_CANFD_FRAME_W," % len(outs_wide))
     a('  localparam logic [31:0] LPARA_DCLS_IN_W = %s,' % wtxt(*in_w).replace('LPARA_CANFD_FRAME_W', 'LPARA_CANFD_FRAME_W'))
     a('  localparam logic [31:0] LPARA_DCLS_OUT_W = %s' % wtxt(*out_w))
     a(') (')
-    a('  input  wire i_clk_can,')
-    a('  input  wire i_rst_n_can,')
-    a('  // Inputs of the core that do not come from the core itself (the same nets as the main core)')
-    for e in ext_order:
-        a('  input  wire %s%s,' % (decl(ext[e][1]), ext[e][0]))
-    a('  // Outputs of the main core')
+    PORTS = [('input', 'wire', ext[e][1], ext[e][0]) for e in ext_order]
+    n_in = len(PORTS)
     seen = set()
     for e, wt in outs:
         if e in seen:
             continue
         seen.add(e)
-        a('  input  wire %si_m_%s,' % (decl(wt), e))
-    a('  // Result: level while the outputs of the two cores differ')
-    a('  output logic o_dcls_event_can')
+        PORTS.append(('input', 'wire', wt, main_port(e)))
+    for ln in port_lines([
+            ('CAN clock and reset', [('input', 'wire', None, 'i_clk_can'), ('input', 'wire', None, 'i_rst_n_can')]),
+            ('Inputs of the core that do not come from the core itself (the nets of the main core)', PORTS[:n_in]),
+            ('Outputs of the main core', PORTS[n_in:]),
+            ('Result: level while the outputs of the two cores differ',
+             [('output', 'logic', None, 'o_dcls_event_can')])]):
+        a(ln)
     a(');')
     a('')
-    a('  logic [PARA_CANFD_DCLS_DLY-1:0] reg_rel;')
+    a('  logic [LPARA_DCLS_REL_W-1:0] reg_rel;')
+    a('  logic reg_rst_n_shadow;')
     a('  logic w_rst_n_shadow;')
+    a('  logic [PARA_CANFD_DCLS_DLY-1:0] reg_cmp_dly;')
     a('  logic reg_cmp_en;')
+    a('  logic reg_dcls_event_can;')
+    a('  logic w_wide_diff;')
+    a('  logic w_unused_shadow_chk;')
     a('  logic [LPARA_DCLS_IN_W-1:0] w_in_vec;')
     a('  logic [LPARA_DCLS_IN_W-1:0] w_in_dly;')
     a('  logic [LPARA_DCLS_OUT_W-1:0] w_out_vec;')
     a('  logic [LPARA_DCLS_OUT_W-1:0] w_out_dly;')
     a('  logic [LPARA_DCLS_OUT_W-1:0] w_sh_vec;')
     for e in ext_order:
-        a('  logic %sd_%s;' % (decl(ext[e][1]), ext[e][0][4:]))
+        a('  logic %sw_d_%s;' % (decl(ext[e][1]), ext[e][0][4:]))
     for n, wt in sorted(int_nets.items()):
-        a('  logic %ss_%s;' % (decl(wt), n))
+        a('  logic %s%s;' % (decl(wt), shadow(n)))
+    for p, wt in open_outs:
+        a('  logic %sw_unused_s_%s;' % (decl(wt), p[2:].replace('timestamp', 'ts')))
     a('')
-    a('  // The reset of the shadow is released DLY clocks after the reset of the main core, so that it starts with the delayed inputs.')
+    a('  // The reset of the shadow is released DLY clocks after the reset of the main core, so that it')
+    a('  // starts with the delayed inputs. The compare enable has its own delay line: the flops that')
+    a('  // drive the drive the reset are not used as data..')
     a('  always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_dcls_rel')
     a('    if (!i_rst_n_can) begin')
-    a('      reg_rel <= {PARA_CANFD_DCLS_DLY{1\'b0}};')
+    a('      reg_rel <= \'0;')
+    a('      reg_rst_n_shadow <= 1\'b0;')
+    a('      reg_cmp_dly <= {PARA_CANFD_DCLS_DLY{1\'b0}};')
     a('      reg_cmp_en <= 1\'b0;')
     a('    end else begin')
-    a('      reg_rel <= {reg_rel[PARA_CANFD_DCLS_DLY-2:0], 1\'b1};')
-    a('      reg_cmp_en <= reg_rel[PARA_CANFD_DCLS_DLY-1];')
+    a('      reg_rel <= LPARA_DCLS_REL_W\'({reg_rel, 1\'b1});')
+    a('      reg_rst_n_shadow <= reg_rel[LPARA_DCLS_REL_W-1];')
+    a('      reg_cmp_dly <= {reg_cmp_dly[PARA_CANFD_DCLS_DLY-2:0], 1\'b1};')
+    a('      reg_cmp_en <= reg_cmp_dly[PARA_CANFD_DCLS_DLY-1];')
     a('    end')
     a('  end')
-    a('  assign w_rst_n_shadow = reg_rel[PARA_CANFD_DCLS_DLY-1];')
     a('')
-    a('  assign w_in_vec = {' + ', '.join(ext[e][0] for e in ext_narrow) + '};')
+    a('  // Reset of the shadow core: asynchronous assertion, delayed synchronous release.')
+    a('  assign w_rst_n_shadow = reg_rst_n_shadow;')
+    a('')
+    a('  // Narrow inputs of the core through one delay line.')
+    L += concat('  ', 'assign w_in_vec = {', [ext[e][0] for e in ext_narrow], '};')
     a('  m_canfd_dcls_dly #(')
     a('    .PARA_CANFD_DCLS_W   (LPARA_DCLS_IN_W),')
     a('    .PARA_CANFD_DCLS_DLY (PARA_CANFD_DCLS_DLY)')
@@ -287,20 +356,24 @@ def main():
     a('    .i_data      (w_in_vec),')
     a('    .o_data      (w_in_dly)')
     a('  );')
-    a('  assign {' + ', '.join('d_' + ext[e][0][4:] for e in ext_narrow) + '} = w_in_dly;')
+    a('  // Delayed inputs of the shadow core.')
+    L += concat('  ', 'assign {', ['w_d_' + ext[e][0][4:] for e in ext_narrow], '} = w_in_dly;')
     a('')
-    a('  // Wide frame bundles in: delayed like the other inputs, or (PARA_CANFD_DCLS_HELD = 1) read directly: they are held by their producer')
-    a('  // until at least DLY clocks after the main core took them, so the shadow takes the same value DLY clocks later.')
+    a('  // Wide frame bundles in: delayed like the other inputs, or (PARA_CANFD_DCLS_HELD = 1) read')
+    a('  // directly: they are held by their producer until at least DLY clocks after the main core took')
+    a('  // them, so the shadow takes the same value DLY clocks later.')
     a('  generate')
     a("    if (PARA_CANFD_DCLS_HELD == 32'd1) begin : gen_in_held")
-    for e in ext_wide:
-        a('      assign d_%s = %s;' % (ext[e][0][4:], ext[e][0]))
+    a('      // Held bundles: the shadow reads the nets of the main core.')
+    a('      assign {' + ', '.join('w_d_' + ext[e][0][4:] for e in ext_wide) + '} =')
+    a('        {' + ', '.join(ext[e][0] for e in ext_wide) + '};')
     a('    end else begin : gen_in_wide_dly')
-    a('      logic [%s-1:0] w_wide_in_vec;' % ('%d * LPARA_CANFD_FRAME_W' % len(ext_wide)))
-    a('      logic [%s-1:0] w_wide_in_dly;' % ('%d * LPARA_CANFD_FRAME_W' % len(ext_wide)))
+    a('      logic [%s-1:0] w_wide_in_vec;' % 'LPARA_DCLS_WIDE_IN_W')
+    a('      logic [%s-1:0] w_wide_in_dly;' % 'LPARA_DCLS_WIDE_IN_W')
+    a('      // Wide inputs through their own delay line.')
     a('      assign w_wide_in_vec = {' + ', '.join(ext[e][0] for e in ext_wide) + '};')
     a('      m_canfd_dcls_dly #(')
-    a('        .PARA_CANFD_DCLS_W   (%s),' % ('%d * LPARA_CANFD_FRAME_W' % len(ext_wide)))
+    a('        .PARA_CANFD_DCLS_W   (%s),' % 'LPARA_DCLS_WIDE_IN_W')
     a('        .PARA_CANFD_DCLS_DLY (PARA_CANFD_DCLS_DLY)')
     a('      ) u_dly_in_wide (')
     a('        .i_clk_can   (i_clk_can),')
@@ -308,11 +381,14 @@ def main():
     a('        .i_data      (w_wide_in_vec),')
     a('        .o_data      (w_wide_in_dly)')
     a('      );')
-    a('      assign {' + ', '.join('d_' + ext[e][0][4:] for e in ext_wide) + '} = w_wide_in_dly;')
+    a('')
+    a('      // Delayed wide inputs of the shadow core.')
+    a('      assign {' + ', '.join('w_d_' + ext[e][0][4:] for e in ext_wide) + '} = w_wide_in_dly;')
     a('    end')
     a('  endgenerate')
     a('')
-    a('  assign w_out_vec = {' + ', '.join('i_m_' + e for e, _ in outs_narrow) + '};')
+    a('  // Outputs of the main core through the same delay.')
+    L += concat('  ', 'assign w_out_vec = {', [main_port(e) for e, _ in outs_narrow], '};')
     a('  m_canfd_dcls_dly #(')
     a('    .PARA_CANFD_DCLS_W   (LPARA_DCLS_OUT_W),')
     a('    .PARA_CANFD_DCLS_DLY (PARA_CANFD_DCLS_DLY)')
@@ -322,25 +398,30 @@ def main():
     a('    .i_data      (w_out_vec),')
     a('    .o_data      (w_out_dly)')
     a('  );')
-    a('  assign w_sh_vec = {' + ', '.join('s_' + e for e, _ in outs_narrow) + '};')
+    a('  // Outputs of the shadow core in the order of the main core.')
+    L += concat('  ', 'assign w_sh_vec = {', [shadow(e) for e, _ in outs_narrow], '};')
     a('')
     # wide outputs: compared with the delayed bundle in every clock, or (HELD) with the held bundle when the valid of the shadow is 1
-    a('  logic w_wide_diff;')
+    a('  // Wide outputs: compared with the delayed bundle in every clock, or (HELD) with the held bundle')
+    a('  // when the valid of the shadow is 1.')
     a('  generate')
     a("    if (PARA_CANFD_DCLS_HELD == 32'd1) begin : gen_out_held")
-    a('      assign w_wide_diff = ' + ' | '.join('(s_%s & (i_m_%s != s_%s))' % (WIDE_VALID[e], e, e) for e, _ in outs_wide) + ';')
+    a('      // Held bundle: compared while the shadow marks its own bundle valid.')
+    a('      assign w_wide_diff = ' + ' | '.join('(%s & (%s != %s))' % (shadow(WIDE_VALID[e]), main_port(e), shadow(e)) for e, _ in outs_wide) + ';')
     a('    end else begin : gen_out_wide_dly')
-    a('      logic [%s-1:0] w_wide_out_dly;' % ('%d * LPARA_CANFD_FRAME_W' % len(outs_wide)))
+    a('      logic [%s-1:0] w_wide_out_dly;' % 'LPARA_DCLS_WIDE_OUT_W')
     a('      m_canfd_dcls_dly #(')
-    a('        .PARA_CANFD_DCLS_W   (%s),' % ('%d * LPARA_CANFD_FRAME_W' % len(outs_wide)))
+    a('        .PARA_CANFD_DCLS_W   (%s),' % 'LPARA_DCLS_WIDE_OUT_W')
     a('        .PARA_CANFD_DCLS_DLY (PARA_CANFD_DCLS_DLY)')
     a('      ) u_dly_out_wide (')
     a('        .i_clk_can   (i_clk_can),')
     a('        .i_rst_n_can (i_rst_n_can),')
-    a('        .i_data      ({' + ', '.join('i_m_' + e for e, _ in outs_wide) + '}),')
+    a('        .i_data      ({' + ', '.join(main_port(e) for e, _ in outs_wide) + '}),')
     a('        .o_data      (w_wide_out_dly)')
     a('      );')
-    a('      assign w_wide_diff = (w_wide_out_dly != {' + ', '.join('s_' + e for e, _ in outs_wide) + '});')
+    a('')
+    a('      // Delayed bundle: compared in every clock.')
+    a('      assign w_wide_diff = (w_wide_out_dly != {' + ', '.join(shadow(e) for e, _ in outs_wide) + '});')
     a('    end')
     a('  endgenerate')
     a('')
@@ -358,13 +439,22 @@ def main():
             a('    .%s (%s)%s' % (n, e, ',' if k < len(conns) - 1 else ''))
         a('  );')
         a('')
-    a('  // Compare the delayed outputs of the main core with the outputs of the shadow; the first clock after the release is skipped.')
+    nc = [shadow(e) for mod in CORE for p, e in info[mod][3] if p in NOT_COMPARED and e]
+    if nc:
+        a('  // The shadow is built without its own safety checks: these outputs are constant and not compared.')
+        L += concat('  ', 'assign w_unused_shadow_chk = ^{', nc, '};')
+        a('')
+    a('  // Compare the delayed outputs of the main core with the outputs of the shadow; the first clock')
+    a('  // after the release is skipped.')
     a('  always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_dcls_cmp')
     a('    if (!i_rst_n_can)')
-    a('      o_dcls_event_can <= 1\'b0;')
+    a('      reg_dcls_event_can <= 1\'b0;')
     a('    else')
-    a('      o_dcls_event_can <= reg_cmp_en & ((w_out_dly != w_sh_vec) | w_wide_diff);')
+    a('      reg_dcls_event_can <= reg_cmp_en & ((w_out_dly != w_sh_vec) | w_wide_diff);')
     a('  end')
+    a('')
+    a('  // Event level to the interrupt logic.')
+    a('  assign o_dcls_event_can = reg_dcls_event_can;')
     a('')
     a('endmodule')
     open(os.path.join(RTL, 'm_canfd_dcls.sv'), 'w', encoding='utf-8', newline='\n').write('\n'.join(L) + '\n')
@@ -379,7 +469,7 @@ def main():
     for n in pnames:
         t('        .%s (%s),' % (n, n))
     t('        .PARA_CANFD_DCLS_HELD (PARA_CANFD_SAF_DUP_HELD_EN),')
-    t('        .PARA_CANFD_DCLS_DLY (32\'d2)')
+    t('        .PARA_CANFD_DCLS_DLY (LPARA_CANFD_DCLS_DLY)')
     t('      ) u_dcls (')
     t('        .i_clk_can           (i_clk_can),')
     t('        .i_rst_n_can         (w_rst_n_can),')
@@ -390,10 +480,11 @@ def main():
         if e in seen:
             continue
         seen.add(e)
-        t('        .i_m_%s (%s),' % (e, e))
+        t('        .%s (%s),' % (main_port(e), e))
     t('        .o_dcls_event_can    (w_dcls_event_can)')
     t('      );')
     t('    end else begin : gen_no_dcls')
+    t('      // Without SM-15 there is no lockstep fault.')
     t('      assign w_dcls_event_can = 1\'b0;')
     t('    end')
     t('  endgenerate')
@@ -407,7 +498,7 @@ def main():
         open(os.path.join(RTL, 'm_canfd_top.sv'), 'w', encoding='utf-8', newline='').write(top.replace('\n', '\r\n') if crlf else top)
         print('top updated')
     else:
-        open(os.path.join(HERE, '..', 'tmp', 'dcls_top_snippet.txt'), 'w', encoding='utf-8').write(snippet)
+        open(os.path.join(HERE, 'dcls_top_snippet.txt'), 'w', encoding='utf-8').write(snippet)
         print('markers not in top: snippet written to tmp/dcls_top_snippet.txt')
     print('inputs: %d ports (%d wide), %s bits narrow; outputs: %d nets (%d wide), %s bits narrow' % (len(ext_order), len(ext_wide), wtxt(*in_w), len(outs_all), len(outs_wide), wtxt(*out_w)))
     return 0

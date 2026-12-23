@@ -140,7 +140,7 @@ module m_canfd_rst #(
         2'(LPARA_SRESET_PULSE): begin
           reg_srst_state <= 2'(LPARA_SRESET_IDLE);
         end
-        default: begin
+        default: begin   // COV: unused state code 3
           reg_srst_state <= 2'(LPARA_SRESET_IDLE);
         end
       endcase

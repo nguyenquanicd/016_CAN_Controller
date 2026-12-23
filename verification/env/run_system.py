@@ -28,8 +28,9 @@ def main():
     if free_before < 2*1024**3:
         raise SystemExit('Less than 2 GiB disk headroom; retained runs will not be deleted')
     support = IP / 'verification/env/system'
-    cov_flags = ['--coverage-line', '--coverage-toggle'] if os.environ.get('VLSIT_COV') == '1' else []
-    cmd = [VERILATOR, '--binary', '--timing', '-Wno-fatal', '-Wno-lint', '-Wno-style'] + cov_flags + [
+    # VLSIT_COV=1: line, branch and toggle points; VLSIT_COV=line: without toggle points (much smaller build)
+    cov_flags = {'1': ['--coverage-line', '--coverage-toggle'], 'line': ['--coverage-line']}.get(os.environ.get('VLSIT_COV', ''), [])
+    cmd = [VERILATOR, '--binary', '--timing', '-Wno-fatal', '-Werror-USERERROR', '-Werror-USERFATAL', '-Wno-lint', '-Wno-style'] + cov_flags + [
            '--top-module', top, '--Mdir', str(out),
            # Compiler optimisation and make jobs only change build and run time, never the model or the checks.
            '-MAKEFLAGS', '-j%s OPT_FAST=%s OPT_GLOBAL=%s PYTHON3=' % (os.environ.get('VLSIT_MAKE_JOBS', '4'),
@@ -87,9 +88,9 @@ def main():
         return build.returncode
     executable = out / ('V' + top + ('.exe' if os.name == 'nt' else ''))
     simulation_started = time.monotonic()
-    # optional run-time plusargs (VLSIT_RUN_ARGS, space separated) and coverage data file (VLSIT_COV=1)
+    # optional run-time plusargs (VLSIT_RUN_ARGS, space separated) and coverage data file (VLSIT_COV=1 or line)
     run_args = os.environ.get('VLSIT_RUN_ARGS', '').split()
-    if os.environ.get('VLSIT_COV') == '1':
+    if os.environ.get('VLSIT_COV') in ('1', 'line'):
         run_args.append('+verilator+coverage+file+' + str(out / 'cov.dat'))
     receipt['run_argv']=[str(executable)] + run_args
     receipt['run_cwd']=str(out)

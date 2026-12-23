@@ -28,6 +28,12 @@ module m_canfd_faddr (
 );
 
   logic [15:0] reg_fault_addr;
+  logic w_unused_addr_msb;
+
+  // The status register holds a 16-bit word address (the RAM address has at most 14 bits), so the
+  // upper address bits of the three sources are not kept.
+  assign w_unused_addr_msb = ^{i_mram_fault_addr[31:16], i_rxh_fault_addr[31:16],
+                               i_txh_fault_addr[31:16]};
 
   // Latch the address of the source with the highest priority that has a fault pulse.
   always_ff @(posedge i_clk_bus, negedge i_rst_n_bus) begin : p_ff_fault_addr

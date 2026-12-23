@@ -1,0 +1,21 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-406_before_1",
+      "test": "check_b4_structural.py elab_illegal",
+      "config": "slang -G (niso/tdc rows)",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-406_after_1",
+      "test": "check_b4_structural.py elab_illegal",
+      "config": "slang -G (niso/tdc rows)",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

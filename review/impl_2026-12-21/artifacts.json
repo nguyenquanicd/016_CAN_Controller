@@ -1,0 +1,3210 @@
+{
+  "folder": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller",
+  "newest_code": "2026-12-21T07:03:27",
+  "artefacts": [
+    {
+      "path": "constraints\\m_canfd_top.sdc",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-08",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\configs.txt",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\slang_full.txt",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\slang_saf2dcls_tt.txt",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\syn_branch_unique_warnings.json",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\sim_branch\\dcls_held.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 96,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\sim_branch\\default.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 92,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\sim_branch\\fdlite.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 223,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\sim_branch\\fdlite_d16.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 225,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\sim_branch\\full.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 92,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\sim_branch\\full_pipe1.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 92,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\sim_branch\\full_pipe2.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 92,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\sim_branch\\min.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 219,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\sim_branch\\saf1.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 93,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\sim_branch\\saf2.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 80,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\sim_branch\\saf2_dcls.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 84,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\sim_branch\\saf2_dcls_held.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 84,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\sim_branch\\saf2_noe2e.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 85,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\sim_branch\\tt.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 92,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\syn_branch\\dcls_held.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 81,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\syn_branch\\fdlite.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 208,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\syn_branch\\fdlite_d16.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 210,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\syn_branch\\full.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 77,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\syn_branch\\full_pipe1.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 77,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\syn_branch\\full_pipe2.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 77,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\syn_branch\\min.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 204,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\syn_branch\\saf1.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 78,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\syn_branch\\saf2.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 65,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\syn_branch\\saf2_dcls.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 69,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\syn_branch\\saf2_dcls_held.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 69,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\syn_branch\\saf2_noe2e.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 70,
+        "violations": 0
+      }
+    },
+    {
+      "path": "lint\\lint_20261205\\syn_branch\\tt.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 77,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\dcls_held_ltp_flat.txt",
+      "kind": "verification",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\fdlite_d16_ltp_flat.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\fdlite_ltp_flat.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\full_agg.json",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\full_ltp_flat.txt",
+      "kind": "verification",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\full_ltp_flat_flatread.txt",
+      "kind": "verification",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\full_pipe1_ltp_flat.txt",
+      "kind": "verification",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\full_pipe2_ltp_flat.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\min_ltp_flat.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\mod_m_canfd_bsp.txt",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\mod_m_canfd_btl.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\mod_m_canfd_cdc.txt",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\mod_m_canfd_crc.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\mod_m_canfd_dma.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\mod_m_canfd_eml.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\mod_m_canfd_irq.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\mod_m_canfd_mram.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\mod_m_canfd_pn.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\mod_m_canfd_rxh.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\mod_m_canfd_tdc.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\mod_m_canfd_ts.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\mod_m_canfd_tt.txt",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\mod_m_canfd_txh.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\mod_m_vlsit_csr_canfd.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\nodcls_list.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\saf1_ltp_flat.txt",
+      "kind": "verification",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\saf2_dcls_held_ltp_flat.txt",
+      "kind": "verification",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\saf2_dcls_ltp_flat.txt",
+      "kind": "verification",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\saf2_ltp_flat.txt",
+      "kind": "verification",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\saf2_noe2e_ltp_flat.txt",
+      "kind": "verification",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\tt_ltp_flat.txt",
+      "kind": "verification",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\tt_rerun_list.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\pre178\\full_ltp_flat.txt",
+      "kind": "verification",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\pre178\\full_pipe2_ltp_flat.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\config_area_20261205\\pre178\\min_ltp_flat.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\csr_version_20261209\\stage1_regs_canfd.json",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 5
+      }
+    },
+    {
+      "path": "research\\csr_version_20261209\\orig\\debug.json",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 5
+      }
+    },
+    {
+      "path": "research\\csr_version_20261209\\orig\\regs_canfd.json",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 5
+      }
+    },
+    {
+      "path": "research\\csr_version_20261209\\regen\\debug.json",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 5
+      }
+    },
+    {
+      "path": "research\\doc_generators\\bug_basis.csv",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lec_rule_20261205\\reg_g0.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lec_rule_20261205\\reg_g1.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lec_rule_20261205\\reg_g2.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lec_rule_20261205\\reg_rerun.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lec_rule_20261205\\regress59_summary.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\slang_full.txt",
+      "kind": "lint",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\slang_saf2dcls_tt.txt",
+      "kind": "lint",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\tests.txt",
+      "kind": "verification",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\sim_dcls_held.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 96,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\sim_fdlite.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 223,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\sim_fdlite_d16.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 225,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\sim_full.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 92,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\sim_full_pipe1.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 92,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\sim_full_pipe2.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 92,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\sim_min.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 219,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\sim_saf1.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 93,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\sim_saf2.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 79,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\sim_saf2_dcls.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 83,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\sim_saf2_dcls_held.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 83,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\sim_saf2_noe2e.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 84,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\sim_tt.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 92,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\sim_uniq.json",
+      "kind": "verification",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\summary.txt",
+      "kind": "verification",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\syn_dcls_held.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 81,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\syn_fdlite.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 208,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\syn_fdlite_d16.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 210,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\syn_full.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 77,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\syn_full_pipe1.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 77,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\syn_full_pipe2.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 77,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\syn_min.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 204,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\syn_saf1.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 78,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\syn_saf2.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 64,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\syn_saf2_dcls.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 68,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\syn_saf2_dcls_held.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 68,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\syn_saf2_noe2e.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 69,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\syn_tt.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 77,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_after_fix\\syn_uniq.json",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\sim_dcls_held.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\sim_fdlite.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\sim_fdlite_d16.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\sim_full.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\sim_full_pipe1.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\sim_full_pipe2.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\sim_min.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\sim_saf1.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\sim_saf2.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\sim_saf2_dcls.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\sim_saf2_dcls_held.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\sim_saf2_noe2e.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\sim_tt.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\summary.txt",
+      "kind": "verification",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\syn_dcls_held.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\syn_fdlite.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\syn_fdlite_d16.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\syn_full.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\syn_full_pipe1.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\syn_full_pipe2.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\syn_min.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\syn_saf1.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\syn_saf2.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\syn_saf2_dcls.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\syn_saf2_dcls_held.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\syn_saf2_noe2e.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\lint_fix_20261205\\lint_with_waiver\\syn_tt.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 4,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\regression_triage_20261204\\compare_20261203_20261204.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\regression_triage_20261204\\tb_sys_txcdx_debug.sv.txt",
+      "kind": "verification",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\regression_triage_20261204\\txcd_debug_trace.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\rulecheck_rc_new.txt",
+      "kind": "lint",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 3,
+        "warnings": 26,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\rulecheck_rc_old.txt",
+      "kind": "lint",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 3,
+        "warnings": 26,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\tests.txt",
+      "kind": "verification",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\sim_dcls_held.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\sim_fdlite.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\sim_fdlite_d16.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\sim_full.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\sim_full_pipe1.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\sim_full_pipe2.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\sim_min.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\sim_saf1.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\sim_saf2.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\sim_saf2_dcls.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\sim_saf2_dcls_held.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\sim_saf2_noe2e.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\sim_tt.txt",
+      "kind": "verification",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\summary.txt",
+      "kind": "verification",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\syn_dcls_held.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\syn_fdlite.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\syn_fdlite_d16.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\syn_full.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\syn_full_pipe1.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\syn_full_pipe2.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\syn_min.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\syn_saf1.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\syn_saf2.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\syn_saf2_dcls.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\syn_saf2_dcls_held.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\syn_saf2_noe2e.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\lint_with_waiver\\syn_tt.txt",
+      "kind": "lint",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\orig\\regs_canfd.json",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 5
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\pre_dec181\\regs_canfd.json",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 5
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\regen_7230ab2\\debug.json",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 5
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\regen_a8fb7d4\\debug.json",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 5
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\regen_baseline\\debug.json",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 5
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\regen_c40f319\\debug.json",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 5
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\regen_dec181\\debug.json",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 5
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\regen_new\\debug.json",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 5
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\regen_new\\diff_vs_old.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-11-11",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\txr_mutants\\m1_result.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\txr_mutants\\m2_result.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\wf_check\\tx_notes.json",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\wf_dec181\\tx_notes.json",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "research\\txprefetch_csr_20261205\\wf_new\\tx_notes.json",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\cdc_2026-12-08\\cdc_data.json",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-08",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 1
+      }
+    },
+    {
+      "path": "review\\cdc_2026-12-08\\input_hashes.txt",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\cdc_2026-12-08\\m_canfd_top.sdc",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\cdc_2026-12-08\\violations.json",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 1
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\lint\\after\\full.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 74,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\lint\\after\\min.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 201,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\lint\\after\\saf2_dcls.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 65,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\lint\\after\\tsx16.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 74,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\lint\\after\\tt.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 74,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\lint\\before\\full.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 73,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\lint\\before\\min.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 200,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\lint\\before\\saf2_dcls.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 64,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\lint\\before\\tsx16.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 73,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\lint\\before\\tt.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 73,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\lint\\ver\\full.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 74,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\lint\\ver\\min.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 201,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\lint\\ver\\saf2_dcls.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 65,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\lint\\ver\\tsx16.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 74,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\lint\\ver\\tt.txt",
+      "kind": "cdc",
+      "tool": "verilator",
+      "version": "5.053",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 74,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\netlist\\after_default.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\netlist\\after_default_cdc.json",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\netlist\\after_max.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\netlist\\after_max_cdc.json",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\netlist\\before_default.txt",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\netlist\\before_default_cdc.json",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\netlist\\before_max.txt",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\netlist\\before_max_cdc.json",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\fix_2026-12-08\\netlist\\ver_default_cdc.json",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "review\\rdc_2026-12-08\\rdc_data.json",
+      "kind": "rdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-08",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 1
+      }
+    },
+    {
+      "path": "review\\rdc_2026-12-08\\violations.json",
+      "kind": "rdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 1
+      }
+    },
+    {
+      "path": "spec\\regs_canfd.json",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": false,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 5
+      }
+    },
+    {
+      "path": "spec\\csr\\debug.json",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": false,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 5
+      }
+    },
+    {
+      "path": "verification\\env\\system_tests.txt",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-08",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": false,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "verification\\env\\tools\\top_cdc_localparams.txt",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": false,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "verification\\env\\tools\\top_conn_cdc.txt",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": false,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "verification\\env\\tools\\top_conn_csr_const.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-11-11",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": false,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "verification\\env\\tools\\top_conn_events.txt",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": false,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 2
+      }
+    },
+    {
+      "path": "verification\\env\\tools\\top_conn_hw.txt",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": false,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "verification\\env\\tools\\top_conn_init.txt",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": false,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "verification\\env\\tools\\top_conn_irq.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": false,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "verification\\env\\tools\\top_conn_misc.txt",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": false,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "verification\\env\\tools\\top_conn_misc2.txt",
+      "kind": "other",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": false,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "verification\\env\\tools\\top_conn_reset.txt",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-11-11",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": false,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "verification\\env\\tools\\top_instances.txt",
+      "kind": "timing",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": false,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    },
+    {
+      "path": "verification\\env\\tools\\top_tierA_connections.txt",
+      "kind": "cdc",
+      "tool": "unknown",
+      "version": "unknown",
+      "date": "2026-12-21",
+      "mtime": "2026-12-21T07:03:27",
+      "stale": false,
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "violations": 0
+      }
+    }
+  ],
+  "kinds": {
+    "cdc": 81,
+    "timing": 23,
+    "verification": 57,
+    "other": 35,
+    "lint": 30,
+    "rdc": 2
+  },
+  "missing": [
+    "sdc",
+    "synthesis"
+  ]
+}

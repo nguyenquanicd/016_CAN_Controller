@@ -1,0 +1,8 @@
+Testcase:              simulation with a received frame in flight: set soft_rst when the CDC FIFO has just become empty and rxh is in a RAM write state; check rxf0_sts after soft_rst 
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       rtl/m_canfd_rst.sv:137, rtl/m_canfd_rxh.sv:459, rtl/m_canfd_top.sv:1175
+RESULT: READY BUG-203 (Fix RTL)

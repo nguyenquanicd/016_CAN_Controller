@@ -1,0 +1,14 @@
+== rtl\m_canfd_tt.sv (25)
+  605: reg_err_level <= '0;
+  607: reg_tt_fail <= 1'b0;
+  691: reg_err_level <= '0;
+  693: reg_tt_fail <= 1'b0;
+  778: reg_tt_fail <= 1'b1;
+  779: reg_err_level <= 2'(LPARA_TT_SEVERE);
+  806: reg_tt_fail <= 1'b1;
+  807: reg_err_level <= 2'(LPARA_TT_SEVERE);
+  958: reg_tt_fail <= 1'b1;
+  959: reg_err_level <= 2'(LPARA_TT_SEVERE);
+  984: reg_tt_fail <= 1'b1;
+  985: reg_err_level <= 2'(LPARA_TT_SEVERE);
+RESULT: 25 hits in 37 files

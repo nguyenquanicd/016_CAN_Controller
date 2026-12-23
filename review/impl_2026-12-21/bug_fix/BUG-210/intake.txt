@@ -1,0 +1,8 @@
+Testcase:              Unit test of `m_canfd_mram` with a constant `i_rx_req` and an out-of-range address held for two clocks: count `o_rx_ack` pulses and `o_ram_flt_event`.
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       rtl/m_canfd_mram.sv:354
+RESULT: READY BUG-210 (Fix RTL)

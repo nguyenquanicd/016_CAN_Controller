@@ -1,0 +1,69 @@
+== reg_tec_mirror: assign 3, decl 1, read 2
+  m_canfd_eml.sv:242  decl    assign                   logic [8:0] reg_tec_mirror;
+  m_canfd_eml.sv:250  read    p_com_cnt_nxt_mirror     w_tec_nxt_m = reg_tec_mirror;
+  m_canfd_eml.sv:306  assign  p_ff_safety_mirror       reg_tec_mirror <= 9'd0;
+  m_canfd_eml.sv:309  assign  p_ff_safety_mirror       reg_tec_mirror <= 9'd0;
+  m_canfd_eml.sv:312  assign  p_ff_safety_mirror       reg_tec_mirror <= w_tec_nxt_m;
+  m_canfd_eml.sv:318  read    assign                   assign o_saf_fault = (reg_tec_mirror != reg_tec) | (reg_rec_mirror != reg_rec);
+== reg_rec_mirror: assign 3, decl 1, read 2
+  m_canfd_eml.sv:243  decl    assign                   logic [7:0] reg_rec_mirror;
+  m_canfd_eml.sv:251  read    p_com_cnt_nxt_mirror     w_rec_nxt_m = reg_rec_mirror;
+  m_canfd_eml.sv:307  assign  p_ff_safety_mirror       reg_rec_mirror <= 8'd0;
+  m_canfd_eml.sv:310  assign  p_ff_safety_mirror       reg_rec_mirror <= 8'd0;
+  m_canfd_eml.sv:313  assign  p_ff_safety_mirror       reg_rec_mirror <= w_rec_nxt_m;
+  m_canfd_eml.sv:318  read    assign                   assign o_saf_fault = (reg_tec_mirror != reg_tec) | (reg_rec_mirror != reg_rec);
+== w_tec_nxt_m: assign 8, decl 1, read 5
+  m_canfd_eml.sv:244  decl    assign                   logic [8:0] w_tec_nxt_m;
+  m_canfd_eml.sv:250  assign  p_com_cnt_nxt_mirror     w_tec_nxt_m = reg_tec_mirror;
+  m_canfd_eml.sv:263  read    p_com_cnt_nxt_mirror     if (w_tec_nxt_m >= 9'(LPARA_TEC_PLUS8_THR))
+  m_canfd_eml.sv:264  assign  p_com_cnt_nxt_mirror     w_tec_nxt_m = 9'(LPARA_TEC_BUS_OFF);
+  m_canfd_eml.sv:266  assign  p_com_cnt_nxt_mirror     w_tec_nxt_m = $bits(w_tec_nxt_m)'(w_tec_nxt_m + 9'(LPARA_CNT_STEP));
+  m_canfd_eml.sv:269  read    p_com_cnt_nxt_mirror     if (w_tec_nxt_m >= 9'(LPARA_TEC_PLUS8_THR))
+  m_canfd_eml.sv:270  assign  p_com_cnt_nxt_mirror     w_tec_nxt_m = 9'(LPARA_TEC_BUS_OFF);
+  m_canfd_eml.sv:272  assign  p_com_cnt_nxt_mirror     w_tec_nxt_m = $bits(w_tec_nxt_m)'(w_tec_nxt_m + 9'(LPARA_CNT_STEP));
+  m_canfd_eml.sv:281  read    p_com_cnt_nxt_mirror     if (w_tec_nxt_m >= 9'(LPARA_TEC_PLUS8_THR))
+  m_canfd_eml.sv:282  assign  p_com_cnt_nxt_mirror     w_tec_nxt_m = 9'(LPARA_TEC_BUS_OFF);
+  m_canfd_eml.sv:284  assign  p_com_cnt_nxt_mirror     w_tec_nxt_m = $bits(w_tec_nxt_m)'(w_tec_nxt_m + 9'(LPARA_CNT_STEP));
+  m_canfd_eml.sv:293  read    p_com_cnt_nxt_mirror     if (i_evt_tx_success && !w_tx_err_event && (w_tec_nxt_m != 9'd0))
+  m_canfd_eml.sv:294  assign  p_com_cnt_nxt_mirror     w_tec_nxt_m = $bits(w_tec_nxt_m)'(w_tec_nxt_m - 9'd1);
+  m_canfd_eml.sv:312  read    p_ff_safety_mirror       reg_tec_mirror <= w_tec_nxt_m;
+== w_rec_nxt_m: assign 10, decl 1, read 7
+  m_canfd_eml.sv:245  decl    assign                   logic [7:0] w_rec_nxt_m;
+  m_canfd_eml.sv:251  assign  p_com_cnt_nxt_mirror     w_rec_nxt_m = reg_rec_mirror;
+  m_canfd_eml.sv:253  read    p_com_cnt_nxt_mirror     if (i_evt_rx_err && (w_rec_nxt_m < 8'(LPARA_REC_MAX)))
+  m_canfd_eml.sv:254  assign  p_com_cnt_nxt_mirror     w_rec_nxt_m = $bits(w_rec_nxt_m)'(w_rec_nxt_m + 8'd1);
+  m_canfd_eml.sv:256  read    p_com_cnt_nxt_mirror     if (w_rec_nxt_m > 8'(LPARA_REC_MAX_BEFORE_PLUS8))
+  m_canfd_eml.sv:257  assign  p_com_cnt_nxt_mirror     w_rec_nxt_m = 8'(LPARA_REC_MAX);
+  m_canfd_eml.sv:259  assign  p_com_cnt_nxt_mirror     w_rec_nxt_m = $bits(w_rec_nxt_m)'(w_rec_nxt_m + 8'(LPARA_CNT_STEP));
+  m_canfd_eml.sv:275  read    p_com_cnt_nxt_mirror     if (w_rec_nxt_m > 8'(LPARA_REC_MAX_BEFORE_PLUS8))
+  m_canfd_eml.sv:276  assign  p_com_cnt_nxt_mirror     w_rec_nxt_m = 8'(LPARA_REC_MAX);
+  m_canfd_eml.sv:278  assign  p_com_cnt_nxt_mirror     w_rec_nxt_m = $bits(w_rec_nxt_m)'(w_rec_nxt_m + 8'(LPARA_CNT_STEP));
+  m_canfd_eml.sv:287  read    p_com_cnt_nxt_mirror     if (w_rec_nxt_m > 8'(LPARA_REC_MAX_BEFORE_PLUS8))
+  m_canfd_eml.sv:288  assign  p_com_cnt_nxt_mirror     w_rec_nxt_m = 8'(LPARA_REC_MAX);
+  m_canfd_eml.sv:290  assign  p_com_cnt_nxt_mirror     w_rec_nxt_m = $bits(w_rec_nxt_m)'(w_rec_nxt_m + 8'(LPARA_CNT_STEP));
+  m_canfd_eml.sv:296  read    p_com_cnt_nxt_mirror     if (w_rec_nxt_m > 8'(LPARA_REC_PASSIVE - 32'd1))
+  m_canfd_eml.sv:297  assign  p_com_cnt_nxt_mirror     w_rec_nxt_m = 8'(LPARA_REC_PASSIVE - 32'd1);
+  m_canfd_eml.sv:298  read    p_com_cnt_nxt_mirror     else if (w_rec_nxt_m != 8'd0)
+  m_canfd_eml.sv:299  assign  p_com_cnt_nxt_mirror     w_rec_nxt_m = $bits(w_rec_nxt_m)'(w_rec_nxt_m - 8'd1);
+  m_canfd_eml.sv:313  read    p_ff_safety_mirror       reg_rec_mirror <= w_rec_nxt_m;
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 44 references in 37 files

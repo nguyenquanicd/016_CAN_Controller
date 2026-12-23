@@ -1,0 +1,57 @@
+# lint-diff before/after (Windows OSS CAD Verilator 5.055, run_lint_configs.py options, worktree B2). The 5 NEW PINCONNECTEMPTY are the B2 outputs kept open until the B4 CSR regeneration (BUG-209/219); slang syn branch: 0 errors 0 warnings in every config.
+== lint_before_full_pipe1_sim.log
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_cdone_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_done_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_fail_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_rxb_nd_srst_clr_bus' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_txb_sts_hw_clr' (x1)
+RESULT: FAIL baseline=117 new=122 added=5 fixed=0
+== lint_before_full_pipe1_syn.log
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_cdone_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_done_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_fail_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_rxb_nd_srst_clr_bus' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_txb_sts_hw_clr' (x1)
+RESULT: FAIL baseline=102 new=107 added=5 fixed=0
+== lint_before_full_pipe2_sim.log
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_cdone_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_done_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_fail_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_rxb_nd_srst_clr_bus' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_txb_sts_hw_clr' (x1)
+RESULT: FAIL baseline=117 new=122 added=5 fixed=0
+== lint_before_full_pipe2_syn.log
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_cdone_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_done_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_fail_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_rxb_nd_srst_clr_bus' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_txb_sts_hw_clr' (x1)
+RESULT: FAIL baseline=102 new=107 added=5 fixed=0
+== lint_before_full_sim.log
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_cdone_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_done_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_fail_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_rxb_nd_srst_clr_bus' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_txb_sts_hw_clr' (x1)
+RESULT: FAIL baseline=117 new=122 added=5 fixed=0
+== lint_before_full_syn.log
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_cdone_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_done_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_fail_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_rxb_nd_srst_clr_bus' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_txb_sts_hw_clr' (x1)
+RESULT: FAIL baseline=102 new=107 added=5 fixed=0
+== lint_before_min_sim.log
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_cdone_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_done_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_fail_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_rxb_nd_srst_clr_bus' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_txb_sts_hw_clr' (x1)
+RESULT: FAIL baseline=244 new=249 added=5 fixed=0
+== lint_before_min_syn.log
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_cdone_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_done_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_fail_hw_set' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_rxb_nd_srst_clr_bus' (x1)
+NEW     Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_txb_sts_hw_clr' (x1)
+RESULT: FAIL baseline=229 new=234 added=5 fixed=0

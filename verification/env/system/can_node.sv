@@ -27,6 +27,72 @@
 `ifndef DCLS_HELD_N
 `define DCLS_HELD_N 0
 `endif
+// impl-2026-12-21 B6-Y (BUG-606, BUG-607): build options of the reduced and extreme builds (CFG-MIN, parameter extremes of HDS
+// section 8) and of the safety level preset. The defaults are the defaults of m_canfd_top, so a build without these defines
+// is unchanged. -DSAF_LEVEL_N=<0..2> selects PARA_CANFD_SAF_LEVEL (OR-ed with SAF_MASK_N by the RTL, HDS 18.3.1).
+`ifndef FD_EN_N
+`define FD_EN_N 1
+`endif
+`ifndef NISO_EN_N
+`define NISO_EN_N 1
+`endif
+`ifndef RTR_EN_N
+`define RTR_EN_N 1
+`endif
+`ifndef TDC_EN_N
+`define TDC_EN_N 1
+`endif
+`ifndef TXEVT_EN_N
+`define TXEVT_EN_N 1
+`endif
+`ifndef TRTX_EN_N
+`define TRTX_EN_N 1
+`endif
+`ifndef TS_EN_N
+`define TS_EN_N 1
+`endif
+`ifndef TOUT_EN_N
+`define TOUT_EN_N 1
+`endif
+`ifndef DMA_EN_N
+`define DMA_EN_N 1
+`endif
+`ifndef PN_EN_N
+`define PN_EN_N 1
+`endif
+`ifndef PN_NUM_N
+`define PN_NUM_N 4
+`endif
+`ifndef RED_EN_N
+`define RED_EN_N 1
+`endif
+`ifndef MRAM_AW_N
+`define MRAM_AW_N 14
+`endif
+`ifndef RXFIFO_NUM_N
+`define RXFIFO_NUM_N 2
+`endif
+`ifndef RXBUF_MAX_N
+`define RXBUF_MAX_N 64
+`endif
+`ifndef TXBUF_MAX_N
+`define TXBUF_MAX_N 32
+`endif
+`ifndef RXHOLD_DEPTH_N
+`define RXHOLD_DEPTH_N 2
+`endif
+`ifndef RXF_MAX_N
+`define RXF_MAX_N 64
+`endif
+`ifndef TXE_MAX_N
+`define TXE_MAX_N 32
+`endif
+`ifndef DATA_MAX_N
+`define DATA_MAX_N 64
+`endif
+`ifndef SAF_LEVEL_N
+`define SAF_LEVEL_N 0
+`endif
 // One CAN node of the system testbench (section 15.5): the DUT m_canfd_top, its own clocks and reset, an APB driver
 // with the software flows of section 11.2, and a message RAM model. A test calls the tasks of the node by hierarchical
 // name. All times are in ns.
@@ -35,7 +101,9 @@ module can_node #(
   parameter int  TXH_PIPE_STAGES = 0,     // pipeline stages of the Tx arbitration (PARA_CANFD_TXH_PIPE_STAGES)
   parameter real CAN_HALF_NS  = 12.5,    // half period of CLK_CAN (40 MHz nominal)
   parameter int  CAN_RST_DLY  = 0,       // CLK_CAN reset release delay in ns after the bus reset
-  parameter int  MAX_WAIT     = 3        // random wait states of the message RAM: 0 to MAX_WAIT clocks
+  parameter int  MAX_WAIT     = 3,       // random wait states of the message RAM: 0 to MAX_WAIT clocks
+  parameter int  DMA_EN       = `DMA_EN_N,    // PARA_CANFD_DMA_EN of this node; a test may set it for one node by defparam
+  parameter int  SAF_LEVEL    = `SAF_LEVEL_N  // PARA_CANFD_SAF_LEVEL of this node; a test may set it for one node by defparam
 ) (
   output logic o_can_tx,
   input  wire  i_can_rx,
@@ -89,7 +157,15 @@ module can_node #(
                   .PARA_CANFD_SAF_E2E_EN((`SAF_MASK_N >> 7) & 1), .PARA_CANFD_SAF_TXC_EN((`SAF_MASK_N >> 8) & 1),
                   .PARA_CANFD_SAF_TRG_EN((`SAF_MASK_N >> 9) & 1), .PARA_CANFD_SAF_DMA_EN((`SAF_MASK_N >> 10) & 1),
                   .PARA_CANFD_SAF_INJ_EN((`SAF_MASK_N >> 11) & 1), .PARA_CANFD_SAF_DUP_EN((`SAF_MASK_N >> 12) & 1), .PARA_CANFD_SAF_DUP_HELD_EN(`DCLS_HELD_N),
-                  .PARA_CANFD_SAF_SAN_EN((`SAF_MASK_N >> 13) & 1)) dut (
+                  .PARA_CANFD_SAF_SAN_EN((`SAF_MASK_N >> 13) & 1),
+                  // impl-2026-12-21 B6-Y: reduced/extreme builds and the safety level preset (defaults = m_canfd_top defaults)
+                  .PARA_CANFD_FD_EN(`FD_EN_N), .PARA_CANFD_NISO_EN(`NISO_EN_N), .PARA_CANFD_RTR_EN(`RTR_EN_N),
+                  .PARA_CANFD_TDC_EN(`TDC_EN_N), .PARA_CANFD_TXEVT_EN(`TXEVT_EN_N), .PARA_CANFD_TRTX_EN(`TRTX_EN_N),
+                  .PARA_CANFD_TS_EN(`TS_EN_N), .PARA_CANFD_TOUT_EN(`TOUT_EN_N), .PARA_CANFD_DMA_EN(DMA_EN),
+                  .PARA_CANFD_PN_EN(`PN_EN_N), .PARA_CANFD_PN_NUM(`PN_NUM_N), .PARA_CANFD_RED_EN(`RED_EN_N),
+                  .PARA_CANFD_MRAM_AW(`MRAM_AW_N), .PARA_CANFD_RXFIFO_NUM(`RXFIFO_NUM_N), .PARA_CANFD_RXBUF_MAX(`RXBUF_MAX_N),
+                  .PARA_CANFD_TXBUF_MAX(`TXBUF_MAX_N), .PARA_CANFD_RXHOLD_DEPTH(`RXHOLD_DEPTH_N), .PARA_CANFD_RXF_MAX(`RXF_MAX_N),
+                  .PARA_CANFD_TXE_MAX(`TXE_MAX_N), .PARA_CANFD_DATA_MAX(`DATA_MAX_N), .PARA_CANFD_SAF_LEVEL(SAF_LEVEL)) dut (
     .i_clk_can(clk_can), .i_clk_bus(clk_bus), .i_rst_n_can(rst_n_can), .i_rst_n_bus(rst_n_bus),
     .i_apb_psel(psel), .i_apb_penable(penable), .i_apb_pwrite(pwrite), .i_apb_paddr(paddr),
     .i_apb_pwdata(pwdata), .i_apb_pstrb(4'hF), .i_apb_pprot(3'd0),
@@ -177,9 +253,17 @@ module can_node #(
                           A_WAKE = 16'h2C;
 
   // RAM map in words (every element uses the 64-byte data size): Tx buffers 18 words, Rx FIFO elements 19 words
-  localparam int SF_BASE = 16'h000, RXF0_BASE = 16'h040, TXB_BASE = 16'h200, TXE_BASE = 16'h300;
-  localparam int TX_WORDS = 18, RX_WORDS = 19;
-  localparam int TXB_NUM = 8, RXF0_NUM = 16, TXE_NUM = 16;
+  // impl-2026-12-21 B6-Y: the element size follows DATA_MAX_N (ESZ code of cfd_esz), the numbers are cut to the build limits
+  // and a Message RAM below 1024 words (MRAM_AW_N 8, 9) gets a compact map; the defaults give the original map unchanged.
+  localparam int ESZ_CODE = (`DATA_MAX_N == 8) ? 0 : (`DATA_MAX_N == 12) ? 1 : (`DATA_MAX_N == 16) ? 2 : (`DATA_MAX_N == 20) ? 3 :
+                            (`DATA_MAX_N == 24) ? 4 : (`DATA_MAX_N == 32) ? 5 : (`DATA_MAX_N == 48) ? 6 : 7;
+  localparam bit COMPACT = (`MRAM_AW_N < 10);
+  localparam int SF_BASE = 16'h000, RXF0_BASE = COMPACT ? 16'h010 : 16'h040, TXB_BASE = COMPACT ? 16'h080 : 16'h200,
+                 TXE_BASE = COMPACT ? 16'h0C0 : 16'h300;
+  localparam int TX_WORDS = 2 + `DATA_MAX_N / 4, RX_WORDS = 3 + `DATA_MAX_N / 4;
+  localparam int TXB_NUM = (`TXBUF_MAX_N < 8) ? `TXBUF_MAX_N : 8, RXF0_NUM = (`RXF_MAX_N < 16) ? `RXF_MAX_N : 16,
+                 TXE_NUM = (`TXE_MAX_N < 16) ? `TXE_MAX_N : 16;
+  localparam int RXF0_WM = (RXF0_NUM < 8) ? RXF0_NUM : 8, TXE_WM = (TXE_NUM < 8) ? TXE_NUM : 8;
 
   // configuration kept by the node for later control writes
   logic [31:0] ctrl_opts = 32'd0;      // the option bits of cfd_ctrl without init and cce
@@ -219,14 +303,14 @@ module can_node #(
       // dbrp 0, dprop 7, dphs1 enc 7 (8 tq), dphs2 enc 3 (4 tq): N = 1 + 7 + 8 + 4 = 20
       apb_write(A_DBT, (32'd3 << 20) | (32'd7 << 13) | (32'd7 << 5) | 32'd0);
     apb_write(A_TDC, (32'd0 << 8) | {24'd0, tdco});          // tdcf 0, tdco
-    apb_write(A_ESZ, (32'd7 << 9) | (32'd7 << 6) | (32'd7 << 3) | 32'd7);   // 64-byte elements
+    apb_write(A_ESZ, (32'(ESZ_CODE) << 9) | (32'(ESZ_CODE) << 6) | (32'(ESZ_CODE) << 3) | 32'(ESZ_CODE));   // 64-byte elements (default)
     apb_write(A_SF_CFG, (32'd0 << 16) | SF_BASE);            // no standard filter
     apb_write(A_EF_CFG, 32'd0);
-    apb_write(A_RXF0_CFG, (32'd8 << 23) | (RXF0_NUM << 16) | RXF0_BASE);    // watermark 8
+    apb_write(A_RXF0_CFG, (32'(RXF0_WM) << 23) | (RXF0_NUM << 16) | RXF0_BASE);    // watermark 8 (default)
     apb_write(A_RXF1_CFG, 32'd0);
     apb_write(A_RXB_CFG, 32'd0);
-    apb_write(A_TXB_CFG, (32'd0 << 28) | (32'd0 << 22) | (TXB_NUM << 16) | TXB_BASE);   // 8 dedicated
-    apb_write(A_TXE_CFG, (32'd8 << 22) | (TXE_NUM << 16) | TXE_BASE);
+    apb_write(A_TXB_CFG, (32'd0 << 28) | (32'd0 << 22) | (TXB_NUM << 16) | TXB_BASE);   // 8 dedicated (default)
+    apb_write(A_TXE_CFG, (32'(TXE_WM) << 22) | (TXE_NUM << 16) | TXE_BASE);
     apb_write(A_GFC, 32'd0);                                 // accept non-matching into FIFO 0
     apb_write(A_IRQ_LINE, 32'd0);
     apb_write(A_IRQ_EN, 32'd0);
@@ -244,7 +328,7 @@ module can_node #(
     base = TXB_BASE + buf_idx * TX_WORDS;
     mem[base]     = {1'b0, xtd, rtr, id29};
     mem[base + 1] = {5'd0, 3'd0, 1'b1, 1'b0, fdf, brs, dlc, marker};
-    for (int w = 0; w < 16; w++) mem[base + 2 + w] = data[32*w +: 32];
+    for (int w = 0; w < TX_WORDS - 2; w++) mem[base + 2 + w] = data[32*w +: 32];
   endtask
 
   task automatic tx_request(input logic [31:0] mask);
@@ -270,7 +354,7 @@ module can_node #(
     if (got) begin
       base = RXF0_BASE + gidx * RX_WORDS;
       w0 = mem[base]; w1 = mem[base + 1]; w2 = mem[base + 2];
-      for (int w = 0; w < 16; w++) data[32*w +: 32] = mem[base + 3 + w];
+      for (int w = 0; w < RX_WORDS - 3; w++) data[32*w +: 32] = mem[base + 3 + w];
       apb_write(A_RXF0_ACK, (32'd1 << 8) | gidx);
     end
   endtask

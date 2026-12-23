@@ -25,7 +25,7 @@ module m_canfd_pn #(
   localparam logic [31:0] LPARA_PN_BITS_PER_BYTE = 32'd8,
   localparam logic [31:0] LPARA_PN_DLC_MAX_BYTES = 32'd8,
   localparam logic [31:0] LPARA_PN_DLC_LAST_IDX = 32'd3,
-  localparam logic [31:0] LPARA_PN_BYTE_MSB = 32'd7,
+  localparam logic [31:0] LPARA_PN_ID_ALL = 32'd32,
   localparam logic [31:0] LPARA_PN_IDX_W =
     (PARA_CANFD_PN_NUM <= 32'd1) ? 32'd1 : $clog2(PARA_CANFD_PN_NUM)
 ) (
@@ -82,8 +82,6 @@ module m_canfd_pn #(
   output logic [3:0]                         o_pn_wake_idx
 );
 
-  // Module-local types
-
   // Internal signal declarations
   logic [PARA_CANFD_PN_NUM-1:0] reg_pnf_on;
   logic [PARA_CANFD_PN_NUM-1:0] reg_pnf_xtd;
@@ -109,6 +107,13 @@ module m_canfd_pn #(
   logic [PARA_CANFD_PN_NUM:0] w_pnf_match_chain;
   logic [PARA_CANFD_PN_NUM:0][LPARA_PN_IDX_W-1:0] w_pnf_idx_chain;
   logic w_pn_filter_en;
+  logic w_frame_run;
+  logic w_frame_stop;
+  logic w_frame_is_fd;
+  logic w_id_bit_check;
+  logic w_dlc_check;
+  logic w_wake_hit;
+  logic [PARA_CANFD_PN_NUM-1:0] w_pnf_miss;
   logic w_pnf_cfg_accept;
   logic reg_pn_wake_frame;
   logic [3:0] reg_pn_wake_idx;
@@ -118,12 +123,10 @@ module m_canfd_pn #(
   assign w_pn_filter_en = o_pn_active;
   assign w_pnf_cfg_accept = i_pnf_cfg_valid & o_pnf_cfg_ready;
   assign w_rx_dlc_nxt = {reg_rx_dlc[2:0], i_rx_dlc_bit};
+
+  // Received bits come MSB first: identifier bit 28 first, and bit 7 of each payload byte first.
   assign w_id_bit_pos = 5'(LPARA_PN_ID_MSB) - i_rx_id_bit_idx;
-  assign w_data_bit_pos = $bits(w_data_bit_pos)'(
-    (i_rx_data_bit_idx / 6'(LPARA_PN_BITS_PER_BYTE)) *
-    6'(LPARA_PN_BITS_PER_BYTE) +
-    (6'(LPARA_PN_BYTE_MSB) - (i_rx_data_bit_idx % 6'(LPARA_PN_BITS_PER_BYTE)))
-  );
+  assign w_data_bit_pos = {i_rx_data_bit_idx[5:3], ~i_rx_data_bit_idx[2:0]};
 
   // Convert the Classical CAN DLC to available payload bytes and a low-byte-first bit mask.
   always_comb begin : p_com_pn_payload_mask
@@ -141,193 +144,171 @@ module m_canfd_pn #(
     w_payload_mask = {LPARA_PN_DATA_W{1'b1}} >> w_payload_shift;
   end
 
-  // Snapshot all synchronized filter fields atomically at an idle frame boundary.
-  generate
-    if (PARA_CANFD_PN_EN == 32'd1) begin : gen_pn_enabled
-      // Forward the registered wake event and selected filter index to the module boundary.
-      assign o_pn_wake_frame = reg_pn_wake_frame;
-      assign o_pn_wake_idx = reg_pn_wake_idx;
+  // Forward the registered wake event and selected filter index to the module boundary.
+  assign o_pn_wake_frame = reg_pn_wake_frame;
+  assign o_pn_wake_idx = reg_pn_wake_idx;
 
-      // Accept the complete synchronized filter bank only at an idle frame boundary.
-      assign o_pnf_cfg_ready = i_bus_idle & ~reg_frame_active & ~i_rx_frame_start;
+  // Accept the complete synchronized filter bank only at an idle frame boundary. A build without
+  // the filter acknowledges every configuration.
+  assign o_pnf_cfg_ready = (PARA_CANFD_PN_EN != 32'd1) |
+                           (i_bus_idle & ~reg_frame_active & ~i_rx_frame_start);
 
-      // Select the first enabled matching filter with a generated fixed-priority chain.
-      assign w_pnf_match_chain[0] = 1'b0;
-      assign w_pnf_idx_chain[0] = '0;
-      for (genvar gen_pnf_idx = 0; gen_pnf_idx < PARA_CANFD_PN_NUM; gen_pnf_idx++) begin : gen_pn_prio
-        // Accumulate a match indication from the preceding filter positions.
-        assign w_pnf_match_chain[gen_pnf_idx + 1] =
-          w_pnf_match_chain[gen_pnf_idx] | reg_pnf_match[gen_pnf_idx];
-        // Preserve the earliest matching filter index.
-        assign w_pnf_idx_chain[gen_pnf_idx + 1] =
-          (!w_pnf_match_chain[gen_pnf_idx] && reg_pnf_match[gen_pnf_idx]) ?
-          LPARA_PN_IDX_W'(gen_pnf_idx) : w_pnf_idx_chain[gen_pnf_idx];
-      end
-      // Forward the last stage of the fixed-priority result.
-      assign w_pnf_first_match = w_pnf_match_chain[PARA_CANFD_PN_NUM];
-      assign w_pnf_first_idx = w_pnf_idx_chain[PARA_CANFD_PN_NUM];
+  // Follow a frame from its start; an abort, or the idle bus after an FD frame, stops it.
+  assign w_frame_stop = i_rx_abort | (reg_frame_fd & i_bus_idle);
+  assign w_frame_run = w_pn_filter_en & ~i_rx_frame_start & reg_frame_active & ~w_frame_stop;
 
-      // Capture all filter fields atomically when the CDC configuration handshake completes.
-      always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_pn_cfg
-        if (!i_rst_n_can) begin
-          reg_pnf_on <= '0;
-          reg_pnf_xtd <= '0;
-          reg_pnf_id <= '0;
-          reg_pnf_idm <= '0;
-          reg_pnf_dlc_en <= '0;
-          reg_pnf_dlc <= '0;
-          reg_pnf_data <= '0;
-          reg_pnf_data_mask <= '0;
-        end else if (w_pnf_cfg_accept) begin
-          reg_pnf_on <= i_pnf_cfg_on;
-          reg_pnf_xtd <= i_pnf_cfg_xtd;
-          reg_pnf_id <= i_pnf_cfg_id;
-          reg_pnf_idm <= i_pnf_cfg_idm;
-          reg_pnf_dlc_en <= i_pnf_cfg_dlc_en;
-          reg_pnf_dlc <= i_pnf_cfg_dlc;
-          for (int unsigned w_pnf_idx = 0; w_pnf_idx < PARA_CANFD_PN_NUM; w_pnf_idx++) begin
-            reg_pnf_data[w_pnf_idx] <= {i_pnf_cfg_d1[w_pnf_idx], i_pnf_cfg_d0[w_pnf_idx]};
-            reg_pnf_data_mask[w_pnf_idx] <=
-              {i_pnf_cfg_dm1[w_pnf_idx], i_pnf_cfg_dm0[w_pnf_idx]};
-          end
-        end
-      end
+  // An FD frame never wakes the node (Classical CAN wake-up frames only).
+  assign w_frame_is_fd = i_rx_fdf_valid & i_rx_fdf;
 
-      // Compare received fields serially and retain only match flags and current field context.
-      always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_pn_filter
-        if (!i_rst_n_can) begin
-          reg_pnf_match <= '0;
-          reg_frame_active <= 1'b0;
-          reg_frame_fd <= 1'b0;
-          reg_frame_rtr <= 1'b0;
-          reg_rx_dlc <= '0;
-          reg_pn_wake_frame <= 1'b0;
-          reg_pn_wake_idx <= '0;
-        end else begin
-          reg_pn_wake_frame <= 1'b0;
-          if (!w_pn_filter_en) begin
-            reg_pnf_match <= '0;
-            reg_frame_active <= 1'b0;
-            reg_frame_fd <= 1'b0;
-            reg_frame_rtr <= 1'b0;
-            reg_rx_dlc <= '0;
-          end else begin
-            if (i_rx_frame_start) begin
-              reg_pnf_match <= reg_pnf_on;
-              reg_frame_active <= 1'b1;
-              reg_frame_fd <= 1'b0;
-              reg_frame_rtr <= 1'b0;
-              reg_rx_dlc <= '0;
-            end else if (reg_frame_active) begin
-              if (i_rx_abort) begin
-                reg_pnf_match <= '0;
-                reg_frame_active <= 1'b0;
-                reg_frame_fd <= 1'b0;
-              end else if (reg_frame_fd && i_bus_idle) begin
-                reg_pnf_match <= '0;
-                reg_frame_active <= 1'b0;
-                reg_frame_fd <= 1'b0;
-              end else begin
-                if (i_rx_id_bit_valid && (i_rx_id_bit_idx < 5'(LPARA_PN_ID_NUM))) begin
-                  for (int unsigned w_pnf_idx = 0; w_pnf_idx < PARA_CANFD_PN_NUM; w_pnf_idx++) begin
-                    if (reg_pnf_match[w_pnf_idx] && reg_pnf_idm[w_pnf_idx][w_id_bit_pos] &&
-                        (reg_pnf_id[w_pnf_idx][w_id_bit_pos] != i_rx_id_bit))
-                      reg_pnf_match[w_pnf_idx] <= 1'b0;
-                  end
-                end
-                if (i_rx_ide_valid) begin
-                  for (int unsigned w_pnf_idx = 0; w_pnf_idx < PARA_CANFD_PN_NUM; w_pnf_idx++) begin
-                    if (reg_pnf_match[w_pnf_idx] && (reg_pnf_xtd[w_pnf_idx] != i_rx_ide))
-                      reg_pnf_match[w_pnf_idx] <= 1'b0;
-                  end
-                end
-                if (i_rx_rtr_valid)
-                  reg_frame_rtr <= i_rx_rtr;
-                if (i_rx_fdf_valid && i_rx_fdf) begin
-                  reg_frame_fd <= 1'b1;
-                  reg_pnf_match <= '0;
-                end
-                if (i_rx_dlc_bit_valid) begin
-                  reg_rx_dlc <= w_rx_dlc_nxt[2:0];
-                  if (i_rx_dlc_bit_idx == 2'(LPARA_PN_DLC_LAST_IDX)) begin
-                    for (int unsigned w_pnf_idx = 0; w_pnf_idx < PARA_CANFD_PN_NUM; w_pnf_idx++) begin
-                      if (reg_pnf_match[w_pnf_idx] &&
-                          ((reg_pnf_dlc_en[w_pnf_idx] &&
-                            (reg_pnf_dlc[w_pnf_idx] != w_rx_dlc_nxt)) ||
-                           (|(reg_pnf_data_mask[w_pnf_idx] & ~w_payload_mask))))
-                        reg_pnf_match[w_pnf_idx] <= 1'b0;
-                    end
-                  end
-                end
-                if (i_rx_data_bit_valid) begin
-                  for (int unsigned w_pnf_idx = 0; w_pnf_idx < PARA_CANFD_PN_NUM; w_pnf_idx++) begin
-                    if (reg_pnf_match[w_pnf_idx] && reg_pnf_data_mask[w_pnf_idx][w_data_bit_pos] &&
-                        (reg_pnf_data[w_pnf_idx][w_data_bit_pos] != i_rx_data_bit))
-                      reg_pnf_match[w_pnf_idx] <= 1'b0;
-                  end
-                end
-                if (i_rx_crc_delim) begin
-                  if (!reg_frame_fd && i_rx_crc_ok && i_rx_stuff_ok && w_pnf_first_match) begin
-                    reg_pn_wake_frame <= 1'b1;
-                    reg_pn_wake_idx <= 4'(w_pnf_first_idx);
-                  end
-                  reg_frame_active <= 1'b0;
-                  reg_pnf_match <= '0;
-                end
-              end
-            end
-          end
-        end
+  // Qualify the serial compares: one identifier bit, and the DLC with the payload mask at its end.
+  assign w_id_bit_check = i_rx_id_bit_valid & (i_rx_id_bit_idx < 5'(LPARA_PN_ID_NUM));
+  assign w_dlc_check = i_rx_dlc_bit_valid & (i_rx_dlc_bit_idx == 2'(LPARA_PN_DLC_LAST_IDX));
+
+  // Start of the fixed-priority chain that selects the first enabled matching filter.
+  assign w_pnf_match_chain[0] = 1'b0;
+  assign w_pnf_idx_chain[0] = '0;
+
+  // One compare slice per filter, with its stage of the priority chain.
+  for (genvar gen_pnf_idx = 0; gen_pnf_idx < PARA_CANFD_PN_NUM; gen_pnf_idx++) begin : gen_pn_filter
+    logic [LPARA_PN_ID_ALL-1:0] w_id_all;
+    logic [LPARA_PN_ID_ALL-1:0] w_idm_all;
+    logic w_id_miss;
+    logic w_ide_miss;
+    logic w_dlc_miss;
+    logic w_data_miss;
+
+    // Extend the identifier and its mask to the full range of the bit index.
+    assign w_id_all = LPARA_PN_ID_ALL'(reg_pnf_id[gen_pnf_idx]);
+    assign w_idm_all = LPARA_PN_ID_ALL'(reg_pnf_idm[gen_pnf_idx]);
+
+    // A received identifier bit differs from the filter; masked bits always match.
+    assign w_id_miss = w_id_bit_check & w_idm_all[w_id_bit_pos] &
+                       (w_id_all[w_id_bit_pos] != i_rx_id_bit);
+    // The frame format differs from the format of the filter.
+    assign w_ide_miss = i_rx_ide_valid & (reg_pnf_xtd[gen_pnf_idx] != i_rx_ide);
+    // The DLC differs, or the filter needs payload bits which the frame does not have.
+    assign w_dlc_miss = w_dlc_check &
+                        ((reg_pnf_dlc_en[gen_pnf_idx] & (reg_pnf_dlc[gen_pnf_idx] != w_rx_dlc_nxt)) |
+                         (|(reg_pnf_data_mask[gen_pnf_idx] & ~w_payload_mask)));
+    // A received payload bit differs from the filter; masked bits always match.
+    assign w_data_miss = i_rx_data_bit_valid & reg_pnf_data_mask[gen_pnf_idx][w_data_bit_pos] &
+                         (reg_pnf_data[gen_pnf_idx][w_data_bit_pos] != i_rx_data_bit);
+    // Any difference excludes the filter for the rest of the frame.
+    assign w_pnf_miss[gen_pnf_idx] = w_id_miss | w_ide_miss | w_dlc_miss | w_data_miss;
+
+    // Accumulate a match indication from the preceding filter positions.
+    assign w_pnf_match_chain[gen_pnf_idx + 1] =
+      w_pnf_match_chain[gen_pnf_idx] | reg_pnf_match[gen_pnf_idx];
+    // Preserve the earliest matching filter index.
+    assign w_pnf_idx_chain[gen_pnf_idx + 1] =
+      (!w_pnf_match_chain[gen_pnf_idx] && reg_pnf_match[gen_pnf_idx]) ?
+      LPARA_PN_IDX_W'(gen_pnf_idx) : w_pnf_idx_chain[gen_pnf_idx];
+  end
+
+  // Forward the last stage of the fixed-priority result.
+  assign w_pnf_first_match = w_pnf_match_chain[PARA_CANFD_PN_NUM];
+  assign w_pnf_first_idx = w_pnf_idx_chain[PARA_CANFD_PN_NUM];
+
+  // Wake at the CRC delimiter of an error-free Classical frame that one filter still matches.
+  assign w_wake_hit = w_frame_run & i_rx_crc_delim & ~reg_frame_fd & i_rx_crc_ok & i_rx_stuff_ok &
+                      w_pnf_first_match;
+
+  // Capture all filter fields atomically when the CDC configuration handshake completes. A build
+  // without the filter loads the reset value in every clock, so that no register is reset-only
+  // (synthesis removes the constant flip-flops).
+  always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_pn_cfg
+    if (!i_rst_n_can) begin
+      reg_pnf_on <= '0;
+      reg_pnf_xtd <= '0;
+      reg_pnf_id <= '0;
+      reg_pnf_idm <= '0;
+      reg_pnf_dlc_en <= '0;
+      reg_pnf_dlc <= '0;
+      reg_pnf_data <= '0;
+      reg_pnf_data_mask <= '0;
+    end else if (PARA_CANFD_PN_EN != 32'd1) begin
+      reg_pnf_on <= '0;
+      reg_pnf_xtd <= '0;
+      reg_pnf_id <= '0;
+      reg_pnf_idm <= '0;
+      reg_pnf_dlc_en <= '0;
+      reg_pnf_dlc <= '0;
+      reg_pnf_data <= '0;
+      reg_pnf_data_mask <= '0;
+    end else if (w_pnf_cfg_accept) begin
+      reg_pnf_on <= i_pnf_cfg_on;
+      reg_pnf_xtd <= i_pnf_cfg_xtd;
+      reg_pnf_id <= i_pnf_cfg_id;
+      reg_pnf_idm <= i_pnf_cfg_idm;
+      reg_pnf_dlc_en <= i_pnf_cfg_dlc_en;
+      reg_pnf_dlc <= i_pnf_cfg_dlc;
+      for (int unsigned w_pnf_idx = 0; w_pnf_idx < PARA_CANFD_PN_NUM; w_pnf_idx++) begin
+        reg_pnf_data[w_pnf_idx] <= {i_pnf_cfg_d1[w_pnf_idx], i_pnf_cfg_d0[w_pnf_idx]};
+        reg_pnf_data_mask[w_pnf_idx] <=
+          {i_pnf_cfg_dm1[w_pnf_idx], i_pnf_cfg_dm0[w_pnf_idx]};
       end
-    end else begin : gen_pn_disabled
-      // Disabled builds acknowledge configuration without activating the optional filter.
-      assign o_pnf_cfg_ready = 1'b1;
-      assign o_pn_wake_frame = 1'b0;
-      assign o_pn_wake_idx = 4'd0;
-      // The filter registers of the enabled build are held at their reset value, loaded in every
-      // clock, so that no register of the disabled build is undriven or reset-only (synthesis
-      // removes the constant flip-flops).
-      always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_pn_off
-        if (!i_rst_n_can) begin
-          reg_pnf_on <= '0;
-          reg_pnf_xtd <= '0;
-          reg_pnf_id <= '0;
-          reg_pnf_idm <= '0;
-          reg_pnf_dlc_en <= '0;
-          reg_pnf_dlc <= '0;
-          reg_pnf_data <= '0;
-          reg_pnf_data_mask <= '0;
-          reg_pnf_match <= '0;
-          reg_frame_active <= 1'b0;
-          reg_frame_fd <= 1'b0;
-          reg_frame_rtr <= 1'b0;
-          reg_rx_dlc <= '0;
-          reg_pn_wake_frame <= 1'b0;
-          reg_pn_wake_idx <= '0;
-        end else begin
-          reg_pnf_on <= '0;
-          reg_pnf_xtd <= '0;
-          reg_pnf_id <= '0;
-          reg_pnf_idm <= '0;
-          reg_pnf_dlc_en <= '0;
-          reg_pnf_dlc <= '0;
-          reg_pnf_data <= '0;
-          reg_pnf_data_mask <= '0;
-          reg_pnf_match <= '0;
-          reg_frame_active <= 1'b0;
-          reg_frame_fd <= 1'b0;
-          reg_frame_rtr <= 1'b0;
-          reg_rx_dlc <= '0;
-          reg_pn_wake_frame <= 1'b0;
-          reg_pn_wake_idx <= '0;
-        end
-      end
-      // The priority chain of the enabled build has no source here.
-      assign w_pnf_match_chain = '0;
-      assign w_pnf_idx_chain = '0;
-      assign w_pnf_first_match = 1'b0;
-      assign w_pnf_first_idx = '0;
     end
-  endgenerate
+  end
+
+  // Retain one match flag per filter: all enabled filters match at the frame start, each compare
+  // clears the filters that differ, and the end of the frame or an FD frame clears all.
+  always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_pn_match
+    if (!i_rst_n_can) begin
+      reg_pnf_match <= '0;
+    end else begin
+      casez ({~w_pn_filter_en, i_rx_frame_start,
+              (reg_frame_active & (w_frame_stop | i_rx_crc_delim | w_frame_is_fd)),
+              reg_frame_active})
+        4'b1???: reg_pnf_match <= '0;
+        4'b01??: reg_pnf_match <= reg_pnf_on;
+        4'b001?: reg_pnf_match <= '0;
+        4'b0001: reg_pnf_match <= reg_pnf_match & ~w_pnf_miss;
+        default: reg_pnf_match <= reg_pnf_match;
+      endcase
+    end
+  end
+
+  // Track the frame context: active from the start to the CRC delimiter, format, RTR and DLC.
+  always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_pn_frame
+    if (!i_rst_n_can) begin
+      reg_frame_active <= 1'b0;
+      reg_frame_fd <= 1'b0;
+      reg_frame_rtr <= 1'b0;
+      reg_rx_dlc <= '0;
+    end else if (!w_pn_filter_en) begin
+      reg_frame_active <= 1'b0;
+      reg_frame_fd <= 1'b0;
+      reg_frame_rtr <= 1'b0;
+      reg_rx_dlc <= '0;
+    end else if (i_rx_frame_start) begin
+      reg_frame_active <= 1'b1;
+      reg_frame_fd <= 1'b0;
+      reg_frame_rtr <= 1'b0;
+      reg_rx_dlc <= '0;
+    end else begin
+      if (w_frame_stop || i_rx_crc_delim)
+        reg_frame_active <= 1'b0;
+      if (reg_frame_active && w_frame_stop)
+        reg_frame_fd <= 1'b0;
+      else if (w_frame_run && w_frame_is_fd)
+        reg_frame_fd <= 1'b1;
+      if (w_frame_run && i_rx_rtr_valid)
+        reg_frame_rtr <= i_rx_rtr;
+      if (w_frame_run && i_rx_dlc_bit_valid)
+        reg_rx_dlc <= w_rx_dlc_nxt[2:0];
+    end
+  end
+
+  // Pulse the wake event and keep the index of the first matching filter.
+  always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_pn_wake
+    if (!i_rst_n_can) begin
+      reg_pn_wake_frame <= 1'b0;
+      reg_pn_wake_idx <= '0;
+    end else begin
+      reg_pn_wake_frame <= w_wake_hit;
+      if (w_wake_hit)
+        reg_pn_wake_idx <= 4'(w_pnf_first_idx);
+    end
+  end
 
 endmodule

@@ -1,0 +1,13 @@
+== rtl\m_canfd_top.sv (3)
+  1986: .i_tt_mode_act_bus           (PARA_CANFD_TT_EN[0] & (|w_cfd_tt_cfg_tt_mode)),
+  2274: .i_tt_en                      (PARA_CANFD_TT_EN[0]),
+  2618: .i_cfd_feat0_tt_en              (PARA_CANFD_TT_EN[0]),
+== rtl\m_canfd_tt.sv (7)
+  108: input  wire                             i_tt_en,
+  323: logic w_rx_ref_match;
+  376: assign w_cache_start = reg_init_d & ~i_init & i_tt_en & (i_tt_mode != 2'd0);
+  463: assign w_rx_ref_match = i_rx_frame_valid_can & ~i_rx_frame_can[29] &
+  529: o_tx_permit_can = (PARA_CANFD_TT_EN != 32'd1) | ~i_tt_en | (i_tt_mode == 2'd0) |
+  752: if (i_tt_en && i_cdc_ready_can && (i_denom != 14'd0) && (reg_num_act != 17'd0)) begin
+  827: if (w_rx_ref_match) begin
+RESULT: 10 hits in 37 files

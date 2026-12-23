@@ -1,0 +1,53 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-105_before_1",
+      "test": "b1_bsp_interm_after_ovl",
+      "config": "RTR_EN=1,verilator5.054",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-105_before_2",
+      "test": "b1_bsp_ovl_after_err",
+      "config": "RTR_EN=1,verilator5.054",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-105_after_1",
+      "test": "b1_bsp_interm_after_ovl",
+      "config": "RTR_EN=1,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-105_after_2",
+      "test": "b1_bsp_ovl_after_err",
+      "config": "RTR_EN=1,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-105_after_nb1",
+      "test": "bsp_frame_tx",
+      "config": "default,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-105_after_nb2",
+      "test": "bsp_events_dat",
+      "config": "default,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

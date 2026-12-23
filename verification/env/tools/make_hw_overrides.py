@@ -19,7 +19,7 @@ L.append('u_csr.i_cfd_tout_cnt_tout_val = u_ts.o_tout_count')
 for k, ch in enumerate(('rx0', 'rx1', 'tx', 'txe')):
     if ch != 'tx':
         L.append('u_csr.i_cfd_dma_sts_%s_fl = EXPR:u_dma.o_flush[%d]' % (ch, k))
-    L.append('u_csr.i_cfd_dma_sts_%s_req = EXPR:u_dma.o_req_status[%d]' % (ch, k))
+    L.append('u_csr.i_cfd_dma_sts_%s_req = EXPR:u_dma.o_req_sts[%d]' % (ch, k))
 for f in ('ttb_miss', 'ttr_miss0', 'ttr_miss1'):
     L.append('u_csr.i_hw_we_cfd_%s_miss = u_tt_miss.o_cfd_%s_we' % (f, f))
     L.append('u_csr.i_hw_wdata_cfd_%s_miss = u_tt_miss.o_cfd_%s_wdata' % (f, f))

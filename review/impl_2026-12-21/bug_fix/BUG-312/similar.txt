@@ -1,0 +1,12 @@
+== rtl\m_canfd_tt.sv (10)
+  578: reg_cache_valid <= 1'b0;
+  584: reg_cycle_time <= '0;
+  666: reg_cycle_time <= '0;
+  688: reg_cache_valid <= 1'b0;
+  758: reg_cycle_time <= reg_cycle_time + 16'd1;
+  795: reg_cache_valid <= 1'b0;
+  804: reg_cache_valid <= 1'b0;
+  813: reg_cache_valid <= 1'b1;
+  868: reg_cycle_time <= $bits(reg_cycle_time)'(reg_local_time - reg_sync_mark);
+  1041: reg_cycle_time <= $bits(reg_cycle_time)'(reg_local_time - reg_sync_mark);
+RESULT: 10 hits in 37 files

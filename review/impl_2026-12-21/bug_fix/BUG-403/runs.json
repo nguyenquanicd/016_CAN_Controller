@@ -1,0 +1,21 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-403_before_1",
+      "test": "pwr_b4_trcvlvl",
+      "config": "unit default",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "regression_pwr_b4_trcvlvl_20261222T185844_105954Z",
+      "test": "pwr_b4_trcvlvl",
+      "config": "unit default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

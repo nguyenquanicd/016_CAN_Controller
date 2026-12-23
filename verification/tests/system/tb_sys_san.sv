@@ -9,6 +9,9 @@
 // Build with -DTT_EN_N=1 -DSAF_MASK_N=10240 (bit 13 sanity checks, bit 11 injection). N0 (strictly time-triggered master) and N2 (a plain node with
 // the DMA request of Rx FIFO 0) have san_chk_en set and the reaction of san_err on report only. Phase A: clean run, no flag in N0 or N2.
 // Phase B (a): the time mark of the second trigger word of N0 is made smaller than that of the first: the read of it sets san_err in N0.
+// The same word is a matching trigger below the cycle time, a configuration error: cfe gives S3, which sets INIT of N0 in the middle of
+// its frame (HDS 10.13.10, BUG-315 of the review 2026-12-21, declared abort as SYS-C-29); the slaves then miss the reference and reach
+// their Watch_Trigger (wtr, S3, INIT). After phase B the three nodes are configured again.
 // Phase C (b): an acknowledge of the DMA request of N2 while the request is low sets san_err in N2; Phase D (b): a request that falls without
 // acknowledge (the flop is forced low) sets san_err. Phase E (c): a write that the write protection drops (its pwrite is forced low) sets
 // san_err because the count of write transfers differs from the count of write strobes at the register block.
@@ -126,12 +129,25 @@ module tb_sys_san;
     rd(0, 16'h30C, v); chk(v[13] == 1'b0, $sformatf("phase A: N0 san_err %b, expected 0", v[13]));
     rd(2, 16'h30C, v); chk(v[13] == 1'b0, $sformatf("phase A: N2 san_err %b, expected 0", v[13]));
     // Phase B (a): the second trigger word gets a mark below the first one
-    while (n0.dut.u_tt.reg_sched_idx !== 0) #1000;                 // the list is at its first element: the next read is the second one
-    n0.dut.u_tt.reg_trigger_cache[1][15:0] = 16'd5;
+    bus.mon.abort(1'b1, "SYS-C-33 phase B: cfe of N0 (S3) sets INIT of N0 in the middle of its frame (BUG-315)");
+    while (n0.dut.gen_tt.u_tt.reg_sched_idx !== 0) #1000;                 // the list is at its first element: the next read is the second one
+    n0.dut.gen_tt.u_tt.reg_trigger_cache[1][15:0] = 16'd5;
     #(2 * 402 * NTU_NS);
     rd(0, 16'h30C, v); $display("  N0 cfd_saf_sts %h", v);
     chk(v[13] == 1'b1, $sformatf("phase B: N0 san_err %b after the trigger order was broken, expected 1", v[13]));
-    n0.dut.u_tt.reg_trigger_cache[1][15:0] = 16'd400;
+    rd(0, R_TTIRQ_RAW, v);
+    chk(v[0] == 1'b1, $sformatf("phase B: N0 cfe %b after the late trigger word, expected 1", v[0]));
+    rd(0, R_CTRL, v);
+    chk(v[0] == 1'b1, $sformatf("phase B: N0 INIT %b after S3, expected 1 (BUG-315)", v[0]));
+    n0.dut.gen_tt.u_tt.reg_trigger_cache[1][15:0] = 16'd400;
+    n_apb_write(0, 16'h30C, 32'h3FFF);
+    bus.mon.abort(1'b0, "SYS-C-33 phase B");
+    // configure the three nodes again (the cache of N0 is loaded again from the message RAM); N2 keeps its DMA and sanity settings
+    for (int n = 0; n < 3; n++) n_apb_write(n, R_TTIRQ_RAW, 32'hFFFF);
+    start_tt(0, 1'b1, 4, 3, 32'h1);
+    start_tt(1, 1'b0, 0, 2, 32'h0);
+    start_tt(2, 1'b0, 0, 2, 32'h0);
+    n_apb_write(0, R_TXB_REQ, 32'h1);
     n_apb_write(0, 16'h30C, 32'h3FFF);
     // Phase C (b): an acknowledge while the request is low
     #(2 * 402 * NTU_NS);
@@ -152,9 +168,9 @@ module tb_sys_san;
       k = 0;
       while (n2.o_dma_req_rx0 !== 1'b1 && k < 1200) begin #1000; k++; end
       chk(n2.o_dma_req_rx0 === 1'b1, "phase D: the request of N2 rises for the next stored frame");
-      force n2.dut.u_dma.gen_dma_ch[0].reg_dma_req = 1'b0;
+      force n2.dut.gen_dma.u_dma.gen_dma_ch[0].reg_dma_req = 1'b0;
       #200;
-      release n2.dut.u_dma.gen_dma_ch[0].reg_dma_req;
+      release n2.dut.gen_dma.u_dma.gen_dma_ch[0].reg_dma_req;
       #5000;
       dma_auto = 1'b1;
     end

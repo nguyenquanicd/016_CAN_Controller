@@ -1,0 +1,8 @@
+Testcase:              Directed test writing W1C in the clock of `o_rxb_nd0_hw_we`; the unit `tb_rxh_nd_pair` checks only the value of `hw_wdata` and not this interaction.
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       rtl/csr/m_vlsit_csr_canfd.sv:4521, rtl/m_canfd_rxh.sv:476
+RESULT: READY BUG-209 (Fix RTL)

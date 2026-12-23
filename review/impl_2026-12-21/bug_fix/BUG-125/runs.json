@@ -1,0 +1,29 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-125_before_1",
+      "test": "b1_bsp_del_dom_stale",
+      "config": "RTR_EN=1,verilator5.054",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-125_after_1",
+      "test": "b1_bsp_del_dom_stale",
+      "config": "RTR_EN=1,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-125_after_nb1",
+      "test": "b1_bsp_ovl_dom_after",
+      "config": "default,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+== reg_tt_trigger_pending: assign 11, decl 1, read 16
+  m_canfd_txh.sv:228  decl    -                        logic reg_tt_trigger_pending;
+  m_canfd_txh.sv:664  read    p_com_tx_req_scan        end else if (reg_tt_trigger_pending &&
+  m_canfd_txh.sv:701  read    assign                   ~reg_tt_trigger_pending & ~i_tt_mode_act_bus & ~i_tt_trigger_valid_bus;
+  m_canfd_txh.sv:753  read    p_com_tx_candidate_sel   end else if (reg_tt_trigger_pending &&
+  m_canfd_txh.sv:811  read    p_com_tx_outputs         o_idle_bus = (reg_state == ENUM_STATE_IDLE) & ~reg_tt_trigger_pending &
+  m_canfd_txh.sv:910  read    p_com_tx_checks          w_tt_pending_expired = reg_tt_trigger_pending & i_tt_window_seq_valid_bus &
+  m_canfd_txh.sv:918  read    p_com_tx_checks          o_tt_trigger_ready_bus = (reg_state == ENUM_STATE_IDLE) & ~reg_tt_trigger_pending &
+  m_canfd_txh.sv:992  assign  p_ff_canfd_txh           reg_tt_trigger_pending <= 1'b0;
+  m_canfd_txh.sv:1050  assign  p_ff_canfd_txh           reg_tt_trigger_pending <= 1'b1;
+  m_canfd_txh.sv:1099  read    p_ff_canfd_txh           (reg_tt_trigger_pending & w_tt_pending_expired),
+  m_canfd_txh.sv:1105  assign  p_ff_canfd_txh           reg_tt_trigger_pending <= 1'b0;
+  m_canfd_txh.sv:1135  assign  p_ff_canfd_txh           reg_tt_trigger_pending <= 1'b0;
+  m_canfd_txh.sv:1142  read    p_ff_canfd_txh           if (reg_tt_trigger_pending &&
+  m_canfd_txh.sv:1144  assign  p_ff_canfd_txh           reg_tt_trigger_pending <= 1'b0;
+  m_canfd_txh.sv:1174  read    p_ff_canfd_txh           if (reg_tt_trigger_pending &&
+  m_canfd_txh.sv:1180  assign  p_ff_canfd_txh           reg_tt_trigger_pending <= 1'b0;
+  m_canfd_txh.sv:1224  read    p_ff_canfd_txh           if (reg_tt_trigger_pending && w_tt_pending_expired &&
+  m_canfd_txh.sv:1234  read    p_ff_canfd_txh           if (reg_tt_trigger_pending &&
+  m_canfd_txh.sv:1236  assign  p_ff_canfd_txh           reg_tt_trigger_pending <= 1'b0;
+  m_canfd_txh.sv:1240  read    p_ff_canfd_txh           end else if (reg_tt_trigger_pending && w_tt_pending_expired) begin
+  m_canfd_txh.sv:1243  assign  p_ff_canfd_txh           reg_tt_trigger_pending <= 1'b0;
+  m_canfd_txh.sv:1266  read    p_ff_canfd_txh           (reg_tt_trigger_pending & w_tt_pending_expired),
+  m_canfd_txh.sv:1269  read    p_ff_canfd_txh           if (reg_tt_trigger_pending && w_tt_pending_expired &&
+  m_canfd_txh.sv:1279  read    p_ff_canfd_txh           if (reg_tt_trigger_pending &&
+  m_canfd_txh.sv:1281  assign  p_ff_canfd_txh           reg_tt_trigger_pending <= 1'b0;
+  m_canfd_txh.sv:1293  read    p_ff_canfd_txh           if (reg_tt_trigger_pending &&
+  m_canfd_txh.sv:1295  assign  p_ff_canfd_txh           reg_tt_trigger_pending <= 1'b0;
+  m_canfd_txh.sv:1301  assign  p_ff_canfd_txh           reg_tt_trigger_pending <= 1'b0;
+== reg_tt_trigger_merged: assign 2, decl 1, read 1
+  m_canfd_txh.sv:230  decl    -                        logic reg_tt_trigger_merged;
+  m_canfd_txh.sv:994  assign  p_ff_canfd_txh           reg_tt_trigger_merged <= 1'b0;
+  m_canfd_txh.sv:1052  assign  p_ff_canfd_txh           reg_tt_trigger_merged <= i_tt_trigger_merged_bus;
+  m_canfd_txh.sv:1177  read    p_ff_canfd_txh           reg_active_tt_merged <= reg_tt_trigger_merged;
+== reg_active_tt_merged: assign 3, decl 1, read 1
+  m_canfd_txh.sv:233  decl    -                        logic reg_active_tt_merged;
+  m_canfd_txh.sv:916  read    p_com_tx_checks          (~reg_active_tt_merged | i_tx_result_trigger_expired |
+  m_canfd_txh.sv:997  assign  p_ff_canfd_txh           reg_active_tt_merged <= 1'b0;
+  m_canfd_txh.sv:1177  assign  p_ff_canfd_txh           reg_active_tt_merged <= reg_tt_trigger_merged;
+  m_canfd_txh.sv:1183  assign  p_ff_canfd_txh           reg_active_tt_merged <= 1'b0;
+== i_tt_trigger_merged_bus: decl 1, read 1
+  m_canfd_txh.sv:126  decl    -                        input  wire                      i_tt_trigger_merged_bus,
+  m_canfd_txh.sv:1052  read    p_ff_canfd_txh           reg_tt_trigger_merged <= i_tt_trigger_merged_bus;
+  NOTE: no assignment found; i_tt_trigger_merged_bus is an input or driven elsewhere
+== reg_ttb_miss_set: assign 13, decl 1, read 1
+  m_canfd_txh.sv:300  decl    -                        logic [31:0] reg_ttb_miss_set;
+  m_canfd_txh.sv:893  read    p_com_tx_outputs         o_ttb_miss_set_bus = reg_ttb_miss_set;
+  m_canfd_txh.sv:1000  assign  p_ff_canfd_txh           reg_ttb_miss_set <= '0;
+  m_canfd_txh.sv:1033  assign  p_ff_canfd_txh           reg_ttb_miss_set <= '0;
+  m_canfd_txh.sv:1055  assign  p_ff_canfd_txh           reg_ttb_miss_set[5'(i_tt_trigger_buf_bus)] <= 1'b1;
+  m_canfd_txh.sv:1127  assign  p_ff_canfd_txh           reg_ttb_miss_set[5'(reg_active_idx)] <= 1'b1;
+  m_canfd_txh.sv:1134  assign  p_ff_canfd_txh           reg_ttb_miss_set[5'(reg_tt_trigger_buf)] <= 1'b1;
+  m_canfd_txh.sv:1226  assign  p_ff_canfd_txh           reg_ttb_miss_set[5'(reg_tt_trigger_buf)] <= 1'b1;
+  m_canfd_txh.sv:1242  assign  p_ff_canfd_txh           reg_ttb_miss_set[5'(reg_tt_trigger_buf)] <= 1'b1;
+  m_canfd_txh.sv:1271  assign  p_ff_canfd_txh           reg_ttb_miss_set[5'(reg_tt_trigger_buf)] <= 1'b1;
+  m_canfd_txh.sv:1300  assign  p_ff_canfd_txh           reg_ttb_miss_set[5'(reg_tt_trigger_buf)] <= 1'b1;
+  m_canfd_txh.sv:1326  assign  p_ff_canfd_txh           reg_ttb_miss_set[5'(reg_active_idx)] <= 1'b1;
+  m_canfd_txh.sv:1340  assign  p_ff_canfd_txh           reg_ttb_miss_set[5'(reg_active_idx)] <= 1'b1;
+  m_canfd_txh.sv:1375  assign  p_ff_canfd_txh           reg_ttb_miss_set[5'(reg_active_idx)] <= 1'b1;
+  m_canfd_txh.sv:1406  assign  p_ff_canfd_txh           reg_ttb_miss_set[5'(reg_active_idx)] <= 1'b1;
+== w_tt_no_retry: assign 1, decl 1, read 2
+  m_canfd_txh.sv:298  decl    -                        logic w_tt_no_retry;
+  m_canfd_txh.sv:915  assign  p_com_tx_checks          w_tt_no_retry = reg_active_tt_trigger &
+  m_canfd_txh.sv:1475  read    p_ff_canfd_txh           casez ({w_tx_late_cancel, w_tt_no_retry, w_tx_retry_limit_hit})
+  m_canfd_txh.sv:1530  read    p_ff_canfd_txh           end else if (w_tt_no_retry) begin
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 58 references in 37 files

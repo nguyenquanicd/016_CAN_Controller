@@ -1,0 +1,21 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-215_before_1",
+      "test": "elab_illegal_params",
+      "config": "full_vl5054",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-215_after_1",
+      "test": "elab_illegal_params",
+      "config": "full_vl5054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "FAIL"
+    }
+  ]
+}

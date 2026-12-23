@@ -1,0 +1,11 @@
+gate       FAIL
+Critical   1
+High       40
+Medium     60
+Low        40
+waivers   22/10, closure 83%, sampling 100%
+engineer  confirmed 0, pending 141
+ERROR: 1 unwaived Critical finding(s): PB-42
+ERROR: 22 waiver(s) exceed the budget of 10
+WARN: 141 finding(s) wait for the engineer decision (Pending)
+RESULT: FAIL, 141 finding(s), written gate_metrics.json

@@ -1,0 +1,8 @@
+Testcase:              Directed test: fill the Tx event FIFO with 3 events, send a 4th frame with EFC set while a `txe_ack` of 3 entries is written exactly in the clock of the third e
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       rtl/m_canfd_txh.sv:1086
+RESULT: READY BUG-201 (Fix RTL)

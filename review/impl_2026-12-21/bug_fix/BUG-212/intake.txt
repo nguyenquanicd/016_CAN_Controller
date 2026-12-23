@@ -1,0 +1,8 @@
+Testcase:              Read `m_canfd_mram.sv:227` and the i_wdt_en connection; a directed test with AUTO_MASK=2, WDT built, a RAM that never acknowledges and no register write.
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_mram.sv:227, m_canfd_top.sv:2054
+RESULT: READY BUG-212 (Fix RTL)

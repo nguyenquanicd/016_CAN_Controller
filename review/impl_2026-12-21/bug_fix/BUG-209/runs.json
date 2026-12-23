@@ -1,0 +1,30 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-209_before_1",
+      "test": "b2_rxh_209",
+      "config": "default_vl5054",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-209_after_1",
+      "test": "b2_rxh_209",
+      "config": "default_vl5054",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL",
+      "note": "run on the B2 RTL before the B4 CSR regeneration (relabelled before by B4, 2026-12-22)"
+    },
+    {
+      "run_id": "regression_b2_rxh_209_20261222T185741_900599Z",
+      "test": "b2_rxh_209",
+      "config": "default_vl5054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

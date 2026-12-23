@@ -1,0 +1,29 @@
+== rtl\m_canfd_cdc.sv (4)
+  259: input  wire                            i_tt_trigger_merged_can,
+  264: output logic                           o_tt_trigger_merged_bus,
+  458: i_tt_trigger_merged_can,
+  505: o_tt_trigger_merged_bus,
+== rtl\m_canfd_top.sv (6)
+  403: logic w_tt_trigger_merged_bus;
+  657: logic w_tx_trigger_merged_can;
+  1331: .i_tt_trigger_merged_can       (w_tx_trigger_merged_can),
+  1336: .o_tt_trigger_merged_bus       (w_tt_trigger_merged_bus),
+  1980: .i_tt_trigger_merged_bus     (w_tt_trigger_merged_bus),
+  2325: .o_tx_trigger_merged_can      (w_tx_trigger_merged_can),
+== rtl\m_canfd_tt.sv (5)
+  167: output logic                            o_tx_trigger_merged_can,
+  268: logic reg_tx_trigger_merged;
+  540: o_tx_trigger_merged_can = reg_tx_trigger_merged;
+  634: reg_tx_trigger_merged <= 1'b0;
+  974: reg_tx_trigger_merged <= (w_trigger_type == 3'(LPARA_TRIG_TX_MERGED));
+== rtl\m_canfd_txh.sv (9)
+  126: input  wire                      i_tt_trigger_merged_bus,
+  230: logic reg_tt_trigger_merged;
+  233: logic reg_active_tt_merged;
+  916: (~reg_active_tt_merged | i_tx_result_trigger_expired |
+  994: reg_tt_trigger_merged <= 1'b0;
+  997: reg_active_tt_merged <= 1'b0;
+  1052: reg_tt_trigger_merged <= i_tt_trigger_merged_bus;
+  1177: reg_active_tt_merged <= reg_tt_trigger_merged;
+  1183: reg_active_tt_merged <= 1'b0;
+RESULT: 24 hits in 37 files

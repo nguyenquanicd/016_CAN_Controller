@@ -1,0 +1,3 @@
+== rtl\m_canfd_txh.sv (1)
+  530: assign w_txb_key_flat[g_hdr*35 +: 35] = {reg_header1[g_hdr][31:27], reg_header0[g_hdr][28:0],
+RESULT: 1 hits in 37 files

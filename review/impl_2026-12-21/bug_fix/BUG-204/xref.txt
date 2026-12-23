@@ -1,0 +1,66 @@
+== reg_store_generation: assign 6, decl 1, read 4
+  m_canfd_rxh.sv:255  decl    -                        logic [1:0] reg_store_generation;
+  m_canfd_rxh.sv:403  read    p_com_rxh_decode         w_store_word1[23:22] = reg_store_generation;
+  m_canfd_rxh.sv:539  assign  p_ff_rxh_ctrl            reg_store_generation <= '0;
+  m_canfd_rxh.sv:776  assign  p_ff_rxh_ctrl            reg_store_generation <= reg_gen_rxf0[reg_rxf0_pidx] + 2'd1;
+  m_canfd_rxh.sv:783  assign  p_ff_rxh_ctrl            reg_store_generation <= reg_gen_rxf0[reg_rxf0_pidx] + 2'd1;
+  m_canfd_rxh.sv:806  assign  p_ff_rxh_ctrl            reg_store_generation <= reg_gen_rxf1[reg_rxf1_pidx] + 2'd1;
+  m_canfd_rxh.sv:814  assign  p_ff_rxh_ctrl            reg_store_generation <= reg_gen_rxf1[reg_rxf1_pidx] + 2'd1;
+  m_canfd_rxh.sv:833  assign  p_ff_rxh_ctrl            reg_store_generation <= reg_gen_rxb[reg_elem_buf_idx] + 2'd1;
+  m_canfd_rxh.sv:954  read    p_ff_rxh_ctrl            reg_gen_rxf0[reg_store_idx] <= reg_store_generation;
+  m_canfd_rxh.sv:977  read    p_ff_rxh_ctrl            reg_gen_rxf1[reg_store_idx] <= reg_store_generation;
+  m_canfd_rxh.sv:1000  read    p_ff_rxh_ctrl            reg_gen_rxb[reg_store_idx] <= reg_store_generation;
+== w_store_word1: assign 5, decl 1, read 1
+  m_canfd_rxh.sv:222  decl    -                        logic [31:0] w_store_word1;
+  m_canfd_rxh.sv:400  assign  p_com_rxh_decode         w_store_word1 = 32'd0;
+  m_canfd_rxh.sv:401  assign  p_com_rxh_decode         w_store_word1[31] = reg_anmf;
+  m_canfd_rxh.sv:402  assign  p_com_rxh_decode         w_store_word1[30:24] = reg_store_filter_idx;
+  m_canfd_rxh.sv:403  assign  p_com_rxh_decode         w_store_word1[23:22] = reg_store_generation;
+  m_canfd_rxh.sv:404  assign  p_com_rxh_decode         w_store_word1[21:16] = w_frame_flags;
+  m_canfd_rxh.sv:915  read    p_ff_rxh_ctrl            reg_ram_wdata <= w_store_word1;
+== reg_gen_rxf0: assign 2, decl 1, read 2
+  m_canfd_rxh.sv:271  decl    -                        logic [1:0] reg_gen_rxf0 [PARA_CANFD_RXF_MAX-1:0];
+  m_canfd_rxh.sv:573  assign  p_ff_rxh_ctrl            reg_gen_rxf0[w_gen_idx] <= '0;
+  m_canfd_rxh.sv:776  read    p_ff_rxh_ctrl            reg_store_generation <= reg_gen_rxf0[reg_rxf0_pidx] + 2'd1;
+  m_canfd_rxh.sv:783  read    p_ff_rxh_ctrl            reg_store_generation <= reg_gen_rxf0[reg_rxf0_pidx] + 2'd1;
+  m_canfd_rxh.sv:954  assign  p_ff_rxh_ctrl            reg_gen_rxf0[reg_store_idx] <= reg_store_generation;
+== reg_gen_rxf1: assign 2, decl 1, read 2
+  m_canfd_rxh.sv:272  decl    -                        logic [1:0] reg_gen_rxf1 [PARA_CANFD_RXF_MAX-1:0];
+  m_canfd_rxh.sv:574  assign  p_ff_rxh_ctrl            reg_gen_rxf1[w_gen_idx] <= '0;
+  m_canfd_rxh.sv:806  read    p_ff_rxh_ctrl            reg_store_generation <= reg_gen_rxf1[reg_rxf1_pidx] + 2'd1;
+  m_canfd_rxh.sv:814  read    p_ff_rxh_ctrl            reg_store_generation <= reg_gen_rxf1[reg_rxf1_pidx] + 2'd1;
+  m_canfd_rxh.sv:977  assign  p_ff_rxh_ctrl            reg_gen_rxf1[reg_store_idx] <= reg_store_generation;
+== reg_gen_rxb: assign 2, decl 1, read 1
+  m_canfd_rxh.sv:273  decl    -                        logic [1:0] reg_gen_rxb [LPARA_RXBUF_ARRAY_NUM-1:0];
+  m_canfd_rxh.sv:577  assign  p_ff_rxh_ctrl            reg_gen_rxb[w_buf_idx] <= '0;
+  m_canfd_rxh.sv:833  read    p_ff_rxh_ctrl            reg_store_generation <= reg_gen_rxb[reg_elem_buf_idx] + 2'd1;
+  m_canfd_rxh.sv:1000  assign  p_ff_rxh_ctrl            reg_gen_rxb[reg_store_idx] <= reg_store_generation;
+== reg_store_was_full: assign 4, decl 1, read 2
+  m_canfd_rxh.sv:248  decl    -                        logic reg_store_was_full;
+  m_canfd_rxh.sv:532  assign  p_ff_rxh_ctrl            reg_store_was_full <= 1'b0;
+  m_canfd_rxh.sv:756  assign  p_ff_rxh_ctrl            reg_store_was_full <= 1'b0;
+  m_canfd_rxh.sv:775  assign  p_ff_rxh_ctrl            reg_store_was_full <= 1'b1;
+  m_canfd_rxh.sv:805  assign  p_ff_rxh_ctrl            reg_store_was_full <= 1'b1;
+  m_canfd_rxh.sv:956  read    p_ff_rxh_ctrl            if (reg_store_was_full) begin
+  m_canfd_rxh.sv:979  read    p_ff_rxh_ctrl            if (reg_store_was_full) begin
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 39 references in 37 files

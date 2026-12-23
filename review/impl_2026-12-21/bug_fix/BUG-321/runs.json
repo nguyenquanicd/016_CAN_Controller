@@ -1,0 +1,70 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-321_before_1",
+      "test": "tt_b3_rdlc0",
+      "config": "TT_EN=1,L1",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-321_before_2",
+      "test": "struct_rdlc_reset",
+      "config": "static",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-321_before_v54",
+      "test": "tt_b3_rdlc0",
+      "config": "TT_EN=1,L1",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-321_after_1",
+      "test": "tt_b3_rdlc0",
+      "config": "TT_EN=1,L1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-321_after_nb1",
+      "test": "tt_b3_cfgerr",
+      "config": "TT_EN=1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-321_after_struct_awaiting_B4",
+      "test": "struct_rdlc_reset",
+      "config": "static",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL",
+      "note": "structural check before the B4 CSR regeneration (relabelled before by B4, 2026-12-22)"
+    },
+    {
+      "run_id": "BUG-321_after_struct_b4",
+      "test": "struct_rdlc_reset",
+      "config": "static",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "regression_tt_b3_rdlc0_20261222T201532_069429Z",
+      "test": "tt_b3_rdlc0",
+      "config": "TT_EN=1,L1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

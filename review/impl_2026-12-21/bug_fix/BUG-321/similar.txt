@@ -1,0 +1,14 @@
+== rtl\csr\m_vlsit_csr_canfd.sv (25)
+  5322: reg_cfd_tt_cfg_refo <= 7'h0;
+  5323: reg_cfd_tt_cfg_ccm <= 6'h0;
+  5324: reg_cfd_tt_cfg_tm_prio <= 3'h0;
+  5325: reg_cfd_tt_cfg_tm_en <= 1'h0;
+  5326: reg_cfd_tt_cfg_tt_mode <= 2'h0;
+  5362: reg_cfd_tt_ref_ref_xtd <= 1'h0;
+  5363: reg_cfd_tt_ref_ref_id <= 29'h0;
+  5387: reg_cfd_tt_turn_numcfg <= 16'h0;
+  5411: reg_cfd_tt_turd_ldsdl <= 3'h0;
+  5412: reg_cfd_tt_turd_denom <= 14'h1000;
+  5442: reg_cfd_tt_mtx_tew <= 8'h0;
+  5443: reg_cfd_tt_mtx_rdlc <= 4'h0;
+RESULT: 25 hits in 37 files

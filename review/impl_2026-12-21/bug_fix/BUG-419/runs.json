@@ -1,0 +1,21 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-419_before_1",
+      "test": "check_b4_structural.py output_regs",
+      "config": "source",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-419_after_1",
+      "test": "check_b4_structural.py output_regs",
+      "config": "source",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

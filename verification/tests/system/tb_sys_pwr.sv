@@ -37,6 +37,15 @@ module tb_sys_pwr;
     #30000;
   endtask
 
+  // init_stp_en is protected (BUG-417, 2026-12-22): it is written only while INIT = 1 and CCE = 1, so the case
+  // enables it with an INIT and CCE sequence (before BUG-417 a write with INIT = 0 was taken)
+  task automatic stp_on();
+    set_ctrl(2, OPTS_STOP | 32'h3);
+    set_ctrl(2, OPTS_STOP | 32'h1);
+    set_ctrl(2, OPTS_STOP);
+    #30000;
+  endtask
+
   // Back to the normal state: acknowledge a wake-up, clear the flags, INIT cycle
   task automatic recover();
     n_apb_write(2, R_WAKE, wake_bits | WAKE_ACK | (32'(wup) << 4) | (32'(dly) << 12));
@@ -215,9 +224,42 @@ module tb_sys_pwr;
     #100000;
     case_end();
 
+    // PB-21 (BUG-604 of the review 2026-12-21, HDS 10.15.6): the silent frame engine of a sleeping node counts errors
+    // as a listening node: a stuff error is REC + 1 (rule 1); the flag that it does not send is no bit error (BUG-118)
+    case_begin("SYS-C-19", "error counting in sleep (PB-21)");
+    begin
+      int t0, r0, t1, r1;
+      cfg_wake(TRCV_ON);                              // no wake-up by the bus
+      set_ctrl(0, OPTS | 32'h1); set_ctrl(1, OPTS | 32'h1);
+      #100000;
+      n_ecnt(2, t0, r0);
+      set_ctrl(2, OPTS | SLEEP_REQ);
+      #100000;
+      sts_bits("asleep for the error count", 1'b1, 1'b0, 1'b0);
+      tx2_falls = 0;
+      repeat (3) begin
+        inj_dom = 1'b1; #14000; inj_dom = 1'b0;      // SOF and six dominant bits: a stuff error at the 7th bit
+        #80000;                                       // flag time, delimiter and idle (40 bits)
+      end
+      n_ecnt(2, t1, r1);
+      chk(r1 == r0 + 3 && t1 == t0, $sformatf("sleeping N2 after 3 stuff errors: TEC %0d -> %0d, REC %0d -> %0d (expected REC + 3, TEC unchanged; +49 per error is PB-21)",
+                                              t0, t1, r0, r1));
+      chk(tx2_falls == 0, $sformatf("a sleeping N2 drove the bus during the errors (%0d falls)", tx2_falls));
+      chk(n2.o_wake_req === 1'b0, "an error frame woke the node although wake_bus = 0 and pn_on = 0");
+      trcv_wake2 = 1'b1; #2000; trcv_wake2 = 1'b0;
+      #6000;
+      recover();
+      n_ecnt(2, t1, r1);
+      chk(r1 == r0 + 3, $sformatf("REC after the wake-up %0d, expected %0d (the counters are kept through the sleep)", r1, r0 + 3));
+      set_ctrl(0, OPTS); set_ctrl(1, OPTS);
+      #100000;
+      cfg_wake(TRCV_ON | WAKE_BUS);                   // the configuration that the next case expects
+    end
+    case_end();
+
     case_begin("SYS-C-19", "clock stop handshake");
     // with wake_bus = 1 the CAN clock may not stop: only the BUS acknowledge comes
-    set_ctrl(2, OPTS_STOP);
+    stp_on();
     sts_bits("running", 1'b0, 1'b0, 1'b0);
     stop_req2 = 1'b1;
     #60000;
@@ -237,7 +279,7 @@ module tb_sys_pwr;
     chk(v[0] === 1'b0, "INIT cannot be cleared after the clock stop request fell");
     // wake_bus = 0 and pn_on = 0: both acknowledges
     cfg_wake(TRCV_ON);
-    set_ctrl(2, OPTS_STOP);
+    stp_on();
     #60000;
     stop_req2 = 1'b1;
     #60000;

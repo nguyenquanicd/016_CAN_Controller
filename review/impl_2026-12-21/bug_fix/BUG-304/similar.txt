@@ -1,0 +1,48 @@
+== rtl\m_canfd_cdc.sv (16)
+  222: input  wire  [LPARA_RXB_W-1:0]         i_rxb_set_bus,
+  275: output logic [LPARA_TTB_W-1:0]         o_ttb_miss_set_bus,
+  276: output logic [63:0]                    o_ttr_miss_set_bus
+  288: logic [LPARA_RXB_W-1:0] w_rxb_set_bus_gated;
+  531: m_canfd_sync_hsk #(
+  590: m_canfd_sync_hsk #(
+  649: m_canfd_sync_hsk #(
+  678: m_canfd_sync_hsk #(
+  713: m_canfd_sync_hsk #(
+  875: assign w_rxb_set_bus_gated = i_cdc_ready_bus ? i_rxb_set_bus : '0;
+  885: .i_event_src (w_rxb_set_bus_gated),
+  912: m_canfd_sync_hsk #(
+== rtl\m_canfd_safe.sv (4)
+  149: output logic [13:0] o_fault_set_bus,
+  153: output logic        o_init_set_bus,
+  222: assign o_fault_set_bus = w_fault_set_nxt_bus;
+  226: assign o_init_set_bus = |((i_saf_sts_bus | w_fault_set_nxt_bus) & i_saf_reaction_bus) |
+== rtl\m_canfd_sync_hsk.sv (1)
+  13: module m_canfd_sync_hsk #(
+== rtl\m_canfd_top.sv (29)
+  408: logic [LPARA_CANFD_TTB_W-1:0] w_ttb_miss_set_bus;
+  409: logic [63:0] w_ttr_miss_set_bus;
+  613: logic [31:0] w_txh_ttb_miss_set_bus;
+  705: logic [13:0] w_fault_set_bus;
+  708: logic w_init_set_bus;
+  1345: .o_ttb_miss_set_bus            (w_ttb_miss_set_bus),
+  1346: .o_ttr_miss_set_bus            (w_ttr_miss_set_bus),
+  1359: .i_rxb_set_bus                 ({w_cfd_rxb_nd1_set, w_cfd_rxb_nd0_set}),
+  2034: .o_ttb_miss_set_bus          (w_txh_ttb_miss_set_bus)
+  2459: .o_fault_set_bus       (w_fault_set_bus),
+  2463: .o_init_set_bus        (w_init_set_bus),
+  2549: .i_ttb_miss_set_bus       (w_ttb_miss_set_bus),
+== rtl\m_canfd_tt_miss.sv (10)
+  24: input  wire  [31:0] i_ttb_miss_set_bus,
+  25: input  wire  [31:0] i_ttb_miss_local_set_bus,
+  26: input  wire  [63:0] i_ttr_miss_set_bus,
+  50: assign w_ttb_miss_local_pending = reg_ttb_miss_pending_local | i_ttb_miss_local_set_bus;
+  66: i_cfd_ttb_miss_csr | i_ttb_miss_set_bus |
+  71: (|i_ttb_miss_set_bus | |w_ttb_miss_local_pending);
+  72: assign o_cfd_ttr_miss0_wdata = i_cfd_ttr_miss0_csr | i_ttr_miss_set_bus[31:0];
+  73: assign o_cfd_ttr_miss0_we = w_miss_commit & (|i_ttr_miss_set_bus[31:0]);
+  74: assign o_cfd_ttr_miss1_wdata = i_cfd_ttr_miss1_csr | i_ttr_miss_set_bus[63:32];
+  75: assign o_cfd_ttr_miss1_we = w_miss_commit & (|i_ttr_miss_set_bus[63:32]);
+== rtl\m_canfd_txh.sv (2)
+  194: output logic [31:0]              o_ttb_miss_set_bus
+  893: o_ttb_miss_set_bus = reg_ttb_miss_set;
+RESULT: 62 hits in 37 files

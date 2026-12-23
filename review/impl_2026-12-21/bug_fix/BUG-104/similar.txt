@@ -1,0 +1,15 @@
+### pattern: reg_err_del_count|reg_del_dom_count|reg_err_del_first_seen
+== rtl\m_canfd_bsp.sv (26)
+  265: logic [3:0] reg_err_del_count;
+  266: logic       reg_err_del_first_seen;
+  270: logic [2:0] reg_del_dom_count;
+  925: (reg_err_del_count != 4'd0) & (reg_err_del_count < 4'd7);
+  986: w_rx_wire_bit & (reg_err_del_count == 4'd7);
+  1228: else if (i_sample && (reg_err_del_count == 4'd7) && !w_rx_wire_bit)
+  1568: reg_err_del_count <= 4'd0;
+  1569: reg_err_del_first_seen <= 1'b0;
+  1582: reg_err_del_count <= 4'd0;
+  1583: reg_err_del_first_seen <= 1'b0;
+  1590: reg_err_del_count <= 4'd0;
+  1591: reg_err_del_first_seen <= 1'b0;
+RESULT: 26 hits in 37 files

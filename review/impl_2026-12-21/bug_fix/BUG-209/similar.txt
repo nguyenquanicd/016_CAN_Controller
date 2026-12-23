@@ -1,0 +1,4 @@
+== rtl\m_canfd_rxh.sv (2)
+  477: assign o_rxb_nd0_hw_wdata = i_cfd_rxb_nd0_newd | reg_rxb_nd0_set;
+  479: assign o_rxb_nd1_hw_wdata = i_cfd_rxb_nd1_newd | reg_rxb_nd1_set;
+RESULT: 2 hits in 37 files

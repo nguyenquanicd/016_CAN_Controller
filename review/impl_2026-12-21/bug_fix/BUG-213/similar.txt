@@ -1,0 +1,17 @@
+== rtl\csr\m_vlsit_csr_canfd.sv (2)
+  626: input  wire                                     i_cfd_srst_srst_busy,
+  4437: w_cfd_srst_value[1] = i_cfd_srst_srst_busy;
+== rtl\m_canfd_rst.sv (2)
+  40: output logic o_soft_rst_busy_bus,
+  100: assign o_soft_rst_busy_bus = (reg_srst_state != 2'(LPARA_SRESET_IDLE));
+== rtl\m_canfd_top.sv (5)
+  339: logic w_soft_rst_busy_bus;
+  1177: .o_soft_rst_busy_bus  (w_soft_rst_busy_bus),
+  1938: .i_srst_busy_bus             (w_soft_rst_busy_bus),
+  2963: .i_cfd_srst_srst_busy           (w_soft_rst_busy_bus),
+  3405: ~w_soft_rst_busy_bus & ~i_apb_psel;
+== rtl\m_canfd_txh.sv (3)
+  74: input  wire                      i_srst_busy_bus,
+  699: ~i_srst_busy_bus & ~reg_srst_pend & ~i_cfd_ctrl_init & ~i_cfd_ctrl_mon &
+  901: w_tx_gate = i_cdc_ready_bus & ~i_srst_req_bus & ~i_srst_busy_bus & ~reg_srst_pend & ~i_cfd_ctrl_init
+RESULT: 12 hits in 37 files

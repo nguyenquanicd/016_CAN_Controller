@@ -1,0 +1,8 @@
+Testcase:              directed test: passive transmitter ACK error, set INIT during the flag, clear INIT, create one receive error: TEC must not move.
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_bsp.sv:1926
+RESULT: READY BUG-116 (Fix RTL)

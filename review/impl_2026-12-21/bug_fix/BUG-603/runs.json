@@ -1,0 +1,61 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "preb1/regression_b6_t050_20261222T154557_733335Z",
+      "test": "b6_t050",
+      "config": "default",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "preb1/regression_b6_t064_20261222T154726_369610Z",
+      "test": "b6_t064",
+      "config": "default",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "regression_b6_t040a_20261222T155122_258022Z",
+      "test": "b6_t040a",
+      "config": "default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "regression_b6_t040b_20261222T155250_382578Z",
+      "test": "b6_t040b",
+      "config": "default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "regression_b6_t050_20261222T155425_060288Z",
+      "test": "b6_t050",
+      "config": "default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "regression_b6_t064_20261222T155607_423593Z",
+      "test": "b6_t064",
+      "config": "default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "regression_b6_pn_cmp_20261222T155848_816604Z",
+      "test": "b6_pn_cmp",
+      "config": "NF=8 400 cases",
+      "seed": "7",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

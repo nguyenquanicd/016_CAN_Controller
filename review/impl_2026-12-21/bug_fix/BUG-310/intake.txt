@@ -1,0 +1,8 @@
+Testcase:              model comparison (TEST-051) with random lists that have equal marks and different cycle codes; directed list: marks 100,100,100,100 with cycle codes of differen
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_tt.sv:1023, m_canfd_tt.sv:937
+RESULT: READY BUG-310 (Fix RTL)

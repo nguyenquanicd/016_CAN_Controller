@@ -1,0 +1,45 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-307_before_1",
+      "test": "tt_b3_tten0",
+      "config": "TT_EN=0",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-307_before_v54",
+      "test": "tt_b3_tten0",
+      "config": "TT_EN=0",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-307_after_1",
+      "test": "tt_b3_tten0",
+      "config": "TT_EN=0",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-307_after_nb1",
+      "test": "tt_b3_mode0_wd",
+      "config": "TT_EN=1,tt_mode0",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-307_after_nb2",
+      "test": "tt_b3_mode1",
+      "config": "TT_EN=1,tt_mode1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

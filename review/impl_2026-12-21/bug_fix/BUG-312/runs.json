@@ -1,0 +1,37 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-312_before_1",
+      "test": "tt_b3_cache_ct",
+      "config": "TT_EN=1,TRIG_NUM=32,RAM_LAT=8",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-312_before_v54",
+      "test": "tt_b3_cache_ct",
+      "config": "TT_EN=1,TRIG_NUM=32,RAM_LAT=8",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-312_after_1",
+      "test": "tt_b3_cache_ct",
+      "config": "TT_EN=1,TRIG_NUM=32,RAM_LAT=8",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-312_after_nb1",
+      "test": "tt_b3_skip",
+      "config": "TT_EN=1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

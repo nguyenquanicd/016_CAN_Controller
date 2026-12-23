@@ -1,0 +1,8 @@
+Testcase:              directed test that issues an APB write to cfd_ctrl (INIT=0) in the exact clock of the event crossing, or a formal property `bus_off_event /-> ##[1:5] init`.
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       csr/m_vlsit_csr_canfd.sv:2628, m_canfd_safe.sv:226
+RESULT: READY BUG-401 (Fix RTL)

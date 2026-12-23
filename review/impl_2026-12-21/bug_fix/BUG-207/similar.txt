@@ -1,0 +1,14 @@
+== rtl\m_canfd_txh.sv (45)
+  237: logic [31:0] reg_req_clear_pending;
+  238: logic [31:0] reg_cancel_clear_pending;
+  239: logic [31:0] reg_confirm_clear_pending;
+  861: o_req_hw_we = |reg_req_clear_pending;
+  862: o_req_hw_wdata = i_cfd_txb_req_req & ~reg_req_clear_pending;
+  863: o_cancel_hw_we = |reg_cancel_clear_pending;
+  864: o_cancel_hw_wdata = i_cfd_txb_cancel_creq & ~reg_cancel_clear_pending;
+  865: o_confirm_hw_we = |reg_confirm_clear_pending;
+  866: o_confirm_hw_wdata = i_cfd_txb_trtx_conf & ~reg_confirm_clear_pending;
+  965: reg_req_clear_pending <= '0;
+  966: reg_cancel_clear_pending <= '0;
+  967: reg_confirm_clear_pending <= '0;
+RESULT: 45 hits in 37 files

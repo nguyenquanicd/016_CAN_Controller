@@ -1,0 +1,67 @@
+== reg_idle_count: assign 7, decl 1, read 7
+  m_canfd_bsp.sv:262  decl    -                        logic [3:0] reg_idle_count;
+  m_canfd_bsp.sv:585  read    assign                   (reg_idle_count >= 4'(LPARA_INTERM_BITS)) &
+  m_canfd_bsp.sv:609  read    assign                   (reg_idle_count >= 4'(LPARA_IDLE_BITS))) |
+  m_canfd_bsp.sv:615  read    assign                   (reg_idle_count >= 4'(LPARA_IDLE_BITS));
+  m_canfd_bsp.sv:1007  read    p_com_fsm_bsp            (reg_idle_count >= 4'(LPARA_IDLE_BITS - 32'd1)))})
+  m_canfd_bsp.sv:1741  assign  p_ff_bus_observe         reg_idle_count <= 4'd0;
+  m_canfd_bsp.sv:1751  read    p_ff_bus_observe         if (reg_idle_count < 4'(LPARA_IDLE_BITS))
+  m_canfd_bsp.sv:1752  assign  p_ff_bus_observe         reg_idle_count <= $bits(reg_idle_count)'(reg_idle_count + 4'd1);
+  m_canfd_bsp.sv:1758  assign  p_ff_bus_observe         reg_idle_count <= 4'd0;
+  m_canfd_bsp.sv:1773  read    p_ff_bus_observe         (i_sample && w_rx_wire_bit && reg_idle_count == 4'(LPARA_IDLE_BITS - 32'd1))))
+  m_canfd_bsp.sv:1774  assign  p_ff_bus_observe         reg_idle_count <= 4'd0;
+  m_canfd_bsp.sv:1776  assign  p_ff_bus_observe         reg_idle_count <= 4'd0;
+  m_canfd_bsp.sv:1780  assign  p_ff_bus_observe         reg_idle_count <= 4'd0;
+  m_canfd_bsp.sv:1783  assign  p_ff_bus_observe         reg_idle_count <= 4'd0;
+  m_canfd_bsp.sv:2005  read    p_ff_events              (reg_idle_count == 4'(LPARA_IDLE_BITS - 32'd1)))
+== w_rx_sof_start: assign 1, decl 1, read 13
+  m_canfd_bsp.sv:388  decl    -                        logic w_rx_sof_start;
+  m_canfd_bsp.sv:595  read    assign                   assign w_tx_join = w_rx_sof_start &
+  m_canfd_bsp.sv:607  assign  assign                   assign w_rx_sof_start = i_sample & ~w_rx_wire_bit &
+  m_canfd_bsp.sv:668  read    p_com_field_ctrl         if (w_rx_sof_start)
+  m_canfd_bsp.sv:822  read    p_com_outputs            o_rx_sof_sample = w_rx_sof_start & ~w_tx_start & ~w_tx_join;
+  m_canfd_bsp.sv:1016  read    p_com_fsm_bsp            w_tx_start, w_rx_sof_start})
+  m_canfd_bsp.sv:1198  read    p_com_fsm_bsp            if (w_rx_sof_start) begin
+  m_canfd_bsp.sv:1216  read    p_com_fsm_bsp            if (w_rx_sof_start)
+  m_canfd_bsp.sv:1414  read    p_ff_frame_context       if (w_rx_sof_start) begin
+  m_canfd_bsp.sv:1574  read    p_ff_field_count         casez ({(w_tx_start | w_rx_sof_start), w_err_detect, w_frame_step})
+  m_canfd_bsp.sv:1770  read    p_ff_bus_observe         else if (w_rx_sof_start || w_tx_start)
+  m_canfd_bsp.sv:2070  read    assign                   assign o_sof_sample_can = w_tx_sof_sample | w_rx_sof_start;
+  m_canfd_bsp.sv:2081  read    assign                   (reg_fsm_bsp_current_state == ENUM_ST_OVL)) & ~w_rx_sof_start;
+  m_canfd_bsp.sv:2090  read    assign                   .i_dyn_stuf_en    (w_dyn_stuf_en | w_rx_sof_start),
+  m_canfd_bsp.sv:2092  read    assign                   (~reg_tx_role & reg_rx_store_en) | w_rx_sof_start),
+== w_rx_sof_pre: assign 1, decl 1, read 2
+  m_canfd_bsp.sv:389  decl    -                        logic w_rx_sof_pre;
+  m_canfd_bsp.sv:613  assign  assign                   assign w_rx_sof_pre = (reg_fsm_bsp_current_state == ENUM_ST_IDLE) &
+  m_canfd_bsp.sv:2082  read    assign                   assign w_crc_init = w_tx_start | w_rx_sof_pre | w_frame_gap;
+  m_canfd_bsp.sv:2088  read    assign                   .i_stuf_clear     (w_tx_start | (w_rx_sof_pre & ~reg_rx_start_seen) | w_frame_gap),
+== LPARA_IDLE_BITS: decl 1, read 6
+  m_canfd_bsp.sv:45  decl    -                        localparam logic [31:0] LPARA_IDLE_BITS = 32'd11,
+  m_canfd_bsp.sv:609  read    assign                   (reg_idle_count >= 4'(LPARA_IDLE_BITS))) |
+  m_canfd_bsp.sv:615  read    assign                   (reg_idle_count >= 4'(LPARA_IDLE_BITS));
+  m_canfd_bsp.sv:1007  read    p_com_fsm_bsp            (reg_idle_count >= 4'(LPARA_IDLE_BITS - 32'd1)))})
+  m_canfd_bsp.sv:1751  read    p_ff_bus_observe         if (reg_idle_count < 4'(LPARA_IDLE_BITS))
+  m_canfd_bsp.sv:1773  read    p_ff_bus_observe         (i_sample && w_rx_wire_bit && reg_idle_count == 4'(LPARA_IDLE_BITS - 32'd1))))
+  m_canfd_bsp.sv:2005  read    p_ff_events              (reg_idle_count == 4'(LPARA_IDLE_BITS - 32'd1)))
+  NOTE: no assignment found; LPARA_IDLE_BITS is an input or driven elsewhere
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 41 references in 37 files

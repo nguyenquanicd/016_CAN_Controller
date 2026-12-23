@@ -1,6 +1,7 @@
 `timescale 1ns/1ps
 // DEC-113, DEC-138: m_canfd_wake gives one bus event after wup_len x 8 dominant clocks when enabled (none for a shorter pulse or
-// when disabled) and one event on a rising edge of the transceiver pin; m_canfd_faddr keeps the address of the
+// when disabled) and the synchronized level of the transceiver pin (BUG-403, 2026-12-22: a level, no longer a rising-edge
+// event, so that a request already high at the sleep entry wakes the node); m_canfd_faddr keeps the address of the
 // latest fault with the message RAM first; m_canfd_eml gives one pulse when it enters bus-off.
 module tb_wake_faddr;
   logic clk = 0, rst_n = 0;
@@ -58,7 +59,11 @@ module tb_wake_faddr;
     // transceiver pin
     @(negedge clk); trcv = 1;
     repeat (8) @(posedge clk);
-    if (trcv_cnt !== 1) begin errors++; $display("FAIL transceiver events = %0d", trcv_cnt); end
+    // BUG-403: the output follows the synchronized pin as a level (old check: exactly one event per rising edge)
+    if (trcv_ev !== 1'b1 || trcv_cnt < 1) begin errors++; $display("FAIL transceiver level %b after 8 clocks high", trcv_ev); end
+    @(negedge clk); trcv = 0;
+    repeat (5) @(posedge clk);
+    #1 if (trcv_ev !== 1'b0) begin errors++; $display("FAIL transceiver level %b 5 clocks after the pin fell", trcv_ev); end
 
     // fault address: Tx handler, then Rx handler, then all three together (message RAM wins)
     @(negedge clk); t_ev = 1; @(negedge clk); t_ev = 0;

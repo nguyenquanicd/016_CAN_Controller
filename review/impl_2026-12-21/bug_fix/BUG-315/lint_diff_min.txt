@@ -1,0 +1,3 @@
+NEW     Warning-UNUSEDSIGNAL m_canfd_top.sv: Bits of signal are not used: 'w_cmd_can'[N] (x1)
+FIXED   Warning-UNUSEDSIGNAL m_canfd_tt.sv: Bits of signal are not used: 'i_rx_frame_can'[N:N,N:N,N,N:N,N,N:N] (x1)
+RESULT: FAIL baseline=244 new=244 added=1 fixed=1

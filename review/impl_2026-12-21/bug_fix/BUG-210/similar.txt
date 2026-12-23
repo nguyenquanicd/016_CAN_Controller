@@ -1,0 +1,10 @@
+== rtl\m_canfd_mram.sv (8)
+  112: ENUM_STATE_BUBBLE = LPARA_STATE_BUBBLE[1:0]
+  120: logic w_gnt_addr_valid;
+  193: assign w_e2e_load = (reg_mram_state == ENUM_STATE_IDLE) & w_gnt_valid & w_gnt_addr_valid;
+  231: assign w_gnt_addr_valid = ~(|w_gnt_addr[31:PARA_CANFD_MRAM_AW]);
+  354: if (w_gnt_valid && !w_gnt_addr_valid) begin
+  429: reg_mram_state <= ENUM_STATE_BUBBLE;
+  460: reg_mram_state <= ENUM_STATE_BUBBLE;
+  470: ENUM_STATE_BUBBLE: begin
+RESULT: 8 hits in 37 files

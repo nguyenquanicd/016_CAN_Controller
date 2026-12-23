@@ -1,0 +1,8 @@
+Testcase:              slang or Yosys flatten of the CFG-MIN build and check that o_dma_req_* has a driver; or a test that writes cfd_dma_cfg.tx_dma with DMA_EN=0.
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       rtl/csr/m_vlsit_csr_canfd.sv:221, rtl/m_canfd_top.sv:2127
+RESULT: READY BUG-405 (Fix RTL)

@@ -1,0 +1,13 @@
+== rtl\m_canfd_bsp.sv (1)
+  759: o_rx_frame_can[127:96] = 32'd0;
+== rtl\m_canfd_tt.sv (9)
+  438: assign w_ref_master_mark = i_rx_frame_can[159:144];
+  505: o_tt_ref_frame_can[135:128] = w_ref_byte0;
+  507: o_tt_ref_frame_can[143:136] = w_ref_byte1;
+  508: o_tt_ref_frame_can[159:144] = w_global_time;
+  829: if (!reg_global_phase_valid || i_rx_frame_can[136])
+  838: casez ({i_rx_frame_can[136], reg_ref_history_valid,
+  869: reg_cycle_count <= i_rx_frame_can[133:128];
+  871: if (i_rx_frame_can[133:128] == 6'd0)
+  882: reg_gap_pending <= (i_tt_mode == 2'(LPARA_TT_MODE_EVT_SYNC)) & i_rx_frame_can[135];
+RESULT: 10 hits in 37 files

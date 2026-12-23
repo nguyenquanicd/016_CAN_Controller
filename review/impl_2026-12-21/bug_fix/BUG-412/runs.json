@@ -1,0 +1,21 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-412_before_1",
+      "test": "check_b4_structural.py feat_removal",
+      "config": "slang-hier TDC/DMA/TT=0",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-412_after_1",
+      "test": "check_b4_structural.py feat_removal",
+      "config": "slang-hier TDC/DMA/TT=0",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

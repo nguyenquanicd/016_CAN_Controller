@@ -329,7 +329,8 @@ module tb_txh_pipeline;
     reset_case(2);cache(1);start();cycles=0;
     while(!o_tx_frame_valid_bus && cycles<20)begin tick();cycles++;end
     chk(cycles==PIPE+1,"exact stable-admission latency 0/1/2");frame(100);
-    reset_case(3);mem[32]=120;mem[36]=110;mem[40]=110;cache(7);start();frame(110);
+    // BUG-211: base identifiers are left-aligned in word 0 bits 28:18 (HDS section 9); bits 17:0 are not part of the key.
+    reset_case(3);mem[32]=120<<18;mem[36]=110<<18;mem[40]=110<<18;cache(7);start();frame(110<<18);
     chk(dut.reg_active_idx==1,"equal keys choose lower buffer index");
     reset_case(4);mem[32]=120;mem[36]=1;i_cfd_txp_cfg_exp_en=1;cache(3);start();frame(120);
     chk(dut.reg_active_idx==0,"express buffer overrides lower CAN key");
@@ -339,9 +340,9 @@ module tb_txh_pipeline;
     reset_case(6);cache(1);if(PIPE>0)begin start();tick();end
     edge_in();i_cfd_txb_req_req=0;i_tx_permit=1;held(8);
     chk(!o_tx_ram_req,"withdrawn cached request does not launch RAM");
-    reset_case(7);mem[32]=100;mem[36]=10;cache(3);
+    reset_case(7);mem[32]=100<<18;mem[36]=10<<18;cache(3);
     edge_in();i_cfd_txb_req_req=1;if(PIPE>0)begin start();tick();end
-    edge_in();i_cfd_txb_req_req=3;i_tx_permit=1;frame(10);
+    edge_in();i_cfd_txb_req_req=3;i_tx_permit=1;frame(10<<18);
     chk(dut.reg_active_idx==1,"new higher-priority request restarts selection");
     reset_case(8);cache(1);if(PIPE>0)begin start();tick();end
     edge_in();i_cfd_txb_cancel_creq=1;i_tx_permit=1;held(10);

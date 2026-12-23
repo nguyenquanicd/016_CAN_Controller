@@ -1,0 +1,1 @@
+RESULT: PASS baseline=102 new=102 added=0 fixed=0

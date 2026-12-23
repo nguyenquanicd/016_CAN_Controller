@@ -1,0 +1,10 @@
+== rtl\m_canfd_top.sv (1)
+  2290: .i_appwd_lim                  (w_cfg_can[241:234]),
+== rtl\m_canfd_tt.sv (6)
+  124: input  wire  [7:0]                      i_appwd_lim,
+  752: if (i_tt_en && i_cdc_ready_can && (i_denom != 14'd0) && (reg_num_act != 17'd0)) begin
+  1085: if (w_ntu_tick && (reg_tx_window_left != 16'd0))
+  1089: if (w_ntu_tick && (w_tmark_value == i_tmark)) begin
+  1106: end else if (w_ntu_tick && (i_appwd_lim != 8'd0)) begin
+  1109: if (reg_appwd_units == (i_appwd_lim - 8'd1)) begin
+RESULT: 7 hits in 37 files

@@ -1,0 +1,25 @@
+### pattern: brse
+== rtl\csr\m_vlsit_csr_canfd.sv (8)
+  261: output logic                                    o_cfd_ctrl_brse,
+  1215: logic reg_cfd_ctrl_brse;
+  1216: logic w_cfd_ctrl_brse_nxt;
+  2607: assign w_cfd_ctrl_brse_nxt = (w_we_cfd_ctrl & (|w_wmask[7])) ? ((reg_wdata[7] & w_wmask[7]) | (reg_c
+  2646: reg_cfd_ctrl_brse <= 1'h0;
+  2666: reg_cfd_ctrl_brse <= w_cfd_ctrl_brse_nxt;
+  2689: assign o_cfd_ctrl_brse = reg_cfd_ctrl_brse;
+  2712: w_cfd_ctrl_value[7] = reg_cfd_ctrl_brse;
+== rtl\m_canfd_bsp.sv (4)
+  65: input  wire                            i_cfd_ctrl_brse,
+  1291: (w_tx_header1[4] & i_cfd_ctrl_brse)};
+  1387: reg_tx_brs <= w_tx_header1[4] & i_cfd_ctrl_brse;
+  1466: ENUM_ST_BRS: reg_frame_brs <= w_rx_bit & i_cfd_ctrl_brse;
+== rtl\m_canfd_dcls.sv (1)
+  506: .i_cfd_ctrl_brse (d_w_cfg_can_0),
+== rtl\m_canfd_top.sv (6)
+  727: logic w_cfd_ctrl_brse;
+  1193: .i_cfg_word_ctrl_current     ({11'd0, w_cfd_ctrl_init_stp_en, w_cfd_ctrl_init_bo_en, 2'd0, w_cfd_ctr
+  1235: .i_cfg_bus                     ({w_cfd_tt_cfg_refo, w_cfd_tt_gap_tmg, w_cfd_tt_gap_epe, w_cfd_trig_c
+  1488: .i_cfd_ctrl_brse             (w_cfg_can[0]),
+  2472: assign w_cfg_bus_vec = {w_cfd_tt_cfg_refo, w_cfd_tt_gap_tmg, w_cfd_tt_gap_epe, w_cfd_trig_cfg_num, w
+  2654: .o_cfd_ctrl_brse                (w_cfd_ctrl_brse),
+RESULT: 19 hits in 37 files

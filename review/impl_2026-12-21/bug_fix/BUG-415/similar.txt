@@ -1,0 +1,75 @@
+### similar /4'd0/ (rc=0)
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_bsp.sv (34)
+  526: w_tx_dlc_cfg = 4'd0;
+  778: (reg_interm_count != 4'd0)) |
+  925: (reg_err_del_count != 4'd0) & (reg_err_del_count < 4'd7);
+  1204: (reg_interm_count == 4'd0) & (reg_ovl_req_count < 4'd2)),
+  1330: reg_tx_dlc <= 4'd0;
+  1331: reg_rx_dlc <= 4'd0;
+  1364: reg_ovl_req_count <= 4'd0;
+  1423: reg_rx_dlc <= 4'd0;
+  1552: (reg_interm_count == 4'd0) && i_cfd_ctrl_ovl_en &&
+  1556: reg_ovl_req_count <= 4'd0;
+  1566: reg_interm_count <= 4'd0;
+  1567: reg_err_count <= 4'd0;
+  1568: reg_err_del_count <= 4'd0;
+  1571: reg_crc_wait_count <= 4'd0;
+  1572: reg_suspend_count <= 4'd0;
+  1580: reg_interm_count <= 4'd0;
+  1581: reg_err_count <= 4'd0;
+  1582: reg_err_del_count <= 4'd0;
+  1584: reg_crc_wait_count <= 4'd0;
+  1585: reg_suspend_count <= 4'd0;
+  1589: reg_err_count <= 4'd0;
+  1590: reg_err_del_count <= 4'd0;
+  1652: reg_interm_count <= 4'd0;
+  1658: reg_suspend_count <= 4'd0;
+  1665: reg_err_count <= 4'd0;
+  1666: else if ((reg_err_count == 4'd5) || ((reg_err_count != 4'd0) && (w_rx_wire_bit != reg_flag_prev) &&
+  1688: reg_err_del_count <= 4'd0;
+  1702: reg_err_del_count <= 4'd0;
+  1741: reg_idle_count <= 4'd0;
+  1758: reg_idle_count <= 4'd0;
+  1774: reg_idle_count <= 4'd0;
+  1776: reg_idle_count <= 4'd0;
+  1780: reg_idle_count <= 4'd0;
+  1783: reg_idle_count <= 4'd0;
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_pn.sv (4)
+  130: w_rx_data_bytes = 4'd0;
+  132: 2'b1?:   w_rx_data_bytes = 4'd0;
+  135: default: w_rx_data_bytes = 4'd0;
+  286: assign o_pn_wake_idx = 4'd0;
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_rxh.sv (1)
+  321: 4'd0: f_dlc_bytes = 7'd0;
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_safe.sv (1)
+  214: (i_saf_inj_field & w_flag_build) : 14'd0;
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_top.sv (3)
+  1139: reg_wksrc_lvl_d_bus <= 4'd0;
+  1194: .i_cfg_word_wake_current     ({4'd0, w_cfd_wake_trcv_dly, w_cfd_wake_wup_len, w_cfd_wake_trcv_auto, 
+  2194: .i_event_local_bus       ({w_cfd_irq_hpm, 1'b0, w_saf_irq_event_bus, 4'd0, w_wake_bus, w_tout_event,
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_tt.sv (1)
+  752: if (i_tt_en && i_cdc_ready_can && (i_denom != 14'd0) && (reg_num_act != 17'd0)) begin
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_txh.sv (3)
+  330: 4'd0: f_dlc_bytes = 7'd0;
+  343: 4'd0: f_dlc_bytes = 7'd0;
+  763: w_selected_payload_dlc = 4'd0;
+RESULT: 47 hits in 37 files
+
+### similar /1'b0,\s*w_/ (rc=0)
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_btl.sv (1)
+  180: w_nbrp_eff = $bits(w_nbrp_eff)'({1'b0, w_nbrp_code} + 6'd1);
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_pn.sv (1)
+  134: 2'b00:   w_rx_data_bytes = {1'b0, w_rx_dlc_nxt[2:0]};
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_top.sv (5)
+  1296: .i_event_can                   ({1'b0, w_evt_dom_to, 7'd0, w_ts_wrap_event, 1'b0, w_evt_err_dat, w_e
+  2138: .i_burst         ({w_cfd_dma_cfg_txe_burst, 1'b0, w_cfd_dma_cfg_rx1_burst, w_cfd_dma_cfg_rx0_burst})
+  2194: .i_event_local_bus       ({w_cfd_irq_hpm, 1'b0, w_saf_irq_event_bus, 4'd0, w_wake_bus, w_tout_event,
+  2451: .i_fault_event_bus     ({w_dma_san_event | w_apb_san_event, 1'b0, w_dma_wdt_event, 1'b0, w_txc_par_e
+  2452: .i_fault_event_can     ({w_tt_san_event_can, w_dcls_event_can, 1'b0, w_trg_par_event_can, 2'd0, w_bs
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_tt.sv (1)
+  502: o_tt_ref_frame_can[30:0] = {i_ref_xtd, 1'b0, w_ref_id_effective};
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_txh.sv (2)
+  486: w_rstep = 7'({1'b0, w_base} + 7'(w_step));
+  944: {1'b0, w_retry_limit}));
+RESULT: 10 hits in 37 files
+

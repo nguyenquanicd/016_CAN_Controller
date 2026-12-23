@@ -1,0 +1,40 @@
+== rtl\csr\m_vlsit_csr_canfd.sv (36)
+  658: output logic [31:0]                             o_cfd_rxb_nd0_newd,
+  659: input  wire  [31:0]                             i_hw_wdata_cfd_rxb_nd0_newd,
+  660: input  wire                                     i_hw_we_cfd_rxb_nd0_newd,
+  663: output logic [31:0]                             o_cfd_rxb_nd1_newd,
+  664: input  wire  [31:0]                             i_hw_wdata_cfd_rxb_nd1_newd,
+  665: input  wire                                     i_hw_we_cfd_rxb_nd1_newd,
+  1664: logic w_we_cfd_rxb_nd0;
+  1665: logic [31:0] reg_cfd_rxb_nd0_newd;
+  1666: logic [31:0] w_cfd_rxb_nd0_newd_nxt;
+  1667: logic [LPARA_DATA_W-1:0] w_cfd_rxb_nd0_value;
+  1668: logic w_we_cfd_rxb_nd1;
+  1669: logic [31:0] reg_cfd_rxb_nd1_newd;
+== rtl\m_canfd_rxh.sv (22)
+  120: input  wire  [31:0]                    i_cfd_rxb_nd0_newd,
+  121: input  wire  [31:0]                    i_cfd_rxb_nd1_newd,
+  152: output logic [31:0]                    o_cfd_rxb_nd0_set,
+  153: output logic [31:0]                    o_cfd_rxb_nd1_set,
+  154: output logic                           o_rxb_nd0_hw_we,
+  155: output logic [31:0]                    o_rxb_nd0_hw_wdata,
+  156: output logic                           o_rxb_nd1_hw_we,
+  157: output logic [31:0]                    o_rxb_nd1_hw_wdata,
+  283: logic [31:0] reg_rxb_nd0_set;
+  284: logic [31:0] reg_rxb_nd1_set;
+  473: assign o_cfd_rxb_nd0_set = reg_rxb_nd0_set;
+  474: assign o_cfd_rxb_nd1_set = reg_rxb_nd1_set;
+== rtl\m_canfd_top.sv (23)
+  555: logic [31:0] w_cfd_rxb_nd0_set;
+  556: logic [31:0] w_cfd_rxb_nd1_set;
+  922: logic [31:0] w_cfd_rxb_nd0_newd;
+  923: logic [31:0] w_cfd_rxb_nd1_newd;
+  1115: logic w_rxb_nd0_hw_we;
+  1116: logic [31:0] w_rxb_nd0_hw_wdata;
+  1117: logic w_rxb_nd1_hw_we;
+  1118: logic [31:0] w_rxb_nd1_hw_wdata;
+  1359: .i_rxb_set_bus                 ({w_cfd_rxb_nd1_set, w_cfd_rxb_nd0_set}),
+  1897: .o_cfd_rxb_nd0_set        (w_cfd_rxb_nd0_set),
+  1898: .o_cfd_rxb_nd1_set        (w_cfd_rxb_nd1_set),
+  1915: .i_cfd_rxb_nd0_newd       (w_cfd_rxb_nd0_newd),
+RESULT: 81 hits in 37 files

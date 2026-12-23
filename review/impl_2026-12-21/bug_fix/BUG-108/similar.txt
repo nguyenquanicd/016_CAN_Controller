@@ -1,0 +1,11 @@
+### pattern: reg_err_passive
+== rtl\m_canfd_bsp.sv (8)
+  342: logic reg_err_passive;
+  734: ENUM_ST_ERR_FLAG: w_tx_logic_bit = reg_err_passive;
+  913: assign w_flag_bit_err = i_sample & ~reg_err_passive &
+  980: (~((reg_fsm_bsp_current_state == ENUM_ST_ERR_FLAG) & reg_err_passive) |
+  1357: reg_err_passive <= 1'b0;
+  1517: reg_err_passive <= i_err_passive;
+  1521: reg_err_passive <= i_err_passive;
+  1667: (reg_fsm_bsp_current_state == ENUM_ST_ERR_FLAG) && reg_err_passive))
+RESULT: 8 hits in 37 files

@@ -1,0 +1,38 @@
+### similar /32'h[0-9A-F_]+\s*;\s*/// (rc=0)
+RESULT: 0 hits in 37 files
+
+### similar /LPARA_\w*MASK\w*/ (rc=0)
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_irq.sv (2)
+  28: localparam logic [31:0] LPARA_SRST_RAW_MASK = 32'h00A0_FFFF,
+  95: assign w_srst_clr = {LPARA_CANFD_EVENT_W{i_srst_req_bus}} & LPARA_SRST_RAW_MASK[PARA_CANFD_EVENT_W-1
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_regpar.sv (1)
+  43: assign w_par_now[g_r] = ^(i_cfg_vec & LPARA_REGPAR_MASK[g_r]);
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_regpar_map.svh (1)
+  27: localparam logic [305:0] LPARA_REGPAR_MASK [20] = '{
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_safe.sv (11)
+  86: localparam logic [31:0] LPARA_CANFD_SAF_LEVEL1_MASK = 32'h0000_080F,
+  87: localparam logic [31:0] LPARA_CANFD_SAF_LEVEL2_MASK = 32'h0000_2FFF,
+  89: localparam logic [31:0] LPARA_CANFD_SAF_PRESET_MASK =
+  90: (PARA_CANFD_SAF_LEVEL == 32'd1) ? LPARA_CANFD_SAF_LEVEL1_MASK :
+  92: LPARA_CANFD_SAF_LEVEL2_MASK : 32'd0),
+  93: localparam logic [31:0] LPARA_CANFD_SAF_FEATURE_MASK = {
+  97: localparam logic [31:0] LPARA_CANFD_SAF_EXPLICIT_MASK = {
+  114: localparam logic [31:0] LPARA_CANFD_SAF_BUILD_MASK =
+  115: LPARA_CANFD_SAF_EXPLICIT_MASK |
+  116: (LPARA_CANFD_SAF_PRESET_MASK & LPARA_CANFD_SAF_FEATURE_MASK)
+  166: assign w_saf_build = LPARA_CANFD_SAF_BUILD_MASK[13:0];
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_wprot.sv (12)
+  46: localparam logic [31:0] LPARA_MASK_CFD_CTRL       = 32'h0001_DFFC,
+  47: localparam logic [31:0] LPARA_MASK_CFD_WAKE       = 32'h0FFF_FFFE,
+  48: localparam logic [31:0] LPARA_MASK_CFD_TT_WD      = 32'h0000_00FF,
+  49: localparam logic [31:0] LPARA_MASK_CFD_TT_CLK     = 32'h0000_0003,
+  50: localparam logic [31:0] LPARA_MASK_CFD_TT_GAP     = 32'h0000_000C,
+  51: localparam logic [31:0] LPARA_MASK_CFD_SAF_CTRL   = 32'h0000_1FFF
+  152: w_mixed_mask     = LPARA_MASK_CFD_CTRL;
+  157: w_mixed_mask     = LPARA_MASK_CFD_WAKE;
+  162: w_mixed_mask     = LPARA_MASK_CFD_TT_WD;
+  167: w_mixed_mask     = LPARA_MASK_CFD_TT_CLK;
+  172: w_mixed_mask     = LPARA_MASK_CFD_TT_GAP;
+  177: w_mixed_mask     = LPARA_MASK_CFD_SAF_CTRL;
+RESULT: 27 hits in 37 files
+

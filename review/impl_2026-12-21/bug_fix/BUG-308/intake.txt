@@ -1,0 +1,8 @@
+Testcase:              build TT_EN = 1, leave tt_mode 0 and wait 300 NTU; check `cfd_ttirq_raw.apw`.
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       csr/m_vlsit_csr_canfd.sv:5477, m_canfd_tt.sv:1102
+RESULT: READY BUG-308 (Fix RTL)

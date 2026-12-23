@@ -1,0 +1,88 @@
+== reg_cycle_time: assign 5, decl 1, read 6
+  m_canfd_tt.sv:227  decl    -                        logic [15:0] reg_cycle_time;
+  m_canfd_tt.sv:394  read    assign                   assign w_trg_read = w_ntu_tick & reg_cache_valid & ~reg_list_done & (w_cycle_match ? (reg_
+  m_canfd_tt.sv:417  read    assign                   (reg_cycle_time == w_trigger_mark);
+  m_canfd_tt.sv:478  read    p_com_tt_time_src        2'd1: w_tmark_value = reg_cycle_time;
+  m_canfd_tt.sv:485  read    p_com_tt_time_src        2'd1: w_swatch_value = reg_cycle_time;
+  m_canfd_tt.sv:548  read    p_com_sts                o_tt_cycle_time_can = reg_cycle_time;
+  m_canfd_tt.sv:584  assign  p_ff_tt_ctrl             reg_cycle_time <= '0;
+  m_canfd_tt.sv:666  assign  p_ff_tt_ctrl             reg_cycle_time <= '0;
+  m_canfd_tt.sv:758  assign  p_ff_tt_ctrl             reg_cycle_time <= reg_cycle_time + 16'd1;
+  m_canfd_tt.sv:868  assign  p_ff_tt_ctrl             reg_cycle_time <= $bits(reg_cycle_time)'(reg_local_time - reg_sync_mark);
+  m_canfd_tt.sv:939  read    p_ff_tt_ctrl             (w_ntu_tick & reg_cache_valid & ~reg_list_done & (w_trigger_mark < reg_cycle_time))})
+  m_canfd_tt.sv:1041  assign  p_ff_tt_ctrl             reg_cycle_time <= $bits(reg_cycle_time)'(reg_local_time - reg_sync_mark);
+== reg_cache_valid: assign 24, decl 2, read 16
+  m_canfd_tt.sv:221  decl    -                        logic reg_cache_valid;
+  m_canfd_tt.sv:394  read    assign                   assign w_trg_read = w_ntu_tick & reg_cache_valid & ~reg_list_done & (w_cycle_match ? (reg_
+  m_canfd_tt.sv:411  read    assign                   assign o_san_event_can = (reg_sched_idx != reg_san_idx_d) & reg_cache_valid & ~reg_list_do
+  m_canfd_tt.sv:416  read    assign                   assign w_trigger_tick_raw = w_ntu_tick & reg_cache_valid & ~reg_list_done & w_cycle_match 
+  m_canfd_tt.sv:578  assign  p_ff_tt_ctrl             reg_cache_valid <= 1'b0;
+  m_canfd_tt.sv:688  assign  p_ff_tt_ctrl             reg_cache_valid <= 1'b0;
+  m_canfd_tt.sv:772  read    p_ff_tt_ctrl             if (w_cache_start && !reg_cache_loading && !reg_cache_valid) begin
+  m_canfd_tt.sv:795  assign  p_ff_tt_ctrl             reg_cache_valid <= 1'b0;
+  m_canfd_tt.sv:804  assign  p_ff_tt_ctrl             reg_cache_valid <= 1'b0;
+  m_canfd_tt.sv:813  assign  p_ff_tt_ctrl             reg_cache_valid <= 1'b1;
+  m_canfd_tt.sv:938  read    p_ff_tt_ctrl             ((w_ntu_tick & reg_cache_valid & ~reg_list_done & ~w_cycle_match) | (w_trigger_tick_raw & 
+  m_canfd_tt.sv:939  read    p_ff_tt_ctrl             (w_ntu_tick & reg_cache_valid & ~reg_list_done & (w_trigger_mark < reg_cycle_time))})
+  m_canfd_txh.sv:225  decl    -                        logic [PARA_CANFD_TXBUF_MAX-1:0] reg_cache_valid;
+  m_canfd_txh.sv:544  read    assign                   assign o_txc_par_event_bus = |(w_key_bad & reg_cache_valid & i_cfd_txb_req_req[PARA_CANFD_
+  m_canfd_txh.sv:641  read    p_com_tx_req_scan        w_req_scan_result = f_first_uncached_request(i_cfd_txb_req_req, reg_cache_valid);
+  m_canfd_txh.sv:658  read    p_com_tx_req_scan        if (!reg_cache_valid[reg_active_idx]) begin
+  m_canfd_txh.sv:666  read    p_com_tx_req_scan        if (!reg_cache_valid[LPARA_TXBUF_IDX_W'(reg_tt_trigger_buf)]) begin
+  m_canfd_txh.sv:685  read    p_com_normal_candidate   reg_cache_valid, w_key_bad, reg_confirmed, w_txb_hdr_trtx, w_txb_key_flat);
+  m_canfd_txh.sv:693  read    assign                   i_cfd_ttb_per_per, reg_cache_valid, reg_confirmed, i_cfd_txb_cfg_ded_num,
+  m_canfd_txh.sv:710  read    p_com_pipeline_candidate reg_cache_valid, w_key_bad, reg_confirmed, w_txb_hdr_trtx, w_txb_key_flat);
+  m_canfd_txh.sv:750  read    p_com_tx_candidate_sel   w_selected_valid = reg_cache_valid[reg_active_idx] &
+  m_canfd_txh.sv:756  read    p_com_tx_candidate_sel   w_selected_valid = reg_cache_valid[LPARA_TXBUF_IDX_W'(reg_tt_trigger_buf)] &
+  m_canfd_txh.sv:874  read    p_com_tx_outputs         reg_cache_valid, reg_confirmed, w_txb_hdr_trtx);
+  m_canfd_txh.sv:963  assign  p_ff_canfd_txh           reg_cache_valid <= '0;
+  m_canfd_txh.sv:1062  assign  p_ff_canfd_txh           reg_cache_valid[w_clean_idx] <= 1'b0;
+  m_canfd_txh.sv:1103  assign  p_ff_canfd_txh           reg_cache_valid <= '0;
+  m_canfd_txh.sv:1140  assign  p_ff_canfd_txh           reg_cache_valid[w_cancel_scan_idx] <= 1'b0;
+  m_canfd_txh.sv:1160  assign  p_ff_canfd_txh           reg_cache_valid[w_req_scan_idx] <= 1'b0;
+  m_canfd_txh.sv:1203  assign  p_ff_canfd_txh           reg_cache_valid[w_selected_idx] <= 1'b0;
+  m_canfd_txh.sv:1229  assign  p_ff_canfd_txh           reg_cache_valid[reg_cache_idx] <= 1'b0;
+  m_canfd_txh.sv:1250  assign  p_ff_canfd_txh           reg_cache_valid[reg_cache_idx] <= 1'b0;
+  m_canfd_txh.sv:1274  assign  p_ff_canfd_txh           reg_cache_valid[reg_cache_idx] <= 1'b0;
+  m_canfd_txh.sv:1290  assign  p_ff_canfd_txh           reg_cache_valid[reg_cache_idx] <= 1'b0;
+  m_canfd_txh.sv:1307  assign  p_ff_canfd_txh           reg_cache_valid[reg_cache_idx] <= 1'b1;
+  m_canfd_txh.sv:1329  assign  p_ff_canfd_txh           reg_cache_valid[reg_active_idx] <= 1'b0;
+  m_canfd_txh.sv:1350  assign  p_ff_canfd_txh           reg_cache_valid[reg_active_idx] <= 1'b0;
+  m_canfd_txh.sv:1420  assign  p_ff_canfd_txh           reg_cache_valid[reg_active_idx] <= 1'b0;
+  m_canfd_txh.sv:1466  assign  p_ff_canfd_txh           reg_cache_valid[reg_active_idx] <= 1'b0;
+  m_canfd_txh.sv:1481  assign  p_ff_canfd_txh           reg_cache_valid[reg_active_idx] <= 1'b0;
+  m_canfd_txh.sv:1499  assign  p_ff_canfd_txh           reg_cache_valid[reg_active_idx] <= 1'b0;
+  m_canfd_txh.sv:1523  assign  p_ff_canfd_txh           reg_cache_valid[reg_active_idx] <= 1'b0;
+  m_canfd_txh.sv:1595  assign  p_ff_canfd_txh           reg_cache_valid <= '0;
+== reg_cache_loading: assign 6, decl 1, read 3
+  m_canfd_tt.sv:219  decl    -                        logic reg_cache_loading;
+  m_canfd_tt.sv:494  read    p_com_ram_req            o_tt_ram_req_can = reg_cache_loading & ~reg_cache_wait_rsp;
+  m_canfd_tt.sv:576  assign  p_ff_tt_ctrl             reg_cache_loading <= 1'b0;
+  m_canfd_tt.sv:686  assign  p_ff_tt_ctrl             reg_cache_loading <= 1'b0;
+  m_canfd_tt.sv:772  read    p_ff_tt_ctrl             if (w_cache_start && !reg_cache_loading && !reg_cache_valid) begin
+  m_canfd_tt.sv:783  assign  p_ff_tt_ctrl             reg_cache_loading <= 1'b1;
+  m_canfd_tt.sv:788  read    p_ff_tt_ctrl             if (reg_cache_loading && !reg_cache_wait_rsp && i_tt_ram_req_ready_can &&
+  m_canfd_tt.sv:794  assign  p_ff_tt_ctrl             reg_cache_loading <= 1'b0;
+  m_canfd_tt.sv:803  assign  p_ff_tt_ctrl             reg_cache_loading <= 1'b0;
+  m_canfd_tt.sv:812  assign  p_ff_tt_ctrl             reg_cache_loading <= 1'b0;
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 64 references in 37 files

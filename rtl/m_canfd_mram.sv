@@ -31,6 +31,9 @@ module m_canfd_mram #(
   // Parameter values: 0 = not built; 1 = built; default is 0.
   // Parameter unit: none
   parameter logic [31:0] PARA_CANFD_SAF_E2E_BUILD = 32'd0,
+  localparam logic [31:0] LPARA_MRAM_AW_MIN = 32'd8,
+  localparam logic [31:0] LPARA_MRAM_AW_MAX = 32'd14,
+  localparam logic [31:0] LPARA_E2E_REQ_W = 32'd2 + 32'd1 + PARA_CANFD_MRAM_AW + 32'd32,
   localparam logic [31:0] LPARA_CLIENT_RX = 32'd0,
   localparam logic [31:0] LPARA_CLIENT_TX = 32'd1,
   localparam logic [31:0] LPARA_CLIENT_TT = 32'd2,
@@ -88,6 +91,7 @@ module m_canfd_mram #(
 
   // Access watchdog controls from cfd_mram_wdt
   input  wire                           i_wdt_en,
+  input  wire                           i_wdt_auto_en,   // BUG-212: AUTO_MASK bit 1, not auto_off
   input  wire  [15:0]                   i_wdt_limit,
 
   // Fault and ECC event pulses for the IRQ and safety logic
@@ -180,16 +184,21 @@ module m_canfd_mram #(
   // Exclude the TTCAN client at elaboration when TTCAN support is not built.
   assign w_req_vector = {i_tt_req & (PARA_CANFD_TT_EN == 32'd1), i_tx_req, i_rx_req};
 
-  // SM-08: signature of the granted request (client, direction, address and write data). It is taken from the arbiter outputs in the
-  // clock in which the request is granted and again from the request registers in every clock of the wait for the acknowledge, so a fault
-  // in a request register (and so in the external address, direction or write data) is detected. The read data is not covered.
+  // SM-08: signature of the granted request (client, direction, address and write data). It is
+  // taken from the arbiter outputs in the clock in which the request is granted and again from the
+  // request registers in every clock of the wait for the acknowledge, so a fault in a request
+  // register (and so in the external address, direction or write data) is detected. The read data
+  // is not covered.
   generate
     if (PARA_CANFD_SAF_E2E_BUILD == 32'd1) begin : gen_e2e_req
-      localparam logic [31:0] LPARA_E2E_REQ_W = 32'd2 + 32'd1 + PARA_CANFD_MRAM_AW + 32'd32;
+
       logic [LPARA_E2E_REQ_W-1:0] w_e2e_vec;
       logic [15:0] w_e2e_sig;
       logic [15:0] reg_e2e_ref;
       logic w_e2e_load;
+      logic reg_e2e_event_bus;
+
+      // Load the reference at the grant; the vector is the granted or the registered request.
       assign w_e2e_load = (reg_mram_state == ENUM_STATE_IDLE) & w_gnt_valid & w_gnt_addr_valid;
       assign w_e2e_vec = (reg_mram_state == ENUM_STATE_WAIT_ACK) ?
                          {reg_active_client, reg_active_we, reg_active_addr[PARA_CANFD_MRAM_AW-1:0], reg_active_wdata} :
@@ -200,17 +209,23 @@ module m_canfd_mram #(
         .i_data (w_e2e_vec),
         .o_sig  (w_e2e_sig)
       );
+      // Keep the signature of the grant and compare it in every clock of the wait.
       always_ff @(posedge i_clk_bus, negedge i_rst_n_bus) begin : p_ff_e2e_req
         if (!i_rst_n_bus) begin
           reg_e2e_ref <= 16'd0;
-          o_e2e_event_bus <= 1'b0;
+          reg_e2e_event_bus <= 1'b0;
         end else begin
           if (w_e2e_load)
             reg_e2e_ref <= w_e2e_sig;
-          o_e2e_event_bus <= (reg_mram_state == ENUM_STATE_WAIT_ACK) & (w_e2e_sig != reg_e2e_ref);
+          reg_e2e_event_bus <= (reg_mram_state == ENUM_STATE_WAIT_ACK) &
+                               (w_e2e_sig != reg_e2e_ref);
         end
       end
+
+      // The event leaves the module from its flop.
+      assign o_e2e_event_bus = reg_e2e_event_bus;
     end else begin : gen_no_e2e_req
+      // No event in a build without the signature check.
       assign o_e2e_event_bus = 1'b0;
     end
   endgenerate
@@ -224,7 +239,7 @@ module m_canfd_mram #(
 
   // Treat a programmed watchdog limit of zero as a one-clock limit.
   assign w_wdt_limit_eff = (i_wdt_limit == 16'd0) ? 16'd1 : i_wdt_limit;
-  assign w_wdt_active = (PARA_CANFD_SAF_WDT_EN == 32'd1) & i_wdt_en;
+  assign w_wdt_active = (PARA_CANFD_SAF_WDT_EN == 32'd1) & (i_wdt_en | i_wdt_auto_en);
   assign w_wdt_timeout = w_wdt_active &
                          (reg_wdt_count >= (w_wdt_limit_eff - 16'd1));
   // Reject upper word-address bits before the external address is truncated.
@@ -376,6 +391,8 @@ module m_canfd_mram #(
               reg_rr_ptr <= LPARA_CLIENT_RX[1:0];
             else
               reg_rr_ptr <= w_gnt_client + 2'd1;
+            // BUG-210: one idle cycle after a local completion (REQ-MSG-022)
+            reg_mram_state <= ENUM_STATE_BUBBLE;
           end else if (w_gnt_valid) begin
             reg_active_client <= w_gnt_client;
             reg_active_we <= w_gnt_we;
@@ -415,7 +432,7 @@ module m_canfd_mram #(
                 reg_tt_err_unc <= (PARA_CANFD_SAF_RAM_EN == 32'd1) & i_mram_err_unc;
                 reg_tt_err <= (PARA_CANFD_SAF_RAM_EN == 32'd1) & i_mram_err_unc;
               end
-              default: begin
+              default: begin   // COV: client code 3 is never granted
                 reg_rx_ack <= 1'b0;
                 reg_tx_ack <= 1'b0;
                 reg_tt_ack <= 1'b0;
@@ -472,7 +489,7 @@ module m_canfd_mram #(
           reg_mram_state <= ENUM_STATE_IDLE;
           reg_wdt_count <= '0;
         end
-        default: begin
+        default: begin   // COV: unused state code 3
           reg_mram_state <= ENUM_STATE_IDLE;
           reg_wdt_count <= '0;
           reg_rr_ptr <= LPARA_CLIENT_RX[1:0];
@@ -480,5 +497,13 @@ module m_canfd_mram #(
       endcase
     end
   end
+
+  // BUG-215 (REQ-PARAM-002): an illegal Message RAM address width stops the elaboration.
+  generate
+    if ((PARA_CANFD_MRAM_AW < LPARA_MRAM_AW_MIN) ||
+        (PARA_CANFD_MRAM_AW > LPARA_MRAM_AW_MAX)) begin : gen_err_mram_aw
+      $error("REQ-PARAM-002: PARA_CANFD_MRAM_AW must be 8 to 14");
+    end
+  endgenerate
 
 endmodule

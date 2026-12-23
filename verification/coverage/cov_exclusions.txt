@@ -1,0 +1,38 @@
+# Code-coverage exclusions of unreachable points (coverage closure COV-A, implementation review 2026-12-21).
+# Format: <rtl file><TAB><python regex on the source line><TAB><reason with proof>. Only unhit line/branch points
+# whose source line matches are excluded (scripts/cov_union.py --excl=). Keep the list short and justified.
+m_canfd_mram.sv	^\s*default:\s+w_rot_req_vector = w_req_vector;	reg_rr_ptr is reset to RX (0) and only loaded with RX or reg_active_client + 1 for an RX/TX owner (1, 2); the value 3 never occurs
+m_canfd_mram.sv	^\s*default:\s+w_gnt_client = ENUM_CLIENT_(RX|TX|TT);	inner casez on reg_rr_ptr inside a grant pattern: reg_rr_ptr is never 3 (see the rule above)
+m_canfd_mram.sv	default: begin   // COV: client code 3 is never granted	reg_active_client is loaded only from w_gnt_client, which is RX, TX or TT (0..2)
+m_canfd_mram.sv	default: begin   // COV: unused state code 3	reg_mram_state takes only IDLE, WAIT_ACK and BUBBLE (0..2); no assignment loads 3
+m_canfd_rxh.sv	^\s*default: f_dsz_bytes = 7'bx;	casez on a 3-bit dsz lists all 8 values 3'd0..3'd7
+m_canfd_rxh.sv	^\s*default: f_dlc_bytes = 7'bx;	casez on a 4-bit DLC lists all 16 values 4'd0..4'd15
+m_canfd_rxh.sv	default: begin   // COV: target REJECT goes from SEL to POP, not to the store	STORE_CHECK is entered only from SEL for FIFO0, FIFO1 or BUF; target REJECT goes to POP, so the target in STORE_W0_WAIT is never REJECT
+m_canfd_rxh.sv	default: begin   // COV: unused state codes 19..31	reg_state is loaded only with the 19 named states (0..18)
+m_canfd_txh.sv	^\s*default: f_dlc_bytes = 7'd0;	outer casez on the 1-bit i_fdf lists both values
+m_canfd_txh.sv	^\s*default: f_max_dlc = 4'b1111;	f_max_dlc is called with the element byte size (8..48: the cut happens only when the payload exceeds an element below 64 B) or with PARA_CANFD_DATA_MAX < payload (8..48); legal sizes are all listed, so the default (64 or an illegal value) is never evaluated
+m_canfd_txh.sv	^\s*3'b110: f_head_pair = i_b;	f_head_pair merges a heap whose left subtree holds the lower scan steps (leaf of step s at node 31 + s): when both inputs are valid the left rank i_a[9:5] is always lower, so (valid, valid, not lower) never occurs
+m_canfd_txh.sv	^\s*default: f_head_pair = '0;	casez patterns 0??, 10?, 111, 110 cover all 8 values
+m_canfd_txh.sv	^\s*2'b1\?: w_residue = w_gstep\[5:0\];	reg_fifo_gidx is 0 or active_idx - ded_num + 1 < fifo_num (<= 31), and the step is below fifo_num (<= 32), so gidx + step <= 62 and w_gstep[6] is never 1
+m_canfd_txh.sv	^\s*default: w_residue = '0;	casez patterns 1?, 01, 00 cover all 4 values
+m_canfd_txh.sv	^\s*default: f_win_pair = '0;	casez patterns 0??, 10?, 111, 110 cover all 8 values
+m_canfd_txh.sv	^\s*default: w_candidate = 1'b0;	casez patterns 1?, 01, 00 cover all 4 values
+m_canfd_txh.sv	^\s*default: reg_state <= reg_state;	the two casez in FETCH_WAIT and in the RESULT error branch have 3-bit selectors with patterns 1??, 01?, 001, 000 covering all 8 values
+m_canfd_txh.sv	default: begin   // COV: unused state code 15 \(the FSM has 15 states\)	reg_state is loaded only with the 15 named states (0..14)
+# --- COV-B (coverage closure of the remaining non-CSR leaves, 2026-12-23) ---
+m_canfd_flt.sv	^\s*default: o_match = 1'bx;	casez on the 2-bit i_elem_type lists 2'd0, 2'd1, 2'd2 and 2'd3 (both formats), so the default is never evaluated
+m_canfd_pn.sv	^\s*default: w_rx_data_bytes = 4'd0;	casez on the 2-bit {reg_frame_rtr, w_rx_dlc_nxt[3]} has the patterns 1?, 01 and 00, which cover all 4 values
+m_canfd_pwr.sv	default: begin   // COV: unused state codes 5..7	reg_fsm_pwr_current_state is loaded only from w_fsm_pwr_nxt_state, which takes only the five named states (codes 0..4)
+m_canfd_pwr.sv	default: begin   // COV: casez patterns 0\?\?, 11\?, 101, 100 cover all 8 values	casez on the 3-bit {w_restart_active, w_trcv_delay_complete, w_trcv_div_terminal} with the patterns 0??, 11?, 101 and 100
+m_canfd_rst.sv	default: begin   // COV: unused state code 3	reg_srst_state is loaded only with IDLE, DRAIN and PULSE (0..2); no assignment loads 3
+m_canfd_stuf.sv	^\s*else if \(reg_(tx|rx)_run_count <$	implicit else of 'run count below 5': the run counter is loaded only with 0 or 1 and incremented only while below 5 (LPARA_STUF_RUN_LIMIT), so it is at most 5; this branch is reached only with a count different from 5 (the count 5 takes the stuff branch; for Tx a count of 5 without a valid last bit takes the first if), so the count is below 5
+m_canfd_bsp.sv	^\s*default:   f_dlc_len = 7'd0;	casez on the 5-bit {i_fd, i_dlc}: 0_0000..0_0111, 0_1??? and 1_0000..1_1111 cover all 32 values
+m_canfd_bsp.sv	^\s*if \(reg_field_idx < (10'\(LPARA_(ID_A|ID_B|DLC|SBC|CRC21)_BITS\)|\{reg_data_len, 3'd0\})\)$	implicit else of the Tx bit select (ID_A, ID_B, DLC, SBC, DATA, CRC15, CRC21): reg_field_idx is 0 at the entry step of the field and returns to 0 at the step at which it reaches the last bit, the same step at which the FSM leaves the state; an error or a frame start clears both; reg_data_len and w_crc_len do not change inside the field
+m_canfd_bsp.sv	^\s*3'b001: w_bsp_field_nxt = ENUM_ST_CRC;	SBC is entered from FIX_PRE with reg_fd_seq_count = 0 (cleared at the frame start, counted only in SBC and CRC, which follow FIX_PRE); at the step of SBC bit 3 the count is 3 and reg_fd_seq_total is 21 or 25 (set at DLC bit 3 of every ISO FD frame), so the pattern 01? (FIX) always applies
+m_canfd_bsp.sv	^\s*default: w_bsp_field_nxt = ENUM_ST_INTEG;	reg_fsm_bsp_current_state is loaded only from w_fsm_bsp_nxt_state, which takes only the named states; the unused 5-bit codes never occur
+m_canfd_tt.sv	^\s*default:   f_cycle_match = 1'b0;	casez on the 6-bit code[6:1] has the patterns 000000, 000001, 00001?, 0001??, 001???, 01???? and 1?????, which cover all 64 values
+m_canfd_tt.sv	^\s*if \(LPARA_FRAME_W >= LPARA_REF_FRAME_MIN_W\) begin$	implicit else of an elaboration constant: LPARA_FRAME_W = 32 x (4 + PARA_CANFD_DATA_MAX / 4) is at least 192 for the smallest legal DATA_MAX 8, LPARA_REF_FRAME_MIN_W is 160
+m_canfd_tt.sv	^\s*else if \(!w_rx_ref_match\)$	implicit else of the skip branch 3'b01? (the second place of this text; the first one is covered): the branch is taken by w_skip, which contains ~w_rx_ref_match, or by a trigger tick with w_trg_par_bad; w_trg_par_bad needs PARA_CANFD_SAF_TRG_BUILD = 1 and a cached word whose parity differs from the parity written with it at the load, i.e. a flop upset; no injection path reaches reg_trigger_par
+m_canfd_tt.sv	default: begin   // COV: type 7 \(EndOfList\) is never inside the loaded list	trigger type 7 is never scheduled: an EndOfList word before a Watch trigger is a load error (cache not valid, cfe), one after it ends the list with reg_loaded_num = its index, so the scheduled indexes 0..loaded_num-1 never hold type 7
+# --- COV-C (coverage closure of the generated register block m_vlsit_csr_canfd, 2026-12-23) ---
+m_vlsit_csr_canfd.sv	^\s*if \(\(PARA_CFD_PNF_\w+_COUNT > 32'd0\) && \(PARA_CFD_PNF_\w+_COUNT <= LPARA_CFD_PNF_\w+_MAX_COUNT\)\)$	implicit else of the read decode of repeat index 0: the condition is an elaboration constant that is true for every legal count, because PARA_CFD_PNF_*_COUNT is 1..8 (parameter header of the block; m_canfd_top passes PARA_CANFD_PN_NUM, legal 1..8, elaboration check REQ-PARAM-002) and LPARA_CFD_PNF_*_MAX_COUNT is 8; the else of the indexes 1..7 is taken by covc_csr_n1 and the if by covc_csr_n8

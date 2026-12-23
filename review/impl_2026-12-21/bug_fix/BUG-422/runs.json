@@ -1,0 +1,21 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "tb_sys_smoke_20261222T184634_691917Z",
+      "test": "tb_sys_smoke + canfd_sva_bind.sv --assert",
+      "config": "sys default, SVA",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "tb_sys_smoke_20261222T192157_253880Z",
+      "test": "tb_sys_smoke + canfd_sva_bind.sv --assert",
+      "config": "sys default, SVA",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

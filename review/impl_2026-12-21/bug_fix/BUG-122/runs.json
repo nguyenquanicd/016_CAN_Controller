@@ -1,0 +1,37 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-122_before_1",
+      "test": "b1_bsp_dom_stk",
+      "config": "RTR_EN=1,dom_lim=16/20,verilator5.054",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-122_after_1",
+      "test": "b1_bsp_dom_stk",
+      "config": "RTR_EN=1,dom_lim=16/20,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-122_after_nb1",
+      "test": "bsp_events_dat",
+      "config": "default,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-122_after_nb2",
+      "test": "irq_event_map",
+      "config": "default,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

@@ -113,6 +113,9 @@ module tb_sys_rv;
 
     // ---- B: BUS clock stop acknowledge and the drain of the BUS domain (RV-011, REQ-PWR-008)
     case_begin("SYS-C-40", "B: o_clk_stop_ack waits for the BUS domain");
+    // init_stp_en is protected (BUG-417, 2026-12-22): written in an INIT and CCE sequence, not with INIT = 0
+    set_ctrl(2, OPTS_STOP | 32'h3);
+    set_ctrl(2, OPTS_STOP | 32'h1);
     set_ctrl(2, OPTS_STOP);
     #30000;
     n2.ram_extra = 400;                               // 4 us per message RAM access: the store of a frame takes about 80 us

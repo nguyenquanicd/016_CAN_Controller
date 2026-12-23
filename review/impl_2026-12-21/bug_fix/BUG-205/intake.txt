@@ -1,0 +1,8 @@
+Testcase:              Directed test with `sf_num=200`, an all-disabled list and one received frame; observe `flt_busy` stuck. A property `flt_busy` high for more than `(sf_num_limit)
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       rtl/csr/m_vlsit_csr_canfd.sv:4040, rtl/m_canfd_rxh.sv:236
+RESULT: READY BUG-205 (Fix RTL)

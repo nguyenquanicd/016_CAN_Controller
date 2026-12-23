@@ -1,0 +1,101 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "b602_mut/m007/tb_sys_boff_20261223T000358_578214Z",
+      "test": "tb_sys_boff",
+      "config": "sys default + canfd_sva_bind.sv --assert",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "tb_sys_boff_20261222T235155_275586Z",
+      "test": "tb_sys_boff",
+      "config": "sys default + canfd_sva_bind.sv --assert",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "b602_mut/m015/tb_sys_mode_20261223T001033_382048Z",
+      "test": "tb_sys_mode",
+      "config": "sys default + canfd_sva_bind.sv --assert",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "tb_sys_mode_20261223T063803_043334Z",
+      "test": "tb_sys_mode",
+      "config": "sys default + canfd_sva_bind.sv --assert",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "b602_mut/m021/tb_sys_delerr_20261223T000727_494925Z",
+      "test": "tb_sys_delerr",
+      "config": "sys default + canfd_sva_bind.sv --assert",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "tb_sys_delerr_20261222T235936_293467Z",
+      "test": "tb_sys_delerr",
+      "config": "sys default + canfd_sva_bind.sv --assert",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "b602_mut/m026/tb_sys_pwr_20261223T001445_694573Z",
+      "test": "tb_sys_pwr",
+      "config": "sys default + canfd_sva_bind.sv --assert",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "b602_mut/m027/tb_sys_pwr_20261223T002248_621549Z",
+      "test": "tb_sys_pwr",
+      "config": "sys default + canfd_sva_bind.sv --assert",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "b602_mut/m028/tb_sys_pwr_20261223T055915_234130Z",
+      "test": "tb_sys_pwr",
+      "config": "sys default + canfd_sva_bind.sv --assert",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "tb_sys_pwr_20261222T235155_650720Z",
+      "test": "tb_sys_pwr",
+      "config": "sys default + canfd_sva_bind.sv --assert",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "b602_mut/m027b/m027b_pwr_b4_c1",
+      "test": "tb_pwr_b4",
+      "config": "CASE=1 unit + canfd_sva_bind.sv --assert",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "b602_build/int_pwr_b4_c1",
+      "test": "tb_pwr_b4",
+      "config": "CASE=1 unit + canfd_sva_bind.sv --assert",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

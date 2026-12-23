@@ -1,0 +1,8 @@
+Testcase:              system test with a master list that has a Tx_Single of cycle code 0000110 (every fourth cycle) plus a slave checking the cycle in which the message appears; or 
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_tt.sv:1041, m_canfd_tt.sv:434, m_canfd_tt.sv:869
+RESULT: READY BUG-302 (Fix RTL)

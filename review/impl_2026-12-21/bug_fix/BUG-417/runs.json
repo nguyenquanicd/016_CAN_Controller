@@ -1,0 +1,21 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-417_before_1",
+      "test": "wprot_b4_initbits",
+      "config": "unit default",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "regression_wprot_b4_initbits_20261222T190001_239865Z",
+      "test": "wprot_b4_initbits",
+      "config": "unit default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

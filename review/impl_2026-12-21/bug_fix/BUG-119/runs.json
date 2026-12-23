@@ -1,0 +1,37 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-119_before_1",
+      "test": "b1_bsp_rtr_tx_rtr0",
+      "config": "RTR_EN=0,verilator5.054",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-119_after_1",
+      "test": "b1_bsp_rtr_tx_rtr0",
+      "config": "RTR_EN=0,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-119_after_nb1",
+      "test": "b1_bsp_rtr_tx",
+      "config": "default,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-119_after_nb2",
+      "test": "bsp_frame_tx",
+      "config": "default,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+### pattern: reg_err_start <=|w_err_first|w_crc_flag_start
+== rtl\m_canfd_bsp.sv (12)
+  420: logic w_err_first;
+  442: logic w_crc_flag_start;
+  945: assign w_err_first = w_err_detect & ~reg_err_seen;
+  951: assign w_crc_flag_start = ~w_err_detect & reg_crc_bad & w_frame_step &
+  1177: casez ({w_err_detect, (w_crc_flag_start & ~reg_frame_fd), w_frame_step})
+  1516: if (w_crc_flag_start)
+  1831: reg_err_start <= 1'b0;
+  1867: reg_err_start <= 1'b0;
+  1902: if (w_err_first || w_del_form_err) begin
+  1903: reg_err_start <= 1'b1;
+  1926: if ((w_err_first || w_del_form_err) && reg_tx_role) begin
+  1956: if (!reg_tx_role && w_crc_flag_start)
+RESULT: 12 hits in 37 files

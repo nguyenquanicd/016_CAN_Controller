@@ -1,0 +1,11 @@
+### pattern: w_tx_header1\[5\]|header1\[5\]|\[53\]
+== rtl\m_canfd_bsp.sv (6)
+  515: w_tx_len_raw = f_dlc_len(w_tx_dlc_cfg, w_tx_header1[5]);
+  516: if (w_tx_header1[5] && (w_tx_len_raw > 7'(PARA_CANFD_DATA_MAX))) begin
+  520: if (!w_tx_header1[5] && (w_tx_len_raw > 7'd8)) begin
+  525: if (w_tx_header0[29] && w_tx_header1[5]) begin
+  1290: (w_tx_header1[5] & (PARA_CANFD_FD_EN == 32'd1) & i_cfd_ctrl_fdoe & ~w_tx_header0[29]),
+  1385: reg_tx_fd <= w_tx_header1[5] & (PARA_CANFD_FD_EN == 32'd1) &
+== rtl\m_canfd_tt.sv (1)
+  464: ~i_rx_frame_can[53] & (i_rx_frame_can[30] == i_ref_xtd) &
+RESULT: 7 hits in 37 files

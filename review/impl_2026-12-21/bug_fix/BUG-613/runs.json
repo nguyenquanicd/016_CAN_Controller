@@ -1,0 +1,37 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-613_before_1",
+      "test": "cova_txh_ramerr",
+      "config": "full",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-613_after_1",
+      "test": "cova_txh_ramerr",
+      "config": "full",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-613_after_nb1",
+      "test": "b2_txh_207",
+      "config": "full",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-613_after_nb2",
+      "test": "cova_txh_ramerr_ie0",
+      "config": "IE=0",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

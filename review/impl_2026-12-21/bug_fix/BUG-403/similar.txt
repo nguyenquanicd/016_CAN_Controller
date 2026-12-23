@@ -1,0 +1,31 @@
+### similar /&\s*~reg_\w+_d\b/ (rc=0)
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_dma.sv (2)
+  275: assign w_ack_no_req = (PARA_CANFD_DMA_HS == 32'd0) ? (i_ack & ~o_req & ~reg_req_d & ~reg_ack_d) : '0
+  276: assign w_fall_bad = reg_req_d & ~o_req & ~reg_ack_d & ~i_ack & ~reg_flush_d & ~{LPARA_DMA_CH_NUM{reg
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_eml.sv (3)
+  232: assign o_evt_err_wrn = o_err_warning & ~reg_warn_d;
+  233: assign o_evt_err_psv = o_err_passive & ~reg_passive_d;
+  234: assign o_evt_bus_off = o_bus_off & ~reg_bus_off_d;
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_irq.sv (3)
+  92: assign w_irq_inj_edge = (i_irq_inj & ~reg_irq_inj_d) & {LPARA_CANFD_EVENT_W{LPARA_INJ_ON[0]}};
+  99: assign w_tt_irq_inj_edge = (i_tt_irq_inj & ~reg_tt_irq_inj_d) & {PARA_CANFD_TT_EVENT_W{LPARA_INJ_ON[
+  116: assign w_tdc_irq_inj_edge = i_tdc_irq_inj & ~reg_tdc_irq_inj_d & LPARA_INJ_ON[0];
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_pwr.sv (1)
+  156: assign o_init_set_clk = w_stop_cond & ~reg_stop_cond_d;
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_tt.sv (3)
+  471: assign w_swatch_edge = w_tt_swatch_trig_sync & ~reg_swatch_d;
+  564: assign w_ecs_rise = i_tt_ecs_cmd_can & ~reg_ecs_level_d;
+  1140: reg_cmd_done <= {i_gap_fgp, i_gap_nig, i_appwd_kick} & ~reg_cmd_level_d;
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_wake.sv (1)
+  74: reg_wake_trcv_event <= w_trcv_sync & ~reg_trcv_d;
+RESULT: 13 hits in 37 files
+
+### similar /_sync\s*&\s*~reg_/ (rc=0)
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_bsp.sv (1)
+  614: ~i_rx_sync & ~reg_rx_start_seen &
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_tt.sv (1)
+  471: assign w_swatch_edge = w_tt_swatch_trig_sync & ~reg_swatch_d;
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_wake.sv (1)
+  74: reg_wake_trcv_event <= w_trcv_sync & ~reg_trcv_d;
+RESULT: 3 hits in 37 files
+

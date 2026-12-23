@@ -1,4 +1,7 @@
-"""Write lint/vlsit_canfd_waiver.vlt from the unique Verilator warnings of a lint matrix run.
+"""NOT IN USE since 2026-12-23: the IP has no waivers (LINT.md section 10). Kept as the record of how the
+waiver file of 2026-12-05 was made; running it again would write waivers.
+
+Write lint/vlsit_canfd_waiver.vlt from the unique Verilator warnings of a lint matrix run.
 Usage: python lint/make_waiver.py <dir with sim_uniq.json and syn_uniq.json>
 Each waived warning gets one lint_off line keyed by rule, file and signal, with the waiver ID (L-xx) of
 spec/VLSIT_CAN_FD_CONTROLLER_LINT.md section 5. The OPEN items are never waived (none since DEC-180)."""

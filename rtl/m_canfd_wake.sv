@@ -31,14 +31,13 @@ module m_canfd_wake #(
   input  wire        i_rx_sync,
   input  wire        i_trcv_wake,
 
-  // One-clock wake-up events
+  // One-clock bus wake-up event; synchronized transceiver wake level (BUG-403)
   output logic       o_wake_bus_event,
   output logic       o_wake_trcv_event
 );
 
   logic       w_rx_sync;
   logic       w_trcv_sync;
-  logic       reg_trcv_d;
   logic [10:0] reg_dom_count;
   logic       reg_dom_seen;
   logic       reg_wake_bus_event;
@@ -66,12 +65,11 @@ module m_canfd_wake #(
     if (!i_rst_n_can) begin
       reg_dom_count <= 11'd0;
       reg_dom_seen <= 1'b0;
-      reg_trcv_d <= 1'b0;
       reg_wake_bus_event <= 1'b0;
       reg_wake_trcv_event <= 1'b0;
     end else begin
-      reg_trcv_d <= w_trcv_sync;
-      reg_wake_trcv_event <= w_trcv_sync & ~reg_trcv_d;
+      // BUG-403: a level, so a request that rose before the listening states still wakes the node
+      reg_wake_trcv_event <= w_trcv_sync;
       reg_wake_bus_event <= 1'b0;
       if (!i_wake_bus_en || w_rx_sync) begin
         reg_dom_count <= 11'd0;
@@ -86,7 +84,7 @@ module m_canfd_wake #(
     end
   end
 
-  // Drive the registered events to the power controller.
+  // Drive the registered bus event and transceiver level to the power controller.
   assign o_wake_bus_event = reg_wake_bus_event;
   assign o_wake_trcv_event = reg_wake_trcv_event;
 

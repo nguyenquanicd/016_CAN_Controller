@@ -1,0 +1,15 @@
+### pattern: _count <= 4.d0|reg_interm_count|reg_suspend_count|reg_crc_wait_count
+== rtl\m_canfd_bsp.sv (42)
+  263: logic [3:0] reg_interm_count;
+  267: logic [3:0] reg_crc_wait_count;
+  268: logic [3:0] reg_suspend_count;
+  611: (reg_interm_count == 4'd2)) |
+  778: (reg_interm_count != 4'd0)) |
+  954: (reg_crc_wait_count == 4'd2)));
+  1166: if (w_frame_step && (reg_crc_wait_count == 4'd2))
+  1202: (reg_interm_count < 4'd2)),
+  1204: (reg_interm_count == 4'd0) & (reg_ovl_req_count < 4'd2)),
+  1205: (w_frame_step & (reg_interm_count == 4'd2))})
+  1218: else if (w_frame_step && (reg_suspend_count == 4'd7))
+  1364: reg_ovl_req_count <= 4'd0;
+RESULT: 42 hits in 37 files

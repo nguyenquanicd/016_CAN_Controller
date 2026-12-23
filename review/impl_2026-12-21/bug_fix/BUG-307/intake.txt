@@ -1,0 +1,8 @@
+Testcase:              directed test with TT_EN=0: send a frame with ID 0 and check `cfd_ttirq_raw` and `o_tt_sync_mark`; write tt_mode = 2 and request sleep.
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_tt.sv:1149, m_canfd_tt.sv:827
+RESULT: READY BUG-307 (Fix RTL)

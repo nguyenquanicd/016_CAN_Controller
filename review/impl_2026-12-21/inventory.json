@@ -1,0 +1,4504 @@
+{
+  "spec": "C:/HQuan/012_MyGithub/VLSIT_OPEN_IP_CORE/016_CAN_Controller/spec/VLSIT_CAN_FD_CONTROLLER_HDS.md",
+  "front_matter": {
+    "document_type": "asic_ip_design_specification",
+    "document_id": "CAN-FD-CONTROLLER-SPEC",
+    "title": "CAN FD Controller Hardware Design Specification",
+    "ip_name": "CAN FD Controller",
+    "version": "0.4",
+    "last_updated": "2026-11-10",
+    "status": "Draft",
+    "language": "SystemVerilog IEEE 1800-2017",
+    "rtl_rules": "../../spec_template/VLSIT_RTL_Design_Rule.md",
+    "csr_spec": "CAN_FD_Controller_CSR.xlsx"
+  },
+  "sections": [
+    {
+      "level": 2,
+      "title": "Document map",
+      "chars": 1573,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 2,
+      "title": "1. Purpose, scope, and product context",
+      "chars": 0,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "1.1 Purpose and scope",
+      "chars": 2204,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "1.2 Deployment assumptions",
+      "chars": 909,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "1.3 Feature summary",
+      "chars": 3924,
+      "tables": 1,
+      "req_ids": [
+        "REQ-BTL-001",
+        "REQ-BTL-005",
+        "REQ-CLK-001",
+        "REQ-CLK-002",
+        "REQ-ERR-001",
+        "REQ-ERR-005",
+        "REQ-FUNC-001",
+        "REQ-FUNC-002",
+        "REQ-FUNC-003",
+        "REQ-FUNC-004",
+        "REQ-FUNC-005",
+        "REQ-FUNC-009",
+        "REQ-FUNC-010",
+        "REQ-FUNC-011",
+        "REQ-FUNC-012",
+        "REQ-FUNC-013",
+        "REQ-FUNC-014",
+        "REQ-FUNC-015",
+        "REQ-FUNC-016",
+        "REQ-IF-001",
+        "REQ-IF-002",
+        "REQ-IF-003",
+        "REQ-IF-004",
+        "REQ-IF-005",
+        "REQ-IF-006",
+        "REQ-IF-007",
+        "REQ-MSG-001",
+        "REQ-MSG-002",
+        "REQ-MSG-003",
+        "REQ-MSG-004",
+        "REQ-MSG-005",
+        "REQ-MSG-006",
+        "REQ-MSG-010",
+        "REQ-PARAM-001",
+        "REQ-PARAM-002",
+        "REQ-PN-001",
+        "REQ-PN-002",
+        "REQ-PWR-001",
+        "REQ-PWR-003",
+        "REQ-RESET-001",
+        "REQ-RESET-002",
+        "REQ-SAFE-001",
+        "REQ-SAFE-002",
+        "REQ-SAFE-012",
+        "REQ-TS-001",
+        "REQ-TS-003",
+        "REQ-TT-001",
+        "REQ-TT-008",
+        "REQ-TT-018"
+      ],
+      "tests": [],
+      "properties": [],
+      "quantified": [
+        "29 bit",
+        "32 bits"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "1.4 Real-world applications of the features",
+      "chars": 6831,
+      "tables": 1,
+      "req_ids": [
+        "REQ-BTL-001",
+        "REQ-BTL-005",
+        "REQ-CLK-001",
+        "REQ-ERR-001",
+        "REQ-ERR-003",
+        "REQ-FUNC-001",
+        "REQ-FUNC-002",
+        "REQ-FUNC-003",
+        "REQ-FUNC-006",
+        "REQ-FUNC-010",
+        "REQ-IF-001",
+        "REQ-IF-002",
+        "REQ-IF-003",
+        "REQ-IF-004",
+        "REQ-IF-006",
+        "REQ-IF-007",
+        "REQ-MSG-001",
+        "REQ-MSG-003",
+        "REQ-MSG-004",
+        "REQ-MSG-005",
+        "REQ-MSG-006",
+        "REQ-MSG-010",
+        "REQ-PN-001",
+        "REQ-PWR-001",
+        "REQ-SAFE-001",
+        "REQ-SAFE-005",
+        "REQ-TS-001",
+        "REQ-TS-003",
+        "REQ-TT-001",
+        "REQ-TT-008"
+      ],
+      "tests": [],
+      "properties": [],
+      "quantified": [
+        "1 ns",
+        "1 us",
+        "100 MHz",
+        "40 MHz",
+        "64 bytes",
+        "8 bytes"
+      ]
+    },
+    {
+      "level": 2,
+      "title": "2. Normative references and precedence",
+      "chars": 0,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "2.1 Normative references",
+      "chars": 5100,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "2.2 Source-of-truth and conflict handling",
+      "chars": 1314,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "2.3 Target protocol profiles and conformance status",
+      "chars": 1635,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 2,
+      "title": "3. Requirements and traceability",
+      "chars": 73318,
+      "tables": 1,
+      "req_ids": [
+        "REQ-BTL-001",
+        "REQ-BTL-002",
+        "REQ-BTL-003",
+        "REQ-BTL-004",
+        "REQ-BTL-005",
+        "REQ-BTL-006",
+        "REQ-BTL-007",
+        "REQ-BTL-008",
+        "REQ-BTL-009",
+        "REQ-BTL-010",
+        "REQ-BTL-011",
+        "REQ-BTL-012",
+        "REQ-CLK-001",
+        "REQ-CLK-002",
+        "REQ-ERR-001",
+        "REQ-ERR-002",
+        "REQ-ERR-003",
+        "REQ-ERR-004",
+        "REQ-ERR-005",
+        "REQ-ERR-006",
+        "REQ-ERR-007",
+        "REQ-ERR-008",
+        "REQ-FUNC-001",
+        "REQ-FUNC-002",
+        "REQ-FUNC-003",
+        "REQ-FUNC-004",
+        "REQ-FUNC-005",
+        "REQ-FUNC-006",
+        "REQ-FUNC-007",
+        "REQ-FUNC-008",
+        "REQ-FUNC-009",
+        "REQ-FUNC-010",
+        "REQ-FUNC-011",
+        "REQ-FUNC-012",
+        "REQ-FUNC-013",
+        "REQ-FUNC-014",
+        "REQ-FUNC-015",
+        "REQ-FUNC-016",
+        "REQ-FUNC-017",
+        "REQ-FUNC-018",
+        "REQ-FUNC-019",
+        "REQ-FUNC-020",
+        "REQ-FUNC-021",
+        "REQ-FUNC-022",
+        "REQ-IF-001",
+        "REQ-IF-002",
+        "REQ-IF-003",
+        "REQ-IF-004",
+        "REQ-IF-005",
+        "REQ-IF-006",
+        "REQ-IF-007",
+        "REQ-IF-008",
+        "REQ-IF-009",
+        "REQ-IF-010",
+        "REQ-IF-011",
+        "REQ-IF-012",
+        "REQ-MSG-001",
+        "REQ-MSG-002",
+        "REQ-MSG-003",
+        "REQ-MSG-004",
+        "REQ-MSG-005",
+        "REQ-MSG-006",
+        "REQ-MSG-007",
+        "REQ-MSG-008",
+        "REQ-MSG-009",
+        "REQ-MSG-010",
+        "REQ-MSG-011",
+        "REQ-MSG-012",
+        "REQ-MSG-013",
+        "REQ-MSG-014",
+        "REQ-MSG-015",
+        "REQ-MSG-016",
+        "REQ-MSG-017",
+        "REQ-MSG-018",
+        "REQ-MSG-019",
+        "REQ-MSG-020",
+        "REQ-MSG-021",
+        "REQ-MSG-022",
+        "REQ-PARAM-001",
+        "REQ-PARAM-002",
+        "REQ-PD-001",
+        "REQ-PERF-001",
+        "REQ-PERF-002",
+        "REQ-PN-001",
+        "REQ-PN-002",
+        "REQ-PN-003",
+        "REQ-PWR-001",
+        "REQ-PWR-002",
+        "REQ-PWR-003",
+        "REQ-PWR-004",
+        "REQ-PWR-005",
+        "REQ-PWR-006",
+        "REQ-PWR-007",
+        "REQ-PWR-008",
+        "REQ-RESET-001",
+        "REQ-RESET-002",
+        "REQ-RESET-003",
+        "REQ-RTL-001",
+        "REQ-RTL-002",
+        "REQ-SAFE-001",
+        "REQ-SAFE-002",
+        "REQ-SAFE-003",
+        "REQ-SAFE-004",
+        "REQ-SAFE-005",
+        "REQ-SAFE-006",
+        "REQ-SAFE-007",
+        "REQ-SAFE-008",
+        "REQ-SAFE-009",
+        "REQ-SAFE-010",
+        "REQ-SAFE-011",
+        "REQ-SAFE-012",
+        "REQ-TS-001",
+        "REQ-TS-002",
+        "REQ-TS-003",
+        "REQ-TT-001",
+        "REQ-TT-002",
+        "REQ-TT-003",
+        "REQ-TT-004",
+        "REQ-TT-005",
+        "REQ-TT-006",
+        "REQ-TT-007",
+        "REQ-TT-008",
+        "REQ-TT-009",
+        "REQ-TT-010",
+        "REQ-TT-011",
+        "REQ-TT-012",
+        "REQ-TT-013",
+        "REQ-TT-014",
+        "REQ-TT-015",
+        "REQ-TT-016",
+        "REQ-TT-017",
+        "REQ-TT-018",
+        "REQ-TT-019",
+        "REQ-TT-020",
+        "REQ-TT-021",
+        "REQ-VER-001",
+        "REQ-VER-002"
+      ],
+      "tests": [
+        "TEST-010",
+        "TEST-012",
+        "TEST-017",
+        "TEST-029",
+        "TEST-040",
+        "TEST-045",
+        "TEST-064",
+        "TEST-065",
+        "TEST-067",
+        "TEST-071",
+        "TEST-072",
+        "TEST-073",
+        "TEST-074",
+        "TEST-082",
+        "TEST-087",
+        "TEST-110",
+        "TEST-114",
+        "TEST-125",
+        "TEST-126",
+        "TEST-127",
+        "TEST-128",
+        "TEST-132"
+      ],
+      "properties": [
+        "SVA-001",
+        "SVA-002",
+        "SVA-003",
+        "SVA-004",
+        "SVA-006",
+        "SVA-007",
+        "SVA-008",
+        "SVA-015",
+        "SVA-016",
+        "SVA-017",
+        "SVA-018",
+        "SVA-019",
+        "SVA-020",
+        "SVA-021",
+        "SVA-025",
+        "SVA-026",
+        "SVA-027",
+        "SVA-028",
+        "SVA-029"
+      ],
+      "quantified": [
+        "16 bits",
+        "16 bytes",
+        "2 byte",
+        "97 ns"
+      ]
+    },
+    {
+      "level": 2,
+      "title": "4. Features and configurations",
+      "chars": 2230,
+      "tables": 1,
+      "req_ids": [
+        "REQ-PARAM-001",
+        "REQ-PARAM-002"
+      ],
+      "tests": [
+        "TEST-001",
+        "TEST-023",
+        "TEST-024",
+        "TEST-033"
+      ],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 2,
+      "title": "5. Architecture",
+      "chars": 0,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "5.1 Overview and block responsibilities",
+      "chars": 7169,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "5.2 Block diagram",
+      "chars": 12968,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "5.3 Transaction and dataflow",
+      "chars": 1494,
+      "tables": 0,
+      "req_ids": [
+        "REQ-CLK-002",
+        "REQ-MSG-010"
+      ],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "5.4 Invariants",
+      "chars": 851,
+      "tables": 0,
+      "req_ids": [
+        "REQ-ERR-002"
+      ],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 2,
+      "title": "6. External interfaces and ports",
+      "chars": 0,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "6.1 Interface inventory",
+      "chars": 2000,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "6.2 Complete port list",
+      "chars": 10910,
+      "tables": 1,
+      "req_ids": [
+        "REQ-PARAM-001"
+      ],
+      "tests": [],
+      "properties": [],
+      "quantified": [
+        "1 cycle"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "6.3 Protocol behavior",
+      "chars": 2885,
+      "tables": 1,
+      "req_ids": [
+        "REQ-FUNC-003",
+        "REQ-FUNC-015",
+        "REQ-IF-001",
+        "REQ-IF-002",
+        "REQ-IF-003",
+        "REQ-IF-006",
+        "REQ-MSG-001",
+        "REQ-PWR-001",
+        "REQ-SAFE-002"
+      ],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "6.4 Interrupts and events",
+      "chars": 5083,
+      "tables": 1,
+      "req_ids": [
+        "REQ-IF-004",
+        "REQ-SAFE-002",
+        "REQ-TT-007",
+        "REQ-TT-008"
+      ],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 2,
+      "title": "7. Clock, reset, and power",
+      "chars": 0,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "7.1 Clock domains",
+      "chars": 703,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "7.2 CDC and RDC",
+      "chars": 12072,
+      "tables": 1,
+      "req_ids": [
+        "REQ-CLK-002",
+        "REQ-PN-001"
+      ],
+      "tests": [
+        "TEST-022",
+        "TEST-029",
+        "TEST-071",
+        "TEST-072",
+        "TEST-075",
+        "TEST-076",
+        "TEST-077",
+        "TEST-079",
+        "TEST-125",
+        "TEST-130",
+        "TEST-132"
+      ],
+      "properties": [
+        "SVA-004"
+      ],
+      "quantified": [
+        "39 bits",
+        "64 bytes"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "7.3 Reset domains and sequencing",
+      "chars": 2029,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "7.4 Power intent (if applicable)",
+      "chars": 1114,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 2,
+      "title": "8. Parameters and elaboration configurations",
+      "chars": 13146,
+      "tables": 2,
+      "req_ids": [
+        "REQ-PARAM-002",
+        "REQ-SAFE-004"
+      ],
+      "tests": [],
+      "properties": [],
+      "quantified": [
+        "15 bits",
+        "16 bits"
+      ]
+    },
+    {
+      "level": 2,
+      "title": "9. Data representation and arithmetic",
+      "chars": 7869,
+      "tables": 2,
+      "req_ids": [
+        "REQ-FUNC-009",
+        "REQ-MSG-002",
+        "REQ-MSG-021"
+      ],
+      "tests": [],
+      "properties": [],
+      "quantified": [
+        "32 bits",
+        "5 bits",
+        "6 bits",
+        "64 bytes",
+        "7 bits",
+        "8 bits",
+        "8 bytes",
+        "9 bits"
+      ]
+    },
+    {
+      "level": 2,
+      "title": "10. Detailed functional behavior",
+      "chars": 0,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "10.1 Modes and state transitions",
+      "chars": 4552,
+      "tables": 1,
+      "req_ids": [
+        "REQ-ERR-002",
+        "REQ-FUNC-020"
+      ],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "10.2 Operations",
+      "chars": 6739,
+      "tables": 1,
+      "req_ids": [
+        "REQ-FUNC-011",
+        "REQ-PN-001",
+        "REQ-PN-002",
+        "REQ-SAFE-003"
+      ],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "10.3 Cycle-level behavior",
+      "chars": 228463,
+      "tables": 2,
+      "req_ids": [
+        "REQ-BTL-001",
+        "REQ-BTL-003",
+        "REQ-BTL-004",
+        "REQ-BTL-005",
+        "REQ-BTL-006",
+        "REQ-BTL-007",
+        "REQ-BTL-009",
+        "REQ-BTL-010",
+        "REQ-CLK-002",
+        "REQ-ERR-001",
+        "REQ-ERR-003",
+        "REQ-ERR-007",
+        "REQ-FUNC-001",
+        "REQ-FUNC-005",
+        "REQ-FUNC-011",
+        "REQ-FUNC-014",
+        "REQ-FUNC-015",
+        "REQ-FUNC-018",
+        "REQ-FUNC-019",
+        "REQ-FUNC-020",
+        "REQ-FUNC-021",
+        "REQ-FUNC-022",
+        "REQ-IF-002",
+        "REQ-IF-003",
+        "REQ-IF-004",
+        "REQ-IF-006",
+        "REQ-MSG-001",
+        "REQ-MSG-003",
+        "REQ-MSG-004",
+        "REQ-MSG-006",
+        "REQ-MSG-008",
+        "REQ-MSG-011",
+        "REQ-MSG-016",
+        "REQ-MSG-018",
+        "REQ-PN-001",
+        "REQ-PN-003",
+        "REQ-PWR-001",
+        "REQ-PWR-002",
+        "REQ-PWR-004",
+        "REQ-PWR-005",
+        "REQ-PWR-007",
+        "REQ-PWR-008",
+        "REQ-RESET-002",
+        "REQ-RESET-003",
+        "REQ-SAFE-001",
+        "REQ-SAFE-003",
+        "REQ-SAFE-004",
+        "REQ-SAFE-005",
+        "REQ-SAFE-006",
+        "REQ-SAFE-007",
+        "REQ-SAFE-008",
+        "REQ-SAFE-009",
+        "REQ-SAFE-010",
+        "REQ-SAFE-012",
+        "REQ-TS-001",
+        "REQ-TS-002",
+        "REQ-TS-003",
+        "REQ-TT-002",
+        "REQ-TT-003",
+        "REQ-TT-006",
+        "REQ-TT-009",
+        "REQ-TT-010",
+        "REQ-TT-014",
+        "REQ-TT-015",
+        "REQ-TT-018"
+      ],
+      "tests": [
+        "TEST-029",
+        "TEST-045",
+        "TEST-046",
+        "TEST-061",
+        "TEST-084",
+        "TEST-085",
+        "TEST-086",
+        "TEST-104",
+        "TEST-106",
+        "TEST-107",
+        "TEST-108",
+        "TEST-109",
+        "TEST-110",
+        "TEST-112",
+        "TEST-113",
+        "TEST-114",
+        "TEST-115",
+        "TEST-116",
+        "TEST-118",
+        "TEST-119",
+        "TEST-120",
+        "TEST-121",
+        "TEST-122",
+        "TEST-123",
+        "TEST-124",
+        "TEST-125",
+        "TEST-126",
+        "TEST-127",
+        "TEST-128",
+        "TEST-129",
+        "TEST-130",
+        "TEST-133"
+      ],
+      "properties": [
+        "COV-010",
+        "SVA-015",
+        "SVA-019",
+        "SVA-030"
+      ],
+      "quantified": [
+        "0 bit",
+        "0 bits",
+        "0.8 us",
+        "005 Bit",
+        "006 Bit",
+        "019 Bit",
+        "020 Bit",
+        "054 bit",
+        "1 bit",
+        "1 us",
+        "1.5 us",
+        "1.9 us",
+        "10 ns",
+        "10 us",
+        "100 MHz",
+        "100 ns",
+        "11 bits",
+        "122 bits",
+        "127 bits",
+        "14 us",
+        "150 ns",
+        "150 us",
+        "155 ns",
+        "16 bits",
+        "16 bytes",
+        "160 ns",
+        "165 bits",
+        "175 bits",
+        "179 us",
+        "1825 ns",
+        "193 bits",
+        "19300 ns",
+        "19750 ns",
+        "2 bits",
+        "2 us",
+        "20 ns",
+        "20 us",
+        "200 ns",
+        "2000 ns",
+        "21.8 us",
+        "21.9 us",
+        "2150 ns",
+        "22 us",
+        "230 us",
+        "235 ns",
+        "261 bits",
+        "279 bits",
+        "28 us",
+        "285 bits",
+        "2873 us",
+        "293 bits",
+        "3 cycle",
+        "3 us",
+        "30 us",
+        "300 us",
+        "3052 us",
+        "306 bits",
+        "32 bits",
+        "32 cycles",
+        "33 bits",
+        "35 bits",
+        "35.8 us",
+        "4 us",
+        "40 MHz",
+        "40 ns",
+        "40 us",
+        "400 ns",
+        "400 us",
+        "4000 ns",
+        "4075 ns",
+        "41 us",
+        "5 bits",
+        "5 us",
+        "50 us",
+        "500 ns",
+        "55.8 us",
+        "6 bit",
+        "6 bits",
+        "60 ns",
+        "600 us",
+        "6075 ns",
+        "64 bytes",
+        "64 cycles",
+        "640 bits",
+        "700 ns",
+        "75 ns",
+        "754 bit",
+        "78 ns",
+        "8 bit",
+        "8 bits",
+        "8 us",
+        "80 ns",
+        "97 ns"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "10.4 Arbitration, buffering, and throughput",
+      "chars": 1156,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "10.5 Memories and storage",
+      "chars": 3523,
+      "tables": 1,
+      "req_ids": [
+        "REQ-MSG-010"
+      ],
+      "tests": [],
+      "properties": [],
+      "quantified": [
+        "21 bits",
+        "33 bits",
+        "64 bytes"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "10.6 Bit timing and sampling design (m_canfd_btl, m_canfd_tdc)",
+      "chars": 26457,
+      "tables": 6,
+      "req_ids": [
+        "REQ-BTL-006",
+        "REQ-BTL-007",
+        "REQ-BTL-008"
+      ],
+      "tests": [
+        "TEST-036"
+      ],
+      "properties": [],
+      "quantified": [
+        "1\nbit",
+        "1150 ns",
+        "12.5 ns",
+        "2 us",
+        "200 ns",
+        "25 ns",
+        "250 ns",
+        "50 ns",
+        "500 ns",
+        "6.1 Bit",
+        "6.6 Bit",
+        "80 MHz",
+        "937.5 ns"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "10.7 Frame engine design (m_canfd_bsp, m_canfd_stuf, m_canfd_crc)",
+      "chars": 13336,
+      "tables": 3,
+      "req_ids": [
+        "REQ-FUNC-006",
+        "REQ-FUNC-007",
+        "REQ-FUNC-008",
+        "REQ-FUNC-021",
+        "REQ-MSG-021"
+      ],
+      "tests": [
+        "TEST-048",
+        "TEST-125"
+      ],
+      "properties": [],
+      "quantified": [
+        "000 ns",
+        "150 ns",
+        "2 us",
+        "3 bits",
+        "32 bits",
+        "64 bytes",
+        "8 bits",
+        "8 bytes"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "10.8 Error monitoring and fault confinement (m_canfd_bsp, m_canfd_eml)",
+      "chars": 10674,
+      "tables": 2,
+      "req_ids": [
+        "REQ-FUNC-009",
+        "REQ-FUNC-018"
+      ],
+      "tests": [
+        "TEST-040"
+      ],
+      "properties": [
+        "SVA-015"
+      ],
+      "quantified": [
+        "6 bits"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "10.9 Verification evidence of this part",
+      "chars": 657,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "10.10 Software reset of the message handling side (m_canfd_rst, DEC-022)",
+      "chars": 3952,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [
+        "TEST-041"
+      ],
+      "properties": [
+        "SVA-016"
+      ],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "10.11 Receive path, acceptance filter and FIFO design (m_canfd_rxh, m_canfd_flt)",
+      "chars": 11324,
+      "tables": 4,
+      "req_ids": [
+        "REQ-IF-002",
+        "REQ-MSG-010",
+        "REQ-SAFE-002"
+      ],
+      "tests": [
+        "TEST-042",
+        "TEST-043"
+      ],
+      "properties": [
+        "SVA-017"
+      ],
+      "quantified": [
+        "11 bits",
+        "29 bits",
+        "6 bits"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "10.12 Transmit path design (m_canfd_txh)",
+      "chars": 17436,
+      "tables": 6,
+      "req_ids": [
+        "REQ-MSG-010",
+        "REQ-MSG-018"
+      ],
+      "tests": [
+        "TEST-044",
+        "TEST-045",
+        "TEST-046"
+      ],
+      "properties": [
+        "SVA-018",
+        "SVA-019"
+      ],
+      "quantified": [
+        "100 MHz",
+        "25 MHz",
+        "50 MHz",
+        "64 bytes"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "10.13 TTCAN design (m_canfd_tt)",
+      "chars": 25353,
+      "tables": 6,
+      "req_ids": [
+        "REQ-TT-018"
+      ],
+      "tests": [
+        "TEST-051",
+        "TEST-052",
+        "TEST-053",
+        "TEST-054",
+        "TEST-055",
+        "TEST-056",
+        "TEST-057",
+        "TEST-075",
+        "TEST-076",
+        "TEST-077",
+        "TEST-078",
+        "TEST-079",
+        "TEST-081",
+        "TEST-106",
+        "TEST-110"
+      ],
+      "properties": [
+        "SVA-022",
+        "SVA-023",
+        "SVA-024"
+      ],
+      "quantified": [
+        "1 us",
+        "2 byte",
+        "64 cycles",
+        "7 bits",
+        "80 MHz"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "10.14 DMA interface design (m_canfd_dma, PARA_CANFD_DMA_EN)",
+      "chars": 7958,
+      "tables": 1,
+      "req_ids": [
+        "REQ-MSG-010"
+      ],
+      "tests": [
+        "TEST-058",
+        "TEST-059"
+      ],
+      "properties": [
+        "SVA-025"
+      ],
+      "quantified": [
+        "16 bits"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "10.15 Power, sleep, wake-up and partial networking design (m_canfd_pwr, m_canfd_pn)",
+      "chars": 12005,
+      "tables": 3,
+      "req_ids": [
+        "REQ-PN-001",
+        "REQ-PN-003",
+        "REQ-PWR-002",
+        "REQ-PWR-008"
+      ],
+      "tests": [
+        "TEST-060",
+        "TEST-061"
+      ],
+      "properties": [
+        "SVA-026",
+        "SVA-027"
+      ],
+      "quantified": [
+        "11 bits",
+        "29 bits"
+      ]
+    },
+    {
+      "level": 2,
+      "title": "11. Register and programming model",
+      "chars": 183,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "11.1 CSR specification source",
+      "chars": 2992,
+      "tables": 1,
+      "req_ids": [
+        "REQ-PARAM-001"
+      ],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "11.2 Software sequences",
+      "chars": 12336,
+      "tables": 2,
+      "req_ids": [
+        "REQ-BTL-002",
+        "REQ-BTL-005",
+        "REQ-BTL-010"
+      ],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "11.3 CSR connection to the design",
+      "chars": 21737,
+      "tables": 1,
+      "req_ids": [
+        "REQ-CLK-002"
+      ],
+      "tests": [
+        "TEST-133"
+      ],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "11.4 APB access behavior of the CSR",
+      "chars": 1642,
+      "tables": 1,
+      "req_ids": [
+        "REQ-SAFE-003"
+      ],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 2,
+      "title": "12. Error handling and recovery",
+      "chars": 4648,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 2,
+      "title": "13. Performance, power, and area",
+      "chars": 1933,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 2,
+      "title": "14. RTL implementation contract",
+      "chars": 0,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "14.1 Required coding baseline",
+      "chars": 725,
+      "tables": 0,
+      "req_ids": [
+        "REQ-RTL-001",
+        "REQ-RTL-002",
+        "REQ-VER-001"
+      ],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "14.2 RTL hierarchy",
+      "chars": 87065,
+      "tables": 24,
+      "req_ids": [
+        "REQ-IF-004",
+        "REQ-IF-006",
+        "REQ-MSG-001",
+        "REQ-MSG-010",
+        "REQ-MSG-021",
+        "REQ-PARAM-001",
+        "REQ-PARAM-002",
+        "REQ-SAFE-001",
+        "REQ-SAFE-003",
+        "REQ-SAFE-010",
+        "REQ-TS-001",
+        "REQ-TS-003",
+        "REQ-TT-006",
+        "REQ-TT-021"
+      ],
+      "tests": [
+        "TEST-029",
+        "TEST-041",
+        "TEST-071"
+      ],
+      "properties": [],
+      "quantified": [
+        "13 bits",
+        "2.2 Bit",
+        "32 bits",
+        "64 bytes"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "14.3 Synthesis assumptions",
+      "chars": 1160,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 2,
+      "title": "15. Verification specification",
+      "chars": 0,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "15.1 Scope and strategy",
+      "chars": 2865,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [
+        "TEST-085",
+        "TEST-086"
+      ],
+      "properties": [],
+      "quantified": [
+        "12.5 ns"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "15.2 Requirement-based test plan",
+      "chars": 55101,
+      "tables": 1,
+      "req_ids": [
+        "REQ-BTL-001",
+        "REQ-BTL-002",
+        "REQ-BTL-003",
+        "REQ-BTL-004",
+        "REQ-BTL-005",
+        "REQ-BTL-006",
+        "REQ-BTL-007",
+        "REQ-BTL-008",
+        "REQ-BTL-009",
+        "REQ-BTL-010",
+        "REQ-BTL-011",
+        "REQ-BTL-012",
+        "REQ-CLK-001",
+        "REQ-CLK-002",
+        "REQ-ERR-001",
+        "REQ-ERR-002",
+        "REQ-ERR-003",
+        "REQ-ERR-004",
+        "REQ-ERR-005",
+        "REQ-ERR-006",
+        "REQ-ERR-007",
+        "REQ-ERR-008",
+        "REQ-FUNC-001",
+        "REQ-FUNC-002",
+        "REQ-FUNC-003",
+        "REQ-FUNC-004",
+        "REQ-FUNC-005",
+        "REQ-FUNC-006",
+        "REQ-FUNC-007",
+        "REQ-FUNC-008",
+        "REQ-FUNC-010",
+        "REQ-FUNC-011",
+        "REQ-FUNC-012",
+        "REQ-FUNC-013",
+        "REQ-FUNC-014",
+        "REQ-FUNC-015",
+        "REQ-FUNC-016",
+        "REQ-FUNC-017",
+        "REQ-FUNC-018",
+        "REQ-FUNC-019",
+        "REQ-FUNC-020",
+        "REQ-FUNC-021",
+        "REQ-FUNC-022",
+        "REQ-IF-001",
+        "REQ-IF-002",
+        "REQ-IF-003",
+        "REQ-IF-004",
+        "REQ-IF-005",
+        "REQ-IF-006",
+        "REQ-IF-007",
+        "REQ-IF-008",
+        "REQ-IF-009",
+        "REQ-IF-010",
+        "REQ-IF-011",
+        "REQ-IF-012",
+        "REQ-MSG-001",
+        "REQ-MSG-002",
+        "REQ-MSG-003",
+        "REQ-MSG-004",
+        "REQ-MSG-005",
+        "REQ-MSG-006",
+        "REQ-MSG-007",
+        "REQ-MSG-008",
+        "REQ-MSG-009",
+        "REQ-MSG-010",
+        "REQ-MSG-011",
+        "REQ-MSG-012",
+        "REQ-MSG-013",
+        "REQ-MSG-014",
+        "REQ-MSG-015",
+        "REQ-MSG-016",
+        "REQ-MSG-017",
+        "REQ-MSG-018",
+        "REQ-MSG-019",
+        "REQ-MSG-021",
+        "REQ-MSG-022",
+        "REQ-PARAM-001",
+        "REQ-PARAM-002",
+        "REQ-PD-001",
+        "REQ-PERF-001",
+        "REQ-PERF-002",
+        "REQ-PN-001",
+        "REQ-PN-002",
+        "REQ-PN-003",
+        "REQ-PWR-001",
+        "REQ-PWR-002",
+        "REQ-PWR-003",
+        "REQ-PWR-004",
+        "REQ-PWR-005",
+        "REQ-PWR-008",
+        "REQ-RESET-001",
+        "REQ-RESET-002",
+        "REQ-RESET-003",
+        "REQ-RTL-001",
+        "REQ-RTL-002",
+        "REQ-SAFE-001",
+        "REQ-SAFE-002",
+        "REQ-SAFE-003",
+        "REQ-SAFE-004",
+        "REQ-SAFE-005",
+        "REQ-SAFE-006",
+        "REQ-SAFE-007",
+        "REQ-SAFE-008",
+        "REQ-SAFE-009",
+        "REQ-SAFE-010",
+        "REQ-SAFE-012",
+        "REQ-TS-001",
+        "REQ-TS-002",
+        "REQ-TS-003",
+        "REQ-TT-001",
+        "REQ-TT-002",
+        "REQ-TT-003",
+        "REQ-TT-004",
+        "REQ-TT-005",
+        "REQ-TT-006",
+        "REQ-TT-007",
+        "REQ-TT-008",
+        "REQ-TT-009",
+        "REQ-TT-010",
+        "REQ-TT-011",
+        "REQ-TT-012",
+        "REQ-TT-013",
+        "REQ-TT-014",
+        "REQ-TT-015",
+        "REQ-TT-016",
+        "REQ-TT-018",
+        "REQ-TT-019",
+        "REQ-TT-020",
+        "REQ-TT-021",
+        "REQ-VER-001",
+        "REQ-VER-002"
+      ],
+      "tests": [
+        "TEST-001",
+        "TEST-002",
+        "TEST-003",
+        "TEST-004",
+        "TEST-005",
+        "TEST-006",
+        "TEST-007",
+        "TEST-008",
+        "TEST-009",
+        "TEST-010",
+        "TEST-011",
+        "TEST-012",
+        "TEST-013",
+        "TEST-014",
+        "TEST-015",
+        "TEST-016",
+        "TEST-017",
+        "TEST-018",
+        "TEST-019",
+        "TEST-020",
+        "TEST-021",
+        "TEST-022",
+        "TEST-023",
+        "TEST-024",
+        "TEST-025",
+        "TEST-026",
+        "TEST-027",
+        "TEST-028",
+        "TEST-029",
+        "TEST-030",
+        "TEST-031",
+        "TEST-032",
+        "TEST-033",
+        "TEST-034",
+        "TEST-035",
+        "TEST-036",
+        "TEST-037",
+        "TEST-038",
+        "TEST-039",
+        "TEST-040",
+        "TEST-041",
+        "TEST-042",
+        "TEST-043",
+        "TEST-044",
+        "TEST-045",
+        "TEST-046",
+        "TEST-047",
+        "TEST-048",
+        "TEST-049",
+        "TEST-050",
+        "TEST-051",
+        "TEST-052",
+        "TEST-053",
+        "TEST-054",
+        "TEST-055",
+        "TEST-056",
+        "TEST-057",
+        "TEST-058",
+        "TEST-059",
+        "TEST-060",
+        "TEST-061",
+        "TEST-062",
+        "TEST-063",
+        "TEST-064",
+        "TEST-065",
+        "TEST-066",
+        "TEST-067",
+        "TEST-068",
+        "TEST-069",
+        "TEST-070",
+        "TEST-071",
+        "TEST-072",
+        "TEST-073",
+        "TEST-074",
+        "TEST-075",
+        "TEST-076",
+        "TEST-077",
+        "TEST-078",
+        "TEST-079",
+        "TEST-080",
+        "TEST-081",
+        "TEST-082",
+        "TEST-083",
+        "TEST-084",
+        "TEST-085",
+        "TEST-086",
+        "TEST-087",
+        "TEST-088",
+        "TEST-089",
+        "TEST-090",
+        "TEST-091",
+        "TEST-092",
+        "TEST-093",
+        "TEST-094",
+        "TEST-095",
+        "TEST-096",
+        "TEST-097",
+        "TEST-098",
+        "TEST-099",
+        "TEST-100",
+        "TEST-101",
+        "TEST-102",
+        "TEST-103",
+        "TEST-104",
+        "TEST-105",
+        "TEST-106",
+        "TEST-107",
+        "TEST-108",
+        "TEST-109",
+        "TEST-110",
+        "TEST-111",
+        "TEST-112",
+        "TEST-113",
+        "TEST-114",
+        "TEST-115",
+        "TEST-116",
+        "TEST-117",
+        "TEST-118",
+        "TEST-119",
+        "TEST-120",
+        "TEST-121",
+        "TEST-122",
+        "TEST-123",
+        "TEST-124",
+        "TEST-125",
+        "TEST-126",
+        "TEST-127",
+        "TEST-128",
+        "TEST-129",
+        "TEST-130",
+        "TEST-131",
+        "TEST-132",
+        "TEST-133"
+      ],
+      "properties": [],
+      "quantified": [
+        "1 bit",
+        "11 bit",
+        "14 us",
+        "16 bits",
+        "16 bytes",
+        "179 us",
+        "20 us",
+        "21.9 us",
+        "29 bit",
+        "3 us",
+        "30 us",
+        "32 bits",
+        "34 us",
+        "36.5 MHz",
+        "4 us",
+        "400 ns",
+        "4000 ns",
+        "4075 ns",
+        "6 bit",
+        "6 us",
+        "64 bytes",
+        "8 bytes",
+        "97 ns"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "15.3 Assertions and coverage",
+      "chars": 9890,
+      "tables": 1,
+      "req_ids": [
+        "REQ-BTL-003",
+        "REQ-BTL-005",
+        "REQ-BTL-006",
+        "REQ-BTL-007",
+        "REQ-BTL-008",
+        "REQ-CLK-002",
+        "REQ-ERR-001",
+        "REQ-ERR-002",
+        "REQ-ERR-003",
+        "REQ-ERR-006",
+        "REQ-ERR-007",
+        "REQ-ERR-008",
+        "REQ-FUNC-001",
+        "REQ-FUNC-005",
+        "REQ-FUNC-011",
+        "REQ-FUNC-014",
+        "REQ-FUNC-018",
+        "REQ-IF-002",
+        "REQ-IF-003",
+        "REQ-IF-005",
+        "REQ-IF-008",
+        "REQ-IF-011",
+        "REQ-MSG-001",
+        "REQ-MSG-003",
+        "REQ-MSG-004",
+        "REQ-MSG-006",
+        "REQ-MSG-010",
+        "REQ-MSG-011",
+        "REQ-MSG-012",
+        "REQ-MSG-013",
+        "REQ-MSG-015",
+        "REQ-MSG-016",
+        "REQ-MSG-018",
+        "REQ-PWR-001",
+        "REQ-PWR-002",
+        "REQ-PWR-004",
+        "REQ-PWR-007",
+        "REQ-PWR-008",
+        "REQ-RESET-001",
+        "REQ-RESET-003",
+        "REQ-SAFE-004",
+        "REQ-SAFE-005",
+        "REQ-SAFE-006",
+        "REQ-TS-002",
+        "REQ-TT-001",
+        "REQ-TT-002",
+        "REQ-TT-004",
+        "REQ-TT-005",
+        "REQ-TT-006",
+        "REQ-TT-012",
+        "REQ-TT-014",
+        "REQ-TT-018"
+      ],
+      "tests": [
+        "TEST-127"
+      ],
+      "properties": [
+        "COV-001",
+        "COV-002",
+        "COV-003",
+        "COV-004",
+        "COV-005",
+        "COV-006",
+        "COV-007",
+        "COV-008",
+        "COV-009",
+        "COV-010",
+        "COV-011",
+        "COV-012",
+        "COV-013",
+        "SVA-001",
+        "SVA-002",
+        "SVA-003",
+        "SVA-004",
+        "SVA-005",
+        "SVA-006",
+        "SVA-007",
+        "SVA-008",
+        "SVA-009",
+        "SVA-010",
+        "SVA-011",
+        "SVA-012",
+        "SVA-013",
+        "SVA-014",
+        "SVA-015",
+        "SVA-016",
+        "SVA-017",
+        "SVA-018",
+        "SVA-019",
+        "SVA-020",
+        "SVA-021",
+        "SVA-022",
+        "SVA-023",
+        "SVA-024",
+        "SVA-025",
+        "SVA-026",
+        "SVA-027",
+        "SVA-028",
+        "SVA-029",
+        "SVA-030"
+      ],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "15.4 Formal, CDC, and RDC",
+      "chars": 798,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [
+        "TEST-029"
+      ],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "15.5 System-level multi-node simulation (DEC-115, DEC-172)",
+      "chars": 36818,
+      "tables": 9,
+      "req_ids": [
+        "REQ-BTL-001",
+        "REQ-BTL-002",
+        "REQ-BTL-003",
+        "REQ-BTL-005",
+        "REQ-BTL-009",
+        "REQ-BTL-010",
+        "REQ-ERR-001",
+        "REQ-ERR-002",
+        "REQ-ERR-003",
+        "REQ-ERR-007",
+        "REQ-FUNC-001",
+        "REQ-FUNC-002",
+        "REQ-FUNC-003",
+        "REQ-FUNC-004",
+        "REQ-FUNC-005",
+        "REQ-FUNC-006",
+        "REQ-FUNC-007",
+        "REQ-FUNC-008",
+        "REQ-FUNC-009",
+        "REQ-FUNC-010",
+        "REQ-FUNC-011",
+        "REQ-FUNC-012",
+        "REQ-FUNC-013",
+        "REQ-FUNC-014",
+        "REQ-FUNC-015",
+        "REQ-FUNC-016",
+        "REQ-FUNC-017",
+        "REQ-FUNC-019",
+        "REQ-FUNC-020",
+        "REQ-IF-004",
+        "REQ-IF-005",
+        "REQ-IF-007",
+        "REQ-MSG-002",
+        "REQ-MSG-003",
+        "REQ-MSG-004",
+        "REQ-MSG-005",
+        "REQ-MSG-006",
+        "REQ-MSG-007",
+        "REQ-MSG-008",
+        "REQ-MSG-011",
+        "REQ-MSG-012",
+        "REQ-PWR-001",
+        "REQ-PWR-008",
+        "REQ-RESET-003",
+        "REQ-SAFE-003",
+        "REQ-TS-001",
+        "REQ-TS-002"
+      ],
+      "tests": [
+        "TEST-001",
+        "TEST-020",
+        "TEST-024",
+        "TEST-086",
+        "TEST-129"
+      ],
+      "properties": [],
+      "quantified": [
+        "0 ns",
+        "100 MHz",
+        "12 bits",
+        "12.4625 ns",
+        "12.5 ns",
+        "12.5375 ns",
+        "150 ns",
+        "160 ns",
+        "1750 ns",
+        "2 bits",
+        "2 ns",
+        "25 ns",
+        "29 bit",
+        "3 bits",
+        "40 MHz",
+        "400 ns",
+        "6 bits",
+        "60 ns",
+        "64 bytes",
+        "8 bits",
+        "81 ns"
+      ]
+    },
+    {
+      "level": 2,
+      "title": "16. DFT and testability",
+      "chars": 563,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 2,
+      "title": "17. Physical design and timing integration",
+      "chars": 0,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "17.1 Timing constraints and budgets",
+      "chars": 8943,
+      "tables": 3,
+      "req_ids": [
+        "REQ-CLK-002",
+        "REQ-RTL-002"
+      ],
+      "tests": [],
+      "properties": [],
+      "quantified": [
+        "0.0 ns",
+        "0.05 ns",
+        "0.15 ns",
+        "0.25 ns",
+        "1.0 ns",
+        "10 ns",
+        "100 MHz",
+        "12.5 ns",
+        "5.0 ns",
+        "6.0 ns",
+        "80 MHz"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "17.2 Physical assumptions",
+      "chars": 976,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 2,
+      "title": "18. Security, safety, and reliability",
+      "chars": 372,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "18.1 Topic summary",
+      "chars": 1264,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [
+        "TEST-008",
+        "TEST-032",
+        "TEST-062",
+        "TEST-063"
+      ],
+      "properties": [
+        "SVA-009",
+        "SVA-029"
+      ],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "18.2 Assumed safety goals",
+      "chars": 1300,
+      "tables": 1,
+      "req_ids": [
+        "REQ-SAFE-005"
+      ],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "18.3 Safety mechanisms and their options",
+      "chars": 17331,
+      "tables": 4,
+      "req_ids": [
+        "REQ-ERR-001",
+        "REQ-FUNC-005",
+        "REQ-SAFE-001",
+        "REQ-SAFE-002",
+        "REQ-SAFE-003",
+        "REQ-SAFE-004",
+        "REQ-SAFE-005",
+        "REQ-SAFE-006",
+        "REQ-SAFE-007",
+        "REQ-SAFE-008",
+        "REQ-SAFE-009",
+        "REQ-SAFE-010",
+        "REQ-SAFE-011",
+        "REQ-SAFE-012"
+      ],
+      "tests": [
+        "TEST-127"
+      ],
+      "properties": [
+        "SVA-029"
+      ],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "18.4 Failure modes and coverage (qualitative design review; no diagnostic-coverage claim)",
+      "chars": 3152,
+      "tables": 1,
+      "req_ids": [
+        "REQ-PWR-007",
+        "REQ-TT-008"
+      ],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "18.5 Hardware metrics, FMEDA and dependent failures",
+      "chars": 4221,
+      "tables": 2,
+      "req_ids": [
+        "REQ-SAFE-005"
+      ],
+      "tests": [
+        "TEST-029",
+        "TEST-032",
+        "TEST-062",
+        "TEST-063"
+      ],
+      "properties": [
+        "SVA-009",
+        "SVA-029",
+        "SVA-030"
+      ],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "18.6 Safety manual items for the integrator",
+      "chars": 1089,
+      "tables": 0,
+      "req_ids": [
+        "REQ-SAFE-005"
+      ],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 2,
+      "title": "19. Requirement-to-verification traceability",
+      "chars": 15270,
+      "tables": 1,
+      "req_ids": [
+        "REQ-BTL-001",
+        "REQ-BTL-002",
+        "REQ-BTL-003",
+        "REQ-BTL-004",
+        "REQ-BTL-005",
+        "REQ-BTL-006",
+        "REQ-BTL-007",
+        "REQ-BTL-008",
+        "REQ-BTL-009",
+        "REQ-BTL-010",
+        "REQ-BTL-011",
+        "REQ-BTL-012",
+        "REQ-CLK-001",
+        "REQ-CLK-002",
+        "REQ-ERR-001",
+        "REQ-ERR-002",
+        "REQ-ERR-003",
+        "REQ-ERR-004",
+        "REQ-ERR-005",
+        "REQ-ERR-006",
+        "REQ-ERR-007",
+        "REQ-ERR-008",
+        "REQ-FUNC-001",
+        "REQ-FUNC-002",
+        "REQ-FUNC-003",
+        "REQ-FUNC-004",
+        "REQ-FUNC-005",
+        "REQ-FUNC-006",
+        "REQ-FUNC-007",
+        "REQ-FUNC-008",
+        "REQ-FUNC-009",
+        "REQ-FUNC-010",
+        "REQ-FUNC-011",
+        "REQ-FUNC-012",
+        "REQ-FUNC-013",
+        "REQ-FUNC-014",
+        "REQ-FUNC-015",
+        "REQ-FUNC-016",
+        "REQ-FUNC-017",
+        "REQ-FUNC-018",
+        "REQ-FUNC-019",
+        "REQ-FUNC-020",
+        "REQ-FUNC-021",
+        "REQ-FUNC-022",
+        "REQ-IF-001",
+        "REQ-IF-002",
+        "REQ-IF-003",
+        "REQ-IF-004",
+        "REQ-IF-005",
+        "REQ-IF-006",
+        "REQ-IF-007",
+        "REQ-IF-008",
+        "REQ-IF-009",
+        "REQ-IF-010",
+        "REQ-IF-011",
+        "REQ-IF-012",
+        "REQ-MSG-001",
+        "REQ-MSG-002",
+        "REQ-MSG-003",
+        "REQ-MSG-004",
+        "REQ-MSG-005",
+        "REQ-MSG-006",
+        "REQ-MSG-007",
+        "REQ-MSG-008",
+        "REQ-MSG-009",
+        "REQ-MSG-010",
+        "REQ-MSG-011",
+        "REQ-MSG-012",
+        "REQ-MSG-013",
+        "REQ-MSG-014",
+        "REQ-MSG-015",
+        "REQ-MSG-016",
+        "REQ-MSG-017",
+        "REQ-MSG-018",
+        "REQ-MSG-019",
+        "REQ-MSG-020",
+        "REQ-MSG-021",
+        "REQ-MSG-022",
+        "REQ-PARAM-001",
+        "REQ-PARAM-002",
+        "REQ-PD-001",
+        "REQ-PERF-001",
+        "REQ-PERF-002",
+        "REQ-PN-001",
+        "REQ-PN-002",
+        "REQ-PN-003",
+        "REQ-PWR-001",
+        "REQ-PWR-002",
+        "REQ-PWR-003",
+        "REQ-PWR-004",
+        "REQ-PWR-005",
+        "REQ-PWR-006",
+        "REQ-PWR-007",
+        "REQ-PWR-008",
+        "REQ-RESET-001",
+        "REQ-RESET-002",
+        "REQ-RESET-003",
+        "REQ-RTL-001",
+        "REQ-RTL-002",
+        "REQ-SAFE-001",
+        "REQ-SAFE-002",
+        "REQ-SAFE-003",
+        "REQ-SAFE-004",
+        "REQ-SAFE-005",
+        "REQ-SAFE-006",
+        "REQ-SAFE-007",
+        "REQ-SAFE-008",
+        "REQ-SAFE-009",
+        "REQ-SAFE-010",
+        "REQ-SAFE-011",
+        "REQ-SAFE-012",
+        "REQ-TS-001",
+        "REQ-TS-002",
+        "REQ-TS-003",
+        "REQ-TT-001",
+        "REQ-TT-002",
+        "REQ-TT-003",
+        "REQ-TT-004",
+        "REQ-TT-005",
+        "REQ-TT-006",
+        "REQ-TT-007",
+        "REQ-TT-008",
+        "REQ-TT-009",
+        "REQ-TT-010",
+        "REQ-TT-011",
+        "REQ-TT-012",
+        "REQ-TT-013",
+        "REQ-TT-014",
+        "REQ-TT-015",
+        "REQ-TT-016",
+        "REQ-TT-017",
+        "REQ-TT-018",
+        "REQ-TT-019",
+        "REQ-TT-020",
+        "REQ-TT-021",
+        "REQ-VER-001",
+        "REQ-VER-002"
+      ],
+      "tests": [
+        "TEST-001",
+        "TEST-002",
+        "TEST-003",
+        "TEST-004",
+        "TEST-005",
+        "TEST-006",
+        "TEST-007",
+        "TEST-008",
+        "TEST-009",
+        "TEST-010",
+        "TEST-011",
+        "TEST-012",
+        "TEST-013",
+        "TEST-014",
+        "TEST-015",
+        "TEST-016",
+        "TEST-017",
+        "TEST-018",
+        "TEST-019",
+        "TEST-020",
+        "TEST-021",
+        "TEST-022",
+        "TEST-025",
+        "TEST-026",
+        "TEST-027",
+        "TEST-028",
+        "TEST-029",
+        "TEST-030",
+        "TEST-031",
+        "TEST-032",
+        "TEST-033",
+        "TEST-034",
+        "TEST-035",
+        "TEST-036",
+        "TEST-037",
+        "TEST-038",
+        "TEST-039",
+        "TEST-040",
+        "TEST-041",
+        "TEST-042",
+        "TEST-043",
+        "TEST-044",
+        "TEST-045",
+        "TEST-046",
+        "TEST-047",
+        "TEST-048",
+        "TEST-049",
+        "TEST-050",
+        "TEST-051",
+        "TEST-052",
+        "TEST-053",
+        "TEST-054",
+        "TEST-055",
+        "TEST-056",
+        "TEST-057",
+        "TEST-058",
+        "TEST-059",
+        "TEST-060",
+        "TEST-061",
+        "TEST-062",
+        "TEST-063",
+        "TEST-064",
+        "TEST-065",
+        "TEST-067",
+        "TEST-069",
+        "TEST-070",
+        "TEST-071",
+        "TEST-072",
+        "TEST-073",
+        "TEST-074",
+        "TEST-075",
+        "TEST-078",
+        "TEST-079",
+        "TEST-087",
+        "TEST-089",
+        "TEST-090",
+        "TEST-091",
+        "TEST-092",
+        "TEST-093",
+        "TEST-094",
+        "TEST-095",
+        "TEST-096",
+        "TEST-097",
+        "TEST-098",
+        "TEST-099",
+        "TEST-100",
+        "TEST-101",
+        "TEST-102",
+        "TEST-103",
+        "TEST-104",
+        "TEST-105",
+        "TEST-106",
+        "TEST-107",
+        "TEST-108",
+        "TEST-110",
+        "TEST-111",
+        "TEST-112",
+        "TEST-113",
+        "TEST-114",
+        "TEST-115",
+        "TEST-125",
+        "TEST-126",
+        "TEST-127",
+        "TEST-128",
+        "TEST-130",
+        "TEST-131",
+        "TEST-132"
+      ],
+      "properties": [
+        "COV-001",
+        "COV-002",
+        "COV-003",
+        "COV-004",
+        "COV-005",
+        "COV-006",
+        "COV-007",
+        "COV-008",
+        "COV-009",
+        "COV-010",
+        "COV-012",
+        "COV-013",
+        "SVA-001",
+        "SVA-002",
+        "SVA-003",
+        "SVA-004",
+        "SVA-005",
+        "SVA-006",
+        "SVA-007",
+        "SVA-008",
+        "SVA-009",
+        "SVA-010",
+        "SVA-011",
+        "SVA-014",
+        "SVA-015",
+        "SVA-016",
+        "SVA-017",
+        "SVA-018",
+        "SVA-019",
+        "SVA-020",
+        "SVA-021",
+        "SVA-022",
+        "SVA-023",
+        "SVA-024",
+        "SVA-025",
+        "SVA-026",
+        "SVA-027",
+        "SVA-028",
+        "SVA-029",
+        "SVA-030"
+      ],
+      "quantified": []
+    },
+    {
+      "level": 2,
+      "title": "20. Assumptions, dependencies, and decisions",
+      "chars": 102770,
+      "tables": 1,
+      "req_ids": [
+        "REQ-BTL-001",
+        "REQ-BTL-002",
+        "REQ-BTL-003",
+        "REQ-BTL-004",
+        "REQ-BTL-005",
+        "REQ-BTL-006",
+        "REQ-BTL-009",
+        "REQ-BTL-012",
+        "REQ-CLK-002",
+        "REQ-ERR-003",
+        "REQ-ERR-005",
+        "REQ-ERR-006",
+        "REQ-ERR-008",
+        "REQ-FUNC-001",
+        "REQ-FUNC-006",
+        "REQ-FUNC-008",
+        "REQ-FUNC-009",
+        "REQ-FUNC-013",
+        "REQ-FUNC-015",
+        "REQ-FUNC-018",
+        "REQ-FUNC-019",
+        "REQ-FUNC-021",
+        "REQ-IF-001",
+        "REQ-IF-002",
+        "REQ-IF-003",
+        "REQ-IF-005",
+        "REQ-IF-008",
+        "REQ-MSG-001",
+        "REQ-MSG-005",
+        "REQ-MSG-006",
+        "REQ-MSG-007",
+        "REQ-MSG-009",
+        "REQ-MSG-013",
+        "REQ-MSG-015",
+        "REQ-MSG-018",
+        "REQ-MSG-019",
+        "REQ-MSG-021",
+        "REQ-MSG-022",
+        "REQ-PERF-001",
+        "REQ-PERF-002",
+        "REQ-PN-003",
+        "REQ-PWR-001",
+        "REQ-PWR-004",
+        "REQ-PWR-005",
+        "REQ-PWR-006",
+        "REQ-PWR-007",
+        "REQ-PWR-008",
+        "REQ-RESET-002",
+        "REQ-RESET-003",
+        "REQ-SAFE-003",
+        "REQ-SAFE-005",
+        "REQ-SAFE-006",
+        "REQ-SAFE-007",
+        "REQ-SAFE-008",
+        "REQ-SAFE-009",
+        "REQ-TS-001",
+        "REQ-TS-002",
+        "REQ-TS-003",
+        "REQ-TT-001",
+        "REQ-TT-003",
+        "REQ-TT-004",
+        "REQ-TT-005",
+        "REQ-TT-006",
+        "REQ-TT-008",
+        "REQ-TT-009",
+        "REQ-TT-010",
+        "REQ-TT-011",
+        "REQ-TT-012",
+        "REQ-TT-013",
+        "REQ-TT-014",
+        "REQ-TT-017",
+        "REQ-TT-018",
+        "REQ-TT-020",
+        "REQ-TT-021"
+      ],
+      "tests": [
+        "TEST-001",
+        "TEST-002",
+        "TEST-006",
+        "TEST-009",
+        "TEST-018",
+        "TEST-037",
+        "TEST-038",
+        "TEST-064",
+        "TEST-066",
+        "TEST-067",
+        "TEST-068",
+        "TEST-070",
+        "TEST-071",
+        "TEST-072",
+        "TEST-073",
+        "TEST-074",
+        "TEST-078",
+        "TEST-079",
+        "TEST-082",
+        "TEST-106",
+        "TEST-107",
+        "TEST-108",
+        "TEST-109",
+        "TEST-128"
+      ],
+      "properties": [
+        "SVA-003",
+        "SVA-017",
+        "SVA-026"
+      ],
+      "quantified": [
+        "0.5 us",
+        "1.5 us",
+        "10 us",
+        "109 ns",
+        "11 bits",
+        "1275 ns",
+        "16 bits",
+        "170 us",
+        "190 us",
+        "2 byte",
+        "2 us",
+        "2.0 bit",
+        "20 us",
+        "225.7 ns",
+        "25 ns",
+        "3 us",
+        "32 bits",
+        "3287.513 us",
+        "3288.788 us",
+        "4 us",
+        "40 ns",
+        "400 ns",
+        "442.0 ns",
+        "5 bits",
+        "558.5 ns",
+        "6 bit",
+        "60 us",
+        "64 bytes",
+        "640 bits",
+        "66 ns",
+        "80 ns",
+        "994.4 ns"
+      ]
+    },
+    {
+      "level": 2,
+      "title": "21. Glossary",
+      "chars": 2665,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": [
+        "4 bits",
+        "64 bytes"
+      ]
+    },
+    {
+      "level": 2,
+      "title": "22. References used to shape this template",
+      "chars": 852,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    }
+  ],
+  "requirements": {
+    "REQ-FUNC-001": {
+      "statement": "The IP shall transmit and receive Classical CAN (CC) data frames in the base format (11-bit identifier) and extended format (29-bit identifier), with 0 to 8 data bytes, using the frame fields and ordering defined by ISO 11898-1:2024. On reception, CC DLC codes 9 to 15 shall be interpreted as 8 data bytes; CC transmission shall use a DLC code no greater than 8. A receiver shall accept a new SOF beginning in the third intermission bit.",
+      "source": "REF-007 §§6.6.7.2, 6.6.10, 6.6.15, Table 5",
+      "verification": "Simulation, independent protocol checker"
+    },
+    "REQ-FUNC-002": {
+      "statement": "When PARA_CANFD_RTR_EN is 1 the IP shall transmit a Classical CAN remote frame on request and receive remote frames with acceptance filtering; when it is 0 a received remote frame shall be acknowledged, not stored, and no remote frame shall be transmitted. The FD format has no remote frame.",
+      "source": "REF-007 §6.6.10",
+      "verification": "Simulation"
+    },
+    "REQ-FUNC-003": {
+      "statement": "When PARA_CANFD_FD_EN is 1 the IP shall transmit and receive ISO CAN FD frames with the FDF, res, BRS and ESI fields, a 4-bit DLC and 0 to 64 data bytes. The DLC mapping shall follow REF-007, subject to the TTCAN event-window restriction in REQ-TT-018. When PARA_CANFD_FD_EN is 0, the IP shall not transmit an FD frame and shall detect a received FD frame as a form error; it shall not store that frame.",
+      "source": "REF-007 §§6.6.11, 6.6.15; product profile; DEC-072",
+      "verification": "Simulation, independent protocol checker"
+    },
+    "REQ-FUNC-004": {
+      "statement": "The IP shall perform non-destructive bitwise arbitration on the identifier: a transmitter that sends recessive and samples dominant during the arbitration field shall become a receiver of that frame and shall retransmit its frame when the bus is idle, unless single-shot is selected.",
+      "source": "REF-007 §6.6.17.4; REF-002 for non-ISO FD",
+      "verification": "Simulation"
+    },
+    "REQ-FUNC-005": {
+      "statement": "The IP shall apply dynamic bit stuffing according to the selected frame profile. For CC, dynamic stuffing applies from SOF through the CRC sequence; for FD, it applies from SOF through the data field. Receivers shall destuff the corresponding fields and detect violations.",
+      "source": "REF-007 §§6.6.10, 6.6.11, 6.6.13; REF-002 §5 for non-ISO FD",
+      "verification": "Simulation, assertion SVA-001"
+    },
+    "REQ-FUNC-006": {
+      "statement": "The IP shall use CRC15 for CC, CRC17 for FD payloads up to and including 16 bytes, and CRC21 for longer FD payloads. The polynomials, including the highest term, are CRC15 `0xC599`, CRC17 `0x3685B`, and CRC21 `0x302899`. The covered bit streams and computation shall follow REF-007: ISO FD includes the stuff-count field and dynamic stuff bits, while fixed stuff bits are excluded.",
+      "source": "REF-007 §§6.6.4.4, 6.6.10.5, 6.6.11.5",
+      "verification": "Simulation against independent known-answer vectors"
+    },
+    "REQ-FUNC-007": {
+      "statement": "In ISO FD mode the CRC field shall use fixed stuff bits with the polarity and positions defined by REF-007: one before the stuff-count field and the specified periodic bits through the stuff-count and CRC sequence, giving six bits with CRC17 and seven with CRC21. Receivers shall detect a fixed-stuff violation. Fixed stuff bits shall not enter the CRC calculation. Non-ISO FD fixed-stuff behavior remains defined only by REF-002 and is unverified until that source is reviewed.",
+      "source": "REF-007 §§6.6.11.5, 6.6.13; REF-002 §5 for non-ISO FD",
+      "verification": "Simulation, independent protocol checker"
+    },
+    "REQ-FUNC-008": {
+      "statement": "In ISO FD mode the transmitter shall send the number of dynamic stuff bits before the first fixed stuff bit, modulo 8, using the standard's 3-bit Gray code and parity coding. The receiver shall compare its independently calculated value and treat a mismatch as an FD CRC error.",
+      "source": "REF-007 §6.6.11.5",
+      "verification": "Simulation, independent protocol checker"
+    },
+    "REQ-FUNC-009": {
+      "statement": "The CC CRC register shall initialize to zero. ISO FD CRC17 and CRC21 shall initialize to `0x10000` and `0x100000`, respectively (only the most-significant bit is one). The non-ISO FD initialization value remains subject to REF-002 source review.",
+      "source": "REF-007 §6.6.4.4; REF-002 §3.2.3 for non-ISO FD",
+      "verification": "Simulation against independent known-answer vectors"
+    },
+    "REQ-FUNC-010": {
+      "statement": "When PARA_CANFD_NISO_EN is 1 the control bit selects ISO 11898-1:2024 FD (0) or Bosch CAN FD Specification 1.0 non-ISO FD (1); it shall be changeable only while the configuration is open (INIT and CCE set). With the option off, the IP shall implement ISO FD only.",
+      "source": "REF-007; REF-002; Bosch M_CAN User Manual 3.3.1 (CCCR.NISO), informative",
+      "verification": "Simulation"
+    },
+    "REQ-FUNC-011": {
+      "statement": "In ISO FD mode with recessive BRS, the IP shall use the FD data bit time from the BRS sample point through the first CRC-delimiter sample point, then return to nominal timing; the BRS and CRC-delimiter intervals together preserve one nominal plus one data bit time. Error handling shall restore nominal timing at the profile-defined point. Non-ISO FD timing remains source-limited.",
+      "source": "REF-007 §§7.3.1, 7.3.3; REF-002 §8 for non-ISO FD",
+      "verification": "Simulation, assertion"
+    },
+    "REQ-FUNC-012": {
+      "statement": "In ISO FD mode the transmitted ESI bit shall indicate the node error state at the start of transmission: recessive when error passive and dominant otherwise. Non-ISO FD behavior remains source-limited.",
+      "source": "REF-007 §6.6.11; REF-002 §3.1 for non-ISO FD",
+      "verification": "Simulation"
+    },
+    "REQ-FUNC-013": {
+      "statement": "A receiver shall give a dominant acknowledge to every valid frame in the ACK slot; a transmitter that samples a recessive ACK slot shall detect an acknowledge error and, in active state, send an error frame. In internal or external loopback mode, the transmit-side monitor shall receive a virtual dominant ACK so the self-test can complete without requiring another bus node; this virtual ACK shall not change the physical bus output. In an ISO FD frame (not in a Bosch non-ISO FD frame) two tolerances apply (REF-007 §6.6.11.5, §6.6.11.6): a transmitter that samples a recessive bit in the nominal ACK slot position shall accept it once as a second CRC delimiter bit and take the next bit as the ACK slot, and every node shall accept a dominant phase of up to two bits (the ACK slot and the ACK delimiter position) as one valid ACK, without a form or bit error at the ACK delimiter. A recessive bit in the second ACK slot position, a third dominant bit, or no dominant bit at all remains an acknowledge, form or bit error as before.",
+      "source": "REF-007 §§6.6.10–6.6.11, 6.6.21.3.1; DEC-035",
+      "verification": "Simulation"
+    },
+    "REQ-FUNC-014": {
+      "statement": "The IP shall generate error frames and overload frames with the formats and inter-frame spacing of REF-007: active/passive error flags, delimiters, intermission, and error-passive suspend transmission. An error delimiter shall complete only after eight consecutive recessive samples; a dominant sample before completion resets the consecutive-recessive count. A dominant sample at the final delimiter bit shall start the required reactive overload one bit-time later. Error and overload signaling shall use nominal timing where required. A receiver shall treat a dominant sample at the final EOF bit as specified by REF-007, including reactive-overload behavior.",
+      "source": "REF-007 §§6.6.6, 6.6.7, 6.6.15, 6.6.21; REF-002 for non-ISO FD",
+      "verification": "Simulation, independent protocol checker"
+    },
+    "REQ-FUNC-015": {
+      "statement": "For an FD frame with recessive `res`, the receiver shall follow the selected protocol-exception mode: `cfd_ctrl.pxd=0` enables protocol-exception handling and `cfd_ctrl.pxd=1` treats the bit as a form error. On a protocol exception, error counters shall remain unchanged, hard synchronization shall be enabled, the node shall transmit recessive bits, and it shall enter bus re-integration using the standard 11-consecutive-recessive-bit idle condition.",
+      "source": "REF-007 §§6.6.11.3, 6.6.17.2, 6.6.7.5; REF-005 `cfd_ctrl.pxd`",
+      "verification": "Simulation, independent protocol checker"
+    },
+    "REQ-FUNC-016": {
+      "statement": "When disabled automatic retransmission (single-shot) is selected, a transmission that loses arbitration or is disturbed by an error shall not be repeated and shall be reported as failed.",
+      "source": "REF-007 §6.6.17.3; Bosch TTCAN User Manual 1.6 §2.3.3",
+      "verification": "Simulation"
+    },
+    "REQ-FUNC-017": {
+      "statement": "Rx frame FIFO entries and the field shift register shall follow `PARA_CANFD_DATA_MAX`; a longer received frame shall still be checked completely (CRC, stuff count, acknowledge) and only the first `DATA_MAX` bytes stored; CRC21 shall exist whenever FD is built; an oversized Tx DLC shall send the largest DLC code that fits.",
+      "source": "Section 10.7.6; DEC-033",
+      "verification": "Elaboration and protocol verification"
+    },
+    "REQ-FUNC-018": {
+      "statement": "`ovl_en` controls only the optional LLC-requested overload used to delay reception when the asynchronous Rx frame FIFO is full. When enabled, the IP may start this overload at the first expected intermission bit, with no more than two such overloads; when disabled, it shall not request an overload for this internal condition. Regardless of `ovl_en`, the IP shall generate each required reactive overload: after a dominant bit in either of the first two intermission bits, after a receiver detects dominant at the final EOF bit, and after any node detects dominant at the final error-delimiter or overload-delimiter bit. A reactive overload starts one bit time after its triggering detection.",
+      "source": "REF-007 §6.6.21.3.2; DEC-034",
+      "verification": "Directed simulation and assertion SVA-020"
+    },
+    "REQ-FUNC-019": {
+      "statement": "The IP shall not store a frame that it has sent itself, except in `lbk_int` and `lbk_ext` mode, where the sent frame shall pass the filter and be stored like a received frame. A loopback transmission shall complete successfully without an external ACK; it shall not raise an ACK-error event solely because no other node drives the ACK slot.",
+      "source": "REF-007 §6.6.17.3; DEC-035",
+      "verification": "Simulation"
+    },
+    "REQ-FUNC-020": {
+      "statement": "In restricted operation (`cfd_ctrl.rest` = 1) the IP shall receive and store frames like a normal node, shall acknowledge valid frames with a dominant ACK bit, and shall not transmit data or remote frames. It shall send no dominant error flag and no dominant overload flag: an error condition or an overload condition (including a reactive overload) is a protocol exception, so the error counters TEC and REC stay unchanged, and are neither incremented nor decremented by a successful reception, hard synchronization is enabled, only recessive bits are sent and the node enters bus re-integration (11 consecutive recessive bits at the sample point). The error is still recorded in `cfd_lec`, in the error interrupt flags and in `cfd_sts.pxe` until the next frame starts. A TTCAN time master does not send its time reference message in this mode (not built, DEC-126). The bus monitoring mode (`mon`) is different: it drives no dominant bit at all, not even the ACK.",
+      "source": "REF-007 §§6.6.19, 6.6.17.2, 6.6.7.5, 6.6.21.3.3; DEC-126",
+      "verification": "Simulation (TEST-087)"
+    },
+    "REQ-FUNC-021": {
+      "statement": "With `cfd_ctrl.tx_pause` = 1 the IP shall wait two extra bit times after the end of the intermission before it starts a new transmission, but only after a frame that the node itself sent successfully (the pause lets other nodes start first); a frame in progress, a received frame and a failed transmission do not start the pause; the pause only withholds the start permission of the frame engine.",
+      "source": "product behavior; the register description of `cfd_ctrl.tx_pause`; the rule \"after an own successful frame\" is the one of the transmit pause of commercial controllers (M_CAN TXP, from the author's knowledge, not checked against REF-009 in this work); DEC-171",
+      "verification": "Simulation, TEST-125 case F"
+    },
+    "REQ-FUNC-022": {
+      "statement": "A node that holds a frame for transmission while another frame is on the bus shall take part in the arbitration that follows that frame: (1) when another node's SOF edge arrives before this node's own start in the first bit after the intermission (this node is hard-synchronized by that edge), the node shall treat that SOF as its own and drive its first identifier bit in the next bit; (2) when the node samples a dominant bit at the third intermission bit, it shall, if it is error active or was a receiver of the previous frame, take that bit as SOF and drive its first identifier bit in the next bit without becoming a receiver. In both cases the dominant SOF counts as the first bit of the node's own stuffing run and CRC. It shall not join when it was an error-passive transmitter of the previous frame (suspend transmission, ISO 6.6.7.4), when transmission is not permitted, for the time-triggered reference message, in restricted operation, bus monitoring, INIT or bus-off. The frame engine shall accept a Tx record also during the intermission and the suspend time so that a frame requested during another frame is held when the intermission starts.",
+      "source": "ISO 11898-1:2024 (REF-007) 6.6.7.3, 6.6.7.4, 6.6.8, 7.3.5.1 c), 7.3.5.3; TBD-076; DEC-173",
+      "verification": "Simulation, TEST-128 (`tb_sys_bfm` and `tb_sys_bfm5`, cases B3 and B8)"
+    },
+    "REQ-BTL-001": {
+      "statement": "The ISO profile shall use the bit-time model and the adopted minimum ranges in section 10.6.1, including SYNC_SEG = 1 tq, nominal total bit time 8 to 641 tq (1 + 384 + 128 + 128, the field maxima) and FD data total bit time 5 to 385 tq (1 + 128 + 128 + 128). The totals 8 to 80 tq and 5 to 25 tq of §7.3.3 are minimum ranges that an FD node must support; they are not limits of this IP (DEC-105). PHASE_SEG2 shall satisfy `PHASE_SEG2 >= max(SJW, IPT)` and SJW shall satisfy `SJW <= min(PHASE_SEG1, PHASE_SEG2)` for both bit times; IPT shall not exceed 2 tq. The IP shall not clamp PHASE_SEG2 to PHASE_SEG1.",
+      "source": "REF-007 §7.3.3, Table 13; product adoption",
+      "verification": "RTL/lint now; timing boundary verification is deferred backlog"
+    },
+    "REQ-BTL-002": {
+      "statement": "Nominal and FD data timing shall use one common effective prescaler `m` in the range 1 to 32. The separate `nbrp` and `dbrp` fields shall encode the same effective value. Segment values remain separately programmable. The FD data bit rate shall be at least the nominal bit rate as a product requirement.",
+      "source": "REF-007 §7.3.3; product policy; DEC-074",
+      "verification": "RTL/lint; timing simulation is verification backlog"
+    },
+    "REQ-BTL-003": {
+      "statement": "The bit timing logic shall obey the synchronization rules of REF-007 §7.3.5, including one synchronization between sample points, edge eligibility based on the previous sampled bus state, the specified hard-synchronization cases, SJW-limited resynchronization, and the exception for a transmitter sending dominant.",
+      "source": "REF-007 §7.3.5",
+      "verification": "Simulation, directed edge injection"
+    },
+    "REQ-BTL-004": {
+      "statement": "When `efbi` is enabled, the optional edge filter shall apply only during bus integration and bus-off recovery. It shall qualify a recessive-to-dominant edge only after the synchronized bus has remained dominant for two consecutive nominal time quanta; the threshold is measured in time quanta, not CAN-clock cycles. The filter shall be inactive during normal frame reception and transmission.",
+      "source": "REF-007 §7.3.5.3; REF-009 (informative)",
+      "verification": "Simulation across prescaler values"
+    },
+    "REQ-BTL-005": {
+      "statement": "Every FD-capable build shall contain transmitter delay compensation (TDC) logic. Software shall be able to enable or disable its use. In the ISO FD profile, when enabled, TDC shall be used only in an FD data phase whose BRS bit is recessive, with prescaler `m` equal to 1 or 2 (the top qualifies `cfd_ctrl.tdc_ena` with a nominal prescaler code of 0 or 1 before the frame engine and its lockstep copy; with `m` above 2 the secondary sample point is not used, R10, DEC-171, TEST-125 case H). For each eligible transmitted FD frame, the IP shall measure the recessive-to-dominant edge from FDF to `res`; after measurement start it shall observe synchronized RX recessive before a dominant level can qualify as the echo, preventing a line already stuck dominant from appearing as a short delay. It shall calculate the candidate SSP as measured delay `tdcv` plus `tdco`; and compare the received bit at the SSP against the correspondingly delayed transmitted bit. During the TDCF measurement window, elapsed delay is `tdcv_candidate`; when the product TDCF filter is enabled (`tdcf > tdco`), measurement shall complete at the first tq.min where `tdcv_candidate + tdco >= tdcf` and synchronized RX is dominant. A dominant level that begins before the threshold and remains low through it qualifies; a new falling edge after the threshold is not required. A low pulse that returns recessive before the threshold does not qualify. `tdcf` shall not replace or clamp `tdcv`. The measurement range shall cover at least 95 tq.min, `tdco` shall support 1 to 160 tq.min, and the 9-bit internal sum shall not wrap for the full field range. TDC shall count minimum time quanta tq.min, one `i_clk_can` period (ISO 11898-1 §7.3.2), in every register and internal count, whatever the prescaler `m` of the data phase is (REQ-BTL-012). A measurement shall time out after 127 tq.min without a qualifying receive level; timeout shall preserve the last valid `tdcv` and emit one timeout event for that measurement attempt. The timeout event shall set the dedicated `cfd_tirq_raw.tdc_to` event through CDC-007. The transmitter shall ignore primary-sample-point bit errors while TDC is active, react to an SSP mismatch at the subsequent sample point, and disable bit-error detection for bits whose SSP falls in the following arbitration phase. Non-ISO FD TDC behavior remains source-limited by REF-002.",
+      "source": "REF-007 §§7.3.3, 7.3.4; REF-009 §3.1.4.2 (Bosch M_CAN reference behavior for the product filter); product adoption; DEC-074, DEC-077–DEC-084",
+      "verification": "RTL/lint; timeout boundary verification is backlog"
+    },
+    "REQ-BTL-006": {
+      "statement": "The primary receiver shall make exactly one bus-level decision per bit at the end of the last quantum of PHASE_SEG1 (`1 + tseg1` quanta after the synchronized start of SYNC_SEG); it shall present that level as `sample_val` with a one-clock `sample` strobe. Triple sampling and majority voting are not part of this revision. `tx_point` shall be a one-clock strobe at the start of SYNC_SEG of the next bit.",
+      "source": "REF-007 §7.3.3; product architecture",
+      "verification": "Simulation against the reference model, assertion"
+    },
+    "REQ-BTL-007": {
+      "statement": "The receive input shall pass a two-flop synchronizer, and the bit-timing logic shall use only the second-stage output. The nominal pin-to-logic latency is `LPARA_CANFD_RX_LAT` = 2 CAN clocks; the transmit register adds one clock. For `brp=1`, after a SOF edge reaches the pin at clock c, the sample point shall occur at c + 2 + `tseg1`, subject to the defined clock-edge convention. The synchronizer is instantiated in `m_canfd_top` (`u_canfd_sync_bit_rx`), outside `m_canfd_btl`, which receives its second-stage output as `i_rx_sync` (DEC-169). The synchronizer reduces metastability propagation probability; it is not a noise or glitch filter and does not guarantee zero metastability.",
+      "source": "Section 10.6.2",
+      "verification": "CDC/MTBF analysis; cycle simulation"
+    },
+    "REQ-BTL-008": {
+      "statement": "ISO FD bit-rate switching shall follow REQ-FUNC-011 and ISO 11898-1:2024. The non-ISO FD profile shall use its separately specified switching rules; those requirements remain unverified until REF-002 is reviewed.",
+      "source": "REF-007 §§7.3.1, 7.3.3; REF-002 §8 for non-ISO FD",
+      "verification": "Simulation, assertion"
+    },
+    "REQ-BTL-009": {
+      "statement": "The resynchronization shall meet the oscillator-tolerance conditions of the selected profile for the programmed timing. ISO-profile limits shall be evaluated against REF-007 §7.3.6; non-ISO FD limits remain subject to REF-002.",
+      "source": "REF-007 §7.3.6; REF-002 §8 for non-ISO FD",
+      "verification": "Simulation against an independently checked timing model"
+    },
+    "REQ-BTL-010": {
+      "statement": "The bus re-integration logic shall use the 11-recessive-bit condition of the selected profile, hard-synchronize on eligible edges while integrating, and apply the optional two-dominant-quantum edge filter when enabled. The count of recessive samples shall start when the integration starts (not while INIT holds the node) and shall restart at every dominant sample and at every edge that synchronizes the node (also an edge too short to be sampled).",
+      "source": "REF-007 §§6.6.7.5, 7.3.5.3, 8.1.5",
+      "verification": "Simulation"
+    },
+    "REQ-BTL-011": {
+      "statement": "The RTL shall not claim general physical-layer noise immunity. Valid operation depends on the transceiver and bus meeting the selected timing, propagation-delay, and oscillator-tolerance conditions. The digital `efbi` filter rejects only qualifying short dominant pulses during bus integration/recovery; no active-frame pulse-width rejection is guaranteed by this IP.",
+      "source": "REF-007 §§7.3.3–7.3.6; system integration contract",
+      "verification": "System timing and transceiver validation"
+    },
+    "REQ-BTL-012": {
+      "statement": "Every TDC quantity (`tdcv`, `tdco`, `tdcf`, the 127-count timeout and the 287-entry comparison history) shall be counted in tq.min, one `i_clk_can` period, as ISO 11898-1 §7.3.2 and §7.3.4 define it, and not in quanta of the data-phase prescaler. The BTL shall not export a time-quantum tick to the TDC. Example: with `dbrp=1` (m = 2) a loop delay of 10 clock periods reads `tdcv` = 10, and `tdco` = 5 places the SSP 15 clock periods after the start of the transmitted bit.",
+      "source": "ISO 11898-1 §7.3.2, §7.3.4; DEC-104 (replaces DEC-081)",
+      "verification": "Directed simulation (`verification/tb/tb_tdc_unit.sv`), TEST-067"
+    },
+    "REQ-ERR-001": {
+      "statement": "The IP shall detect bit, stuff, form, acknowledge and CRC errors, including an ISO FD stuff-count mismatch, and shall apply the error signaling in REQ-FUNC-014. For a CC CRC error, the receiver shall not acknowledge and shall start its error flag at the first EOF bit. For an ISO FD CRC error, it shall not acknowledge and shall start its error flag after three bit-times following the CRC delimiter; dominant bits between the CRC delimiter and that error flag shall not be treated as errors. Other error classes start signaling at the following bit as defined by REF-007.",
+      "source": "REF-007 §6.6.21.3.1",
+      "verification": "TEST-010, TEST-064; error injection"
+    },
+    "REQ-ERR-002": {
+      "statement": "The IP shall maintain the transmit and receive error counters with the fault-confinement rules of the selected profile: error-passive when either counter is at least 128 and bus-off when TEC is at least 256. The warning threshold is 96 for this product profile.",
+      "source": "REF-007 §8.1.4; product warning threshold",
+      "verification": "Simulation, assertion SVA-007"
+    },
+    "REQ-ERR-003": {
+      "statement": "On bus-off the IP shall set INIT and stop bus activity. Recovery shall start only after software requests normal operation and shall not complete before 128 occurrences of the 11-consecutive-recessive-bit idle condition. `cfd_bo_cfg.bo_cnt` shall accept effective values 128 to 255, clamp smaller programmed values to 128 and set `cfd_sts.cfg_fix`; its reset value is 129. When recovery completes, both error counters shall be set to zero.",
+      "source": "REF-007 §§3.34, 6.6.7.5, 8.1.4.4; REF-005 `cfd_bo_cfg.bo_cnt`; product policy; DEC-074",
+      "verification": "TEST-012"
+    },
+    "REQ-ERR-004": {
+      "statement": "The IP shall provide the error counters, the fault confinement state, the last error code of the arbitration phase and of the data phase, and the flags of a received FD frame, a bit rate switched frame and an error state indicator, readable by software.",
+      "source": "Bosch M_CAN User Manual 3.3.1 (PSR, ECR); AUTOSAR SRS CAN SRS_Can_01167, SRS_Can_01170",
+      "verification": "Simulation"
+    },
+    "REQ-ERR-005": {
+      "statement": "Scalar timing values outside their individual legal ranges shall be clamped to the nearest legal effective value and set `cfd_sts.cfg_fix`; the CSR write itself shall not raise a bus error. A cross-field timing tuple that violates REQ-BTL-001 to REQ-BTL-005 shall keep INIT asserted and set `cfg_fix` until software corrects the tuple.",
+      "source": "DEC-014, DEC-074",
+      "verification": "RTL/lint; timing simulation is verification backlog"
+    },
+    "REQ-ERR-006": {
+      "statement": "The fault-confinement counters shall follow ISO 11898-1:2024 §8.1.4, including exceptions 1 and 2, flag-monitoring increments, successful-frame adjustments, and thresholds. TEC shall saturate at 256 and REC at 255; error-passive starts at 128 and bus-off at TEC 256. On successful reception, REC 1 to 127 decrements by one, REC 0 remains zero, and REC above 127 is set to 127 (the product-selected value within the standard's range).",
+      "source": "REF-007 §8.1.4; product selection",
+      "verification": "Directed test of every rule (TEST-040)"
+    },
+    "REQ-ERR-007": {
+      "statement": "The bit monitoring shall detect a bit error when the sent and the read bit differ, except a recessive bit sent in the arbitration field or in the ACK slot, a recessive ACK delimiter read dominant in an ISO FD frame whose ACK slot was read dominant (REQ-FUNC-013), and a node sending a passive error flag; the node shall send nothing on the bus in INIT, bus integration, bus-off, sleep, restricted operation and bus monitoring mode and during the suspend transmission. In bus-off the node shall start no new bit: `o_can_tx` shall be recessive from the first transmit point after bus-off is reached; the rest of the bit in which TEC reaches 256, already on the bus, is not cut (DEC-175).",
+      "source": "REF-007 §§6.6.17, 6.6.21, 8.1.4; section 10.8.1; DEC-175",
+      "verification": "Simulation, assertion SVA-015"
+    },
+    "REQ-ERR-008": {
+      "statement": "A counter in the CAN domain shall count consecutive dominant sample points; when the count exceeds `dom_lim` of `cfd_dom_cfg` (0 off, 1 to 15 raised to 16) the IP shall set `dom_stk` of `cfd_sts` and raise the `dom_to` raw interrupt event; `dom_to` replaces `pexc` in the 32-bit interrupt map, while protocol-exception status remains readable as `pxe` in `cfd_sts` (DEC-062). The flag shall stay until a recessive sample point; the transmit behavior shall not change.",
+      "source": "Section 10.8.6; DEC-036; DEC-062",
+      "verification": "Simulation, assertion SVA-021"
+    },
+    "REQ-MSG-001": {
+      "statement": "The IP shall keep all messages and filter elements in an external message RAM reached through the 32-bit message RAM master interface (one request at a time). Sections are configured by start addresses and element counts; software shall configure non-overlapping sections, and the IP does not check section overlap. The full generated word address, including addition carry bits, shall be checked before truncation to `PARA_CANFD_MRAM_AW`; for every multiword Tx, Rx or Tx-event element, the complete configured element span shall be range-checked before its first request. An out-of-range access shall be rejected before asserting `o_mram_req` and shall set the existing `ram_flt` raw event in `cfd_irq_raw`; the cause `ram_flt` is the OR of the fault event of the message RAM interface and the rejection events of the Rx handler and the Tx handler, because a rejected element never reaches the interface (RV-008, DEC-171, TEST-125 case E). Tx requests faulting before SOF shall complete as cancellation-before-start; failed Rx stores shall be dropped without partial writes or index advance, with FIFO loss reporting when a FIFO destination is known; a Tx-event write fault shall not undo a completed transmission (DEC-063).",
+      "source": "DEC-005; DEC-060; DEC-063; Bosch M_CAN white paper WP001 section 3",
+      "verification": "Simulation, assertion SVA-003"
+    },
+    "REQ-MSG-002": {
+      "statement": "The element formats of section 9 shall hold: Rx elements carry the identifier, the flags, the DLC, the receive timestamp and 8 to 64 data bytes; Tx elements carry the identifier, the flags, the DLC, the message marker and the data; the element size of each section is selected by a register.",
+      "source": "DEC-010",
+      "verification": "Simulation, inspection"
+    },
+    "REQ-MSG-003": {
+      "statement": "The IP shall filter received frames against up to 128 standard (11-bit) and up to 64 extended (29-bit) filter elements, each a range, a dual identifier, a mask or a classic filter, with the actions accept to Rx FIFO 0 or 1, accept to a dedicated Rx buffer, accept as high priority, or reject; the first matching element in list order shall decide; a frame without a match shall be accepted into FIFO 0, FIFO 1 or rejected as configured; an extended frame shall be masked by the extended identifier AND mask register before filtering.",
+      "source": "Bosch M_CAN User Manual 3.3.1 section 2.4; AUTOSAR SRS CAN SRS_Can_01037",
+      "verification": "Simulation vs reference model"
+    },
+    "REQ-MSG-004": {
+      "statement": "Each software-visible Rx FIFO (up to PARA_CANFD_RXFIFO_NUM, 0 to 64 elements each) shall store frame elements in external Message RAM and operate in blocking mode (a new message is dropped when full) or overwrite mode (the oldest message is replaced). The controller shall report fill level, get/put indexes, watermark, full and lost status through CSR status and interrupt events. Software reads the element's 32-bit words from the external Message RAM address space, then acknowledges one or more entries by writing the last-consumed get index and its control bit; this advances the FIFO get index. These message-RAM FIFO conditions are distinct from the internal CAN-to-BUS frame-FIFO overrun reported by `cfd_rx_sts.ovr`.",
+      "source": "Bosch M_CAN white paper WP001 section 6; DEC-073",
+      "verification": "RTL/lint now; FIFO behavior verification is deferred backlog"
+    },
+    "REQ-MSG-005": {
+      "statement": "The IP shall store a frame accepted to a dedicated Rx buffer (up to PARA_CANFD_RXBUF_MAX, 0 to 64 buffers) at the buffer selected by the filter element, shall set the new-data flag of the buffer, and a newer message shall overwrite the older one.",
+      "source": "Bosch M_CAN User Manual 3.3.1",
+      "verification": "Simulation"
+    },
+    "REQ-MSG-006": {
+      "statement": "The IP shall support up to PARA_CANFD_TXBUF_MAX (1 to 32) Tx buffers used as dedicated buffers, a Tx FIFO, a Tx queue, or a supported combination. Software writes each Tx element as 32-bit words in external Message RAM and sets its request through CSR control; the controller reports completion/cancellation and FIFO status through CSR status and interrupt events. The Tx handler scans pending requests and selects the lowest identifier/extended-identifier arbitration key; equal keys select the lower buffer index, except FIFO mode selects the oldest request. The scan/fetch follows the commit rule in 10.12.5.",
+      "source": "DEC-069, DEC-073",
+      "verification": "RTL/lint now; arbitration simulation is verification backlog"
+    },
+    "REQ-MSG-007": {
+      "statement": "A Tx buffer request shall be cancellable. A cancellation before `m_canfd_txh` commits the frame to its CDC output (`o_tx_frame_valid_bus` is asserted) shall clear the request and report cancellation. Once valid is asserted, the frame record shall remain stable until `i_tx_frame_ready_bus`; cancellation from that commit point onward is late and shall not interrupt an active attempt. On success, the buffer completes normally and, when EFC is set, the Tx event shall use event type 10. On a protocol-error result, a pending late cancel clears the request as cancelled; without cancel, the configured error-retry policy applies. On arbitration loss, BSP reports a dedicated result and waits; TXH cancels the request if late cancellation is pending, otherwise it resubmits the same frame. No arbitration retry starts before TXH makes this decision (DEC-091).",
+      "source": "Section 10.12.9; DEC-091; Bosch M_CAN white paper WP001 section 5; AUTOSAR SRS CAN",
+      "verification": "TEST-017, TEST-071"
+    },
+    "REQ-MSG-008": {
+      "statement": "When PARA_CANFD_TXEVT_EN is 1 the IP shall write a Tx event element (identifier, flags, message marker of 8 or 16 bits, transmit timestamp, event type) for every successfully transmitted frame that has the event flag set, into the Tx event FIFO of up to 32 elements, with the FIFO status registers of an Rx FIFO.",
+      "source": "Bosch M_CAN User Manual 3.3.1",
+      "verification": "Simulation"
+    },
+    "REQ-MSG-009": {
+      "statement": "When PARA_CANFD_TRTX_EN is 1, a Tx buffer flagged trigger-transmit shall raise a data-request event when it is the next valid candidate and its data is not confirmed. It shall be sent only after software confirms the data; while waiting for confirmation it is not a candidate and shall not block other eligible buffers. No confirmation timeout is used (DEC-030, DEC-069).",
+      "source": "AUTOSAR CAN Driver SWS (CanTriggerTransmitEnable); DEC-030",
+      "verification": "RTL/lint now; behavior verification is deferred backlog"
+    },
+    "REQ-MSG-010": {
+      "statement": "Data consistency: the IP shall write all words of a received element and the data of a Tx event before it updates the put index, the new-data flag or the event flag; software shall not modify a Tx buffer while its request is pending; the IP shall read a Tx element completely before the first bit of its frame is transmitted.",
+      "source": "AUTOSAR SRS CAN SRS_Can_01059",
+      "verification": "Simulation, assertion"
+    },
+    "REQ-MSG-011": {
+      "statement": "The Rx handler shall evaluate the filter elements in list order, one element per message RAM read, and stop at the first match; a base frame shall use only the standard list and an extended frame only the extended list (after the extended identifier AND mask); the types range, dual, classic mask and disabled shall behave as in 10.11.2; without a match the global rule shall decide.",
+      "source": "Section 10.11.2",
+      "verification": "Simulation against the reference model"
+    },
+    "REQ-MSG-012": {
+      "statement": "In overwrite mode the Rx handler shall replace the oldest element, move the get index and the put index, set the lost flag, and increment a 2-bit generation number in the header of every element it writes, so that software can detect an element that changed while it was read; in blocking mode it shall drop the new message and set the lost flag.",
+      "source": "Section 10.11.5; DEC-024",
+      "verification": "Simulation, assertion SVA-017"
+    },
+    "REQ-MSG-013": {
+      "statement": "When a valid frame completes while the CAN-to-BUS Rx frame FIFO is full, the frame shall be dropped before filtering and sticky `ovr` in `cfd_rx_sts` shall be set; a high-priority filter match shall set `hpm` and fill `cfd_hpm_sts`.",
+      "source": "DEC-025, DEC-065",
+      "verification": "RTL/lint now; directed simulation is verification backlog"
+    },
+    "REQ-MSG-014": {
+      "statement": "The time for the filter walk and the store of one frame shall not exceed `words x (2 + W)` BUS clocks (W wait states of the message RAM), and the peak shall be readable in `flt_peak` of `cfd_rx_sts`.",
+      "source": "Section 10.11.3",
+      "verification": "Simulation, counting"
+    },
+    "REQ-MSG-015": {
+      "statement": "A Tx buffer shall be a candidate only when its request is set, its header is cached (valid) and, for a trigger-transmit buffer, its data is confirmed; only candidates shall be fetched and sent; the handler shall choose among the candidates the one with the lowest key: with `prio_mode` 0 the 29-bit identifier with the extension bit last, with `prio_mode` 1 the PRIO field of the element, equal keys by the lower buffer number; buffer 0 shall always win when `exp_en` is set; in FIFO mode only the head shall compete and a cancelled buffer shall be skipped; the IP shall never write a buffer whose request is set.",
+      "source": "Section 10.12.2, 10.12.3, 10.12.4, 10.12.8; DEC-030, DEC-031",
+      "verification": "Simulation against the reference model, assertion SVA-018"
+    },
+    "REQ-MSG-016": {
+      "statement": "The handler shall hold the selected frame in one Tx transfer register. After the result of a frame (sent, protocol error, cancellation or Message RAM fault) it shall scan the candidates and fetch the winner; after a lost arbitration it shall offer the same frame again without a new scan. When the budget of 10.12.5 holds, the next frame shall be offered to the frame engine before the end of the intermission.",
+      "source": "Section 10.12.5; DEC-027; DEC-180",
+      "verification": "Simulation, assertion SVA-019"
+    },
+    "REQ-MSG-017": {
+      "statement": "When the Tx event FIFO is full a frame with EFC set shall still be sent, its event shall be lost and `txe_lst` shall be set.",
+      "source": "Section 10.12.4; DEC-028",
+      "verification": "Simulation"
+    },
+    "REQ-MSG-018": {
+      "statement": "Every Tx buffer shall have its own retransmission limit from the RTL field of its element (0 global `retry_max` of `cfd_txr_cfg`, 1 none, 2 to 6 one, two, three, seven, fifteen, 7 unlimited) and its own error-retry counter that keeps its value while other buffers are sent; when protocol-error attempts exceed the limit the request shall be cleared and the buffer reported in `cfd_txb_cdone.cdn` and `cfd_txb_fail.fail`; `dar` of `cfd_ctrl` shall have priority. Arbitration loss is not a protocol error and does not consume this error-retry counter: BSP returns an arbitration-loss result, and TXH either cancels the request or resubmits it before another attempt can start. A late cancellation after CDC-output commit overrides retries: on error, clear the request as cancelled, set `cfd_txb_cdone.cdn`, do not set `cfd_txb_fail.fail`, and do not retry (DEC-091). A Message RAM range fault before SOF also clears the request and sets the selected `cfd_txb_cdone.cdn` bit, but shall not set `cfd_txb_fail.fail` or change TEC because no CAN transmission attempt occurred; the matching `cfd_irq_raw.tx_can` event is raised only when `cfd_txb_cie.canc_ie` enables it (DEC-063).",
+      "source": "Sections 10.12.6 and 10.12.9; DEC-029; DEC-063; DEC-091",
+      "verification": "TEST-045, TEST-071"
+    },
+    "REQ-MSG-019": {
+      "statement": "A trigger-transmit buffer shall raise its data request when it is requested and not confirmed, shall not block any other dedicated or queue buffer, and shall be sent only after the confirm; a late or missing confirm shall have no other effect (no timeout).",
+      "source": "Section 10.12.7; DEC-030",
+      "verification": "Simulation"
+    },
+    "REQ-MSG-020": {
+      "statement": "The numbers of Tx buffers, Rx buffers, Rx FIFO elements and Tx event elements shall be limited by the parameters PARA_CANFD_TXBUF_MAX, PARA_CANFD_RXBUF_MAX, PARA_CANFD_RXF_MAX and PARA_CANFD_TXE_MAX; the logic and the state of buffers above the limit shall not exist.",
+      "source": "Section 10.12.1; DEC-032",
+      "verification": "Elaboration, simulation"
+    },
+    "REQ-MSG-021": {
+      "statement": "The internal CAN/BUS frame bundle shall contain four 32-bit metadata words followed by `PARA_CANFD_DATA_MAX / 4` payload words. In the Rx direction, words 0–2 carry the received header, frame flags/DLC, and SOF timestamp; word 3 is zero. BUS-only ANMF, filter-index and generation fields are zero in this transfer and are inserted by the Rx handler before Message-RAM storage. In the Tx direction, words 0–1 carry the Tx element headers, words 2–3 are zero, and payload words from the Tx Message-RAM element are repacked starting at internal word 4. All unused payload bytes and words are zero.",
+      "source": "DEC-086; sections 9, 10.7.6",
+      "verification": "RTL inspection; simulation deferred by DEC-067"
+    },
+    "REQ-MSG-022": {
+      "statement": "`m_canfd_mram` shall arbitrate the Rx, Tx and optional TTCAN single-word clients using round-robin service. The pointer resets to Rx; after each client completion (external acknowledge, local range rejection, or watchdog termination), the next search begins at the following client and wraps Rx→Tx→TT→Rx. The active request fields remain stable until the client acknowledge. After an external request completes or times out, the shared port is idle for at least one BUS cycle before the next request.",
+      "source": "DEC-090; section 10.5; WF-074",
+      "verification": "RTL inspection; simulation deferred by DEC-067"
+    },
+    "REQ-TS-001": {
+      "statement": "When PARA_CANFD_TS_EN is 1 the IP shall provide a free-running timestamp counter of PARA_CANFD_TS_W bits (16 or 32) with a prescaler, clocked by the CAN clock, or, with PARA_CANFD_TS_EXT_EN, an external timestamp vector selected by a control bit.",
+      "source": "AUTOSAR CAN Driver SWS 7.11; CiA 603 (not available, ASM-006)",
+      "verification": "Simulation"
+    },
+    "REQ-TS-002": {
+      "statement": "The IP shall capture the timestamp counter for received and transmitted frames at the SOF bit sample point, store the value in the Rx element and Tx event element, and transfer a received frame's captured value with the completed frame.",
+      "source": "Product decision DEC-068",
+      "verification": "RTL/lint now; simulation is verification backlog"
+    },
+    "REQ-TS-003": {
+      "statement": "When PARA_CANFD_TOUT_EN is 1 the IP shall provide a 16-bit timeout down-counter, continuous or started by an Rx FIFO or the Tx event FIFO, that raises an interrupt when it reaches zero.",
+      "source": "Bosch M_CAN User Manual 3.3.1 section 3.3",
+      "verification": "Simulation"
+    },
+    "REQ-TT-001": {
+      "statement": "The IP shall support the TTCAN-like Classic-frame schedule profile: level 1 with PARA_CANFD_TT_EN, level 2 (global time and drift compensation) with PARA_CANFD_TT_L2_EN, and external clock synchronisation of the time master with PARA_CANFD_TT_EXTSYNC_EN. Classic transmissions may use their configured TT windows. FD transmission and reception are restricted by REQ-TT-018.",
+      "source": "DEC-009, DEC-037, DEC-072; REF-010 section 5.1",
+      "verification": "RTL/lint now; TTCAN verification backlog"
+    },
+    "REQ-TT-002": {
+      "statement": "The TT operation mode field shall select event-driven communication (default), TT configuration, strictly time-triggered operation or event-synchronised time-triggered operation; the mode shall be changed only while INIT and CCE are set and is the last step of the setup.",
+      "source": "REF-010 section 5.1",
+      "verification": "Simulation"
+    },
+    "REQ-TT-003": {
+      "statement": "A potential time master shall send the reference message at its Tx_Ref_Trigger with identifier `ref_id`, 3-bit master priority in the low bits, DLC `rdlc`, cycle count, Next_is_Gap and, at level 2, Master_Ref_Mark; a backup master starts after `refo` NTU of idle bus (default master priority x 4), and a master yields to a higher-priority reference message. The adopted byte layout is a product definition from secondary sources, not an ISO 11898-4-verified definition (DEC-064).",
+      "source": "REF-010 §§5.1.2, 5.2.2; REF-011; DEC-064",
+      "verification": "Simulation (TEST-114); reference-vector verification backlog"
+    },
+    "REQ-TT-004": {
+      "statement": "The trigger list of up to PARA_CANFD_TRIG_NUM words (type, message number, cycle code, time mark) shall be copied into a cache of flops in the CAN domain when the node leaves the TT configuration mode and shall be processed in list order for each basic cycle; every configuration error of 10.13.4 shall raise `cfe` and the fatal error.",
+      "source": "REF-010 section 5.1.3; DEC-039",
+      "verification": "Simulation against the reference model"
+    },
+    "REQ-TT-005": {
+      "statement": "The IP shall generate the NTU from NumCfg / DenomCfg (tick count within one tick of the exact value), keep a local time of 16 bits plus a 3-bit fraction, capture Sync_Mark at the sample point of every SOF, copy it to Ref_Mark at a valid reference message, and derive the cycle time (restarted at each valid reference message), the cycle count and, in level 2, the global time.",
+      "source": "REF-010 sections 5.1.1, 5.6",
+      "verification": "Simulation against the reference model"
+    },
+    "REQ-TT-006": {
+      "statement": "A Tx trigger shall make its buffer the only candidate (a merged window: the buffers of its merged triggers); a transmission shall start only inside its Tx_Enable window of `tew` NTU. Each contiguous Tx_Enable window has a 32-bit sequence tag; descriptors, transmitted frames and results retain that tag. Strict time-triggered windows shall not retry a periodic message. A merged window may retry a lost or disturbed message only when the retry SOF starts before that same sequence-tagged window closes. A frame that starts in-window shall finish its active CAN attempt after expiry and shall not retry after that window closes.",
+      "source": "REF-010 sections 5.1.2, 5.3; DEC-038, DEC-102/103",
+      "verification": "Leaf RTL implemented; top integration and simulation deferred by DEC-067"
+    },
+    "REQ-TT-007": {
+      "statement": "The stop-watch shall capture the local, cycle or global time at a rising edge of `i_tt_swatch_trig` and set `swe`; the time mark shall raise `tmi` when the selected time equals `tmark`; the event pin shall set Next_is_Gap at the start of a reference message and end a gap by its level (with `epe`); `o_tt_sync_mark` shall pulse at each basic cycle start.",
+      "source": "REF-010 sections 5.4, 5.5",
+      "verification": "Simulation"
+    },
+    "REQ-TT-008": {
+      "statement": "The application watchdog shall expire after `appwd_lim × 256` NTU without a service by `kick`, raise `apw`, stop the bus activity and set the fatal error; the 8-bit limit value 0 shall disable it (DEC-094).",
+      "source": "REF-010 section 5.1.1; DEC-094",
+      "verification": "RTL/lint now; verification backlog"
+    },
+    "REQ-TT-009": {
+      "statement": "A Tx buffer marked in `cfd_ttb_per` shall keep its request and be sent at every active Tx trigger that names it; an event buffer shall be sent once per request when it wins in an arbitrating or merged window. A trigger opportunity is served when any associated frame attempt begins SOF inside the tagged Tx_Enable window. If the window expires before any associated attempt starts SOF, drop the opportunity and set the buffer bit in `cfd_ttb_miss`; do not transmit the stale descriptor in a later window. A started frame continues to its terminal CAN result after expiry; if that result is error or arbitration loss, do not retry that trigger.",
+      "source": "REF-010 section 5.3.2; DEC-038, DEC-093, DEC-102/103",
+      "verification": "Leaf RTL implemented; top integration and simulation deferred by DEC-067"
+    },
+    "REQ-TT-010": {
+      "statement": "At the mark of an Rx trigger the IP shall check the new-data flag of the dedicated Rx buffer that it names and shall set the corresponding bit in `cfd_ttr_miss0/1` when no message arrived since the last matrix cycle. The status is a sticky per-buffer bitmap: repeated misses coalesce until software clears the bit; a new hardware miss wins over a simultaneous W1C clear (DEC-093).",
+      "source": "REF-010 section 5.3.1; DEC-093",
+      "verification": "Simulation (TEST-110)"
+    },
+    "REQ-TT-011": {
+      "statement": "The IP shall count active Tx triggers per matrix cycle against `ett` and raise `txu` (S1) or `txo` (S2); maintain `ttel` with the selected product severity mapping. S3 conditions `cfe`, `apw`, `wtr` and CAN bus-off switch off the bus output, enter bus monitoring, set INIT and `tt_fail`, raise `tt_err`, and are not recovered automatically; software restarts after new configuration. This TTCAN-like mapping is a product profile from secondary sources, not an ISO 11898-4 conformance claim (DEC-064).",
+      "source": "REF-010 §§5.1.2, 5.2, 5.7; REF-011; DEC-064",
+      "verification": "RTL/lint now; verification backlog"
+    },
+    "REQ-TT-012": {
+      "statement": "In level 2 the IP shall compute NumAct from the basic cycle length in local and in global time at each reference message, use it inside SDL = 2^(ldsdl + 5), suspend the compensation and raise `gte` outside it or `dis` on a Disc bit, apply the fixed modulo-16-bit phase half-step defined in section 10.13.8 except after a discontinuity, and show `qcs` and `qgtp`.",
+      "source": "REF-010 section 5.6; DEC-099",
+      "verification": "Simulation against the reference model"
+    },
+    "REQ-TT-013": {
+      "statement": "With PARA_CANFD_TT_EXTSYNC_EN the current time master shall apply a new NumCfg on `ecs` and a new global time phase from `cfd_tt_gpre` on `sgt`, and the next reference message shall carry the Disc bit. CDC shall transfer the 16-bit `gt_pre` value atomically with its `sgt` command; TT shall not sample the BUS-domain payload directly.",
+      "source": "REF-010 section 5.6; DEC-100",
+      "verification": "RTL/lint now; simulation deferred by DEC-067"
+    },
+    "REQ-TT-014": {
+      "statement": "In the event-synchronised mode the time master shall start a gap by `nig` or by the event pin, a master in a gap shall end it by `fgp`, the event pin, the time mark (`tmg`) or its Tx_Ref_Trigger_Gap; all transmissions shall stop in a gap; in the strictly time-triggered mode Next_is_Gap shall be ignored.",
+      "source": "REF-010 section 5.4",
+      "verification": "Simulation"
+    },
+    "REQ-TT-015": {
+      "statement": "The 16 TT events shall form the register set `cfd_ttirq_raw`, `_en`, `_inj`, `_sts`; every enabled error-group event shall set `tt_err` and every enabled schedule-group event `tt_mark` of `cfd_irq_raw`.",
+      "source": "REF-010 section 5.7; DEC-040",
+      "verification": "Simulation"
+    },
+    "REQ-TT-016": {
+      "statement": "After the switch to a time-triggered mode a node shall be out of synchronisation, the first reference message shall give synchronising, the second in schedule or in gap by Next_is_Gap; a node that sees no message before the Initial_Watch_Trigger shall raise `iwt` and wait for a reference message; a node that sees another message before the Watch_Trigger shall go to the fatal error.",
+      "source": "REF-010 section 5.2",
+      "verification": "Simulation"
+    },
+    "REQ-TT-017": {
+      "statement": "The IP shall build and parse the TTCAN reference-message data using the selected product layout in section 10.13.5: byte 0 contains Next_is_Gap, reserved and Cycle_Count; level 2 byte 1 contains NTU_Res and Disc_Bit, bytes 2/3 contain Master_Ref_Mark low/high. Use named localparams in m_canfd_tt. This layout is secondary-source-based and not ISO 11898-4 verified (DEC-064).",
+      "source": "research/ttcan_findings.md; DEC-064",
+      "verification": "RTL/lint now; reference-vector verification backlog"
+    },
+    "REQ-TT-018": {
+      "statement": "When PARA_CANFD_TT_EN is 1, `m_canfd_tt` shall identify event-driven and strict TT windows for the frame engine. An FD frame may start only when FD is built and the SOF occurs in an event-driven window; the receiver latches that eligibility for the entire frame and completes protocol handling if the window boundary passes before EOF. An FD SOF detected in a strict TT window is a form error and the frame is not stored. The Tx handler may start an FD frame only in an event-driven window. A frame already on the bus is never preempted by a window transition; a TT trigger that cannot start inside its configured Tx_Enable window follows the existing missed-trigger behavior. This is a product-profile rule, not ISO 11898-4 conformance.",
+      "source": "DEC-009, DEC-064, DEC-072; section 10.13.11",
+      "verification": "RTL/lint now; TEST-065 verification backlog"
+    },
+    "REQ-TT-019": {
+      "statement": "A potential time master shall submit each reference frame directly from `m_canfd_tt` to the dedicated reference-frame input of `m_canfd_bsp` in CLK-CAN, bypassing `m_canfd_txh` and the BUS-domain Tx-frame CDC. BSP shall retain source ownership and return TT-owned terminal results directly to TT; ordinary buffer Tx results continue through CDC-013 to TXH (DEC-096).",
+      "source": "DEC-096; sections 10.13.5 and 14.2.5.2",
+      "verification": "TT and BSP leaf paths implemented; top integration pending; TEST-072 verification deferred by DEC-067"
+    },
+    "REQ-TT-020": {
+      "statement": "A trigger-cache range or uncorrectable-ECC read error shall invalidate the entire partial cache, keep TT scheduling inactive and raise only the existing Message-RAM fault event; it shall not set `tt_fail`, `cfe` or INIT. Corrected-ECC data shall be accepted and cache loading shall continue (DEC-097).",
+      "source": "DEC-097; sections 10.13.5 and 14.2.6",
+      "verification": "TT/CDC leaf behavior implemented; top integration pending; TEST-073 verification deferred by DEC-067"
+    },
+    "REQ-TT-021": {
+      "statement": "At a time-master `Tx_Ref_Trigger`, `m_canfd_tt` shall make one same-cycle reference-frame attempt only when BSP ready and transmit permission are available. If BSP is busy or permission is unavailable at that trigger mark, TT shall not assert frame-valid, shall drop the reference attempt, and shall raise the existing `txu` miss event. The attempt shall not be queued or sent late; the next reference attempt is at the next scheduled trigger. This reference miss has no Tx-buffer index and shall not set `cfd_ttb_miss` (DEC-098).",
+      "source": "DEC-098; sections 10.13.5, 14.2.5.2 and 14.2.6",
+      "verification": "TT/BSP leaf behavior implemented; top integration pending; TEST-074 verification deferred by DEC-067"
+    },
+    "REQ-PN-001": {
+      "statement": "When PARA_CANFD_PN_EN is 1 the IP shall compare every received frame during the sleep state with PARA_CANFD_PN_NUM wake-up frame filters (identifier with mask, DLC, data masks) and shall raise the wake-up request on a match; the data masks shall be changeable at run time.",
+      "source": "AUTOSAR CAN Driver SWS (CanPartialNetwork, Can_SetCanPnFrameDataMask); AUTOSAR CAN Transceiver Driver SWS",
+      "verification": "Simulation"
+    },
+    "REQ-PN-002": {
+      "statement": "A dominant bit on the bus during the sleep state shall raise the wake-up request when partial networking is not enabled.",
+      "source": "Bosch M_CAN white paper WP001 section 9",
+      "verification": "Simulation"
+    },
+    "REQ-PN-003": {
+      "statement": "The wake-up frame filter shall be bit-serial and work on the destuffed bits of Classical CAN frames without storing the frame: the identifier through the mask, the format, the DLC when enabled and the data through the data mask; a filter that asks for more data bytes than the frame carries shall not match; the wake-up shall be decided at the CRC delimiter and only for a frame without a CRC or stuff error; an FD frame shall be ignored until the bus is idle without an error; the data and mask registers shall change only between frames.",
+      "source": "REF-007 §§6.6.10, 6.6.15; ISO 11898-6 (not available); section 10.15.6; ASM-019",
+      "verification": "Simulation against the reference model"
+    },
+    "REQ-PWR-001": {
+      "statement": "On a clock stop request the IP shall complete the pending transmissions, wait for the bus idle, set INIT and acknowledge with the clock stop acknowledge; register writes to INIT shall have no effect until the request is withdrawn.",
+      "source": "Bosch M_CAN white paper WP001 section 9",
+      "verification": "Simulation"
+    },
+    "REQ-PWR-002": {
+      "statement": "The wake-up request shall be driven from the CAN clock domain and shall stay asserted until software acknowledges it; the output shall be safe to use without a running BUS clock. The output `o_wake_req` is the retained level of the CAN-domain power module, with no BUS-clock logic on its path; it rises and holds while `i_clk_bus` is stopped, and a separately synchronized BUS copy feeds the interrupt cause `wake` and the status registers (RV-002, DEC-171, TEST-125).",
+      "source": "DEC-015",
+      "verification": "Simulation, CDC analysis"
+    },
+    "REQ-PWR-003": {
+      "statement": "The IP shall drive the transceiver enable output high in normal mode and low in standby, controlled by a register and by the power state, and shall take the wake-up input of the transceiver as a wake-up source.",
+      "source": "AUTOSAR CAN Transceiver Driver SWS",
+      "verification": "Simulation"
+    },
+    "REQ-PWR-004": {
+      "statement": "A sleep request shall be refused with `slp_blk` when a Tx request is pending or a time-triggered mode is active; otherwise the controller shall finish the frame on the bus, wait for the bus idle, enter the silent sleep (INIT is not set, DEC-138), drive `o_trcv_en` low and show the state sleep; a wake event during the entry shall not be lost. A Tx request whose request bit reaches the CAN domain after the sleep entry started (the bit and the sleep command cross separately) ends the entry: the state returns to NORMAL, `slp_blk` is set and `sleep_req` is cleared by the done pulse, so that the node never sleeps with a request pending (RV-004, DEC-171, TEST-125 case C).",
+      "source": "Section 10.15.3; DEC-045",
+      "verification": "Simulation, assertion SVA-027"
+    },
+    "REQ-PWR-005": {
+      "statement": "The wake-up sources transceiver (`i_trcv_wake`), bus activity (a dominant level of at least `wup_len` x 8 CAN clock periods with `wake_bus`) and wake-up frame (10.15.6) shall set `o_wake_req` and the matching flag of `cfd_wksrc`; the frame that wakes the node shall not be stored.",
+      "source": "Section 10.15.5; DEC-046",
+      "verification": "Simulation"
+    },
+    "REQ-PWR-006": {
+      "statement": "After `wake_ack` the controller shall wait `trcv_dly` x 64 CAN clock periods after `o_trcv_en` rose, then the INIT clear, then 11 consecutive recessive bits before it takes part in the communication; the configuration and the message RAM contents shall be kept through the sleep.",
+      "source": "Section 10.15.7; DEC-046",
+      "verification": "Simulation"
+    },
+    "REQ-PWR-007": {
+      "statement": "From the sleep entry until the end of the restart after a wake-up `o_can_tx` and `o_can_tx_b` shall be recessive, and in the same time the node shall not acknowledge, store a frame or send an error flag: a sleeping or restarting node shall never drive the bus (the frame engine keeps listening for the wake-up frame filter, DEC-138).",
+      "source": "Section 10.15.3",
+      "verification": "Simulation, assertion SVA-026"
+    },
+    "REQ-PWR-008": {
+      "statement": "After `i_clk_stop_req` the IP shall raise `o_clk_stop_ack` when the CAN-domain stop condition (INIT set, no frame active, no Tx request pending) has crossed to the BUS domain **and** the BUS domain is drained: Tx handler idle (no request scan, fetch, result or event write), Rx handler idle, Rx frame FIFO empty, no message RAM request outstanding (`o_mram_req` low), no soft reset running and no APB access in progress (`i_apb_psel` low); the level is a BUS-domain register and holds while `i_clk_bus` is stopped (RV-011, DEC-171). The IP shall raise `o_clkc_stop_ack` when the CAN domain is idle, INIT is set, `wake_bus` = 0 and `pn_on` = 0; both shall fall after `i_clk_stop_req` falls; `o_clkc_stop_ack` shall hold its value while `i_clk_can` is stopped.",
+      "source": "Section 10.15.4; DEC-047",
+      "verification": "Simulation, assertion SVA-028"
+    },
+    "REQ-IF-001": {
+      "statement": "The register interface shall be an AMBA APB4 completer; a transfer shall complete with PREADY after the wait states of the generated register block; an access to a reserved offset shall read as zero and be ignored, a partial or unaligned write shall give PSLVERR (details in section 11.4).",
+      "source": "REF-006 (APB4); REF-005",
+      "verification": "Simulation, protocol checker"
+    },
+    "REQ-IF-002": {
+      "statement": "The message RAM master interface shall hold o_mram_req, the write flag, the address, the write data and the byte enables stable until i_mram_ack is sampled; the read data shall be valid with the acknowledge; no combinational path shall run from i_mram_ack to any output; a request shall be issued only after the previous acknowledge.",
+      "source": "DEC-005",
+      "verification": "Simulation, assertion SVA-003"
+    },
+    "REQ-IF-003": {
+      "statement": "When PARA_CANFD_DMA_EN is 1 each DMA request output shall rise when its service condition holds (Rx FIFO fill level at or above the watermark, or a free Tx buffer) and shall stay high until the matching acknowledge pulse; after the acknowledge it shall fall for at least one BUS clock before it may rise again.",
+      "source": "DEC-005",
+      "verification": "Simulation, assertion SVA-008"
+    },
+    "REQ-IF-004": {
+      "statement": "The IP shall provide two interrupt lines (level, active high); every interrupt flag shall be maskable by an enable bit and assignable to one line, and shall be set by the event, by software injection (when PARA_CANFD_IRQ_INJ_EN is 1) and cleared by writing one. With PARA_CANFD_IRQ_INJ_EN = 0 the injection bits of the three banks (`cfd_irq_inj`, `cfd_ttirq_inj`, `cfd_tirq_inj`) keep what software wrote but create no event; hardware events are not affected (RV-009, DEC-171, TEST-126).",
+      "source": "Bosch M_CAN User Manual 3.3.1 section 1.4; REF-005",
+      "verification": "Simulation"
+    },
+    "REQ-IF-005": {
+      "statement": "The output o_can_tx shall be driven recessive during reset, in INIT, and while the node does not transmit; the input i_can_rx shall be synchronized to the CAN clock before use.",
+      "source": "REF-007 §6.6.17; section 7.2",
+      "verification": "Simulation, assertion SVA-002"
+    },
+    "REQ-IF-006": {
+      "statement": "When PARA_CANFD_RED_EN is 1 a second pair of bus pins shall be provided; the active pair shall be selected by a register and shall change only in INIT or while the bus is idle; the inactive transmit output shall stay recessive and the inactive receive input shall be ignored. The feature selects one pair and does not implement simultaneous dual-channel reception or automatic failover.",
+      "source": "Gaisler GRCANFD (dual-bus support); PX4 CAN documentation",
+      "verification": "Simulation"
+    },
+    "REQ-IF-007": {
+      "statement": "The IP shall not use the transceiver pins asynchronously: o_trcv_en shall be a register output in the CAN clock domain.",
+      "source": "DEC-006",
+      "verification": "Inspection, simulation"
+    },
+    "REQ-IF-008": {
+      "statement": "With PARA_CANFD_DMA_EN = 1 each enabled Rx request shall rise in single service when fill is nonzero and in burst service when fill reaches watermark `wm` (0 disables); acknowledge drops the request. The DMA snapshots get index and fill when request rises, then re-arms only after get index changes or fill decreases, proving service completion even when simultaneous arrivals keep fill constant. Tx-event DMA follows the same rule.",
+      "source": "Section 10.14.3; DEC-041/042/044",
+      "verification": "Simulation against the reference model, assertion SVA-025; TEST-082"
+    },
+    "REQ-IF-009": {
+      "statement": "The Tx request shall rise while the Tx FIFO part has a free buffer and the request is enabled, one request standing for one message; after an acknowledge it shall rise again only when the request bit that the DMA engine set has made its buffer used.",
+      "source": "Section 10.14.2, 10.14.3",
+      "verification": "Simulation"
+    },
+    "REQ-IF-010": {
+      "statement": "An acknowledge while the request is low, and a request that was dropped by a soft reset, shall be ignored; the re-arm state shall be cleared by the soft reset; the requests shall be register outputs; with PARA_CANFD_DMA_HS = 1 the acknowledge shall be a level handled in four phases.",
+      "source": "Section 10.14.3; DEC-043",
+      "verification": "Simulation, assertion SVA-025"
+    },
+    "REQ-IF-011": {
+      "statement": "In the burst service one counter per FIFO shall run while 0 < fill < `wm`, from the arrival of the oldest unserved message, and restart after a service; when it reaches `dma_to` (steps of 64 BUS clocks, 0 = off) the request shall rise with the flush flag; the normal burst request shall win when the level reaches `wm` first.",
+      "source": "Section 10.14.4; DEC-042",
+      "verification": "Simulation against the reference model"
+    },
+    "REQ-IF-012": {
+      "statement": "With PARA_CANFD_TXEVT_EN = 1 and PARA_CANFD_DMA_EN = 1 the Tx event FIFO shall have the request `o_dma_req_txe` and the acknowledge `i_dma_ack_txe` with the same single, burst, flush and re-arm rules as an Rx FIFO.",
+      "source": "Section 10.14.1; DEC-044",
+      "verification": "Simulation"
+    },
+    "REQ-CLK-001": {
+      "statement": "The IP shall use two asynchronous clock domains, CLK-CAN (i_clk_can: bit timing, protocol, TT) and CLK-BUS (i_clk_bus: APB, message RAM master, DMA, interrupts); there shall be no other clock and no clock gating inside the IP.",
+      "source": "DEC-006",
+      "verification": "Inspection, CDC lint"
+    },
+    "REQ-CLK-002": {
+      "statement": "Every crossing between the domains shall use one of the structures of section 7.2; the configuration shall change only while INIT = 1, so the configuration registers are quasi-static for the CAN domain.",
+      "source": "DEC-011",
+      "verification": "CDC lint, simulation, assertion SVA-006"
+    },
+    "REQ-RESET-001": {
+      "statement": "Each domain shall have an active-low reset with asynchronous assertion and release synchronized to its clock; after the reset INIT shall be 1, o_can_tx recessive, all counters zero, all handlers idle and all VALID-like outputs inactive.",
+      "source": "REF-003",
+      "verification": "Reset test, assertion SVA-004"
+    },
+    "REQ-RESET-002": {
+      "statement": "A low level on either reset pin (`i_rst_n_can` or `i_rst_n_bus`) shall reset both domains: both reset synchronizers take the AND of the two pins, so the assertion is asynchronous in both domains at once and no assertion skew bound is needed (DEC-182). The deassertion of the two pins may differ by up to four cycles of the slower clock. Each domain shall synchronize local deassertion and exchange a ready indication with the other domain. All CDC traffic and CAN operation shall remain blocked until both synchronized ready indications are true; `o_can_tx` stays recessive and `o_trcv_en` stays low. BUS-local APB accesses may complete after the BUS reset releases, while any CAN-side effect remains pending until CDC-ready.",
+      "source": "User answer 2026-11-07; DEC-059; DEC-182",
+      "verification": "Reset-skew simulation (TEST-029), single-pin reset simulation (TEST-132), CDC/RDC analysis, assertions"
+    },
+    "REQ-RESET-003": {
+      "statement": "A software reset of the message handling side shall be started by `soft_rst` of `cfd_srst`; it shall reset the Rx and Tx handlers, the FIFOs, the request, cancel and done flags, the raw flags of the message handling side, the DMA logic, the timestamp capture registers and the timeout counter and keep the configuration registers, the protocol engine, the error counters and the bus pins; it shall wait until the crossing between the domains is idle; `o_can_tx` and the error counters shall not change and a frame on the bus shall not be disturbed.",
+      "source": "User answer 2026-11-05; section 10.10",
+      "verification": "Simulation, assertion SVA-016"
+    },
+    "REQ-PARAM-001": {
+      "statement": "Each option parameter shall remove the logic of its feature when set to 0: the registers of a disabled feature stay in the register map but have no effect (the generated register block cannot remove them) and the option flags of cfd_feat0 and cfd_feat1 show the absence, its ports shall be unused outputs tied low and inputs ignored, and no bit of its state shall remain.",
+      "source": "DEC-012",
+      "verification": "Elaboration check, synthesis report"
+    },
+    "REQ-PARAM-002": {
+      "statement": "An illegal combination (for example PARA_CANFD_TT_L2_EN = 1 with PARA_CANFD_TT_EN = 0, PARA_CANFD_TS_W other than 16 or 32, PARA_CANFD_TXBUF_MAX outside 1 to 32) shall be rejected at elaboration with $error inside a generate-if.",
+      "source": "REF-003 PAR-04",
+      "verification": "Elaboration check"
+    },
+    "REQ-PERF-001": {
+      "statement": "The Rx path shall process frames in arrival order while the asynchronous Rx frame FIFO has capacity and BUS-side message-RAM service is available. A full FIFO drops the next completed frame and sets `ovr`; no loss-free sustained-throughput guarantee is made for unspecified clocks, RAM wait states or arbitration.",
+      "source": "DEC-065",
+      "verification": "RTL/lint now; throughput measurement is verification/PPA backlog"
+    },
+    "REQ-PERF-002": {
+      "statement": "For a valid in-range Tx request, the latency from the request write to SOF on an idle bus shall not exceed the limit of section 13 (PERF-003) in BUS and CAN clock cycles plus the message RAM read time. A request rejected for an out-of-range Tx element is canceled before SOF under DEC-063 and is excluded from this latency bound.",
+      "source": "Section 13 PERF-003; DEC-063",
+      "verification": "Simulation"
+    },
+    "REQ-SAFE-001": {
+      "statement": "With PARA_CANFD_SAF_RAM_EN = 1 the IP shall evaluate the message RAM error inputs: an uncorrectable error shall set the flag `ram_unc` and raise the safety error output and the interrupt and, with the default stop reaction of `cfd_saf_rct`, set INIT and stop the bus activity; a corrected error shall set the flag `ram_cor` only (default reaction: report).",
+      "source": "Bosch M_CAN User Manual 3.3.1 (BEU, BEC); section 18",
+      "verification": "Fault injection simulation"
+    },
+    "REQ-SAFE-002": {
+      "statement": "With PARA_CANFD_SAF_WDT_EN = 1 and `wdt_en` = 1 a watchdog counter on the message RAM master interface shall set the flag `ram_wdt` when no acknowledge arrives within `limit` BUS clocks and shall stop the counting while no access is pending.",
+      "source": "Bosch M_CAN white paper WP001 section 8",
+      "verification": "Simulation"
+    },
+    "REQ-SAFE-003": {
+      "statement": "Registers that change the protocol configuration shall be writable only while INIT and CCE are both 1; with PARA_CANFD_SAF_REG_EN = 1 every configuration register shall carry a parity bit checked on every use when `par_chk_en` = 1, and an error shall set `reg_par`; with PARA_CANFD_SAF_LOCK_EN = 1 a write after `lock_en` shall need the key and a refused write shall set `lk_viol`.",
+      "source": "Bosch M_CAN User Manual 3.3.1 (protected write); section 18",
+      "verification": "Simulation"
+    },
+    "REQ-SAFE-004": {
+      "statement": "Every safety mechanism of section 18.3 shall have its own parameter PARA_CANFD_SAF_xx_EN (xx = the mechanism name) (0 or 1, default 0); PARA_CANFD_SAF_LEVEL (0 none, 1 basic, 2 full) shall only select a preset that is OR-ed with the single parameters (18.3.1); a mechanism that is not built shall leave no logic, no register effect and no output activity; an explicit single parameter whose required feature is missing shall stop the elaboration; the delivered default is level 0, CFG-SAFE is level 2; PARA_CANFD_SAF_AUTO_MASK shall choose per mechanism whether its run-time enable is 1 from the reset (default 0, software enables).",
+      "source": "DEC-016, DEC-049, DEC-051, DEC-054",
+      "verification": "Elaboration check, inspection"
+    },
+    "REQ-SAFE-005": {
+      "statement": "A detected fault shall set its local fault flag and local reaction no later than the next active clock edge in the clock domain that detects it. Cross-domain reporting and system-level diagnostic time/FTTI are outside this IP guarantee. With PARA_CANFD_SAF_INJ_EN = 1, `i_saf_inj` may force each built flag for software diagnostic checks. No ASIL or certification claim is made.",
+      "source": "DEC-066",
+      "verification": "RTL/lint now; fault-injection simulation is verification backlog"
+    },
+    "REQ-SAFE-006": {
+      "statement": "For each flag, `cfd_saf_rct` selects stop (1) or report-only (0). A stop reaction of a fault that starts in the CAN domain shall force INIT for the CAN-domain modules at once (a local retained stop in the top: `w_init_eff_can`), so that `o_can_tx` and `o_can_tx_b` become recessive within a few CLK-CAN edges of the fault event (measured 1.0 CAN clock to the local stop and the pin recessive 2 clocks after the event, TEST-127), without the BUS clock; the same stop shall set `cfd_ctrl.init` through its hardware load in the BUS domain, which reaches the CAN domain through the INIT crossing (measured 4.0 CAN clocks after the event, 97 ns after a restart of a stopped BUS clock); the local stop shall be released only when that INIT has reached the CAN domain, so that INIT never drops between the two. A stop reaction of a fault that starts in the BUS domain sets INIT by the hardware load and reaches the CAN domain through the INIT crossing. Clearing a report flag shall not release a retained stop: INIT stays set until software clears the flag and then INIT (RV-005, DEC-110, DEC-171). Local detection response is governed by REQ-SAFE-005. Report-only sets the flag, `o_saf_err` and interrupt without stopping the controller. Reset reactions remain as specified in section 18.3.2.",
+      "source": "DEC-050, DEC-066",
+      "verification": "RTL/lint now; simulation/assertions are verification backlog"
+    },
+    "REQ-SAFE-007": {
+      "statement": "With PARA_CANFD_SAF_CNT_EN = 1 and `cnt_chk_en` = 1 the bit-timing and error-counter mirror registers shall be compared with the primary state every CAN clock and a difference shall set `cnt_cmp`. The error-counter mirror has its own copy of the next-state logic (`m_canfd_eml`, DEC-171), so that a fault in the update logic of the primary counters is seen by the compare; the credit in an FMEDA is not claimed here because it also needs synthesis to keep the two copies apart (no merging of equal logic) and the shared event inputs are outside the compare. With PARA_CANFD_SAF_FSM_EN = 1 and `fsm_chk_en` = 1 the duplicate frame state shall be compared in the same way and a difference shall set `st_cmp`.",
+      "source": "Section 18.3 (SM-06, SM-07)",
+      "verification": "Fault injection simulation and dependent-failure analysis"
+    },
+    "REQ-SAFE-008": {
+      "statement": "With PARA_CANFD_SAF_TXC_EN = 1 the key cache of the Tx handler shall carry a parity bit per entry checked at every scan, a failing entry shall not take part in the arbitration and shall set `txc_par`; with PARA_CANFD_SAF_TRG_EN = 1 (needs PARA_CANFD_TT_EN) every trigger cache word shall carry a parity bit checked when the trigger is read and a failure shall set `trg_par` and, with the stop reaction, leave the time-triggered operation.",
+      "source": "Section 18.3 (SM-12, SM-13)",
+      "verification": "Fault injection simulation"
+    },
+    "REQ-SAFE-009": {
+      "statement": "With PARA_CANFD_SAF_DMA_EN = 1 (needs PARA_CANFD_DMA_EN) a DMA request that stays high without an acknowledge for more than `dma_lim` x 256 BUS clocks shall set `dma_wdt` and shall not be dropped.",
+      "source": "Section 18.3 (SM-14)",
+      "verification": "Simulation"
+    },
+    "REQ-SAFE-010": {
+      "statement": "With PARA_CANFD_SAF_DUP_EN = 1 and `dup_chk_en` = 1 a second copy of the CAN protocol core (bit timing, frame engine, stuffing, CRC, error management) shall receive the inputs of the main core delayed by two CAN clocks and the outputs of the main core shall be delayed by two CAN clocks before the compare, so that the two copies are never in the same state in the same clock; a difference shall set `dup_cmp`; the compare shall be masked for three CAN clocks after the reset release and after every clear of INIT; the duplicate shall share no flop with the main core; the duplicated blocks shall contain no synchronizer between asynchronous clock domains, the synchronized receive level being made once outside them and entering both copies as an input (DEC-169); the option is independent of the preset levels.",
+      "source": "Section 18.3.4; DEC-055; DFA-001",
+      "verification": "Fault injection simulation"
+    },
+    "REQ-SAFE-011": {
+      "statement": "A mechanism whose bit is set in PARA_CANFD_SAF_AUTO_MASK shall have its run-time enable at 1 from the reset release, `cfd_saf_auto` shall show the mask, and `auto_off` = 1 (written in INIT with CCE) shall clear every automatic enable so that the enable bits of `cfd_saf_ctrl` decide alone; with the mask 0 every enable shall start at 0.",
+      "source": "Section 18.3.3; DEC-054",
+      "verification": "Simulation, assertion SVA-029"
+    },
+    "REQ-SAFE-012": {
+      "statement": "With PARA_CANFD_SAF_SAN_EN = 1 and `san_chk_en` = 1 the IP shall set `san_err` when: (a) the time mark of a trigger read is smaller than that of the previous trigger of the same cycle or its index is not below the number of triggers (the list is sorted by time mark, 10.13); (b) a DMA acknowledge arrives without a request, or a request falls with neither an acknowledge nor a flush; (c) the count of APB write transfers differs from the count of write strobes at the register block (compared after every transfer, two bits). A check of a feature that is not built shall not exist.",
+      "source": "Section 18.3 (SM-16); section 10.13, 10.14",
+      "verification": "Fault injection simulation"
+    },
+    "REQ-RTL-001": {
+      "statement": "All RTL shall comply with the VLSIT RTL Design Rules v2 (REF-003), except the register block that APB-CSR-Generator creates, which is delivered as generated.",
+      "source": "REF-003",
+      "verification": "Rule checker, lint, inspection"
+    },
+    "REQ-RTL-002": {
+      "statement": "Every output of the IP shall be a register output (REQ-IF-005 and REQ-IF-007 are examples); no input shall reach an output through combinational logic.",
+      "source": "REF-003",
+      "verification": "Inspection, structural path analysis"
+    },
+    "REQ-VER-001": {
+      "statement": "The verification environment (SystemVerilog testbench, CAN bus model with a transceiver delay, reference model of the frame coding, scoreboard, protocol checker, message RAM and DMA models) shall reside outside the synthesis file set and every random run shall record its seed.",
+      "source": "DEC-017",
+      "verification": "Inspection, regression"
+    },
+    "REQ-VER-002": {
+      "statement": "The verification shall cover the configurations CFG-FULL, CFG-MIN, CFG-TT, CFG-SAFE and the parameter extremes of section 8.",
+      "source": "DEC-017",
+      "verification": "Regression"
+    },
+    "REQ-PD-001": {
+      "statement": "The IP shall ship an SDC with the two clocks as separate asynchronous clock groups and the exceptions of section 17.1.3; the CDC structures shall use library synchronizer cells (VLSIT_CELL).",
+      "source": "REF-003",
+      "verification": "SDC and CDC check"
+    }
+  },
+  "traceability": {
+    "REQ-FUNC-001": {
+      "module": "m_canfd_bsp",
+      "test": "TEST-001, TEST-031; SVA-001; COV-001",
+      "method": "Simulation, protocol checker"
+    },
+    "REQ-FUNC-002": {
+      "module": "m_canfd_bsp, m_canfd_rxh",
+      "test": "TEST-002; COV-001",
+      "method": "Simulation"
+    },
+    "REQ-FUNC-003": {
+      "module": "m_canfd_bsp",
+      "test": "TEST-003; COV-001",
+      "method": "Simulation, protocol checker"
+    },
+    "REQ-FUNC-004": {
+      "module": "m_canfd_bsp, m_canfd_txh",
+      "test": "TEST-004; COV-001",
+      "method": "Simulation"
+    },
+    "REQ-FUNC-005": {
+      "module": "m_canfd_stuf",
+      "test": "TEST-005; SVA-001",
+      "method": "Simulation, assertion SVA-001"
+    },
+    "REQ-FUNC-006": {
+      "module": "m_canfd_crc",
+      "test": "TEST-003, TEST-006",
+      "method": "Simulation vs reference model"
+    },
+    "REQ-FUNC-007": {
+      "module": "m_canfd_stuf",
+      "test": "TEST-006",
+      "method": "Simulation, reference model"
+    },
+    "REQ-FUNC-008": {
+      "module": "m_canfd_stuf, m_canfd_bsp",
+      "test": "TEST-006",
+      "method": "Simulation, reference model"
+    },
+    "REQ-FUNC-009": {
+      "module": "m_canfd_crc",
+      "test": "TEST-006",
+      "method": "Simulation, reference model"
+    },
+    "REQ-FUNC-010": {
+      "module": "m_canfd_bsp, m_vlsit_csr_canfd",
+      "test": "TEST-006; TEST-027",
+      "method": "Simulation"
+    },
+    "REQ-FUNC-011": {
+      "module": "m_canfd_btl, m_canfd_bsp",
+      "test": "TEST-007; COV-005",
+      "method": "Simulation, assertion"
+    },
+    "REQ-FUNC-012": {
+      "module": "m_canfd_bsp",
+      "test": "TEST-010",
+      "method": "Simulation"
+    },
+    "REQ-FUNC-013": {
+      "module": "m_canfd_bsp, m_canfd_eml",
+      "test": "TEST-011",
+      "method": "Simulation"
+    },
+    "REQ-FUNC-014": {
+      "module": "m_canfd_bsp, m_canfd_eml",
+      "test": "TEST-010, TEST-011, TEST-048; COV-002",
+      "method": "Simulation, protocol checker"
+    },
+    "REQ-FUNC-015": {
+      "module": "m_canfd_bsp",
+      "test": "TEST-013",
+      "method": "Simulation"
+    },
+    "REQ-FUNC-016": {
+      "module": "m_canfd_txh",
+      "test": "TEST-004",
+      "method": "Simulation"
+    },
+    "REQ-FUNC-017": {
+      "module": "m_canfd_bsp, m_canfd_cdc, m_canfd_crc",
+      "test": "TEST-047",
+      "method": "Elaboration of every value, simulation"
+    },
+    "REQ-FUNC-018": {
+      "module": "m_canfd_bsp",
+      "test": "TEST-048; SVA-020",
+      "method": "Simulation, assertion"
+    },
+    "REQ-FUNC-019": {
+      "module": "m_canfd_bsp, m_canfd_rxh",
+      "test": "TEST-049, TEST-095, TEST-101",
+      "method": "Simulation"
+    },
+    "REQ-FUNC-020": {
+      "module": "m_canfd_bsp, m_canfd_eml",
+      "test": "TEST-087",
+      "method": "Simulation"
+    },
+    "REQ-FUNC-021": {
+      "module": "m_canfd_txpause, m_canfd_top",
+      "test": "TEST-125",
+      "method": "Simulation"
+    },
+    "REQ-FUNC-022": {
+      "module": "m_canfd_bsp, m_canfd_stuf",
+      "test": "TEST-128",
+      "method": "Simulation with the reference node and the bus monitor"
+    },
+    "REQ-BTL-001": {
+      "module": "m_canfd_btl",
+      "test": "TEST-007",
+      "method": "Simulation"
+    },
+    "REQ-BTL-002": {
+      "module": "m_canfd_btl",
+      "test": "TEST-007",
+      "method": "Simulation"
+    },
+    "REQ-BTL-003": {
+      "module": "m_canfd_btl",
+      "test": "TEST-008",
+      "method": "Simulation, directed edge injection"
+    },
+    "REQ-BTL-004": {
+      "module": "m_canfd_btl",
+      "test": "TEST-008, TEST-038, TEST-103",
+      "method": "Simulation across prescaler values"
+    },
+    "REQ-BTL-005": {
+      "module": "m_canfd_tdc",
+      "test": "TEST-009; COV-005, TEST-125",
+      "method": "Simulation with transceiver delay model"
+    },
+    "REQ-BTL-006": {
+      "module": "m_canfd_btl",
+      "test": "TEST-036; SVA-010, SVA-011",
+      "method": "Cycle comparison with the reference model"
+    },
+    "REQ-BTL-007": {
+      "module": "m_canfd_btl, m_canfd_cdc",
+      "test": "TEST-036, TEST-035; SVA-010",
+      "method": "Simulation, CDC analysis"
+    },
+    "REQ-BTL-008": {
+      "module": "m_canfd_btl, m_canfd_bsp",
+      "test": "TEST-039; SVA-014",
+      "method": "Simulation, assertion"
+    },
+    "REQ-BTL-009": {
+      "module": "m_canfd_btl",
+      "test": "TEST-037, TEST-104, TEST-105",
+      "method": "Simulation against an independent ISO formula oracle and protocol model"
+    },
+    "REQ-BTL-010": {
+      "module": "m_canfd_btl, m_canfd_bsp",
+      "test": "TEST-038, TEST-089",
+      "method": "Simulation"
+    },
+    "REQ-BTL-011": {
+      "module": "m_canfd_btl; system transceiver and board",
+      "test": "System timing-budget review and physical-layer qualification",
+      "method": "Integration analysis; outside RTL simulation"
+    },
+    "REQ-BTL-012": {
+      "module": "m_canfd_btl, m_canfd_tdc",
+      "test": "TEST-067; COV-005",
+      "method": "Tick cadence and TDC timebase alignment, including synchronization at terminal count"
+    },
+    "REQ-ERR-001": {
+      "module": "m_canfd_bsp, m_canfd_eml",
+      "test": "TEST-010, TEST-064; COV-002",
+      "method": "Simulation, error injection, protocol checker"
+    },
+    "REQ-ERR-002": {
+      "module": "m_canfd_eml",
+      "test": "TEST-010; SVA-007",
+      "method": "Simulation, assertion SVA-007"
+    },
+    "REQ-ERR-003": {
+      "module": "m_canfd_eml",
+      "test": "TEST-012; COV-002",
+      "method": "Simulation, assertion and CSR range check"
+    },
+    "REQ-ERR-004": {
+      "module": "m_canfd_eml, m_vlsit_csr_canfd",
+      "test": "TEST-010",
+      "method": "Simulation"
+    },
+    "REQ-ERR-005": {
+      "module": "m_vlsit_csr_canfd",
+      "test": "TEST-027",
+      "method": "Simulation, register test"
+    },
+    "REQ-ERR-006": {
+      "module": "m_canfd_eml",
+      "test": "TEST-040; COV-002, COV-008",
+      "method": "Directed test of every counter rule"
+    },
+    "REQ-ERR-007": {
+      "module": "m_canfd_bsp, m_canfd_eml",
+      "test": "TEST-040; SVA-015; TEST-115",
+      "method": "Simulation, assertion"
+    },
+    "REQ-ERR-008": {
+      "module": "m_canfd_bsp, m_canfd_irq",
+      "test": "TEST-050; SVA-021",
+      "method": "Simulation, assertion"
+    },
+    "REQ-MSG-001": {
+      "module": "m_canfd_mram",
+      "test": "TEST-018; SVA-003, TEST-125",
+      "method": "Simulation, assertion SVA-003"
+    },
+    "REQ-MSG-002": {
+      "module": "m_canfd_rxh, m_canfd_txh",
+      "test": "TEST-018",
+      "method": "Simulation, inspection"
+    },
+    "REQ-MSG-003": {
+      "module": "m_canfd_flt",
+      "test": "TEST-014; COV-003",
+      "method": "Simulation vs reference model"
+    },
+    "REQ-MSG-004": {
+      "module": "m_canfd_rxh",
+      "test": "TEST-015; COV-004",
+      "method": "Simulation"
+    },
+    "REQ-MSG-005": {
+      "module": "m_canfd_rxh",
+      "test": "TEST-015",
+      "method": "Simulation"
+    },
+    "REQ-MSG-006": {
+      "module": "m_canfd_txh",
+      "test": "TEST-016; SVA-005",
+      "method": "Simulation, assertion SVA-005"
+    },
+    "REQ-MSG-008": {
+      "module": "m_canfd_txh",
+      "test": "TEST-017",
+      "method": "Simulation"
+    },
+    "REQ-MSG-009": {
+      "module": "m_canfd_txh",
+      "test": "TEST-033",
+      "method": "Simulation"
+    },
+    "REQ-MSG-010": {
+      "module": "m_canfd_rxh, m_canfd_txh, m_canfd_mram",
+      "test": "TEST-019",
+      "method": "Simulation, assertion"
+    },
+    "REQ-MSG-011": {
+      "module": "m_canfd_flt, m_canfd_rxh",
+      "test": "TEST-042",
+      "method": "Cycle and result comparison with the reference model"
+    },
+    "REQ-MSG-012": {
+      "module": "m_canfd_rxh",
+      "test": "TEST-042; SVA-017; COV-009",
+      "method": "Simulation, assertion"
+    },
+    "REQ-MSG-013": {
+      "module": "m_canfd_rxh, m_canfd_cdc, m_canfd_irq",
+      "test": "TEST-042, TEST-043; COV-009",
+      "method": "Simulation"
+    },
+    "REQ-MSG-014": {
+      "module": "m_canfd_rxh, m_canfd_flt, m_canfd_mram",
+      "test": "TEST-043",
+      "method": "Counting against the formula"
+    },
+    "REQ-MSG-015": {
+      "module": "m_canfd_txh",
+      "test": "TEST-044; SVA-018",
+      "method": "Cycle and result comparison with the reference model"
+    },
+    "REQ-MSG-016": {
+      "module": "m_canfd_txh, m_canfd_cdc",
+      "test": "TEST-046; SVA-019",
+      "method": "Simulation, budget check"
+    },
+    "REQ-MSG-017": {
+      "module": "m_canfd_txh",
+      "test": "TEST-044",
+      "method": "Simulation"
+    },
+    "REQ-MSG-019": {
+      "module": "m_canfd_txh",
+      "test": "TEST-044; COV-010",
+      "method": "Simulation"
+    },
+    "REQ-MSG-020": {
+      "module": "m_canfd_top, m_canfd_txh, m_canfd_rxh",
+      "test": "TEST-030",
+      "method": "Elaboration of every limit"
+    },
+    "REQ-MSG-021": {
+      "module": "m_canfd_bsp, m_canfd_cdc, m_canfd_rxh, m_canfd_txh",
+      "test": "TEST-069",
+      "method": "Inspection of field packing and repacking"
+    },
+    "REQ-MSG-022": {
+      "module": "m_canfd_mram",
+      "test": "TEST-070; WF-074",
+      "method": "Arbitration sequence inspection and directed simulation"
+    },
+    "REQ-TS-001": {
+      "module": "m_canfd_ts",
+      "test": "TEST-020, TEST-091, TEST-092",
+      "method": "Simulation"
+    },
+    "REQ-TS-002": {
+      "module": "m_canfd_ts",
+      "test": "TEST-020; TEST-091; TEST-092; COV-007",
+      "method": "Simulation"
+    },
+    "REQ-TS-003": {
+      "module": "m_canfd_ts",
+      "test": "TEST-020, TEST-093",
+      "method": "Simulation"
+    },
+    "REQ-TT-001": {
+      "module": "m_canfd_tt",
+      "test": "TEST-051, TEST-054; COV-006",
+      "method": "Simulation"
+    },
+    "REQ-TT-002": {
+      "module": "m_canfd_tt",
+      "test": "TEST-053; COV-006",
+      "method": "Simulation"
+    },
+    "REQ-TT-003": {
+      "module": "m_canfd_tt",
+      "test": "TEST-053; TEST-114",
+      "method": "Simulation"
+    },
+    "REQ-TT-004": {
+      "module": "m_canfd_tt",
+      "test": "TEST-051; SVA-024",
+      "method": "Simulation"
+    },
+    "REQ-TT-005": {
+      "module": "m_canfd_tt",
+      "test": "TEST-054; SVA-023; TEST-106",
+      "method": "Simulation"
+    },
+    "REQ-TT-006": {
+      "module": "m_canfd_tt, m_canfd_txh, m_canfd_cdc, m_canfd_bsp",
+      "test": "TEST-052, TEST-078, TEST-079–081; SVA-022; WF-079; TEST-106; TEST-108",
+      "method": "Leaf RTL implemented; top integration and simulation deferred by DEC-067"
+    },
+    "REQ-TT-007": {
+      "module": "m_canfd_tt",
+      "test": "TEST-055",
+      "method": "Simulation"
+    },
+    "REQ-TT-008": {
+      "module": "m_canfd_tt",
+      "test": "TEST-056",
+      "method": "Simulation"
+    },
+    "REQ-TT-009": {
+      "module": "m_canfd_tt, m_canfd_txh, m_canfd_cdc, m_canfd_bsp, m_canfd_tt_miss",
+      "test": "TEST-057, TEST-052, TEST-078–081; WF-079; TEST-106",
+      "method": "Leaf RTL implemented; top integration and simulation deferred by DEC-067"
+    },
+    "REQ-TT-010": {
+      "module": "m_canfd_tt",
+      "test": "TEST-057; TEST-110",
+      "method": "Simulation"
+    },
+    "REQ-TT-011": {
+      "module": "m_canfd_tt",
+      "test": "TEST-056; TEST-106",
+      "method": "Simulation"
+    },
+    "REQ-TT-012": {
+      "module": "m_canfd_tt",
+      "test": "TEST-054",
+      "method": "Simulation"
+    },
+    "REQ-TT-013": {
+      "module": "m_canfd_tt, m_canfd_cdc",
+      "test": "TEST-054, TEST-075",
+      "method": "RTL integration pending; simulation deferred by DEC-067"
+    },
+    "REQ-TT-014": {
+      "module": "m_canfd_tt",
+      "test": "TEST-055; TEST-111; TEST-112; TEST-113",
+      "method": "Simulation"
+    },
+    "REQ-TT-015": {
+      "module": "m_canfd_tt",
+      "test": "TEST-056",
+      "method": "Simulation"
+    },
+    "REQ-TT-016": {
+      "module": "m_canfd_tt",
+      "test": "TEST-053",
+      "method": "Simulation"
+    },
+    "REQ-TT-017": {
+      "module": "m_canfd_tt",
+      "test": "TEST-053, TEST-054",
+      "method": "Simulation, reference model"
+    },
+    "REQ-TT-018": {
+      "module": "m_canfd_tt, m_canfd_bsp, m_canfd_txh",
+      "test": "TEST-065, WF-072; COV-013",
+      "method": "RTL/lint now; simulation deferred by DEC-067"
+    },
+    "REQ-TT-019": {
+      "module": "m_canfd_tt, m_canfd_bsp",
+      "test": "TEST-072, WF-076",
+      "method": "TT/BSP leaf behavior implemented; top integration pending; simulation deferred by DEC-067"
+    },
+    "REQ-TT-020": {
+      "module": "m_canfd_tt, m_canfd_cdc, m_canfd_mram",
+      "test": "TEST-073, WF-077",
+      "method": "TT/CDC leaf behavior implemented; top integration pending; simulation deferred by DEC-067"
+    },
+    "REQ-TT-021": {
+      "module": "m_canfd_tt, m_canfd_bsp",
+      "test": "TEST-074, WF-078",
+      "method": "TT/BSP leaf behavior implemented; top integration pending; simulation deferred by DEC-067"
+    },
+    "REQ-PN-001": {
+      "module": "m_canfd_pn",
+      "test": "TEST-022, TEST-099",
+      "method": "Simulation"
+    },
+    "REQ-PN-002": {
+      "module": "m_canfd_pwr",
+      "test": "TEST-021",
+      "method": "Simulation"
+    },
+    "REQ-PN-003": {
+      "module": "m_canfd_pn",
+      "test": "TEST-061",
+      "method": "Simulation against the reference model"
+    },
+    "REQ-PWR-001": {
+      "module": "m_canfd_pwr",
+      "test": "TEST-021; COV-007, TEST-094",
+      "method": "Simulation"
+    },
+    "REQ-PWR-002": {
+      "module": "m_canfd_pwr",
+      "test": "TEST-021, TEST-125",
+      "method": "Simulation, CDC analysis"
+    },
+    "REQ-PWR-003": {
+      "module": "m_canfd_pwr",
+      "test": "TEST-021, TEST-028, TEST-094",
+      "method": "Simulation"
+    },
+    "REQ-PWR-004": {
+      "module": "m_canfd_pwr",
+      "test": "TEST-060; SVA-027, TEST-094, TEST-125",
+      "method": "Simulation, assertion"
+    },
+    "REQ-PWR-005": {
+      "module": "m_canfd_pwr, m_canfd_pn, m_canfd_wake",
+      "test": "TEST-060, TEST-061, TEST-094, TEST-099, TEST-130, TEST-131",
+      "method": "Simulation"
+    },
+    "REQ-PWR-006": {
+      "module": "m_canfd_pwr",
+      "test": "TEST-060, TEST-094",
+      "method": "Simulation"
+    },
+    "REQ-PWR-007": {
+      "module": "m_canfd_pwr",
+      "test": "TEST-060; SVA-026, TEST-094",
+      "method": "Simulation, assertion"
+    },
+    "REQ-PWR-008": {
+      "module": "m_canfd_pwr",
+      "test": "TEST-060; SVA-028, TEST-094, TEST-125",
+      "method": "Simulation, assertion"
+    },
+    "REQ-IF-001": {
+      "module": "m_vlsit_csr_canfd",
+      "test": "TEST-027",
+      "method": "Simulation, protocol checker"
+    },
+    "REQ-IF-002": {
+      "module": "m_canfd_mram",
+      "test": "TEST-018; SVA-003",
+      "method": "Simulation, assertion SVA-003"
+    },
+    "REQ-IF-003": {
+      "module": "m_canfd_dma",
+      "test": "TEST-025; SVA-008",
+      "method": "Simulation, assertion SVA-008"
+    },
+    "REQ-IF-004": {
+      "module": "m_canfd_irq",
+      "test": "TEST-026, TEST-090, TEST-126",
+      "method": "Simulation"
+    },
+    "REQ-IF-005": {
+      "module": "m_canfd_bsp",
+      "test": "TEST-029; SVA-002",
+      "method": "Simulation, assertion SVA-002"
+    },
+    "REQ-IF-006": {
+      "module": "m_canfd_pwr",
+      "test": "TEST-028",
+      "method": "Simulation"
+    },
+    "REQ-IF-007": {
+      "module": "m_canfd_pwr",
+      "test": "TEST-028",
+      "method": "Inspection, simulation"
+    },
+    "REQ-IF-008": {
+      "module": "m_canfd_dma, m_canfd_rxh",
+      "test": "TEST-058; SVA-025",
+      "method": "Simulation against the reference model"
+    },
+    "REQ-IF-009": {
+      "module": "m_canfd_dma, m_canfd_txh",
+      "test": "TEST-058",
+      "method": "Simulation"
+    },
+    "REQ-IF-010": {
+      "module": "m_canfd_dma",
+      "test": "TEST-058; SVA-025",
+      "method": "Simulation, assertion"
+    },
+    "REQ-IF-011": {
+      "module": "m_canfd_dma",
+      "test": "TEST-058; COV-012",
+      "method": "Simulation against the reference model"
+    },
+    "REQ-IF-012": {
+      "module": "m_canfd_dma, m_canfd_txh",
+      "test": "TEST-059",
+      "method": "Simulation"
+    },
+    "REQ-CLK-001": {
+      "module": "m_canfd_top",
+      "test": "TEST-029, TEST-035",
+      "method": "Inspection, CDC lint"
+    },
+    "REQ-CLK-002": {
+      "module": "m_canfd_cdc",
+      "test": "TEST-029; SVA-006",
+      "method": "CDC lint, simulation, assertion SVA-006"
+    },
+    "REQ-RESET-001": {
+      "module": "m_canfd_rst, m_canfd_top",
+      "test": "TEST-029; SVA-004",
+      "method": "Reset test, assertion SVA-004"
+    },
+    "REQ-RESET-002": {
+      "module": "m_canfd_rst",
+      "test": "TEST-029, TEST-132",
+      "method": "Simulation, CDC analysis"
+    },
+    "REQ-RESET-003": {
+      "module": "m_canfd_rst, m_canfd_rxh, m_canfd_txh, m_canfd_cdc",
+      "test": "TEST-041; SVA-016; TEST-096, TEST-097; TEST-107",
+      "method": "Simulation with a frame on the bus during the reset"
+    },
+    "REQ-PARAM-001": {
+      "module": "m_canfd_top",
+      "test": "TEST-030",
+      "method": "Elaboration check, synthesis report"
+    },
+    "REQ-PARAM-002": {
+      "module": "m_canfd_top",
+      "test": "TEST-030",
+      "method": "Elaboration check"
+    },
+    "REQ-PERF-001": {
+      "module": "m_canfd_rxh, m_canfd_mram",
+      "test": "TEST-031",
+      "method": "Simulation, assertion"
+    },
+    "REQ-PERF-002": {
+      "module": "m_canfd_txh",
+      "test": "TEST-016, TEST-031",
+      "method": "Simulation"
+    },
+    "REQ-SAFE-001": {
+      "module": "m_canfd_safe",
+      "test": "TEST-032; SVA-009; TEST-102",
+      "method": "Fault injection simulation"
+    },
+    "REQ-SAFE-002": {
+      "module": "m_canfd_mram",
+      "test": "TEST-018, TEST-032",
+      "method": "Simulation"
+    },
+    "REQ-SAFE-003": {
+      "module": "m_vlsit_csr_canfd, m_canfd_safe",
+      "test": "TEST-027, TEST-032, TEST-096, TEST-098",
+      "method": "Simulation"
+    },
+    "REQ-SAFE-004": {
+      "module": "m_canfd_top",
+      "test": "TEST-030, TEST-032",
+      "method": "Elaboration check, inspection"
+    },
+    "REQ-SAFE-005": {
+      "module": "m_canfd_safe",
+      "test": "TEST-032; SVA-009; TEST-100",
+      "method": "Fault injection simulation"
+    },
+    "REQ-SAFE-006": {
+      "module": "m_canfd_safe",
+      "test": "TEST-063; SVA-030, TEST-127",
+      "method": "Simulation, assertion"
+    },
+    "REQ-SAFE-007": {
+      "module": "m_canfd_safe, m_canfd_btl, m_canfd_bsp, m_canfd_eml",
+      "test": "TEST-062; TEST-032",
+      "method": "Fault injection simulation"
+    },
+    "REQ-SAFE-008": {
+      "module": "m_canfd_txh, m_canfd_tt, m_canfd_safe",
+      "test": "TEST-062; TEST-032",
+      "method": "Fault injection simulation"
+    },
+    "REQ-SAFE-009": {
+      "module": "m_canfd_dma, m_canfd_safe",
+      "test": "TEST-062; TEST-032",
+      "method": "Simulation"
+    },
+    "REQ-SAFE-010": {
+      "module": "m_canfd_safe, duplicated core",
+      "test": "TEST-062; TEST-032",
+      "method": "Fault injection simulation"
+    },
+    "REQ-SAFE-011": {
+      "module": "m_canfd_safe",
+      "test": "TEST-062; SVA-029",
+      "method": "Simulation, assertion"
+    },
+    "REQ-SAFE-012": {
+      "module": "m_canfd_safe, m_canfd_tt, m_canfd_dma, m_vlsit_csr_canfd",
+      "test": "TEST-062; TEST-032",
+      "method": "Fault injection simulation"
+    },
+    "REQ-RTL-001": {
+      "module": "All modules",
+      "test": "TEST-034",
+      "method": "Rule checker, lint, inspection"
+    },
+    "REQ-RTL-002": {
+      "module": "All modules",
+      "test": "TEST-034",
+      "method": "Inspection, structural path analysis"
+    },
+    "REQ-VER-001": {
+      "module": "verification",
+      "test": "TEST-001",
+      "method": "Inspection, regression"
+    },
+    "REQ-VER-002": {
+      "module": "verification",
+      "test": "TEST-030",
+      "method": "Regression"
+    },
+    "REQ-PD-001": {
+      "module": "m_canfd_cdc",
+      "test": "TEST-035",
+      "method": "SDC and CDC check"
+    }
+  },
+  "requirement_areas": {
+    "FUNC": 22,
+    "BTL": 12,
+    "ERR": 8,
+    "MSG": 22,
+    "TS": 3,
+    "TT": 21,
+    "PN": 3,
+    "PWR": 8,
+    "IF": 12,
+    "CLK": 2,
+    "RESET": 3,
+    "PARAM": 2,
+    "PERF": 2,
+    "SAFE": 12,
+    "RTL": 2,
+    "VER": 2,
+    "PD": 1
+  },
+  "open_items": [
+    "ASM-001",
+    "ASM-002",
+    "ASM-003",
+    "ASM-004",
+    "ASM-005",
+    "ASM-006",
+    "ASM-007",
+    "ASM-008",
+    "ASM-009",
+    "ASM-010",
+    "ASM-011",
+    "ASM-012",
+    "ASM-013",
+    "ASM-014",
+    "ASM-015",
+    "ASM-016",
+    "ASM-017",
+    "ASM-018",
+    "ASM-019",
+    "ASM-020",
+    "ASM-021",
+    "ASM-022",
+    "ASM-023",
+    "ASM-024",
+    "ASM-025",
+    "DEP-001",
+    "DEP-002",
+    "DEP-003",
+    "DEP-004",
+    "DEP-005",
+    "DEP-006",
+    "DEP-007",
+    "TBD-001",
+    "TBD-002",
+    "TBD-003",
+    "TBD-004",
+    "TBD-005",
+    "TBD-006",
+    "TBD-007",
+    "TBD-008",
+    "TBD-009",
+    "TBD-010",
+    "TBD-011",
+    "TBD-012",
+    "TBD-013",
+    "TBD-014",
+    "TBD-015",
+    "TBD-016",
+    "TBD-017",
+    "TBD-018",
+    "TBD-019",
+    "TBD-020",
+    "TBD-021",
+    "TBD-022",
+    "TBD-023",
+    "TBD-024",
+    "TBD-025",
+    "TBD-026",
+    "TBD-028",
+    "TBD-029",
+    "TBD-030",
+    "TBD-031",
+    "TBD-032",
+    "TBD-033",
+    "TBD-034",
+    "TBD-035",
+    "TBD-036",
+    "TBD-037",
+    "TBD-038",
+    "TBD-039",
+    "TBD-040",
+    "TBD-041",
+    "TBD-042",
+    "TBD-043",
+    "TBD-044",
+    "TBD-045",
+    "TBD-046",
+    "TBD-047",
+    "TBD-048",
+    "TBD-049",
+    "TBD-050",
+    "TBD-051",
+    "TBD-052",
+    "TBD-053",
+    "TBD-054",
+    "TBD-055",
+    "TBD-056",
+    "TBD-057",
+    "TBD-058",
+    "TBD-059",
+    "TBD-060",
+    "TBD-061",
+    "TBD-062",
+    "TBD-063",
+    "TBD-064",
+    "TBD-065",
+    "TBD-066",
+    "TBD-067",
+    "TBD-068",
+    "TBD-069",
+    "TBD-070",
+    "TBD-071",
+    "TBD-072",
+    "TBD-073",
+    "TBD-074",
+    "TBD-075",
+    "TBD-076",
+    "TBD-077"
+  ],
+  "decisions": [
+    "DEC-001",
+    "DEC-002",
+    "DEC-003",
+    "DEC-004",
+    "DEC-005",
+    "DEC-006",
+    "DEC-007",
+    "DEC-008",
+    "DEC-009",
+    "DEC-010",
+    "DEC-011",
+    "DEC-012",
+    "DEC-013",
+    "DEC-014",
+    "DEC-015",
+    "DEC-016",
+    "DEC-017",
+    "DEC-018",
+    "DEC-019",
+    "DEC-020",
+    "DEC-021",
+    "DEC-022",
+    "DEC-023",
+    "DEC-024",
+    "DEC-025",
+    "DEC-026",
+    "DEC-027",
+    "DEC-028",
+    "DEC-029",
+    "DEC-030",
+    "DEC-031",
+    "DEC-032",
+    "DEC-033",
+    "DEC-034",
+    "DEC-035",
+    "DEC-036",
+    "DEC-037",
+    "DEC-038",
+    "DEC-039",
+    "DEC-040",
+    "DEC-041",
+    "DEC-042",
+    "DEC-043",
+    "DEC-044",
+    "DEC-045",
+    "DEC-046",
+    "DEC-047",
+    "DEC-048",
+    "DEC-049",
+    "DEC-050",
+    "DEC-051",
+    "DEC-052",
+    "DEC-053",
+    "DEC-054",
+    "DEC-055",
+    "DEC-056",
+    "DEC-057",
+    "DEC-058",
+    "DEC-059",
+    "DEC-060",
+    "DEC-061",
+    "DEC-062",
+    "DEC-063",
+    "DEC-064",
+    "DEC-065",
+    "DEC-066",
+    "DEC-067",
+    "DEC-068",
+    "DEC-069",
+    "DEC-070",
+    "DEC-071",
+    "DEC-072",
+    "DEC-073",
+    "DEC-074",
+    "DEC-075",
+    "DEC-076",
+    "DEC-077",
+    "DEC-078",
+    "DEC-079",
+    "DEC-080",
+    "DEC-081",
+    "DEC-082",
+    "DEC-083",
+    "DEC-084",
+    "DEC-085",
+    "DEC-086",
+    "DEC-087",
+    "DEC-088",
+    "DEC-089",
+    "DEC-090",
+    "DEC-091",
+    "DEC-092",
+    "DEC-093",
+    "DEC-094",
+    "DEC-095",
+    "DEC-096",
+    "DEC-097",
+    "DEC-098",
+    "DEC-099",
+    "DEC-100",
+    "DEC-101",
+    "DEC-102",
+    "DEC-103",
+    "DEC-104",
+    "DEC-105",
+    "DEC-106",
+    "DEC-107",
+    "DEC-108",
+    "DEC-109",
+    "DEC-110",
+    "DEC-111",
+    "DEC-112",
+    "DEC-113",
+    "DEC-114",
+    "DEC-115",
+    "DEC-116",
+    "DEC-117",
+    "DEC-118",
+    "DEC-119",
+    "DEC-120",
+    "DEC-121",
+    "DEC-122",
+    "DEC-123",
+    "DEC-124",
+    "DEC-125",
+    "DEC-126",
+    "DEC-127",
+    "DEC-128",
+    "DEC-129",
+    "DEC-130",
+    "DEC-131",
+    "DEC-132",
+    "DEC-133",
+    "DEC-134",
+    "DEC-135",
+    "DEC-136",
+    "DEC-137",
+    "DEC-138",
+    "DEC-139",
+    "DEC-140",
+    "DEC-141",
+    "DEC-142",
+    "DEC-143",
+    "DEC-144",
+    "DEC-145",
+    "DEC-146",
+    "DEC-147",
+    "DEC-148",
+    "DEC-149",
+    "DEC-150",
+    "DEC-151",
+    "DEC-152",
+    "DEC-153",
+    "DEC-154",
+    "DEC-155",
+    "DEC-156",
+    "DEC-157",
+    "DEC-158",
+    "DEC-159",
+    "DEC-160",
+    "DEC-161",
+    "DEC-162",
+    "DEC-163",
+    "DEC-164",
+    "DEC-165",
+    "DEC-166",
+    "DEC-167",
+    "DEC-168",
+    "DEC-169",
+    "DEC-170",
+    "DEC-171",
+    "DEC-172",
+    "DEC-173",
+    "DEC-174",
+    "DEC-175",
+    "DEC-176",
+    "DEC-177",
+    "DEC-178",
+    "DEC-179",
+    "DEC-180",
+    "DEC-181",
+    "DEC-182",
+    "DEC-183"
+  ],
+  "tests": [
+    "TEST-001",
+    "TEST-002",
+    "TEST-003",
+    "TEST-004",
+    "TEST-005",
+    "TEST-006",
+    "TEST-007",
+    "TEST-008",
+    "TEST-009",
+    "TEST-010",
+    "TEST-011",
+    "TEST-012",
+    "TEST-013",
+    "TEST-014",
+    "TEST-015",
+    "TEST-016",
+    "TEST-017",
+    "TEST-018",
+    "TEST-019",
+    "TEST-020",
+    "TEST-021",
+    "TEST-022",
+    "TEST-023",
+    "TEST-024",
+    "TEST-025",
+    "TEST-026",
+    "TEST-027",
+    "TEST-028",
+    "TEST-029",
+    "TEST-030",
+    "TEST-031",
+    "TEST-032",
+    "TEST-033",
+    "TEST-034",
+    "TEST-035",
+    "TEST-036",
+    "TEST-037",
+    "TEST-038",
+    "TEST-039",
+    "TEST-040",
+    "TEST-041",
+    "TEST-042",
+    "TEST-043",
+    "TEST-044",
+    "TEST-045",
+    "TEST-046",
+    "TEST-047",
+    "TEST-048",
+    "TEST-049",
+    "TEST-050",
+    "TEST-051",
+    "TEST-052",
+    "TEST-053",
+    "TEST-054",
+    "TEST-055",
+    "TEST-056",
+    "TEST-057",
+    "TEST-058",
+    "TEST-059",
+    "TEST-060",
+    "TEST-061",
+    "TEST-062",
+    "TEST-063",
+    "TEST-064",
+    "TEST-065",
+    "TEST-066",
+    "TEST-067",
+    "TEST-068",
+    "TEST-069",
+    "TEST-070",
+    "TEST-071",
+    "TEST-072",
+    "TEST-073",
+    "TEST-074",
+    "TEST-075",
+    "TEST-076",
+    "TEST-077",
+    "TEST-078",
+    "TEST-079",
+    "TEST-080",
+    "TEST-081",
+    "TEST-082",
+    "TEST-083",
+    "TEST-084",
+    "TEST-085",
+    "TEST-086",
+    "TEST-087",
+    "TEST-088",
+    "TEST-089",
+    "TEST-090",
+    "TEST-091",
+    "TEST-092",
+    "TEST-093",
+    "TEST-094",
+    "TEST-095",
+    "TEST-096",
+    "TEST-097",
+    "TEST-098",
+    "TEST-099",
+    "TEST-100",
+    "TEST-101",
+    "TEST-102",
+    "TEST-103",
+    "TEST-104",
+    "TEST-105",
+    "TEST-106",
+    "TEST-107",
+    "TEST-108",
+    "TEST-109",
+    "TEST-110",
+    "TEST-111",
+    "TEST-112",
+    "TEST-113",
+    "TEST-114",
+    "TEST-115",
+    "TEST-116",
+    "TEST-117",
+    "TEST-118",
+    "TEST-119",
+    "TEST-120",
+    "TEST-121",
+    "TEST-122",
+    "TEST-123",
+    "TEST-124",
+    "TEST-125",
+    "TEST-126",
+    "TEST-127",
+    "TEST-128",
+    "TEST-129",
+    "TEST-130",
+    "TEST-131",
+    "TEST-132",
+    "TEST-133"
+  ],
+  "properties": [
+    "COV-001",
+    "COV-002",
+    "COV-003",
+    "COV-004",
+    "COV-005",
+    "COV-006",
+    "COV-007",
+    "COV-008",
+    "COV-009",
+    "COV-010",
+    "COV-011",
+    "COV-012",
+    "COV-013",
+    "SVA-001",
+    "SVA-002",
+    "SVA-003",
+    "SVA-004",
+    "SVA-005",
+    "SVA-006",
+    "SVA-007",
+    "SVA-008",
+    "SVA-009",
+    "SVA-010",
+    "SVA-011",
+    "SVA-012",
+    "SVA-013",
+    "SVA-014",
+    "SVA-015",
+    "SVA-016",
+    "SVA-017",
+    "SVA-018",
+    "SVA-019",
+    "SVA-020",
+    "SVA-021",
+    "SVA-022",
+    "SVA-023",
+    "SVA-024",
+    "SVA-025",
+    "SVA-026",
+    "SVA-027",
+    "SVA-028",
+    "SVA-029",
+    "SVA-030"
+  ],
+  "quantified_claims": [
+    "0 bit",
+    "0 bits",
+    "0 ns",
+    "0.0 ns",
+    "0.05 ns",
+    "0.15 ns",
+    "0.25 ns",
+    "0.5 us",
+    "0.8 us",
+    "000 ns",
+    "005 Bit",
+    "006 Bit",
+    "019 Bit",
+    "020 Bit",
+    "054 bit",
+    "1\nbit",
+    "1 bit",
+    "1 cycle",
+    "1 ns",
+    "1 us",
+    "1.0 ns",
+    "1.5 us",
+    "1.9 us",
+    "10 ns",
+    "10 us",
+    "10.3 Cycle",
+    "10.6 Bit",
+    "100 MHz",
+    "100 ns",
+    "109 ns",
+    "11 bit",
+    "11 bits",
+    "1150 ns",
+    "12 bits",
+    "12.4625 ns",
+    "12.5 ns",
+    "12.5375 ns",
+    "122 bits",
+    "127 bits",
+    "1275 ns",
+    "13 bits",
+    "14 us",
+    "15 bits",
+    "150 ns",
+    "150 us",
+    "155 ns",
+    "16 bits",
+    "16 bytes",
+    "160 ns",
+    "165 bits",
+    "170 us",
+    "175 bits",
+    "1750 ns",
+    "179 us",
+    "1825 ns",
+    "190 us",
+    "193 bits",
+    "19300 ns",
+    "19750 ns",
+    "2 bits",
+    "2 byte",
+    "2 ns",
+    "2 us",
+    "2.0 bit",
+    "2.2 Bit",
+    "20 ns",
+    "20 us",
+    "200 ns",
+    "2000 ns",
+    "21 bits",
+    "21.8 us",
+    "21.9 us",
+    "2150 ns",
+    "22 us",
+    "225.7 ns",
+    "230 us",
+    "235 ns",
+    "25 MHz",
+    "25 ns",
+    "250 ns",
+    "261 bits",
+    "279 bits",
+    "28 us",
+    "285 bits",
+    "2873 us",
+    "29 bit",
+    "29 bits",
+    "293 bits",
+    "3 bits",
+    "3 cycle",
+    "3 us",
+    "30 us",
+    "300 us",
+    "3052 us",
+    "306 bits",
+    "32 bits",
+    "32 cycles",
+    "3287.513 us",
+    "3288.788 us",
+    "33 bits",
+    "34 us",
+    "35 bits",
+    "35.8 us",
+    "36.5 MHz",
+    "39 bits",
+    "4 bits",
+    "4 us",
+    "40 MHz",
+    "40 ns",
+    "40 us",
+    "400 ns",
+    "400 us",
+    "4000 ns",
+    "4075 ns",
+    "41 us",
+    "442.0 ns",
+    "5 bits",
+    "5 us",
+    "5.0 ns",
+    "50 MHz",
+    "50 ns",
+    "50 us",
+    "500 ns",
+    "55.8 us",
+    "558.5 ns",
+    "6 bit",
+    "6 bits",
+    "6 us",
+    "6.0 ns",
+    "6.1 Bit",
+    "6.6 Bit",
+    "60 ns",
+    "60 us",
+    "600 us",
+    "6075 ns",
+    "64 bytes",
+    "64 cycles",
+    "640 bits",
+    "66 ns",
+    "7 bits",
+    "700 ns",
+    "75 ns",
+    "754 bit",
+    "78 ns",
+    "8 bit",
+    "8 bits",
+    "8 bytes",
+    "8 us",
+    "80 MHz",
+    "80 ns",
+    "81 ns",
+    "9 bits",
+    "937.5 ns",
+    "97 ns",
+    "994.4 ns"
+  ],
+  "coverage": {
+    "requirements": 137,
+    "tests": 133,
+    "properties": 43,
+    "requirements_without_test": [],
+    "requirements_without_verification": []
+  },
+  "counts": {
+    "sections": 77,
+    "tables": 117,
+    "open_items": 108,
+    "decisions": 183
+  }
+}

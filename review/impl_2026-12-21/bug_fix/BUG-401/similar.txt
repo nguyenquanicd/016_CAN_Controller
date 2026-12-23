@@ -1,0 +1,240 @@
+### similar /i_hw_we\w*\s*\?/ (rc=0)
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\csr\m_vlsit_csr_canfd.sv (32)
+  2588: | ((i_hw_we_cfd_ctrl_sleep_req ? i_hw_wdata_cfd_ctrl_sleep_req : reg_cfd_ctrl_sleep_req) & ~w_wmask[
+  2589: : (i_hw_we_cfd_ctrl_sleep_req ? i_hw_wdata_cfd_ctrl_sleep_req : reg_cfd_ctrl_sleep_req);
+  2629: | ((i_hw_we_cfd_ctrl_init ? i_hw_wdata_cfd_ctrl_init : reg_cfd_ctrl_init) & ~w_wmask[0]))
+  2630: : (i_hw_we_cfd_ctrl_init ? i_hw_wdata_cfd_ctrl_init : reg_cfd_ctrl_init);
+  2886: | ((i_hw_we_cfd_wake_wake_ack ? i_hw_wdata_cfd_wake_wake_ack : reg_cfd_wake_wake_ack) & ~w_wmask[0])
+  2887: : (i_hw_we_cfd_wake_wake_ack ? i_hw_wdata_cfd_wake_wake_ack : reg_cfd_wake_wake_ack);
+  4419: | ((i_hw_we_cfd_srst_soft_rst ? i_hw_wdata_cfd_srst_soft_rst : reg_cfd_srst_soft_rst) & ~w_wmask[0])
+  4420: : (i_hw_we_cfd_srst_soft_rst ? i_hw_wdata_cfd_srst_soft_rst : reg_cfd_srst_soft_rst);
+  4453: | ((i_hw_we_cfd_rxf0_ack_ack_go ? i_hw_wdata_cfd_rxf0_ack_ack_go : reg_cfd_rxf0_ack_ack_go) & ~w_wma
+  4454: : (i_hw_we_cfd_rxf0_ack_ack_go ? i_hw_wdata_cfd_rxf0_ack_ack_go : reg_cfd_rxf0_ack_ack_go);
+  4493: | ((i_hw_we_cfd_rxf1_ack_ack_go ? i_hw_wdata_cfd_rxf1_ack_ack_go : reg_cfd_rxf1_ack_ack_go) & ~w_wma
+  4494: : (i_hw_we_cfd_rxf1_ack_ack_go ? i_hw_wdata_cfd_rxf1_ack_ack_go : reg_cfd_rxf1_ack_ack_go);
+  4616: | ((i_hw_we_cfd_txb_req_req ? i_hw_wdata_cfd_txb_req_req : reg_cfd_txb_req_req) & ~w_wmask[31:0]))
+  4617: : (i_hw_we_cfd_txb_req_req ? i_hw_wdata_cfd_txb_req_req : reg_cfd_txb_req_req);
+  4639: | ((i_hw_we_cfd_txb_cancel_creq ? i_hw_wdata_cfd_txb_cancel_creq : reg_cfd_txb_cancel_creq) & ~w_wma
+  4640: : (i_hw_we_cfd_txb_cancel_creq ? i_hw_wdata_cfd_txb_cancel_creq : reg_cfd_txb_cancel_creq);
+  4748: | ((i_hw_we_cfd_txb_trtx_conf ? i_hw_wdata_cfd_txb_trtx_conf : reg_cfd_txb_trtx_conf) & ~w_wmask[31:
+  4749: : (i_hw_we_cfd_txb_trtx_conf ? i_hw_wdata_cfd_txb_trtx_conf : reg_cfd_txb_trtx_conf);
+  4795: | ((i_hw_we_cfd_txe_ack_ack_go ? i_hw_wdata_cfd_txe_ack_ack_go : reg_cfd_txe_ack_ack_go) & ~w_wmask[
+  4796: : (i_hw_we_cfd_txe_ack_ack_go ? i_hw_wdata_cfd_txe_ack_ack_go : reg_cfd_txe_ack_ack_go);
+  5053: | ((i_hw_we_cfd_pn_cfg_pnf_upd ? i_hw_wdata_cfd_pn_cfg_pnf_upd : reg_cfd_pn_cfg_pnf_upd) & ~w_wmask[
+  5054: : (i_hw_we_cfd_pn_cfg_pnf_upd ? i_hw_wdata_cfd_pn_cfg_pnf_upd : reg_cfd_pn_cfg_pnf_upd);
+  5467: | ((i_hw_we_cfd_tt_wd_kick ? i_hw_wdata_cfd_tt_wd_kick : reg_cfd_tt_wd_kick) & ~w_wmask[8]))
+  5468: : (i_hw_we_cfd_tt_wd_kick ? i_hw_wdata_cfd_tt_wd_kick : reg_cfd_tt_wd_kick);
+  5559: | ((i_hw_we_cfd_tt_clk_sgt ? i_hw_wdata_cfd_tt_clk_sgt : reg_cfd_tt_clk_sgt) & ~w_wmask[3]))
+  5560: : (i_hw_we_cfd_tt_clk_sgt ? i_hw_wdata_cfd_tt_clk_sgt : reg_cfd_tt_clk_sgt);
+  5564: | ((i_hw_we_cfd_tt_clk_ecs ? i_hw_wdata_cfd_tt_clk_ecs : reg_cfd_tt_clk_ecs) & ~w_wmask[2]))
+  5565: : (i_hw_we_cfd_tt_clk_ecs ? i_hw_wdata_cfd_tt_clk_ecs : reg_cfd_tt_clk_ecs);
+  5627: | ((i_hw_we_cfd_tt_gap_fgp ? i_hw_wdata_cfd_tt_gap_fgp : reg_cfd_tt_gap_fgp) & ~w_wmask[1]))
+  5628: : (i_hw_we_cfd_tt_gap_fgp ? i_hw_wdata_cfd_tt_gap_fgp : reg_cfd_tt_gap_fgp);
+  5632: | ((i_hw_we_cfd_tt_gap_nig ? i_hw_wdata_cfd_tt_gap_nig : reg_cfd_tt_gap_nig) & ~w_wmask[0]))
+  5633: : (i_hw_we_cfd_tt_gap_nig ? i_hw_wdata_cfd_tt_gap_nig : reg_cfd_tt_gap_nig);
+RESULT: 32 hits in 37 files
+
+### similar /w_we_\w+\s*&\s*\(\|w_wmask/ (rc=0)
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\csr\m_vlsit_csr_canfd.sv (386)
+  2544: assign w_cfd_nbt2_nsjw_nxt = (w_we_cfd_nbt2 & (|w_wmask[6:0])) ? ((reg_wdata[6:0] & w_wmask[6:0]) | 
+  2547: assign w_cfd_nbt2_dsjw_nxt = (w_we_cfd_nbt2 & (|w_wmask[13:7])) ? ((reg_wdata[13:7] & w_wmask[13:7])
+  2572: assign w_cfd_ctrl_init_stp_en_nxt = (w_we_cfd_ctrl & (|w_wmask[20])) ? ((reg_wdata[20] & w_wmask[20]
+  2575: assign w_cfd_ctrl_init_bo_en_nxt = (w_we_cfd_ctrl & (|w_wmask[19])) ? ((reg_wdata[19] & w_wmask[19])
+  2578: assign w_cfd_ctrl_ovl_en_nxt = (w_we_cfd_ctrl & (|w_wmask[16])) ? ((reg_wdata[16] & w_wmask[16]) | (
+  2581: assign w_cfd_ctrl_tx_pause_nxt = (w_we_cfd_ctrl & (|w_wmask[15])) ? ((reg_wdata[15] & w_wmask[15]) |
+  2584: assign w_cfd_ctrl_bus_sel_nxt = (w_we_cfd_ctrl & (|w_wmask[14])) ? ((reg_wdata[14] & w_wmask[14]) | 
+  2587: assign w_cfd_ctrl_sleep_req_nxt = (w_we_cfd_ctrl & (|w_wmask[13])) ? ((reg_wdata[13] & w_wmask[13])
+  2592: assign w_cfd_ctrl_efbi_nxt = (w_we_cfd_ctrl & (|w_wmask[12])) ? ((reg_wdata[12] & w_wmask[12]) | (re
+  2595: assign w_cfd_ctrl_tdc_ena_nxt = (w_we_cfd_ctrl & (|w_wmask[11])) ? ((reg_wdata[11] & w_wmask[11]) | 
+  2598: assign w_cfd_ctrl_dar_nxt = (w_we_cfd_ctrl & (|w_wmask[10])) ? ((reg_wdata[10] & w_wmask[10]) | (reg
+  2601: assign w_cfd_ctrl_pxd_nxt = (w_we_cfd_ctrl & (|w_wmask[9])) ? ((reg_wdata[9] & w_wmask[9]) | (reg_cf
+  2604: assign w_cfd_ctrl_niso_nxt = (w_we_cfd_ctrl & (|w_wmask[8])) ? ((reg_wdata[8] & w_wmask[8]) | (reg_c
+  2607: assign w_cfd_ctrl_brse_nxt = (w_we_cfd_ctrl & (|w_wmask[7])) ? ((reg_wdata[7] & w_wmask[7]) | (reg_c
+  2610: assign w_cfd_ctrl_fdoe_nxt = (w_we_cfd_ctrl & (|w_wmask[6])) ? ((reg_wdata[6] & w_wmask[6]) | (reg_c
+  2613: assign w_cfd_ctrl_lbk_ext_nxt = (w_we_cfd_ctrl & (|w_wmask[5])) ? ((reg_wdata[5] & w_wmask[5]) | (re
+  2616: assign w_cfd_ctrl_lbk_int_nxt = (w_we_cfd_ctrl & (|w_wmask[4])) ? ((reg_wdata[4] & w_wmask[4]) | (re
+  2619: assign w_cfd_ctrl_rest_nxt = (w_we_cfd_ctrl & (|w_wmask[3])) ? ((reg_wdata[3] & w_wmask[3]) | (reg_c
+  2622: assign w_cfd_ctrl_mon_nxt = (w_we_cfd_ctrl & (|w_wmask[2])) ? ((reg_wdata[2] & w_wmask[2]) | (reg_cf
+  2625: assign w_cfd_ctrl_cce_nxt = (w_we_cfd_ctrl & (|w_wmask[1])) ? ((reg_wdata[1] & w_wmask[1]) | (reg_cf
+  2628: assign w_cfd_ctrl_init_nxt = (w_we_cfd_ctrl & (|w_wmask[0])) ? ((reg_wdata[0] & w_wmask[0])
+  2723: assign w_cfd_nbt_nbrp_nxt = (w_we_cfd_nbt & (|w_wmask[8:0])) ? ((reg_wdata[8:0] & w_wmask[8:0]) | (r
+  2726: assign w_cfd_nbt_nprop_nxt = (w_we_cfd_nbt & (|w_wmask[17:9])) ? ((reg_wdata[17:9] & w_wmask[17:9]) 
+  2729: assign w_cfd_nbt_nphs1_nxt = (w_we_cfd_nbt & (|w_wmask[24:18])) ? ((reg_wdata[24:18] & w_wmask[24:18
+  2732: assign w_cfd_nbt_nphs2_nxt = (w_we_cfd_nbt & (|w_wmask[31:25])) ? ((reg_wdata[31:25] & w_wmask[31:25
+  2765: assign w_cfd_dbt_dphs2_nxt = (w_we_cfd_dbt & (|w_wmask[26:20])) ? ((reg_wdata[26:20] & w_wmask[26:20
+  2768: assign w_cfd_dbt_dphs1_nxt = (w_we_cfd_dbt & (|w_wmask[19:13])) ? ((reg_wdata[19:13] & w_wmask[19:13
+  2771: assign w_cfd_dbt_dprop_nxt = (w_we_cfd_dbt & (|w_wmask[12:5])) ? ((reg_wdata[12:5] & w_wmask[12:5]) 
+  2774: assign w_cfd_dbt_dbrp_nxt = (w_we_cfd_dbt & (|w_wmask[4:0])) ? ((reg_wdata[4:0] & w_wmask[4:0]) | (r
+  2807: assign w_cfd_tdc_tdcf_nxt = (w_we_cfd_tdc & (|w_wmask[14:8])) ? ((reg_wdata[14:8] & w_wmask[14:8]) |
+  2810: assign w_cfd_tdc_tdco_nxt = (w_we_cfd_tdc & (|w_wmask[7:0])) ? ((reg_wdata[7:0] & w_wmask[7:0]) | (r
+  2870: assign w_cfd_wake_trcv_dly_nxt = (w_we_cfd_wake & (|w_wmask[27:12])) ? ((reg_wdata[27:12] & w_wmask[
+  2873: assign w_cfd_wake_wup_len_nxt = (w_we_cfd_wake & (|w_wmask[11:4])) ? ((reg_wdata[11:4] & w_wmask[11:
+  2876: assign w_cfd_wake_trcv_auto_nxt = (w_we_cfd_wake & (|w_wmask[3])) ? ((reg_wdata[3] & w_wmask[3]) | (
+  2879: assign w_cfd_wake_trcv_on_nxt = (w_we_cfd_wake & (|w_wmask[2])) ? ((reg_wdata[2] & w_wmask[2]) | (re
+  2882: assign w_cfd_wake_wake_bus_nxt = (w_we_cfd_wake & (|w_wmask[1])) ? ((reg_wdata[1] & w_wmask[1]) | (r
+  2885: assign w_cfd_wake_wake_ack_nxt = (w_we_cfd_wake & (|w_wmask[0])) ? ((reg_wdata[0] & w_wmask[0])
+  2929: : ((w_we_cfd_irq_raw & (|w_wmask[31])) ? (reg_cfd_irq_raw_hpm & ~(reg_wdata[31] & w_wmask[31])) : re
+  2933: : ((w_we_cfd_irq_raw & (|w_wmask[30])) ? (reg_cfd_irq_raw_dom_to & ~(reg_wdata[30] & w_wmask[30])) :
+  2937: : ((w_we_cfd_irq_raw & (|w_wmask[29])) ? (reg_cfd_irq_raw_saf_oth & ~(reg_wdata[29] & w_wmask[29])) 
+  2941: : ((w_we_cfd_irq_raw & (|w_wmask[28])) ? (reg_cfd_irq_raw_saf_unc & ~(reg_wdata[28] & w_wmask[28])) 
+  2945: : ((w_we_cfd_irq_raw & (|w_wmask[27])) ? (reg_cfd_irq_raw_saf_cor & ~(reg_wdata[27] & w_wmask[27])) 
+  2949: : ((w_we_cfd_irq_raw & (|w_wmask[26])) ? (reg_cfd_irq_raw_tt_err & ~(reg_wdata[26] & w_wmask[26])) :
+  2953: : ((w_we_cfd_irq_raw & (|w_wmask[25])) ? (reg_cfd_irq_raw_tt_mark & ~(reg_wdata[25] & w_wmask[25])) 
+  2957: : ((w_we_cfd_irq_raw & (|w_wmask[24])) ? (reg_cfd_irq_raw_wake & ~(reg_wdata[24] & w_wmask[24])) : r
+  2961: : ((w_we_cfd_irq_raw & (|w_wmask[23])) ? (reg_cfd_irq_raw_tout & ~(reg_wdata[23] & w_wmask[23])) : r
+  2965: : ((w_we_cfd_irq_raw & (|w_wmask[22])) ? (reg_cfd_irq_raw_ts_wrap & ~(reg_wdata[22] & w_wmask[22])) 
+  2969: : ((w_we_cfd_irq_raw & (|w_wmask[21])) ? (reg_cfd_irq_raw_ram_flt & ~(reg_wdata[21] & w_wmask[21])) 
+  2973: : ((w_we_cfd_irq_raw & (|w_wmask[20])) ? (reg_cfd_irq_raw_per_dat & ~(reg_wdata[20] & w_wmask[20])) 
+  2977: : ((w_we_cfd_irq_raw & (|w_wmask[19])) ? (reg_cfd_irq_raw_per_arb & ~(reg_wdata[19] & w_wmask[19])) 
+  2981: : ((w_we_cfd_irq_raw & (|w_wmask[18])) ? (reg_cfd_irq_raw_bus_off & ~(reg_wdata[18] & w_wmask[18])) 
+  2985: : ((w_we_cfd_irq_raw & (|w_wmask[17])) ? (reg_cfd_irq_raw_err_psv & ~(reg_wdata[17] & w_wmask[17])) 
+  2989: : ((w_we_cfd_irq_raw & (|w_wmask[16])) ? (reg_cfd_irq_raw_err_wrn & ~(reg_wdata[16] & w_wmask[16])) 
+  2993: : ((w_we_cfd_irq_raw & (|w_wmask[15])) ? (reg_cfd_irq_raw_txe_lst & ~(reg_wdata[15] & w_wmask[15])) 
+  2997: : ((w_we_cfd_irq_raw & (|w_wmask[14])) ? (reg_cfd_irq_raw_txe_ful & ~(reg_wdata[14] & w_wmask[14])) 
+  3001: : ((w_we_cfd_irq_raw & (|w_wmask[13])) ? (reg_cfd_irq_raw_txe_wm & ~(reg_wdata[13] & w_wmask[13])) :
+  3005: : ((w_we_cfd_irq_raw & (|w_wmask[12])) ? (reg_cfd_irq_raw_txe_new & ~(reg_wdata[12] & w_wmask[12])) 
+  3009: : ((w_we_cfd_irq_raw & (|w_wmask[11])) ? (reg_cfd_irq_raw_tx_emp & ~(reg_wdata[11] & w_wmask[11])) :
+  3013: : ((w_we_cfd_irq_raw & (|w_wmask[10])) ? (reg_cfd_irq_raw_tx_can & ~(reg_wdata[10] & w_wmask[10])) :
+  3017: : ((w_we_cfd_irq_raw & (|w_wmask[9])) ? (reg_cfd_irq_raw_tx_done & ~(reg_wdata[9] & w_wmask[9])) : r
+  3021: : ((w_we_cfd_irq_raw & (|w_wmask[8])) ? (reg_cfd_irq_raw_rxb_new & ~(reg_wdata[8] & w_wmask[8])) : r
+  3025: : ((w_we_cfd_irq_raw & (|w_wmask[7])) ? (reg_cfd_irq_raw_rx1_lst & ~(reg_wdata[7] & w_wmask[7])) : r
+  3029: : ((w_we_cfd_irq_raw & (|w_wmask[6])) ? (reg_cfd_irq_raw_rx1_ful & ~(reg_wdata[6] & w_wmask[6])) : r
+  3033: : ((w_we_cfd_irq_raw & (|w_wmask[5])) ? (reg_cfd_irq_raw_rx1_wm & ~(reg_wdata[5] & w_wmask[5])) : re
+  3037: : ((w_we_cfd_irq_raw & (|w_wmask[4])) ? (reg_cfd_irq_raw_rx1_new & ~(reg_wdata[4] & w_wmask[4])) : r
+  3041: : ((w_we_cfd_irq_raw & (|w_wmask[3])) ? (reg_cfd_irq_raw_rx0_lst & ~(reg_wdata[3] & w_wmask[3])) : r
+  3045: : ((w_we_cfd_irq_raw & (|w_wmask[2])) ? (reg_cfd_irq_raw_rx0_ful & ~(reg_wdata[2] & w_wmask[2])) : r
+  3049: : ((w_we_cfd_irq_raw & (|w_wmask[1])) ? (reg_cfd_irq_raw_rx0_wm & ~(reg_wdata[1] & w_wmask[1])) : re
+  3053: : ((w_we_cfd_irq_raw & (|w_wmask[0])) ? (reg_cfd_irq_raw_rx0_new & ~(reg_wdata[0] & w_wmask[0])) : r
+  3198: assign w_cfd_irq_en_hpm_nxt = (w_we_cfd_irq_en & (|w_wmask[31])) ? ((reg_wdata[31] & w_wmask[31]) | 
+  3201: assign w_cfd_irq_en_dom_to_nxt = (w_we_cfd_irq_en & (|w_wmask[30])) ? ((reg_wdata[30] & w_wmask[30])
+  3204: assign w_cfd_irq_en_saf_oth_nxt = (w_we_cfd_irq_en & (|w_wmask[29])) ? ((reg_wdata[29] & w_wmask[29]
+  3207: assign w_cfd_irq_en_saf_unc_nxt = (w_we_cfd_irq_en & (|w_wmask[28])) ? ((reg_wdata[28] & w_wmask[28]
+  3210: assign w_cfd_irq_en_saf_cor_nxt = (w_we_cfd_irq_en & (|w_wmask[27])) ? ((reg_wdata[27] & w_wmask[27]
+  3213: assign w_cfd_irq_en_tt_err_nxt = (w_we_cfd_irq_en & (|w_wmask[26])) ? ((reg_wdata[26] & w_wmask[26])
+  3216: assign w_cfd_irq_en_tt_mark_nxt = (w_we_cfd_irq_en & (|w_wmask[25])) ? ((reg_wdata[25] & w_wmask[25]
+  3219: assign w_cfd_irq_en_wake_nxt = (w_we_cfd_irq_en & (|w_wmask[24])) ? ((reg_wdata[24] & w_wmask[24]) |
+  3222: assign w_cfd_irq_en_tout_nxt = (w_we_cfd_irq_en & (|w_wmask[23])) ? ((reg_wdata[23] & w_wmask[23]) |
+  3225: assign w_cfd_irq_en_ts_wrap_nxt = (w_we_cfd_irq_en & (|w_wmask[22])) ? ((reg_wdata[22] & w_wmask[22]
+  3228: assign w_cfd_irq_en_ram_flt_nxt = (w_we_cfd_irq_en & (|w_wmask[21])) ? ((reg_wdata[21] & w_wmask[21]
+  3231: assign w_cfd_irq_en_per_dat_nxt = (w_we_cfd_irq_en & (|w_wmask[20])) ? ((reg_wdata[20] & w_wmask[20]
+  3234: assign w_cfd_irq_en_per_arb_nxt = (w_we_cfd_irq_en & (|w_wmask[19])) ? ((reg_wdata[19] & w_wmask[19]
+  3237: assign w_cfd_irq_en_bus_off_nxt = (w_we_cfd_irq_en & (|w_wmask[18])) ? ((reg_wdata[18] & w_wmask[18]
+  3240: assign w_cfd_irq_en_err_psv_nxt = (w_we_cfd_irq_en & (|w_wmask[17])) ? ((reg_wdata[17] & w_wmask[17]
+  3243: assign w_cfd_irq_en_err_wrn_nxt = (w_we_cfd_irq_en & (|w_wmask[16])) ? ((reg_wdata[16] & w_wmask[16]
+  3246: assign w_cfd_irq_en_txe_lst_nxt = (w_we_cfd_irq_en & (|w_wmask[15])) ? ((reg_wdata[15] & w_wmask[15]
+  3249: assign w_cfd_irq_en_txe_ful_nxt = (w_we_cfd_irq_en & (|w_wmask[14])) ? ((reg_wdata[14] & w_wmask[14]
+  3252: assign w_cfd_irq_en_txe_wm_nxt = (w_we_cfd_irq_en & (|w_wmask[13])) ? ((reg_wdata[13] & w_wmask[13])
+  3255: assign w_cfd_irq_en_txe_new_nxt = (w_we_cfd_irq_en & (|w_wmask[12])) ? ((reg_wdata[12] & w_wmask[12]
+  3258: assign w_cfd_irq_en_tx_emp_nxt = (w_we_cfd_irq_en & (|w_wmask[11])) ? ((reg_wdata[11] & w_wmask[11])
+  3261: assign w_cfd_irq_en_tx_can_nxt = (w_we_cfd_irq_en & (|w_wmask[10])) ? ((reg_wdata[10] & w_wmask[10])
+  3264: assign w_cfd_irq_en_tx_done_nxt = (w_we_cfd_irq_en & (|w_wmask[9])) ? ((reg_wdata[9] & w_wmask[9]) |
+  3267: assign w_cfd_irq_en_rxb_new_nxt = (w_we_cfd_irq_en & (|w_wmask[8])) ? ((reg_wdata[8] & w_wmask[8]) |
+  3270: assign w_cfd_irq_en_rx1_lst_nxt = (w_we_cfd_irq_en & (|w_wmask[7])) ? ((reg_wdata[7] & w_wmask[7]) |
+  3273: assign w_cfd_irq_en_rx1_ful_nxt = (w_we_cfd_irq_en & (|w_wmask[6])) ? ((reg_wdata[6] & w_wmask[6]) |
+  3276: assign w_cfd_irq_en_rx1_wm_nxt = (w_we_cfd_irq_en & (|w_wmask[5])) ? ((reg_wdata[5] & w_wmask[5]) | 
+  3279: assign w_cfd_irq_en_rx1_new_nxt = (w_we_cfd_irq_en & (|w_wmask[4])) ? ((reg_wdata[4] & w_wmask[4]) |
+  3282: assign w_cfd_irq_en_rx0_lst_nxt = (w_we_cfd_irq_en & (|w_wmask[3])) ? ((reg_wdata[3] & w_wmask[3]) |
+  3285: assign w_cfd_irq_en_rx0_ful_nxt = (w_we_cfd_irq_en & (|w_wmask[2])) ? ((reg_wdata[2] & w_wmask[2]) |
+  3288: assign w_cfd_irq_en_rx0_wm_nxt = (w_we_cfd_irq_en & (|w_wmask[1])) ? ((reg_wdata[1] & w_wmask[1]) | 
+  3291: assign w_cfd_irq_en_rx0_new_nxt = (w_we_cfd_irq_en & (|w_wmask[0])) ? ((reg_wdata[0] & w_wmask[0]) |
+  3436: assign w_cfd_irq_inj_hpm_nxt = (w_we_cfd_irq_inj & (|w_wmask[31])) ? ((reg_wdata[31] & w_wmask[31]) 
+  3439: assign w_cfd_irq_inj_dom_to_nxt = (w_we_cfd_irq_inj & (|w_wmask[30])) ? ((reg_wdata[30] & w_wmask[30
+  3442: assign w_cfd_irq_inj_saf_oth_nxt = (w_we_cfd_irq_inj & (|w_wmask[29])) ? ((reg_wdata[29] & w_wmask[2
+  3445: assign w_cfd_irq_inj_saf_unc_nxt = (w_we_cfd_irq_inj & (|w_wmask[28])) ? ((reg_wdata[28] & w_wmask[2
+  3448: assign w_cfd_irq_inj_saf_cor_nxt = (w_we_cfd_irq_inj & (|w_wmask[27])) ? ((reg_wdata[27] & w_wmask[2
+  3451: assign w_cfd_irq_inj_tt_err_nxt = (w_we_cfd_irq_inj & (|w_wmask[26])) ? ((reg_wdata[26] & w_wmask[26
+  3454: assign w_cfd_irq_inj_tt_mark_nxt = (w_we_cfd_irq_inj & (|w_wmask[25])) ? ((reg_wdata[25] & w_wmask[2
+  3457: assign w_cfd_irq_inj_wake_nxt = (w_we_cfd_irq_inj & (|w_wmask[24])) ? ((reg_wdata[24] & w_wmask[24])
+  3460: assign w_cfd_irq_inj_tout_nxt = (w_we_cfd_irq_inj & (|w_wmask[23])) ? ((reg_wdata[23] & w_wmask[23])
+  3463: assign w_cfd_irq_inj_ts_wrap_nxt = (w_we_cfd_irq_inj & (|w_wmask[22])) ? ((reg_wdata[22] & w_wmask[2
+  3466: assign w_cfd_irq_inj_ram_flt_nxt = (w_we_cfd_irq_inj & (|w_wmask[21])) ? ((reg_wdata[21] & w_wmask[2
+  3469: assign w_cfd_irq_inj_per_dat_nxt = (w_we_cfd_irq_inj & (|w_wmask[20])) ? ((reg_wdata[20] & w_wmask[2
+  3472: assign w_cfd_irq_inj_per_arb_nxt = (w_we_cfd_irq_inj & (|w_wmask[19])) ? ((reg_wdata[19] & w_wmask[1
+  3475: assign w_cfd_irq_inj_bus_off_nxt = (w_we_cfd_irq_inj & (|w_wmask[18])) ? ((reg_wdata[18] & w_wmask[1
+  3478: assign w_cfd_irq_inj_err_psv_nxt = (w_we_cfd_irq_inj & (|w_wmask[17])) ? ((reg_wdata[17] & w_wmask[1
+  3481: assign w_cfd_irq_inj_err_wrn_nxt = (w_we_cfd_irq_inj & (|w_wmask[16])) ? ((reg_wdata[16] & w_wmask[1
+  3484: assign w_cfd_irq_inj_txe_lst_nxt = (w_we_cfd_irq_inj & (|w_wmask[15])) ? ((reg_wdata[15] & w_wmask[1
+  3487: assign w_cfd_irq_inj_txe_ful_nxt = (w_we_cfd_irq_inj & (|w_wmask[14])) ? ((reg_wdata[14] & w_wmask[1
+  3490: assign w_cfd_irq_inj_txe_wm_nxt = (w_we_cfd_irq_inj & (|w_wmask[13])) ? ((reg_wdata[13] & w_wmask[13
+  3493: assign w_cfd_irq_inj_txe_new_nxt = (w_we_cfd_irq_inj & (|w_wmask[12])) ? ((reg_wdata[12] & w_wmask[1
+  3496: assign w_cfd_irq_inj_tx_emp_nxt = (w_we_cfd_irq_inj & (|w_wmask[11])) ? ((reg_wdata[11] & w_wmask[11
+  3499: assign w_cfd_irq_inj_tx_can_nxt = (w_we_cfd_irq_inj & (|w_wmask[10])) ? ((reg_wdata[10] & w_wmask[10
+  3502: assign w_cfd_irq_inj_tx_done_nxt = (w_we_cfd_irq_inj & (|w_wmask[9])) ? ((reg_wdata[9] & w_wmask[9])
+  3505: assign w_cfd_irq_inj_rxb_new_nxt = (w_we_cfd_irq_inj & (|w_wmask[8])) ? ((reg_wdata[8] & w_wmask[8])
+  3508: assign w_cfd_irq_inj_rx1_lst_nxt = (w_we_cfd_irq_inj & (|w_wmask[7])) ? ((reg_wdata[7] & w_wmask[7])
+  3511: assign w_cfd_irq_inj_rx1_ful_nxt = (w_we_cfd_irq_inj & (|w_wmask[6])) ? ((reg_wdata[6] & w_wmask[6])
+  3514: assign w_cfd_irq_inj_rx1_wm_nxt = (w_we_cfd_irq_inj & (|w_wmask[5])) ? ((reg_wdata[5] & w_wmask[5]) 
+  3517: assign w_cfd_irq_inj_rx1_new_nxt = (w_we_cfd_irq_inj & (|w_wmask[4])) ? ((reg_wdata[4] & w_wmask[4])
+  3520: assign w_cfd_irq_inj_rx0_lst_nxt = (w_we_cfd_irq_inj & (|w_wmask[3])) ? ((reg_wdata[3] & w_wmask[3])
+  3523: assign w_cfd_irq_inj_rx0_ful_nxt = (w_we_cfd_irq_inj & (|w_wmask[2])) ? ((reg_wdata[2] & w_wmask[2])
+  3526: assign w_cfd_irq_inj_rx0_wm_nxt = (w_we_cfd_irq_inj & (|w_wmask[1])) ? ((reg_wdata[1] & w_wmask[1]) 
+  3529: assign w_cfd_irq_inj_rx0_new_nxt = (w_we_cfd_irq_inj & (|w_wmask[0])) ? ((reg_wdata[0] & w_wmask[0])
+  3711: assign w_cfd_irq_line_hpm_nxt = (w_we_cfd_irq_line & (|w_wmask[31])) ? ((reg_wdata[31] & w_wmask[31]
+  3714: assign w_cfd_irq_line_dom_to_nxt = (w_we_cfd_irq_line & (|w_wmask[30])) ? ((reg_wdata[30] & w_wmask[
+  3717: assign w_cfd_irq_line_saf_oth_nxt = (w_we_cfd_irq_line & (|w_wmask[29])) ? ((reg_wdata[29] & w_wmask
+  3720: assign w_cfd_irq_line_saf_unc_nxt = (w_we_cfd_irq_line & (|w_wmask[28])) ? ((reg_wdata[28] & w_wmask
+  3723: assign w_cfd_irq_line_saf_cor_nxt = (w_we_cfd_irq_line & (|w_wmask[27])) ? ((reg_wdata[27] & w_wmask
+  3726: assign w_cfd_irq_line_tt_err_nxt = (w_we_cfd_irq_line & (|w_wmask[26])) ? ((reg_wdata[26] & w_wmask[
+  3729: assign w_cfd_irq_line_tt_mark_nxt = (w_we_cfd_irq_line & (|w_wmask[25])) ? ((reg_wdata[25] & w_wmask
+  3732: assign w_cfd_irq_line_wake_nxt = (w_we_cfd_irq_line & (|w_wmask[24])) ? ((reg_wdata[24] & w_wmask[24
+  3735: assign w_cfd_irq_line_tout_nxt = (w_we_cfd_irq_line & (|w_wmask[23])) ? ((reg_wdata[23] & w_wmask[23
+  3738: assign w_cfd_irq_line_ts_wrap_nxt = (w_we_cfd_irq_line & (|w_wmask[22])) ? ((reg_wdata[22] & w_wmask
+  3741: assign w_cfd_irq_line_ram_flt_nxt = (w_we_cfd_irq_line & (|w_wmask[21])) ? ((reg_wdata[21] & w_wmask
+  3744: assign w_cfd_irq_line_per_dat_nxt = (w_we_cfd_irq_line & (|w_wmask[20])) ? ((reg_wdata[20] & w_wmask
+  3747: assign w_cfd_irq_line_per_arb_nxt = (w_we_cfd_irq_line & (|w_wmask[19])) ? ((reg_wdata[19] & w_wmask
+  3750: assign w_cfd_irq_line_bus_off_nxt = (w_we_cfd_irq_line & (|w_wmask[18])) ? ((reg_wdata[18] & w_wmask
+  3753: assign w_cfd_irq_line_err_psv_nxt = (w_we_cfd_irq_line & (|w_wmask[17])) ? ((reg_wdata[17] & w_wmask
+  3756: assign w_cfd_irq_line_err_wrn_nxt = (w_we_cfd_irq_line & (|w_wmask[16])) ? ((reg_wdata[16] & w_wmask
+  3759: assign w_cfd_irq_line_txe_lst_nxt = (w_we_cfd_irq_line & (|w_wmask[15])) ? ((reg_wdata[15] & w_wmask
+  3762: assign w_cfd_irq_line_txe_ful_nxt = (w_we_cfd_irq_line & (|w_wmask[14])) ? ((reg_wdata[14] & w_wmask
+  3765: assign w_cfd_irq_line_txe_wm_nxt = (w_we_cfd_irq_line & (|w_wmask[13])) ? ((reg_wdata[13] & w_wmask[
+  3768: assign w_cfd_irq_line_txe_new_nxt = (w_we_cfd_irq_line & (|w_wmask[12])) ? ((reg_wdata[12] & w_wmask
+  3771: assign w_cfd_irq_line_tx_emp_nxt = (w_we_cfd_irq_line & (|w_wmask[11])) ? ((reg_wdata[11] & w_wmask[
+  3774: assign w_cfd_irq_line_tx_can_nxt = (w_we_cfd_irq_line & (|w_wmask[10])) ? ((reg_wdata[10] & w_wmask[
+  3777: assign w_cfd_irq_line_tx_done_nxt = (w_we_cfd_irq_line & (|w_wmask[9])) ? ((reg_wdata[9] & w_wmask[9
+  3780: assign w_cfd_irq_line_rxb_new_nxt = (w_we_cfd_irq_line & (|w_wmask[8])) ? ((reg_wdata[8] & w_wmask[8
+  3783: assign w_cfd_irq_line_rx1_lst_nxt = (w_we_cfd_irq_line & (|w_wmask[7])) ? ((reg_wdata[7] & w_wmask[7
+  3786: assign w_cfd_irq_line_rx1_ful_nxt = (w_we_cfd_irq_line & (|w_wmask[6])) ? ((reg_wdata[6] & w_wmask[6
+  3789: assign w_cfd_irq_line_rx1_wm_nxt = (w_we_cfd_irq_line & (|w_wmask[5])) ? ((reg_wdata[5] & w_wmask[5]
+  3792: assign w_cfd_irq_line_rx1_new_nxt = (w_we_cfd_irq_line & (|w_wmask[4])) ? ((reg_wdata[4] & w_wmask[4
+  3795: assign w_cfd_irq_line_rx0_lst_nxt = (w_we_cfd_irq_line & (|w_wmask[3])) ? ((reg_wdata[3] & w_wmask[3
+  3798: assign w_cfd_irq_line_rx0_ful_nxt = (w_we_cfd_irq_line & (|w_wmask[2])) ? ((reg_wdata[2] & w_wmask[2
+  3801: assign w_cfd_irq_line_rx0_wm_nxt = (w_we_cfd_irq_line & (|w_wmask[1])) ? ((reg_wdata[1] & w_wmask[1]
+  3804: assign w_cfd_irq_line_rx0_new_nxt = (w_we_cfd_irq_line & (|w_wmask[0])) ? ((reg_wdata[0] & w_wmask[0
+  3949: assign w_cfd_irq_gen_line1_en_nxt = (w_we_cfd_irq_gen & (|w_wmask[1])) ? ((reg_wdata[1] & w_wmask[1]
+  3952: assign w_cfd_irq_gen_line0_en_nxt = (w_we_cfd_irq_gen & (|w_wmask[0])) ? ((reg_wdata[0] & w_wmask[0]
+  3977: assign w_cfd_gfc_rrfe_nxt = (w_we_cfd_gfc & (|w_wmask[5])) ? ((reg_wdata[5] & w_wmask[5]) | (reg_cfd
+  3980: assign w_cfd_gfc_rrfs_nxt = (w_we_cfd_gfc & (|w_wmask[4])) ? ((reg_wdata[4] & w_wmask[4]) | (reg_cfd
+  3983: assign w_cfd_gfc_anfe_nxt = (w_we_cfd_gfc & (|w_wmask[3:2])) ? ((reg_wdata[3:2] & w_wmask[3:2]) | (r
+  3986: assign w_cfd_gfc_anfs_nxt = (w_we_cfd_gfc & (|w_wmask[1:0])) ? ((reg_wdata[1:0] & w_wmask[1:0]) | (r
+  4019: assign w_cfd_xidam_xidam_nxt = (w_we_cfd_xidam & (|w_wmask[28:0])) ? ((reg_wdata[28:0] & w_wmask[28:
+  4040: assign w_cfd_sf_cfg_sf_num_nxt = (w_we_cfd_sf_cfg & (|w_wmask[23:16])) ? ((reg_wdata[23:16] & w_wmas
+  4043: assign w_cfd_sf_cfg_sf_start_nxt = (w_we_cfd_sf_cfg & (|w_wmask[15:0])) ? ((reg_wdata[15:0] & w_wmas
+  4068: assign w_cfd_ef_cfg_ef_num_nxt = (w_we_cfd_ef_cfg & (|w_wmask[22:16])) ? ((reg_wdata[22:16] & w_wmas
+  4071: assign w_cfd_ef_cfg_ef_start_nxt = (w_we_cfd_ef_cfg & (|w_wmask[15:0])) ? ((reg_wdata[15:0] & w_wmas
+  4096: assign w_cfd_rxf0_cfg_ovw_nxt = (w_we_cfd_rxf0_cfg & (|w_wmask[30])) ? ((reg_wdata[30] & w_wmask[30]
+  4099: assign w_cfd_rxf0_cfg_wm_nxt = (w_we_cfd_rxf0_cfg & (|w_wmask[29:23])) ? ((reg_wdata[29:23] & w_wmas
+  4102: assign w_cfd_rxf0_cfg_num_nxt = (w_we_cfd_rxf0_cfg & (|w_wmask[22:16])) ? ((reg_wdata[22:16] & w_wma
+  4105: assign w_cfd_rxf0_cfg_start_nxt = (w_we_cfd_rxf0_cfg & (|w_wmask[15:0])) ? ((reg_wdata[15:0] & w_wma
+  4138: assign w_cfd_rxf1_cfg_ovw_nxt = (w_we_cfd_rxf1_cfg & (|w_wmask[30])) ? ((reg_wdata[30] & w_wmask[30]
+  4141: assign w_cfd_rxf1_cfg_wm_nxt = (w_we_cfd_rxf1_cfg & (|w_wmask[29:23])) ? ((reg_wdata[29:23] & w_wmas
+  4144: assign w_cfd_rxf1_cfg_num_nxt = (w_we_cfd_rxf1_cfg & (|w_wmask[22:16])) ? ((reg_wdata[22:16] & w_wma
+  4147: assign w_cfd_rxf1_cfg_start_nxt = (w_we_cfd_rxf1_cfg & (|w_wmask[15:0])) ? ((reg_wdata[15:0] & w_wma
+  4180: assign w_cfd_rxb_cfg_num_nxt = (w_we_cfd_rxb_cfg & (|w_wmask[22:16])) ? ((reg_wdata[22:16] & w_wmask
+  4183: assign w_cfd_rxb_cfg_start_nxt = (w_we_cfd_rxb_cfg & (|w_wmask[15:0])) ? ((reg_wdata[15:0] & w_wmask
+  4208: assign w_cfd_esz_txb_dsz_nxt = (w_we_cfd_esz & (|w_wmask[11:9])) ? ((reg_wdata[11:9] & w_wmask[11:9]
+  4211: assign w_cfd_esz_rxb_dsz_nxt = (w_we_cfd_esz & (|w_wmask[8:6])) ? ((reg_wdata[8:6] & w_wmask[8:6]) |
+  4214: assign w_cfd_esz_rxf1_dsz_nxt = (w_we_cfd_esz & (|w_wmask[5:3])) ? ((reg_wdata[5:3] & w_wmask[5:3]) 
+  4217: assign w_cfd_esz_rxf0_dsz_nxt = (w_we_cfd_esz & (|w_wmask[2:0])) ? ((reg_wdata[2:0] & w_wmask[2:0]) 
+  4250: assign w_cfd_txb_cfg_qmode_nxt = (w_we_cfd_txb_cfg & (|w_wmask[28])) ? ((reg_wdata[28] & w_wmask[28]
+  4253: assign w_cfd_txb_cfg_fifo_num_nxt = (w_we_cfd_txb_cfg & (|w_wmask[27:22])) ? ((reg_wdata[27:22] & w_
+  4256: assign w_cfd_txb_cfg_ded_num_nxt = (w_we_cfd_txb_cfg & (|w_wmask[21:16])) ? ((reg_wdata[21:16] & w_w
+  4259: assign w_cfd_txb_cfg_start_nxt = (w_we_cfd_txb_cfg & (|w_wmask[15:0])) ? ((reg_wdata[15:0] & w_wmask
+  4292: assign w_cfd_txe_cfg_mm16_nxt = (w_we_cfd_txe_cfg & (|w_wmask[28])) ? ((reg_wdata[28] & w_wmask[28])
+  4295: assign w_cfd_txe_cfg_wm_nxt = (w_we_cfd_txe_cfg & (|w_wmask[27:22])) ? ((reg_wdata[27:22] & w_wmask[
+  4298: assign w_cfd_txe_cfg_num_nxt = (w_we_cfd_txe_cfg & (|w_wmask[21:16])) ? ((reg_wdata[21:16] & w_wmask
+  4301: assign w_cfd_txe_cfg_start_nxt = (w_we_cfd_txe_cfg & (|w_wmask[15:0])) ? ((reg_wdata[15:0] & w_wmask
+  4334: assign w_cfd_trig_cfg_num_nxt = (w_we_cfd_trig_cfg & (|w_wmask[22:16])) ? ((reg_wdata[22:16] & w_wma
+  4337: assign w_cfd_trig_cfg_start_nxt = (w_we_cfd_trig_cfg & (|w_wmask[15:0])) ? ((reg_wdata[15:0] & w_wma
+RESULT: 386 hits in 37 files
+

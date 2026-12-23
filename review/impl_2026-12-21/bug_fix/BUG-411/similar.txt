@@ -1,0 +1,6 @@
+### similar /\$error|\$fatal/ (rc=0)
+RESULT: 0 hits in 37 files
+
+### similar /generate\s*if/ (rc=0)
+RESULT: 0 hits in 37 files
+

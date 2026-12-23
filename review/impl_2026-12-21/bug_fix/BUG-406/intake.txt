@@ -1,0 +1,8 @@
+Testcase:              simulate a build with RXHOLD_DEPTH=3 and check the FIFO pointer behaviour; and check by reading the afifo that depth must be a power of two.
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       rtl/m_canfd_top.sv:1
+RESULT: READY BUG-406 (Fix RTL)

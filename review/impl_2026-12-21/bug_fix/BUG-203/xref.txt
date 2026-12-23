@@ -1,0 +1,72 @@
+== i_rx_fifo_empty_bus: decl 1, read 1
+  m_canfd_rst.sv:38  decl    -                        input  wire  i_rx_fifo_empty_bus,
+  m_canfd_rst.sv:137  read    p_ff_srst_fsm            if (i_rx_fifo_empty_bus && i_tx_hsk_idle_bus)
+  NOTE: no assignment found; i_rx_fifo_empty_bus is an input or driven elsewhere
+== i_tx_hsk_idle_bus: decl 1, read 1
+  m_canfd_rst.sv:39  decl    -                        input  wire  i_tx_hsk_idle_bus,
+  m_canfd_rst.sv:137  read    p_ff_srst_fsm            if (i_rx_fifo_empty_bus && i_tx_hsk_idle_bus)
+  NOTE: no assignment found; i_tx_hsk_idle_bus is an input or driven elsewhere
+== w_rxh_idle_bus: connect 1, decl 1, read 1
+  m_canfd_top.sv:689  decl    -                        logic w_rxh_idle_bus;
+  m_canfd_top.sv:1848  connect assign                   .o_idle_bus               (w_rxh_idle_bus),
+  m_canfd_top.sv:3404  read    assign                   assign w_bus_quiet = w_idle_bus & w_rxh_idle_bus & w_rx_fifo_empty_bus & ~o_mram_req &
+  NOTE: no assignment found; w_rxh_idle_bus is an input or driven elsewhere
+== w_rx_fifo_empty_bus: connect 2, decl 1, read 1
+  m_canfd_top.sv:363  decl    -                        logic w_rx_fifo_empty_bus;
+  m_canfd_top.sv:1175  connect p_ff_txreq_pend          .i_rx_fifo_empty_bus  (w_rx_fifo_empty_bus),
+  m_canfd_top.sv:1244  connect p_ff_txreq_pend          .o_rx_fifo_empty_bus           (w_rx_fifo_empty_bus),
+  m_canfd_top.sv:3404  read    assign                   assign w_bus_quiet = w_idle_bus & w_rxh_idle_bus & w_rx_fifo_empty_bus & ~o_mram_req &
+  NOTE: no assignment found; w_rx_fifo_empty_bus is an input or driven elsewhere
+== o_idle_bus: assign 2, decl 2
+  m_canfd_rxh.sv:91  decl    -                        output logic                           o_idle_bus,
+  m_canfd_rxh.sv:459  assign  assign                   assign o_idle_bus = (reg_state == ENUM_STATE_IDLE) & ~reg_ram_req & ~reg_rx_frame_pop;
+  m_canfd_txh.sv:147  decl    -                        output logic                     o_idle_bus,
+  m_canfd_txh.sv:811  assign  p_com_tx_outputs         o_idle_bus = (reg_state == ENUM_STATE_IDLE) & ~reg_tt_trigger_pending &
+== w_soft_rst_pulse_bus: connect 6, decl 1
+  m_canfd_top.sv:346  decl    -                        logic w_soft_rst_pulse_bus;
+  m_canfd_top.sv:1178  connect p_ff_txreq_pend          .o_soft_rst_pulse_bus (w_soft_rst_pulse_bus),
+  m_canfd_top.sv:1839  connect assign                   .i_srst_req_bus           (w_soft_rst_pulse_bus),
+  m_canfd_top.sv:1937  connect assign                   .i_srst_req_bus              (w_soft_rst_pulse_bus),
+  m_canfd_top.sv:2115  connect assign                   .i_soft_reset    (w_soft_rst_pulse_bus),
+  m_canfd_top.sv:2134  connect assign                   .i_soft_reset    (w_soft_rst_pulse_bus),
+  m_canfd_top.sv:2166  connect assign                   .i_srst_req_bus          (w_soft_rst_pulse_bus),
+  NOTE: no assignment found; w_soft_rst_pulse_bus is an input or driven elsewhere
+== w_soft_rst_busy_bus: connect 3, decl 1, read 1
+  m_canfd_top.sv:339  decl    -                        logic w_soft_rst_busy_bus;
+  m_canfd_top.sv:1177  connect p_ff_txreq_pend          .o_soft_rst_busy_bus  (w_soft_rst_busy_bus),
+  m_canfd_top.sv:1938  connect assign                   .i_srst_busy_bus             (w_soft_rst_busy_bus),
+  m_canfd_top.sv:2963  connect assign                   .i_cfd_srst_srst_busy           (w_soft_rst_busy_bus),
+  m_canfd_top.sv:3405  read    assign                   ~w_soft_rst_busy_bus & ~i_apb_psel;
+  NOTE: no assignment found; w_soft_rst_busy_bus is an input or driven elsewhere
+== reg_srst_state: assign 5, decl 1, read 4
+  m_canfd_rst.sv:76  decl    assign                   logic [1:0] reg_srst_state;
+  m_canfd_rst.sv:100  read    assign                   assign o_soft_rst_busy_bus = (reg_srst_state != 2'(LPARA_SRESET_IDLE));
+  m_canfd_rst.sv:101  read    assign                   assign o_soft_rst_pulse_bus = (reg_srst_state == 2'(LPARA_SRESET_PULSE));
+  m_canfd_rst.sv:102  read    assign                   assign o_soft_rst_done_bus = (reg_srst_state == 2'(LPARA_SRESET_PULSE));
+  m_canfd_rst.sv:129  assign  p_ff_srst_fsm            reg_srst_state <= 2'(LPARA_SRESET_IDLE);
+  m_canfd_rst.sv:131  read    p_ff_srst_fsm            casez (reg_srst_state)
+  m_canfd_rst.sv:134  assign  p_ff_srst_fsm            reg_srst_state <= 2'(LPARA_SRESET_DRAIN);
+  m_canfd_rst.sv:138  assign  p_ff_srst_fsm            reg_srst_state <= 2'(LPARA_SRESET_PULSE);
+  m_canfd_rst.sv:141  assign  p_ff_srst_fsm            reg_srst_state <= 2'(LPARA_SRESET_IDLE);
+  m_canfd_rst.sv:144  assign  p_ff_srst_fsm            reg_srst_state <= 2'(LPARA_SRESET_IDLE);
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 37 references in 37 files

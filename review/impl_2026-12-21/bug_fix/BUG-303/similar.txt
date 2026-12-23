@@ -1,0 +1,14 @@
+== rtl\m_canfd_tt.sv (15)
+  586: reg_global_offset <= '0;
+  587: reg_global_phase_valid <= 1'b0;
+  589: reg_disc_nxt <= 1'b0;
+  668: reg_global_offset <= '0;
+  669: reg_global_phase_valid <= 1'b0;
+  671: reg_disc_nxt <= 1'b0;
+  745: reg_global_offset <= i_gt_pre - reg_local_time;
+  746: reg_global_phase_valid <= 1'b1;
+  747: reg_disc_nxt <= 1'b1;
+  830: reg_global_offset <= w_offset_target;
+  832: reg_global_offset <= reg_global_offset + w_offset_step;
+  833: reg_global_phase_valid <= 1'b1;
+RESULT: 15 hits in 37 files

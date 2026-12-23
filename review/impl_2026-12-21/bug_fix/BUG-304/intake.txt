@@ -1,0 +1,8 @@
+Testcase:              directed test: cause a miss through the CDC for buffer A, W1C it, then cause a local miss on buffer B and check that bit A stays 0; or an SVA `o_cfd_*_wdata & ~
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_sync_hsk.sv:89, m_canfd_tt_miss.sv:65
+RESULT: READY BUG-304 (Fix RTL)

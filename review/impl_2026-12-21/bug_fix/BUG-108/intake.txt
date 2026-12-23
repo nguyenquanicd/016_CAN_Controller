@@ -1,0 +1,8 @@
+Testcase:              assertion `OVL && sample && wire_recessive /-> evt_*_bit_err_flag` with reg_err_passive forced 1.
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_bsp.sv:1516, m_canfd_bsp.sv:913
+RESULT: READY BUG-108 (Fix RTL)

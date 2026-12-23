@@ -1,0 +1,1443 @@
+[
+ {
+  "cfg": "full",
+  "branch": "sim",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 117,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "BLKSEQ": 12,
+   "UNUSEDSIGNAL": 32,
+   "UNUSEDPARAM": 5
+  }
+ },
+ {
+  "cfg": "full",
+  "branch": "sim",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "full",
+  "branch": "syn",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 102,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 32,
+   "SYNCASYNCNET": 2
+  }
+ },
+ {
+  "cfg": "full",
+  "branch": "syn",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "full",
+  "branch": "syn",
+  "waived": false,
+  "tool": "slang",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 0,
+  "cats": {}
+ },
+ {
+  "cfg": "full_pipe1",
+  "branch": "sim",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 117,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "BLKSEQ": 12,
+   "UNUSEDSIGNAL": 32,
+   "UNUSEDPARAM": 5
+  }
+ },
+ {
+  "cfg": "full_pipe1",
+  "branch": "sim",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "full_pipe1",
+  "branch": "syn",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 102,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 32,
+   "SYNCASYNCNET": 2
+  }
+ },
+ {
+  "cfg": "full_pipe1",
+  "branch": "syn",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "full_pipe1",
+  "branch": "syn",
+  "waived": false,
+  "tool": "slang",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 0,
+  "cats": {}
+ },
+ {
+  "cfg": "full_pipe2",
+  "branch": "sim",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 117,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "BLKSEQ": 12,
+   "UNUSEDSIGNAL": 32,
+   "UNUSEDPARAM": 5
+  }
+ },
+ {
+  "cfg": "full_pipe2",
+  "branch": "sim",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "full_pipe2",
+  "branch": "syn",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 102,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 32,
+   "SYNCASYNCNET": 2
+  }
+ },
+ {
+  "cfg": "full_pipe2",
+  "branch": "syn",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "full_pipe2",
+  "branch": "syn",
+  "waived": false,
+  "tool": "slang",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 0,
+  "cats": {}
+ },
+ {
+  "cfg": "min",
+  "branch": "sim",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 244,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "WIDTHTRUNC": 4,
+   "WIDTHEXPAND": 69,
+   "SELRANGE": 28,
+   "BLKSEQ": 12,
+   "UNUSEDSIGNAL": 84,
+   "UNUSEDPARAM": 5,
+   "UNSIGNED": 2
+  }
+ },
+ {
+  "cfg": "min",
+  "branch": "sim",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "min",
+  "branch": "syn",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 229,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "WIDTHTRUNC": 4,
+   "WIDTHEXPAND": 69,
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 84,
+   "UNSIGNED": 2,
+   "SYNCASYNCNET": 2
+  }
+ },
+ {
+  "cfg": "min",
+  "branch": "syn",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "min",
+  "branch": "syn",
+  "waived": false,
+  "tool": "slang",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 0,
+  "cats": {}
+ },
+ {
+  "cfg": "fdlite",
+  "branch": "sim",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 248,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "WIDTHTRUNC": 9,
+   "WIDTHEXPAND": 69,
+   "SELRANGE": 28,
+   "BLKSEQ": 12,
+   "UNUSEDSIGNAL": 83,
+   "UNUSEDPARAM": 5,
+   "UNSIGNED": 2
+  }
+ },
+ {
+  "cfg": "fdlite",
+  "branch": "sim",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "fdlite",
+  "branch": "syn",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 233,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "WIDTHTRUNC": 9,
+   "WIDTHEXPAND": 69,
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 83,
+   "UNSIGNED": 2,
+   "SYNCASYNCNET": 2
+  }
+ },
+ {
+  "cfg": "fdlite",
+  "branch": "syn",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "fdlite",
+  "branch": "syn",
+  "waived": false,
+  "tool": "slang",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 0,
+  "cats": {}
+ },
+ {
+  "cfg": "fdlite_d16",
+  "branch": "sim",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 250,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "WIDTHTRUNC": 10,
+   "WIDTHEXPAND": 69,
+   "SELRANGE": 28,
+   "BLKSEQ": 12,
+   "UNUSEDSIGNAL": 84,
+   "UNUSEDPARAM": 5,
+   "UNSIGNED": 2
+  }
+ },
+ {
+  "cfg": "fdlite_d16",
+  "branch": "sim",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "fdlite_d16",
+  "branch": "syn",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 235,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "WIDTHTRUNC": 10,
+   "WIDTHEXPAND": 69,
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 84,
+   "UNSIGNED": 2,
+   "SYNCASYNCNET": 2
+  }
+ },
+ {
+  "cfg": "fdlite_d16",
+  "branch": "syn",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "fdlite_d16",
+  "branch": "syn",
+  "waived": false,
+  "tool": "slang",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 0,
+  "cats": {}
+ },
+ {
+  "cfg": "tt",
+  "branch": "sim",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 117,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "BLKSEQ": 12,
+   "UNUSEDSIGNAL": 32,
+   "UNUSEDPARAM": 5
+  }
+ },
+ {
+  "cfg": "tt",
+  "branch": "sim",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "tt",
+  "branch": "syn",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 102,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 32,
+   "SYNCASYNCNET": 2
+  }
+ },
+ {
+  "cfg": "tt",
+  "branch": "syn",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "tt",
+  "branch": "syn",
+  "waived": false,
+  "tool": "slang",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 0,
+  "cats": {}
+ },
+ {
+  "cfg": "saf1",
+  "branch": "sim",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 118,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "BLKSEQ": 12,
+   "UNUSEDSIGNAL": 32,
+   "UNUSEDPARAM": 6
+  }
+ },
+ {
+  "cfg": "saf1",
+  "branch": "sim",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "saf1",
+  "branch": "syn",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 103,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 32,
+   "UNUSEDPARAM": 1,
+   "SYNCASYNCNET": 2
+  }
+ },
+ {
+  "cfg": "saf1",
+  "branch": "syn",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "saf1",
+  "branch": "syn",
+  "waived": false,
+  "tool": "slang",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 0,
+  "cats": {}
+ },
+ {
+  "cfg": "saf2",
+  "branch": "sim",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 104,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "BLKSEQ": 12,
+   "UNUSEDSIGNAL": 18,
+   "UNUSEDPARAM": 6
+  }
+ },
+ {
+  "cfg": "saf2",
+  "branch": "sim",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "saf2",
+  "branch": "syn",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 89,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 18,
+   "UNUSEDPARAM": 1,
+   "SYNCASYNCNET": 2
+  }
+ },
+ {
+  "cfg": "saf2",
+  "branch": "syn",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "saf2",
+  "branch": "syn",
+  "waived": false,
+  "tool": "slang",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 0,
+  "cats": {}
+ },
+ {
+  "cfg": "saf2_noe2e",
+  "branch": "sim",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 109,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "BLKSEQ": 12,
+   "UNUSEDSIGNAL": 23,
+   "UNUSEDPARAM": 6
+  }
+ },
+ {
+  "cfg": "saf2_noe2e",
+  "branch": "sim",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "saf2_noe2e",
+  "branch": "syn",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 94,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 23,
+   "UNUSEDPARAM": 1,
+   "SYNCASYNCNET": 2
+  }
+ },
+ {
+  "cfg": "saf2_noe2e",
+  "branch": "syn",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "saf2_noe2e",
+  "branch": "syn",
+  "waived": false,
+  "tool": "slang",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 0,
+  "cats": {}
+ },
+ {
+  "cfg": "saf2_dcls_held",
+  "branch": "sim",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 108,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "BLKSEQ": 12,
+   "UNUSEDSIGNAL": 21,
+   "UNUSEDPARAM": 6,
+   "SYNCASYNCNET": 1
+  }
+ },
+ {
+  "cfg": "saf2_dcls_held",
+  "branch": "sim",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "saf2_dcls_held",
+  "branch": "syn",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 93,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 21,
+   "UNUSEDPARAM": 1,
+   "SYNCASYNCNET": 3
+  }
+ },
+ {
+  "cfg": "saf2_dcls_held",
+  "branch": "syn",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "saf2_dcls_held",
+  "branch": "syn",
+  "waived": false,
+  "tool": "slang",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 0,
+  "cats": {}
+ },
+ {
+  "cfg": "saf2_dcls",
+  "branch": "sim",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 108,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "BLKSEQ": 12,
+   "UNUSEDSIGNAL": 21,
+   "UNUSEDPARAM": 6,
+   "SYNCASYNCNET": 1
+  }
+ },
+ {
+  "cfg": "saf2_dcls",
+  "branch": "sim",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "saf2_dcls",
+  "branch": "syn",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 93,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 21,
+   "UNUSEDPARAM": 1,
+   "SYNCASYNCNET": 3
+  }
+ },
+ {
+  "cfg": "saf2_dcls",
+  "branch": "syn",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "saf2_dcls",
+  "branch": "syn",
+  "waived": false,
+  "tool": "slang",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 0,
+  "cats": {}
+ },
+ {
+  "cfg": "dcls_held",
+  "branch": "sim",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 121,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "BLKSEQ": 12,
+   "UNUSEDSIGNAL": 35,
+   "UNUSEDPARAM": 5,
+   "SYNCASYNCNET": 1
+  }
+ },
+ {
+  "cfg": "dcls_held",
+  "branch": "sim",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "dcls_held",
+  "branch": "syn",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 106,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 35,
+   "SYNCASYNCNET": 3
+  }
+ },
+ {
+  "cfg": "dcls_held",
+  "branch": "syn",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "dcls_held",
+  "branch": "syn",
+  "waived": false,
+  "tool": "slang",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 0,
+  "cats": {}
+ },
+ {
+  "cfg": "classic",
+  "branch": "sim",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 117,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "BLKSEQ": 12,
+   "UNUSEDSIGNAL": 32,
+   "UNUSEDPARAM": 5
+  }
+ },
+ {
+  "cfg": "classic",
+  "branch": "sim",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "classic",
+  "branch": "syn",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 102,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 32,
+   "SYNCASYNCNET": 2
+  }
+ },
+ {
+  "cfg": "classic",
+  "branch": "syn",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "classic",
+  "branch": "syn",
+  "waived": false,
+  "tool": "slang",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 0,
+  "cats": {}
+ },
+ {
+  "cfg": "no_tdc",
+  "branch": "sim",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 117,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "BLKSEQ": 12,
+   "UNUSEDSIGNAL": 32,
+   "UNUSEDPARAM": 5
+  }
+ },
+ {
+  "cfg": "no_tdc",
+  "branch": "sim",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "no_tdc",
+  "branch": "syn",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 102,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 32,
+   "SYNCASYNCNET": 2
+  }
+ },
+ {
+  "cfg": "no_tdc",
+  "branch": "syn",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "no_tdc",
+  "branch": "syn",
+  "waived": false,
+  "tool": "slang",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 0,
+  "cats": {}
+ },
+ {
+  "cfg": "dmahs_tsext",
+  "branch": "sim",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 117,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "BLKSEQ": 12,
+   "UNUSEDSIGNAL": 32,
+   "UNUSEDPARAM": 5
+  }
+ },
+ {
+  "cfg": "dmahs_tsext",
+  "branch": "sim",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "dmahs_tsext",
+  "branch": "syn",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 102,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 32,
+   "SYNCASYNCNET": 2
+  }
+ },
+ {
+  "cfg": "dmahs_tsext",
+  "branch": "syn",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "dmahs_tsext",
+  "branch": "syn",
+  "waived": false,
+  "tool": "slang",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 0,
+  "cats": {}
+ },
+ {
+  "cfg": "tt_extsync",
+  "branch": "sim",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 117,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "BLKSEQ": 12,
+   "UNUSEDSIGNAL": 32,
+   "UNUSEDPARAM": 5
+  }
+ },
+ {
+  "cfg": "tt_extsync",
+  "branch": "sim",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "tt_extsync",
+  "branch": "syn",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 102,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 32,
+   "SYNCASYNCNET": 2
+  }
+ },
+ {
+  "cfg": "tt_extsync",
+  "branch": "syn",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "tt_extsync",
+  "branch": "syn",
+  "waived": false,
+  "tool": "slang",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 0,
+  "cats": {}
+ },
+ {
+  "cfg": "cell1",
+  "branch": "sim",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 117,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "BLKSEQ": 12,
+   "UNUSEDSIGNAL": 32,
+   "UNUSEDPARAM": 5
+  }
+ },
+ {
+  "cfg": "cell1",
+  "branch": "sim",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "cell1",
+  "branch": "syn",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 102,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 32,
+   "SYNCASYNCNET": 2
+  }
+ },
+ {
+  "cfg": "cell1",
+  "branch": "syn",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "cell1",
+  "branch": "syn",
+  "waived": false,
+  "tool": "slang",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 0,
+  "cats": {}
+ },
+ {
+  "cfg": "data12_rxf1",
+  "branch": "sim",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 119,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "WIDTHTRUNC": 1,
+   "SELRANGE": 28,
+   "BLKSEQ": 12,
+   "UNUSEDSIGNAL": 33,
+   "UNUSEDPARAM": 5
+  }
+ },
+ {
+  "cfg": "data12_rxf1",
+  "branch": "sim",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "data12_rxf1",
+  "branch": "syn",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 104,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "WIDTHTRUNC": 1,
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 33,
+   "SYNCASYNCNET": 2
+  }
+ },
+ {
+  "cfg": "data12_rxf1",
+  "branch": "syn",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "data12_rxf1",
+  "branch": "syn",
+  "waived": false,
+  "tool": "slang",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 0,
+  "cats": {}
+ },
+ {
+  "cfg": "pn1_rxbuf0",
+  "branch": "sim",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 144,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 49,
+   "WIDTHTRUNC": 3,
+   "BLKSEQ": 12,
+   "UNUSEDSIGNAL": 33,
+   "UNUSEDPARAM": 5,
+   "UNSIGNED": 2
+  }
+ },
+ {
+  "cfg": "pn1_rxbuf0",
+  "branch": "sim",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 50,
+  "cats": {
+   "SELRANGE": 49,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "pn1_rxbuf0",
+  "branch": "syn",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 129,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 49,
+   "WIDTHTRUNC": 3,
+   "UNUSEDSIGNAL": 33,
+   "UNSIGNED": 2,
+   "SYNCASYNCNET": 2
+  }
+ },
+ {
+  "cfg": "pn1_rxbuf0",
+  "branch": "syn",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 50,
+  "cats": {
+   "SELRANGE": 49,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "pn1_rxbuf0",
+  "branch": "syn",
+  "waived": false,
+  "tool": "slang",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 0,
+  "cats": {}
+ },
+ {
+  "cfg": "saf2_dcls_tt",
+  "branch": "sim",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 106,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "BLKSEQ": 12,
+   "UNUSEDSIGNAL": 19,
+   "UNUSEDPARAM": 6,
+   "SYNCASYNCNET": 1
+  }
+ },
+ {
+  "cfg": "saf2_dcls_tt",
+  "branch": "sim",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "saf2_dcls_tt",
+  "branch": "syn",
+  "waived": false,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 91,
+  "cats": {
+   "PINCONNECTEMPTY": 40,
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 19,
+   "UNUSEDPARAM": 1,
+   "SYNCASYNCNET": 3
+  }
+ },
+ {
+  "cfg": "saf2_dcls_tt",
+  "branch": "syn",
+  "waived": true,
+  "tool": "verilator",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 29,
+  "cats": {
+   "SELRANGE": 28,
+   "UNUSEDSIGNAL": 1
+  }
+ },
+ {
+  "cfg": "saf2_dcls_tt",
+  "branch": "syn",
+  "waived": false,
+  "tool": "slang",
+  "rc": 0,
+  "errors": 0,
+  "warnings": 0,
+  "cats": {}
+ }
+]

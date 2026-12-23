@@ -16,7 +16,9 @@ module m_canfd_tdc #(
   localparam logic [31:0] LPARA_TDC_TDCO_MAX = 32'd160,
   localparam logic [31:0] LPARA_TDC_TIMEOUT_PREV = 32'd126,
   localparam logic [31:0] LPARA_TDC_TIMEOUT_MAX = 32'd127,
-  localparam logic [31:0] LPARA_TDC_HIST_MAX_TQ = 32'd287
+  localparam logic [31:0] LPARA_TDC_HIST_MAX_TQ = 32'd287,
+  localparam logic [31:0] LPARA_TDC_HIST_IDX_W = 32'd9,
+  localparam logic [31:0] LPARA_TDC_HIST_ALL = 32'd1 << LPARA_TDC_HIST_IDX_W
 ) (
   // CAN clock and reset
   input  wire        i_clk_can,
@@ -55,7 +57,9 @@ module m_canfd_tdc #(
   logic reg_tdc_timeout;
 
   logic [8:0] w_tdc_delay_tq;
-  logic [8:0] w_tdc_hist_idx;
+  logic [LPARA_TDC_HIST_IDX_W-1:0] w_tdc_hist_idx;
+  logic [LPARA_TDC_HIST_ALL-1:0] w_tx_point_hist_all;
+  logic [LPARA_TDC_HIST_ALL-1:0] w_tx_bit_hist_all;
   logic [8:0] w_tdcf_ext;
   logic [8:0] w_measure_count_at_tick;
   logic [8:0] w_measure_ssp_at_tick;
@@ -104,11 +108,15 @@ module m_canfd_tdc #(
   // Enable SSP checks only after a valid measurement and within the qualified data phase.
   assign o_tdc_active = i_tdc_frame_active & reg_tdc_measure_done & w_tdc_delay_valid;
 
+  // Extend the history to the full range of its index, so that no index value is out of range.
+  assign w_tx_point_hist_all = LPARA_TDC_HIST_ALL'(reg_tx_point_hist);
+  assign w_tx_bit_hist_all = LPARA_TDC_HIST_ALL'(reg_tx_bit_hist);
+
   // A stored point tag schedules the compare at the configured delay tap.
-  assign w_ssp_event = o_tdc_active & reg_tx_point_hist[w_tdc_hist_idx];
+  assign w_ssp_event = o_tdc_active & w_tx_point_hist_all[w_tdc_hist_idx];
 
   // Compare the delayed Tx bit against synchronized Rx at the SSP.
-  assign w_ssp_mismatch = w_ssp_event & (reg_tx_bit_hist[w_tdc_hist_idx] != i_rx_sync);
+  assign w_ssp_mismatch = w_ssp_event & (w_tx_bit_hist_all[w_tdc_hist_idx] != i_rx_sync);
   assign o_tdcv = reg_tdcv;
   assign o_tdc_bit_err = reg_tdc_bit_err;
   assign o_tdc_timeout = reg_tdc_timeout;

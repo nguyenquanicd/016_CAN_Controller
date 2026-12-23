@@ -1,0 +1,1 @@
+no RTL signal: document-only / verification-only finding

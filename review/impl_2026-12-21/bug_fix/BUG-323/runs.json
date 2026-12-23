@@ -1,0 +1,29 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-323_before_v54",
+      "test": "tt_b3_refgap",
+      "config": "TT_EN=1",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-323_after_1",
+      "test": "tt_b3_refgap",
+      "config": "TT_EN=1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-323_after_nb1",
+      "test": "tt_b3_gap_watch",
+      "config": "TT_EN=1,L1,tt_mode3",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

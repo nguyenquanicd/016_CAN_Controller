@@ -1,0 +1,53 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-303_before_1",
+      "test": "tt_b3_sgt_keep",
+      "config": "TT_EN=1,L2=1,EXTSYNC=1",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-303_before_v54",
+      "test": "tt_b3_sgt_keep",
+      "config": "TT_EN=1,L2=1,EXTSYNC=1",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-303_after_1",
+      "test": "tt_b3_sgt_keep",
+      "config": "TT_EN=1,L2=1,EXTSYNC=1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-303_after_nb1",
+      "test": "tt_extsync",
+      "config": "EXTSYNC=1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-303_after_nb2",
+      "test": "tt_extsync_off",
+      "config": "EXTSYNC=0",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-303_after_nb3",
+      "test": "tt_b3_halfstep",
+      "config": "TT_EN=1,L2=1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

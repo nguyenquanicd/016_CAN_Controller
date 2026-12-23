@@ -1,0 +1,14 @@
+== rtl\m_canfd_bsp.sv (21)
+  291: logic reg_tx_owner_tt;
+  573: assign w_tx_result_ready = reg_tx_owner_tt ? i_tt_ref_result_ready_can :
+  598: reg_tx_buf_valid & ~reg_tx_owner_tt & i_tx_permit &
+  1338: reg_tx_owner_tt <= 1'b0;
+  1374: reg_tx_owner_tt <= i_tt_ref_frame_valid_can;
+  1895: reg_tx_result_trigger_valid <= reg_tx_trigger_valid & ~reg_tx_owner_tt;
+  1971: reg_tx_result_trigger_valid <= reg_tx_trigger_valid & ~reg_tx_owner_tt;
+  1996: reg_tx_result_trigger_valid <= reg_tx_trigger_valid & ~reg_tx_owner_tt;
+  2052: assign o_tx_result_cancel = reg_tx_result_cancel & ~reg_tx_owner_tt;
+  2053: assign o_tx_result_err = reg_tx_result_err & ~reg_tx_owner_tt;
+  2054: assign o_tx_result_arb_lost = reg_tx_result_arb_lost & ~reg_tx_owner_tt;
+  2055: assign o_tx_result_success = reg_tx_result_success & ~reg_tx_owner_tt;
+RESULT: 21 hits in 37 files

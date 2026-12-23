@@ -1,0 +1,8 @@
+Testcase:              directed test with TRIG_NUM = 32, an NTU of 8 clocks and a first mark of 2.
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_tt.sv:376, m_canfd_tt.sv:752, m_canfd_tt.sv:772
+RESULT: READY BUG-312 (Fix RTL)

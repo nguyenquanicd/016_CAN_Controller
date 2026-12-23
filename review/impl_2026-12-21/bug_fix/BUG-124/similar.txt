@@ -1,0 +1,2 @@
+### pattern: minimum-tq|min_tq|minimum tq
+RESULT: 0 hits in 37 files

@@ -32,7 +32,6 @@ module m_canfd_wprot #(
   localparam logic [31:0] LPARA_ADDR_CFD_TS_CFG     = 32'h00D0,
   localparam logic [31:0] LPARA_ADDR_CFD_TT_CFG     = 32'h0200,
   localparam logic [31:0] LPARA_ADDR_CFD_TT_REF     = 32'h0204,
-  localparam logic [31:0] LPARA_ADDR_CFD_TT_TURN    = 32'h0208,
   localparam logic [31:0] LPARA_ADDR_CFD_TT_TURD    = 32'h020C,
   localparam logic [31:0] LPARA_ADDR_CFD_TT_MTX     = 32'h0210,
   localparam logic [31:0] LPARA_ADDR_CFD_TT_WD      = 32'h0214,
@@ -43,7 +42,8 @@ module m_canfd_wprot #(
   localparam logic [31:0] LPARA_ADDR_CFD_SAF_CLK    = 32'h0304,
   localparam logic [31:0] LPARA_ADDR_CFD_SAF_CLK2   = 32'h0308,
   localparam logic [31:0] LPARA_ADDR_CFD_SAF_RCT    = 32'h0318,
-  localparam logic [31:0] LPARA_MASK_CFD_CTRL       = 32'h0001_DFFC,
+  // BUG-417: init_stp_en [20] and init_bo_en [19] are protected like the other mode bits
+  localparam logic [31:0] LPARA_MASK_CFD_CTRL       = 32'h0019_DFFC,
   localparam logic [31:0] LPARA_MASK_CFD_WAKE       = 32'h0FFF_FFFE,
   localparam logic [31:0] LPARA_MASK_CFD_TT_WD      = 32'h0000_00FF,
   localparam logic [31:0] LPARA_MASK_CFD_TT_CLK     = 32'h0000_0003,
@@ -137,7 +137,6 @@ module m_canfd_wprot #(
       LPARA_ADDR_CFD_TS_CFG,
       LPARA_ADDR_CFD_TT_CFG,
       LPARA_ADDR_CFD_TT_REF,
-      LPARA_ADDR_CFD_TT_TURN,
       LPARA_ADDR_CFD_TT_TURD,
       LPARA_ADDR_CFD_TT_MTX,
       LPARA_ADDR_CFD_TTB_PER,
@@ -230,9 +229,11 @@ module m_canfd_wprot #(
   // While the clock stop request is held a write to cfd_ctrl cannot clear INIT (REQ-PWR-001).
   assign w_init_hold_wr = i_init_hold_bus & w_apb_wr_access &
                           (i_apb_paddr == LPARA_ADDR_CFD_CTRL[15:0]);
+  // Clear the stored key with a write that sets lock_en and keep INIT set during the clock stop.
   assign w_key_clr     = w_saf_ctrl_wr & w_pwdata_sel[0];
   assign o_apb_pwdata  = {(w_key_clr ? 16'd0 : w_pwdata_sel[31:16]), w_pwdata_sel[15:1],
                           w_pwdata_sel[0] | w_init_hold_wr};
+  // Pass the strobes and the protection bits unchanged and report refused writes.
   assign o_apb_pstrb   = i_apb_pstrb;
   assign o_apb_pprot   = i_apb_pprot;
   assign o_lock_violation = reg_lock_violation;
