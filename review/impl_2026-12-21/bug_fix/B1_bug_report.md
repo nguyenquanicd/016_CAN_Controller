@@ -4,43 +4,45 @@
 |---|---|
 | Document | `review/impl_2026-12-21/bug_fix/B1_bug_report.md` |
 | IP | 016_CAN_Controller |
-| Version | 0.2 |
-| Date | 2026-12-22 |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Version | 0.3 |
+| Date | 2026-12-24 |
+| Status | Closed |
 | Author | Claude (review), decisions by Nguyen Quan |
 
 ## 1. Index
 
 | Bug ID | Title | Severity | Classification | Proposed action | Engineer Confirmation | Status |
 |---|---|---|---|---|---|---|
-| BUG-101 | Soft resynchronization that corrects SEG1/SEG2 skips the prescaler tick | High | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-102 | Bus-off recovery is not treated as bus integration by the BTL | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-103 | Rx timestamp is not captured for a frame received after a lost arbitration | High | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-104 | Stale reg_err_del_count shortens an overload delimiter | High | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-105 | Stale reg_interm_count after INTERM -> OVL shortens the following intermission | High | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-106 | SOF in the first idle bit ignored after a 2-bit dominant ACK phase (ISO FD) | High | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-107 | Acknowledged remote frame gives no rx_success when PARA_CANFD_RTR_EN=0 | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-108 | Stale reg_err_passive masks the bit error of an overload flag | Low | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-109 | Classic frame sent with DLC code 9..15 when an FD-flagged element is sent with F | Low | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-110 | Receiver CRC error is never captured in LEC/DLEC and raises no protocol-error in | High | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-111 | Counter mirror (SM-06) lacks the restricted-operation hold and raises a false sa | High | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-112 | Error-counter mirror lacks the restricted-operation hold of the primary counters | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-113 | cfd_sts.rbrs and cfd_sts.resi read the wrong signals | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-114 | Dominant bit after an overload flag adds REC+8 (rule 2 applies to the error flag | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-115 | Overload-flag bit errors are not counted when the previous error flag was passiv | Low | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-116 | Pending passive-ACK decision survives an INIT and later adds TEC+8 to an unrelat | Low | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-117 | A rejected timing tuple blocks only the transmit start; the node still receives, | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 (B4 part included) |
-| BUG-118 | A silent node (sleep, wake pending, restart) counts REC+8 per bit of its suppres | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-119 | PARA_CANFD_RTR_EN=0 does not block remote-frame transmission | High | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-120 | Non-ISO FD CRC start value is the ISO value | High | Specification defect | Update document | Update document | Fixed (document) - committed on fix/impl-2026-12-21 |
-| BUG-121 | Stored Rx BRS flag is masked by cfd_ctrl.brse | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-122 | dom_stk is raised at the dom_lim-th dominant sample, not above it | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-123 | SM-06 mirrors only the error counters, not the bit timing | Medium | Specification defect | Update document | Update document | Fixed (document) - committed on fix/impl-2026-12-21 |
-| BUG-124 | Stale comment in the `m_canfd_btl` header | Low | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-125 | Stale reg_del_dom_count after a form error in the error delimiter makes the rule-6 event one bit early | Low | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-126 | Bus monitoring mode counts REC+8 per bit of its internally rerouted error flag | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
+| BUG-101 | Soft resynchronization that corrects SEG1/SEG2 skips the prescaler tick | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-102 | Bus-off recovery is not treated as bus integration by the BTL | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-103 | Rx timestamp is not captured for a frame received after a lost arbitration | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-104 | Stale reg_err_del_count shortens an overload delimiter | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-105 | Stale reg_interm_count after INTERM -> OVL shortens the following intermission | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-106 | SOF in the first idle bit ignored after a 2-bit dominant ACK phase (ISO FD) | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-107 | Acknowledged remote frame gives no rx_success when PARA_CANFD_RTR_EN=0 | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-108 | Stale reg_err_passive masks the bit error of an overload flag | Low | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-109 | Classic frame sent with DLC code 9..15 when an FD-flagged element is sent with F | Low | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-110 | Receiver CRC error is never captured in LEC/DLEC and raises no protocol-error in | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-111 | Counter mirror (SM-06) lacks the restricted-operation hold and raises a false sa | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-112 | Error-counter mirror lacks the restricted-operation hold of the primary counters | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-113 | cfd_sts.rbrs and cfd_sts.resi read the wrong signals | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-114 | Dominant bit after an overload flag adds REC+8 (rule 2 applies to the error flag | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-115 | Overload-flag bit errors are not counted when the previous error flag was passiv | Low | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-116 | Pending passive-ACK decision survives an INIT and later adds TEC+8 to an unrelat | Low | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-117 | A rejected timing tuple blocks only the transmit start; the node still receives, | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-118 | A silent node (sleep, wake pending, restart) counts REC+8 per bit of its suppres | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-119 | PARA_CANFD_RTR_EN=0 does not block remote-frame transmission | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-120 | Non-ISO FD CRC start value is the ISO value | High | Specification defect | Update document | Update document | Closed |
+| BUG-121 | Stored Rx BRS flag is masked by cfd_ctrl.brse | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-122 | dom_stk is raised at the dom_lim-th dominant sample, not above it | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-123 | SM-06 mirrors only the error counters, not the bit timing | Medium | Specification defect | Update document | Update document | Closed |
+| BUG-124 | Stale comment in the `m_canfd_btl` header | Low | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-125 | Stale reg_del_dom_count after a form error in the error delimiter makes the rule-6 event one bit early | Low | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-126 | Bus monitoring mode counts REC+8 per bit of its internally rerouted error flag | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
 
 ## 2. Summary
+
+**Status on 2026-12-24: 26 of 26 bugs Closed. Fix commit c0261b7, merged into main by b1ea66d.** The paragraphs below are the earlier history.
 
 Phase B (2026-12-22): 24 bugs fixed in the RTL (BUG-117 only its BSP part: the cfg_fix hold awaits B4) and 2 by a document change (BUG-120, BUG-123). BUG-112, BUG-115 and BUG-126 share the change of BUG-111, BUG-108 and BUG-118. Counts: 26 bugs; 25 Fixed - awaiting regression, 1 awaiting B4 (BUG-117). Commit pending.
 
@@ -67,8 +69,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_btl.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-101/fix_plan.md`. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_btl.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-101/fix_plan.md`. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-102 Bus-off recovery is not treated as bus integration by the BTL
 
@@ -89,8 +91,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`; plan `BUG-102/fix_plan.md`. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`; plan `BUG-102/fix_plan.md`. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-103 Rx timestamp is not captured for a frame received after a lost arbitration
 
@@ -111,8 +113,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-103/fix_plan.md`. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-103/fix_plan.md`. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-104 Stale reg_err_del_count shortens an overload delimiter
 
@@ -133,8 +135,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`; plan `BUG-104/fix_plan.md`. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`; plan `BUG-104/fix_plan.md`. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-105 Stale reg_interm_count after INTERM -> OVL shortens the following intermission
 
@@ -155,8 +157,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`; plan `BUG-105/fix_plan.md`. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`; plan `BUG-105/fix_plan.md`. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-106 SOF in the first idle bit ignored after a 2-bit dominant ACK phase (ISO FD)
 
@@ -177,8 +179,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-106/fix_plan.md`. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-106/fix_plan.md`. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-107 Acknowledged remote frame gives no rx_success when PARA_CANFD_RTR_EN=0
 
@@ -199,8 +201,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-107/fix_plan.md`. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-107/fix_plan.md`. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-108 Stale reg_err_passive masks the bit error of an overload flag
 
@@ -221,8 +223,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`; plan `BUG-108/fix_plan.md`. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`; plan `BUG-108/fix_plan.md`. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-109 Classic frame sent with DLC code 9..15 when an FD-flagged element is sent with FD disabled
 
@@ -243,8 +245,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-109/fix_plan.md`. Note: the plan said option A was "the same rule as FDF=0 elements"; the RTL actually keeps DLC 9..15 (8 bytes) for FDF=0 elements (legal ISO). Option A was implemented as approved only for FDF=1 elements sent with FD off. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-109/fix_plan.md`. Note: the plan said option A was "the same rule as FDF=0 elements"; the RTL actually keeps DLC 9..15 (8 bytes) for FDF=0 elements (legal ISO). Option A was implemented as approved only for FDF=1 elements sent with FD off. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-110 Receiver CRC error is never captured in LEC/DLEC and raises no protocol-error interrupt
 
@@ -265,8 +267,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-110/fix_plan.md`. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-110/fix_plan.md`. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-111 Counter mirror (SM-06) lacks the restricted-operation hold and raises a false safety fault
 
@@ -287,8 +289,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_eml.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-111/fix_plan.md`. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_eml.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-111/fix_plan.md`. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-112 Error-counter mirror lacks the restricted-operation hold of the primary counters
 
@@ -309,8 +311,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_eml.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-112/fix_plan.md`. Fixed by the same change as BUG-111. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_eml.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-112/fix_plan.md`. Fixed by the same change as BUG-111. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-113 cfd_sts.rbrs and cfd_sts.resi read the wrong signals
 
@@ -331,8 +333,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-113/fix_plan.md`. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-113/fix_plan.md`. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-114 Dominant bit after an overload flag adds REC+8 (rule 2 applies to the error flag)
 
@@ -353,8 +355,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`; plan `BUG-114/fix_plan.md`. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`; plan `BUG-114/fix_plan.md`. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-115 Overload-flag bit errors are not counted when the previous error flag was passive
 
@@ -375,8 +377,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`; plan `BUG-115/fix_plan.md`. Fixed by the same change as BUG-108. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`; plan `BUG-115/fix_plan.md`. Fixed by the same change as BUG-108. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-116 Pending passive-ACK decision survives an INIT and later adds TEC+8 to an unrelated error
 
@@ -397,8 +399,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`; plan `BUG-116/fix_plan.md`. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`; plan `BUG-116/fix_plan.md`. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-117 A rejected timing tuple blocks only the transmit start; the node still receives, acknowledges and signals errors
 
@@ -419,8 +421,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-117/fix_plan.md`. The cfg_fix hold (cfg_fix stays set until a legal tuple) is option B: CSR/wprot, batch B4 - awaiting B4. The BTL check of tb_btl_b1 was changed from "cfg_fix held" (option A) to the option-B contract (a cfg_fix pulse at the check and valid = 0); run BUG-117_before_2 used the old oracle and is kept only as history. |
-| Status | Fixed - committed on fix/impl-2026-12-21 (B4 part included) |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-117/fix_plan.md`. The cfg_fix hold (cfg_fix stays set until a legal tuple) is option B: CSR/wprot, batch B4 - awaiting B4. The BTL check of tb_btl_b1 was changed from "cfg_fix held" (option A) to the option-B contract (a cfg_fix pulse at the check and valid = 0); run BUG-117_before_2 used the old oracle and is kept only as history. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-118 A silent node (sleep, wake pending, restart) counts REC+8 per bit of its suppressed error flag
 
@@ -441,8 +443,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-118/fix_plan.md`. tb_sys_monitor checks only an increase of REC, so its expectation did not change; the DEC-139 explanation was corrected. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-118/fix_plan.md`. tb_sys_monitor checks only an increase of REC, so its expectation did not change; the DEC-139 explanation was corrected. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-119 PARA_CANFD_RTR_EN=0 does not block remote-frame transmission
 
@@ -463,8 +465,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`, `README.md`; plan `BUG-119/fix_plan.md`. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`, `README.md`; plan `BUG-119/fix_plan.md`. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-120 Non-ISO FD CRC start value is the ISO value
 
@@ -485,8 +487,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Update document |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`, `README.md`; plan `BUG-120/fix_plan.md`. |
-| Status | Fixed (document) - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`, `README.md`; plan `BUG-120/fix_plan.md`. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-121 Stored Rx BRS flag is masked by cfd_ctrl.brse
 
@@ -507,8 +509,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-121/fix_plan.md`. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-121/fix_plan.md`. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-122 dom_stk is raised at the dom_lim-th dominant sample, not above it
 
@@ -529,8 +531,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`; plan `BUG-122/fix_plan.md`. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`; plan `BUG-122/fix_plan.md`. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-123 SM-06 mirrors only the error counters, not the bit timing
 
@@ -551,8 +553,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Update document |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`, `README.md`; plan `BUG-123/fix_plan.md`. |
-| Status | Fixed (document) - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`, `README.md`; plan `BUG-123/fix_plan.md`. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-124 Stale comment in the `m_canfd_btl` header
 
@@ -573,8 +575,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_btl.sv`; plan `BUG-124/fix_plan.md`. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_btl.sv`; plan `BUG-124/fix_plan.md`. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-125 Stale reg_del_dom_count after a form error in the error delimiter makes the rule-6 event one bit early
 
@@ -595,8 +597,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`; plan `BUG-125/fix_plan.md`. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`; plan `BUG-125/fix_plan.md`. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-126 Bus monitoring mode counts REC+8 per bit of its internally rerouted error flag
 
@@ -617,8 +619,8 @@ Bugs: 26 (24 from the review, BUG-125 and BUG-126 from the fix sweep). On 2026-1
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-126/fix_plan.md`. Fixed by the same change as BUG-118. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Fixed on branch fix/impl-2026-12-21: `rtl/m_canfd_bsp.sv`, `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; plan `BUG-126/fix_plan.md`. Fixed by the same change as BUG-118. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ## 4. Closing rules
 
@@ -626,4 +628,4 @@ A `Fix RTL` bug is Closed only when its Resolution names the commit and the fail
 
 ## Integration note (2026-12-24)
 
-All batches B1 to B6 are integrated and committed together on branch `fix/impl-2026-12-21`. The integrated regression passed: 208 of 208 unit runs and 65 of 65 system runs. Text above that says "awaiting B4", "awaiting regression" or "commit pending" describes the state before the integration. No bug is marked Closed: the commit hash and the close-check are still to be added.
+All batches B1 to B6 are integrated and committed together on branch `fix/impl-2026-12-21`. The integrated regression passed: 208 of 208 unit runs and 65 of 65 system runs. Text above that says "awaiting B4", "awaiting regression" or "commit pending" describes the state before the integration. The fixes are commit c0261b7, merged into main by b1ea66d. `Fix RTL` bugs were closed after `close-check` passed; `Update document` bugs were closed because the revised document is in that commit.

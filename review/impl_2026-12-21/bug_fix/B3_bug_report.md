@@ -4,41 +4,43 @@
 |---|---|
 | Document | `review/impl_2026-12-21/bug_fix/B3_bug_report.md` |
 | IP | 016_CAN_Controller |
-| Version | 0.2 |
-| Date | 2026-12-22 |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Version | 0.3 |
+| Date | 2026-12-24 |
+| Status | Closed |
 | Author | Claude (review), decisions by Nguyen Quan |
 
 ## 1. Index
 
 | Bug ID | Title | Severity | Classification | Proposed action | Engineer Confirmation | Status |
 |---|---|---|---|---|---|---|
-| BUG-301 | Phase half-step loses its carry for error -1 | Critical | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-302 | Master cycle count runs one ahead of the slaves | High | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-303 | The master wipes the global-time preset at every own reference | High | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-304 | Held CDC miss data is re-applied to the CSR | High | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-305 | An accepted reference frame can stay pending in BSP and leave late | High | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-306 | A master's Watch trigger fires `wtr` inside a gap | High | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-307 | TT block is not inert with PARA_CANFD_TT_EN = 0 | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-308 | Watchdog fires in tt_mode 0 with the reset value | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-309 | Stop-watch is not re-armed when software clears swe | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-310 | Sequencer skips non-matching entries one per NTU | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-311 | Window counter is not re-armed and loses a trigger exactly tew later | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-312 | Cycle time runs while the trigger cache is still loading | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-313 | REQ-TT-018 (FD eligibility in TT windows) is not implemented | High | Specification defect | Update document | Update document | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-314 | Several configuration errors of 10.13.4 are not detected | High | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-315 | Fatal reaction and error-level mapping are incomplete | High | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-316 | `ecs` cannot load a new NumCfg | High | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-317 | `iwt` timing and the "message seen" rule | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-318 | tt_mode 1 behaves like an active TT mode | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-319 | Meaning of `ssm`, `sbc` and `csm` | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-320 | Reference message layout has no named constants | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-321 | Reset value of cfd_tt_mtx.rdlc is outside its legal range (found by the audit of | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 (B4 part included) |
-| BUG-322 | A received reference does not restart the trigger index when a trigger is processed in the same clock | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-323 | Tx_Ref_Trigger_Gap and Watch variants are not selected by the gap state | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-324 | A trigger-cache load aborted by INIT leaves a stale RAM response that shifts the next load by one word | High | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
+| BUG-301 | Phase half-step loses its carry for error -1 | Critical | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-302 | Master cycle count runs one ahead of the slaves | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-303 | The master wipes the global-time preset at every own reference | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-304 | Held CDC miss data is re-applied to the CSR | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-305 | An accepted reference frame can stay pending in BSP and leave late | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-306 | A master's Watch trigger fires `wtr` inside a gap | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-307 | TT block is not inert with PARA_CANFD_TT_EN = 0 | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-308 | Watchdog fires in tt_mode 0 with the reset value | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-309 | Stop-watch is not re-armed when software clears swe | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-310 | Sequencer skips non-matching entries one per NTU | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-311 | Window counter is not re-armed and loses a trigger exactly tew later | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-312 | Cycle time runs while the trigger cache is still loading | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-313 | REQ-TT-018 (FD eligibility in TT windows) is not implemented | High | Specification defect | Update document | Update document | Closed |
+| BUG-314 | Several configuration errors of 10.13.4 are not detected | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-315 | Fatal reaction and error-level mapping are incomplete | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-316 | `ecs` cannot load a new NumCfg | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-317 | `iwt` timing and the "message seen" rule | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-318 | tt_mode 1 behaves like an active TT mode | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-319 | Meaning of `ssm`, `sbc` and `csm` | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-320 | Reference message layout has no named constants | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-321 | Reset value of cfd_tt_mtx.rdlc is outside its legal range (found by the audit of | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-322 | A received reference does not restart the trigger index when a trigger is processed in the same clock | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-323 | Tx_Ref_Trigger_Gap and Watch variants are not selected by the gap state | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-324 | A trigger-cache load aborted by INIT leaves a stale RAM response that shifts the next load by one word | High | RTL defect | Fix RTL | Fix RTL | Closed |
 
 ## 2. Summary
+
+**Status on 2026-12-24: 24 of 24 bugs Closed. Fix commit c0261b7, merged into main by b1ea66d.** The paragraphs below are the earlier history.
 
 Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 Fix RTL, BUG-313 Update document), 1 Fixed (range check) - reset awaiting B4 CSR (BUG-321), 0 Open. BUG-324 was found by the phase-B system regression; its Engineer Confirmation Fix RTL is recorded per session goal 'auto fix bugs with less RTL changes' (Nguyen Quan, 2026-12-22). BUG-322 and BUG-323 were added by the phase-A similar-bug sweep on 2026-12-22 (Engineer Confirmation Fix RTL by Nguyen Quan on 2026-12-22). Decisions recorded by Nguyen Quan on 2026-12-22 ("fix all RTL bugs; update the HDS so that RTL and HDS agree"; all recommendations approved, option A). Open item outside this batch: D-316-2 (run-time tmark / tm_src) is not implemented, see BUG-316/fix_plan.md.
 
@@ -63,8 +65,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-302 Master cycle count runs one ahead of the slaves
 
@@ -85,8 +87,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-303 The master wipes the global-time preset at every own reference
 
@@ -107,8 +109,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-304 Held CDC miss data is re-applied to the CSR
 
@@ -129,8 +131,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_tt_miss.sv, verification/tests/unit/tb_tt_miss_b3.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_tt_miss.sv, verification/tests/unit/tb_tt_miss_b3.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-305 An accepted reference frame can stay pending in BSP and leave late
 
@@ -151,8 +153,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_bsp.sv (TT reference drop with cancel result), verification/tests/unit/tb_bsp_ttref_b3.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_bsp.sv (TT reference drop with cancel result), verification/tests/unit/tb_bsp_ttref_b3.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-306 A master's Watch trigger fires `wtr` inside a gap
 
@@ -173,8 +175,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-307 TT block is not inert with PARA_CANFD_TT_EN = 0
 
@@ -195,8 +197,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-308 Watchdog fires in tt_mode 0 with the reset value
 
@@ -217,8 +219,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-309 Stop-watch is not re-armed when software clears swe
 
@@ -239,8 +241,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_tt.sv, rtl/m_canfd_top.sv (u_canfd_sync_bit_ttswe); spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_tt.sv, rtl/m_canfd_top.sv (u_canfd_sync_bit_ttswe); spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-310 Sequencer skips non-matching entries one per NTU
 
@@ -261,8 +263,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-311 Window counter is not re-armed and loses a trigger exactly tew later
 
@@ -283,8 +285,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-312 Cycle time runs while the trigger cache is still loading
 
@@ -305,8 +307,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-313 REQ-TT-018 (FD eligibility in TT windows) is not implemented
 
@@ -327,8 +329,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Update document |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Update document: REQ-TT-018 marked not supported, software rule "no FD frames in tt_mode 2/3"; WF-072, TEST-065, COV-013 withdrawn; DEC-072 and TBD-017 revised. Commit pending. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Update document: REQ-TT-018 marked not supported, software rule "no FD frames in tt_mode 2/3"; WF-072, TEST-065, COV-013 withdrawn; DEC-072 and TBD-017 revised. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-314 Several configuration errors of 10.13.4 are not detected
 
@@ -349,8 +351,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-315 Fatal reaction and error-level mapping are incomplete
 
@@ -371,8 +373,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_tt.sv, rtl/m_canfd_top.sv (u_canfd_sync_bit_tts3, INIT hardware set), review/impl_2026-12-21/bug_fix/check_b3_structural.py; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_tt.sv, rtl/m_canfd_top.sv (u_canfd_sync_bit_tts3, INIT hardware set), review/impl_2026-12-21/bug_fix/check_b3_structural.py; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-316 `ecs` cannot load a new NumCfg
 
@@ -393,8 +395,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_tt.sv, rtl/m_canfd_cdc.sv (ECS + numcfg handshake u_canfd_sync_hsk_9), rtl/m_canfd_top.sv, rtl/m_canfd_wprot.sv (cfd_tt_turn removed from the protected list), review/impl_2026-12-21/bug_fix/check_b3_structural.py; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_tt.sv, rtl/m_canfd_cdc.sv (ECS + numcfg handshake u_canfd_sync_hsk_9), rtl/m_canfd_top.sv, rtl/m_canfd_wprot.sv (cfd_tt_turn removed from the protected list), review/impl_2026-12-21/bug_fix/check_b3_structural.py; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-317 `iwt` timing and the "message seen" rule
 
@@ -415,8 +417,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-318 tt_mode 1 behaves like an active TT mode
 
@@ -437,8 +439,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_tt.sv, rtl/m_canfd_top.sv (i_tt_mode_act_bus gated by PARA_CANFD_TT_EN); spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_tt.sv, rtl/m_canfd_top.sv (i_tt_mode_act_bus gated by PARA_CANFD_TT_EN); spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-319 Meaning of `ssm`, `sbc` and `csm`
 
@@ -459,8 +461,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-320 Reference message layout has no named constants
 
@@ -481,8 +483,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_tt.sv, review/impl_2026-12-21/bug_fix/check_b3_structural.py; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_tt.sv, review/impl_2026-12-21/bug_fix/check_b3_structural.py; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-321 Reset value of cfd_tt_mtx.rdlc is outside its legal range (found by the audit of the review)
 
@@ -503,8 +505,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Range check fixed in rtl/m_canfd_tt.sv (a time master with rdlc 0, >8 or <4 in level 2 raises cfe at start). Reset value awaiting B4 CSR: spec/CAN_FD_Controller_CSR.xlsx sheet CSR cfd_tt_mtx.rdlc Reset Value 0x0 -> 0x4 (and the regenerated rtl/csr, spec/csr). spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending. |
-| Status | Fixed - committed on fix/impl-2026-12-21 (B4 part included) |
+| Resolution | Range check fixed in rtl/m_canfd_tt.sv (a time master with rdlc 0, >8 or <4 in level 2 raises cfe at start). Reset value awaiting B4 CSR: spec/CAN_FD_Controller_CSR.xlsx sheet CSR cfd_tt_mtx.rdlc Reset Value 0x0 -> 0x4 (and the regenerated rtl/csr, spec/csr). spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-322 A received reference does not restart the trigger index when a trigger is processed in the same clock
 
@@ -525,8 +527,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-323 Tx_Ref_Trigger_Gap and Watch variants are not selected by the gap state
 
@@ -547,8 +549,8 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_tt.sv; spec/VLSIT_CAN_FD_CONTROLLER_HDS.md, verification/tests/unit/tb_tt_b3.sv, verification/env/run_regression.py (B3 block). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-324 A trigger-cache load aborted by INIT leaves a stale RAM response that shifts the next load by one word
 
@@ -563,14 +565,14 @@ Bugs: 24. Version 0.2 (2026-12-22, phase B): 22 Fixed - awaiting regression (21 
 | Symptom | On 1853791 the cache of N2 is `w0=800001cc w1=800001cc` (Watch 460 twice) instead of `w0=800001cc w1=a00002f8` (Watch 460, Watch_Gap 760, as N1 loads it): the Watch_Gap is lost silently. With the B3 fixes the load check of BUG-314 (two triggers with the same mark and overlapping codes) detects the shifted list, raises `cfe`, and S3 sets INIT (BUG-315); in tb_sys_san N2 stays in INIT and phase D fails (`run_after_tb_sys_san_v5054.log`, TB FAIL 10 checks, 2 errors). |
 | Expected | HDS 10.13.4 / DEC-095: each load copies the configured words in order; a load stopped by INIT leaves no state that changes the next load. |
 | Root-cause analysis | `m_canfd_tt.sv` cache load: INIT clears `reg_cache_loading` and `reg_cache_wait_rsp`, but the CDC-014 response of the request already in flight stays valid in CLK-CAN (`o_tt_ram_rsp_ready_can = reg_cache_wait_rsp` is low). The next load sends its request for word 0, sets `reg_cache_wait_rsp` and accepts the stale response as word 0; the response to its own word-0 request is then stored as word 1. Trigger: INIT set again while a trigger-word request is outstanding (a quick INIT/CCE sequence of software, or S3). |
-| Evidence | Probe on 1853791 above; before: BUG-324_before_1 (tb_sys_san, TT_EN_N=1,SAF_MASK_N=10240, B3 RTL without this fix, FAIL 10 checks 2 errors); after: see `BUG-324/runs.json` and `run_after_*` logs; lint `lint_diff_tt.txt`, `lint_diff_full.txt` (no new warning from this fix). |
+| Evidence | Probe on 1853791 above; before: BUG-324_before_1 (tb_sys_san, TT_EN_N=1,SAF_MASK_N=10240, B3 RTL without this fix, FAIL 10 checks 2 errors); after: see `BUG-324/runs.json` and `run_after_*` logs; lint `lint_diff_tt.txt`, `lint_diff_full.txt` (no new warning from this fix). Ledger pair: `BUG-324_before_1` FAIL, `BUG-324_after_1` PASS. |
 | Classification | RTL defect (pre-existing; made visible by the BUG-314 check) |
 | Proposed action | discard the outstanding response after INIT: a flag set when INIT interrupts a load with a request in flight, which keeps `o_tt_ram_rsp_ready_can` high and drops the next response, and blocks the next request until that response is consumed; or flush CDC-014 on INIT. Implemented: the flag option (smallest change). |
-| Engineer Confirmation | Fix RTL (per session goal 'auto fix bugs with less RTL changes') |
+| Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files changed: rtl/m_canfd_tt.sv (new flag `reg_cache_rsp_drop`, block `p_ff_cache_rsp_drop`; request blocked and response-ready forced while it is set), spec/VLSIT_CAN_FD_CONTROLLER_HDS.md (CDC-014, TEST-118), verification/tests/system/tb_sys_san.sv (phase B, BUG-315). Commit pending (branch fix/impl-2026-12-21-B3). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Files changed: rtl/m_canfd_tt.sv (new flag `reg_cache_rsp_drop`, block `p_ff_cache_rsp_drop`; request blocked and response-ready forced while it is set), spec/VLSIT_CAN_FD_CONTROLLER_HDS.md (CDC-014, TEST-118), verification/tests/system/tb_sys_san.sv (phase B, BUG-315). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. Decision basis: per session goal 'auto fix bugs with less RTL changes'. |
+| Status | Closed |
 
 ## 4. Closing rules
 
@@ -578,4 +580,4 @@ A `Fix RTL` bug is Closed only when its Resolution names the commit and the fail
 
 ## Integration note (2026-12-24)
 
-All batches B1 to B6 are integrated and committed together on branch `fix/impl-2026-12-21`. The integrated regression passed: 208 of 208 unit runs and 65 of 65 system runs. Text above that says "awaiting B4", "awaiting regression" or "commit pending" describes the state before the integration. No bug is marked Closed: the commit hash and the close-check are still to be added.
+All batches B1 to B6 are integrated and committed together on branch `fix/impl-2026-12-21`. The integrated regression passed: 208 of 208 unit runs and 65 of 65 system runs. Text above that says "awaiting B4", "awaiting regression" or "commit pending" describes the state before the integration. The fixes are commit c0261b7, merged into main by b1ea66d. `Fix RTL` bugs were closed after `close-check` passed; `Update document` bugs were closed because the revised document is in that commit.

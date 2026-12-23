@@ -4,31 +4,33 @@
 |---|---|
 | Document | `review/impl_2026-12-21/bug_fix/B5_bug_report.md` |
 | IP | 016_CAN_Controller |
-| Version | 0.1 |
-| Date | 2026-12-22 |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Version | 0.2 |
+| Date | 2026-12-24 |
+| Status | Closed |
 | Author | Claude (review), decisions by Nguyen Quan |
 
 ## 1. Index
 
 | Bug ID | Title | Severity | Classification | Proposed action | Engineer Confirmation | Status |
 |---|---|---|---|---|---|---|
-| BUG-501 | Data timing tuple is validated even when FD is not used, and INIT is not held by | Medium | Specification defect | Update document | Update document | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-502 | Timeout "prescaler" in the HDS has no register or logic | Medium | Specification defect | Update document | Update document | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-503 | PERF-003 has no measured evidence and the key-cache fill is not in its budget | Medium | Specification defect | Update document | Update document | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-504 | HDS says ESI is sent only by an error-passive node; RTL also sends the Tx elemen | Medium | Specification defect | Update document | Update document | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-505 | HDS 10.7.3 example 2 contradicts the form-error treatment of fixed stuff bits | Medium | Specification defect | Update document | Update document | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-506 | cfg_fix timing differs from the wording of REQ-ERR-003 and REQ-ERR-005 | Medium | Specification defect | Update document | Update document | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-507 | INIT on bus-off and on clock stop is conditional on enable bits | Low | Specification defect | Update document | Update document | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-508 | The bus-activity wake-up is not disabled by partial networking | Medium | Specification defect | Update document | Update document | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-509 | Rx filter-walk and store clocks exceed `words x (2+W)` | High | Specification defect | Update document | Update document | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-510 | REQ-MSG-009 describes the data request differently from 10.12.7 and REQ-MSG-019 | Low | Specification defect | Update document | Update document | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-511 | The result-to-next-frame budget of 10.12.5 does not include the Tx event writes | Medium | Specification defect | Update document | Update document | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-512 | PARA_CANFD_TXH_PIPE_STAGES is missing from the HDS parameter table and has no ra | Medium | Specification defect | Update document | Update document | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-513 | REQ-PD-001 asks for clock groups; the SDC and HDS 17.1.3 deliberately use none | Medium | Specification defect | Update document | Update document | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-514 | NTU ratio limit of level 1 cannot be generated and is not checked | Medium | Specification defect | Update document | Update document | Fixed - committed on fix/impl-2026-12-21 |
+| BUG-501 | Data timing tuple is validated even when FD is not used, and INIT is not held by | Medium | Specification defect | Update document | Update document | Closed |
+| BUG-502 | Timeout "prescaler" in the HDS has no register or logic | Medium | Specification defect | Update document | Update document | Closed |
+| BUG-503 | PERF-003 has no measured evidence and the key-cache fill is not in its budget | Medium | Specification defect | Update document | Update document | Closed |
+| BUG-504 | HDS says ESI is sent only by an error-passive node; RTL also sends the Tx elemen | Medium | Specification defect | Update document | Update document | Closed |
+| BUG-505 | HDS 10.7.3 example 2 contradicts the form-error treatment of fixed stuff bits | Medium | Specification defect | Update document | Update document | Closed |
+| BUG-506 | cfg_fix timing differs from the wording of REQ-ERR-003 and REQ-ERR-005 | Medium | Specification defect | Update document | Update document | Closed |
+| BUG-507 | INIT on bus-off and on clock stop is conditional on enable bits | Low | Specification defect | Update document | Update document | Closed |
+| BUG-508 | The bus-activity wake-up is not disabled by partial networking | Medium | Specification defect | Update document | Update document | Closed |
+| BUG-509 | Rx filter-walk and store clocks exceed `words x (2+W)` | High | Specification defect | Update document | Update document | Closed |
+| BUG-510 | REQ-MSG-009 describes the data request differently from 10.12.7 and REQ-MSG-019 | Low | Specification defect | Update document | Update document | Closed |
+| BUG-511 | The result-to-next-frame budget of 10.12.5 does not include the Tx event writes | Medium | Specification defect | Update document | Update document | Closed |
+| BUG-512 | PARA_CANFD_TXH_PIPE_STAGES is missing from the HDS parameter table and has no ra | Medium | Specification defect | Update document | Update document | Closed |
+| BUG-513 | REQ-PD-001 asks for clock groups; the SDC and HDS 17.1.3 deliberately use none | Medium | Specification defect | Update document | Update document | Closed |
+| BUG-514 | NTU ratio limit of level 1 cannot be generated and is not checked | Medium | Specification defect | Update document | Update document | Closed |
 
 ## 2. Summary
+
+**Status on 2026-12-24: 14 of 14 bugs Closed. Fix commit c0261b7, merged into main by b1ea66d.** The paragraphs below are the earlier history.
 
 Bugs: 14, all Fixed - awaiting regression (HDS updated 2026-12-22, commit pending). Decisions recorded by Nguyen Quan on 2026-12-22 ("fix all RTL bugs; update the HDS so that RTL and HDS agree").
 
@@ -53,8 +55,8 @@ Bugs: 14, all Fixed - awaiting regression (HDS updated 2026-12-22, commit pendin
 | Engineer Confirmation | Update document |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | HDS updated in sections 3 (REQ-ERR-005); 9 (data representation table, nominal bit-time CSR fields); 9 (paragraph after the data representation table); 10.6.1 (timing check paragraph); 11.2 (software sequence, step S03); 12 (error table, ERR-011); record `BUG-501/doc_change.md`; committed on fix/impl-2026-12-21 |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | HDS updated in sections 3 (REQ-ERR-005); 9 (data representation table, nominal bit-time CSR fields); 9 (paragraph after the data representation table); 10.6.1 (timing check paragraph); 11.2 (software sequence, step S03); 12 (error table, ERR-011); record `BUG-501/doc_change.md`; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-502 Timeout "prescaler" in the HDS has no register or logic
 
@@ -75,8 +77,8 @@ Bugs: 14, all Fixed - awaiting regression (HDS updated 2026-12-22, commit pendin
 | Engineer Confirmation | Update document |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | HDS updated in sections 9 (data representation table, timeout counter); record `BUG-502/doc_change.md`; committed on fix/impl-2026-12-21 |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | HDS updated in sections 9 (data representation table, timeout counter); record `BUG-502/doc_change.md`; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-503 PERF-003 has no measured evidence and the key-cache fill is not in its budget
 
@@ -97,8 +99,8 @@ Bugs: 14, all Fixed - awaiting regression (HDS updated 2026-12-22, commit pendin
 | Engineer Confirmation | Update document |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | HDS updated in sections 13 (PERF-003); 10.12.2 (step 2); record `BUG-503/doc_change.md`; committed on fix/impl-2026-12-21 |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | HDS updated in sections 13 (PERF-003); 10.12.2 (step 2); record `BUG-503/doc_change.md`; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-504 HDS says ESI is sent only by an error-passive node; RTL also sends the Tx element ESI
 
@@ -119,8 +121,8 @@ Bugs: 14, all Fixed - awaiting regression (HDS updated 2026-12-22, commit pendin
 | Engineer Confirmation | Update document |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | HDS updated in sections 3 (REQ-FUNC-012); 9 (data representation table, Tx element word 0); 10.8.5; 10.12.1 (Tx element word table, word 0); record `BUG-504/doc_change.md`; committed on fix/impl-2026-12-21 |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | HDS updated in sections 3 (REQ-FUNC-012); 9 (data representation table, Tx element word 0); 10.8.5; 10.12.1 (Tx element word table, word 0); record `BUG-504/doc_change.md`; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-505 HDS 10.7.3 example 2 contradicts the form-error treatment of fixed stuff bits
 
@@ -141,8 +143,8 @@ Bugs: 14, all Fixed - awaiting regression (HDS updated 2026-12-22, commit pendin
 | Engineer Confirmation | Update document |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | HDS updated in sections 10.7.3 (example 2); 14.2.4 (stuffing/destuffing port table); record `BUG-505/doc_change.md`; committed on fix/impl-2026-12-21 |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | HDS updated in sections 10.7.3 (example 2); 14.2.4 (stuffing/destuffing port table); record `BUG-505/doc_change.md`; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-506 cfg_fix timing differs from the wording of REQ-ERR-003 and REQ-ERR-005
 
@@ -163,8 +165,8 @@ Bugs: 14, all Fixed - awaiting regression (HDS updated 2026-12-22, commit pendin
 | Engineer Confirmation | Update document |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | HDS updated in sections 3 (REQ-ERR-003); 1.4 (application table, FEAT-005); 9 (data representation table, bus-off recovery count); 10.3 (waveform note WF-009); 10.8.3 (counter rule 12); record `BUG-506/doc_change.md`; committed on fix/impl-2026-12-21 |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | HDS updated in sections 3 (REQ-ERR-003); 1.4 (application table, FEAT-005); 9 (data representation table, bus-off recovery count); 10.3 (waveform note WF-009); 10.8.3 (counter rule 12); record `BUG-506/doc_change.md`; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-507 INIT on bus-off and on clock stop is conditional on enable bits
 
@@ -185,8 +187,8 @@ Bugs: 14, all Fixed - awaiting regression (HDS updated 2026-12-22, commit pendin
 | Engineer Confirmation | Update document |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | HDS updated in sections 3 (REQ-ERR-003); 3 (REQ-PWR-001); 10.1 (mode table, INIT); 10.1 (mode table, error states); 10.2 (OP-008); 10.15.4; 11.2 (software sequence, step S14); record `BUG-507/doc_change.md`; committed on fix/impl-2026-12-21 |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | HDS updated in sections 3 (REQ-ERR-003); 3 (REQ-PWR-001); 10.1 (mode table, INIT); 10.1 (mode table, error states); 10.2 (OP-008); 10.15.4; 11.2 (software sequence, step S14); record `BUG-507/doc_change.md`; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-508 The bus-activity wake-up is not disabled by partial networking
 
@@ -207,8 +209,8 @@ Bugs: 14, all Fixed - awaiting regression (HDS updated 2026-12-22, commit pendin
 | Engineer Confirmation | Update document |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | HDS updated in sections 3 (REQ-PN-002); 10.15.5 (wake-up source table, bus activity); 11.2 (software sequence, step S15); record `BUG-508/doc_change.md`; committed on fix/impl-2026-12-21 |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | HDS updated in sections 3 (REQ-PN-002); 10.15.5 (wake-up source table, bus activity); 11.2 (software sequence, step S15); record `BUG-508/doc_change.md`; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-509 Rx filter-walk and store clocks exceed `words x (2+W)`
 
@@ -229,8 +231,8 @@ Bugs: 14, all Fixed - awaiting regression (HDS updated 2026-12-22, commit pendin
 | Engineer Confirmation | Update document |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | HDS updated in sections 3 (REQ-MSG-014); 10.11.3; 15.2 (TEST-043); record `BUG-509/doc_change.md`; committed on fix/impl-2026-12-21 |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | HDS updated in sections 3 (REQ-MSG-014); 10.11.3; 15.2 (TEST-043); record `BUG-509/doc_change.md`; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-510 REQ-MSG-009 describes the data request differently from 10.12.7 and REQ-MSG-019
 
@@ -251,8 +253,8 @@ Bugs: 14, all Fixed - awaiting regression (HDS updated 2026-12-22, commit pendin
 | Engineer Confirmation | Update document |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | HDS updated in sections 3 (REQ-MSG-009); 8 (parameter table, PARA_CANFD_TRTX_EN); record `BUG-510/doc_change.md`; committed on fix/impl-2026-12-21 |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | HDS updated in sections 3 (REQ-MSG-009); 8 (parameter table, PARA_CANFD_TRTX_EN); record `BUG-510/doc_change.md`; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-511 The result-to-next-frame budget of 10.12.5 does not include the Tx event writes
 
@@ -273,8 +275,8 @@ Bugs: 14, all Fixed - awaiting regression (HDS updated 2026-12-22, commit pendin
 | Engineer Confirmation | Update document |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | HDS updated in sections 10.12.5 (result-to-next-frame budget); 10.12.5 (budget example); record `BUG-511/doc_change.md`; committed on fix/impl-2026-12-21 |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | HDS updated in sections 10.12.5 (result-to-next-frame budget); 10.12.5 (budget example); record `BUG-511/doc_change.md`; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-512 PARA_CANFD_TXH_PIPE_STAGES is missing from the HDS parameter table and has no range check
 
@@ -295,8 +297,8 @@ Bugs: 14, all Fixed - awaiting regression (HDS updated 2026-12-22, commit pendin
 | Engineer Confirmation | Update document |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | HDS updated in sections 8 (parameter table, new row PARA_CANFD_TXH_PIPE_STAGES); 8 (illegal combinations, REQ-PARAM-002); record `BUG-512/doc_change.md`; committed on fix/impl-2026-12-21 |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | HDS updated in sections 8 (parameter table, new row PARA_CANFD_TXH_PIPE_STAGES); 8 (illegal combinations, REQ-PARAM-002); record `BUG-512/doc_change.md`; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-513 REQ-PD-001 asks for clock groups; the SDC and HDS 17.1.3 deliberately use none
 
@@ -317,8 +319,8 @@ Bugs: 14, all Fixed - awaiting regression (HDS updated 2026-12-22, commit pendin
 | Engineer Confirmation | Update document |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | HDS updated in sections 3 (REQ-PD-001); record `BUG-513/doc_change.md`; committed on fix/impl-2026-12-21 |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | HDS updated in sections 3 (REQ-PD-001); record `BUG-513/doc_change.md`; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-514 NTU ratio limit of level 1 cannot be generated and is not checked
 
@@ -339,8 +341,8 @@ Bugs: 14, all Fixed - awaiting regression (HDS updated 2026-12-22, commit pendin
 | Engineer Confirmation | Update document |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | HDS updated in sections 10.13.2 (NTU); record `BUG-514/doc_change.md`; committed on fix/impl-2026-12-21 |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | HDS updated in sections 10.13.2 (NTU); record `BUG-514/doc_change.md`; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ## 4. Closing rules
 
@@ -348,4 +350,4 @@ A `Fix RTL` bug is Closed only when its Resolution names the commit and the fail
 
 ## Integration note (2026-12-24)
 
-All batches B1 to B6 are integrated and committed together on branch `fix/impl-2026-12-21`. The integrated regression passed: 208 of 208 unit runs and 65 of 65 system runs. Text above that says "awaiting B4", "awaiting regression" or "commit pending" describes the state before the integration. No bug is marked Closed: the commit hash and the close-check are still to be added.
+All batches B1 to B6 are integrated and committed together on branch `fix/impl-2026-12-21`. The integrated regression passed: 208 of 208 unit runs and 65 of 65 system runs. Text above that says "awaiting B4", "awaiting regression" or "commit pending" describes the state before the integration. The fixes are commit c0261b7, merged into main by b1ea66d. `Fix RTL` bugs were closed after `close-check` passed; `Update document` bugs were closed because the revised document is in that commit.

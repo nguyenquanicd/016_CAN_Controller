@@ -1,0 +1,21 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "regression_b2_top_218_20261222T003014_963478Z",
+      "test": "b2_top_218",
+      "config": "CASE=218,WDT_EN=0,LEVEL=1",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "regression_b2_top_218_20261222T125218_665087Z",
+      "test": "b2_top_218",
+      "config": "CASE=218,WDT_EN=0,LEVEL=1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

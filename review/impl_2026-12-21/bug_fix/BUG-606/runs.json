@@ -1,0 +1,37 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "b6y_base/regression_b6y_cfg_min_20261222T221905_272447Z",
+      "test": "b6y_cfg_min",
+      "config": "default",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "regression_b6y_cfg_min_20261222T220129_296178Z",
+      "test": "b6y_cfg_min",
+      "config": "default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "b6y_base/regression_b6y_cfg_ext_20261222T221052_554818Z",
+      "test": "b6y_cfg_ext",
+      "config": "default",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "regression_b6y_cfg_ext_20261222T220853_079489Z",
+      "test": "b6y_cfg_ext",
+      "config": "default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

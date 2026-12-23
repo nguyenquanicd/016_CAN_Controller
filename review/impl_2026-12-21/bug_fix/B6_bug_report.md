@@ -4,35 +4,37 @@
 |---|---|
 | Document | `review/impl_2026-12-21/bug_fix/B6_bug_report.md` |
 | IP | 016_CAN_Controller |
-| Version | 0.1 |
-| Date | 2026-12-22 |
-| Status | Open |
+| Version | 0.2 |
+| Date | 2026-12-24 |
+| Status | 12 of 18 closed |
 | Author | Claude (review), decisions by Nguyen Quan |
 
 ## 1. Index
 
 | Bug ID | Title | Severity | Classification | Proposed action | Engineer Confirmation | Status |
 |---|---|---|---|---|---|---|
-| BUG-601 | No RTL-versus-model compare test and no assertions for the bit timing requiremen | High | Testbench defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-602 | The assertions of the group (SVA-007, 015, 021, 026, 027, 028) do not exist | High | Testbench defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-603 | No directed testbench carries TEST-040, TEST-050, TEST-064 and TEST-061; TEC/REC | High | Testbench defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-604 | Frame-engine error counting in sleep is documented but not tested | Low | Testbench defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
+| BUG-601 | No RTL-versus-model compare test and no assertions for the bit timing requiremen | High | Testbench defect | Fix RTL | Fix RTL | Closed |
+| BUG-602 | The assertions of the group (SVA-007, 015, 021, 026, 027, 028) do not exist | High | Testbench defect | Fix RTL | Fix RTL | Closed |
+| BUG-603 | No directed testbench carries TEST-040, TEST-050, TEST-064 and TEST-061; TEC/REC | High | Testbench defect | Fix RTL | Fix RTL | Closed |
+| BUG-604 | Frame-engine error counting in sleep is documented but not tested | Low | Testbench defect | Fix RTL | Fix RTL | Closed |
 | BUG-605 | Verification evidence for the MSG requirements is largely missing | High | Testbench defect | Fix RTL | Fix RTL | Open (partly done) |
-| BUG-606 | CFG-MIN and the parameter extremes are not covered by simulation (REQ-VER-002) | High | Testbench defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-607 | No test selects the safety level presets | High | Testbench defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
+| BUG-606 | CFG-MIN and the parameter extremes are not covered by simulation (REQ-VER-002) | High | Testbench defect | Fix RTL | Fix RTL | Closed |
+| BUG-607 | No test selects the safety level presets | High | Testbench defect | Fix RTL | Fix RTL | Closed |
 | BUG-608 | Verification evidence for the TT requirements is thin | Medium | Testbench defect | Fix RTL | Fix RTL | Open (partly done) |
 | BUG-609 | The RTL rule check fails on the current RTL (REQ-RTL-001) | High | Tool or flow issue | Fix RTL | Fix RTL | Fixed except the listed rows - committed on fix/impl-2026-12-21 |
 | BUG-610 | RTL rule check fails with 266 errors and no waiver | High | Tool or flow issue | Fix RTL | Fix RTL | Fixed except the listed rows - committed on fix/impl-2026-12-21 |
 | BUG-611 | Lint, rule-check, CDC and RDC evidence is older than the RTL | High | Tool or flow issue | Fix RTL | Fix RTL | Open (CDC and RDC run missing) |
-| BUG-612 | Bit1/bit0 error codes of LEC/DLEC are swapped against M_CAN | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-613 | A range fault at the Tx selection does not raise tx_can | Low | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-614 | A merged TT window whose frame succeeded sets ttb_miss | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
-| BUG-615 | Encoding of cfd_tt_tmark.tm_src: the CSR description and the RTL (and DEC-159) disagree | Medium | Specification ambiguity | Update document | Update document | Fixed - awaiting B4 workbook regeneration |
-| BUG-616 | Encoding of cfd_tt_clk.sws: the RTL does not follow the CSR description | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
+| BUG-612 | Bit1/bit0 error codes of LEC/DLEC are swapped against M_CAN | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-613 | A range fault at the Tx selection does not raise tx_can | Low | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-614 | A merged TT window whose frame succeeded sets ttb_miss | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-615 | Encoding of cfd_tt_tmark.tm_src: the CSR description and the RTL (and DEC-159) disagree | Medium | Specification ambiguity | Update document | Update document | Closed |
+| BUG-616 | Encoding of cfd_tt_clk.sws: the RTL does not follow the CSR description | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
 | BUG-617 | spec/regs_canfd.json lags the generated register block: cfd_ctrl.init_stp_en, init_bo_en, cfd_pn_cfg.pnf_upd missing, cfd_ctrl.init rw instead of rwi | Low | Specification defect | Update document | Pending | Open |
-| BUG-619 | FIFO get index stays on a buffer that left the FIFO without success, so a re-request overtakes older requests | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - committed on fix/impl-2026-12-21 |
+| BUG-619 | FIFO get index stays on a buffer that left the FIFO without success, so a re-request overtakes older requests | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
 
 ## 2. Summary
+
+**Status on 2026-12-24: 12 of 18 bugs Closed; not closed: BUG-605, BUG-608, BUG-609, BUG-610, BUG-611, BUG-617. Fix commit c0261b7, merged into main by b1ea66d.** The paragraphs below are the earlier history.
 
 Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). BUG-612 (new, RTL): Fixed - awaiting commit. BUG-613 and BUG-614 (new, RTL, found by the coverage closure COV-A on 2026-12-23): Fixed - awaiting commit. BUG-619 (new, RTL, found by the B6-X model compare tb_b6x_txh on 2026-12-23): Fixed - awaiting commit. BUG-615 and BUG-616 (new, found by the coverage closure COV-B on 2026-12-23): BUG-615 Update document (the RTL follows HDS DEC-159; the CSR description is corrected in the B4 workbook regeneration), BUG-616 Fix RTL (3 case labels), Fixed - awaiting commit; both decided under the standing directives of 2026-12-22 and the session goal of 2026-12-23. BUG-617 (new, found by the coverage closure COV-C on 2026-12-23, register description only, no RTL change): Open, for the B4 workbook regeneration. BUG-606 and BUG-607: Fixed - awaiting commit (2026-12-24). BUG-605 and BUG-608: partly done. Regression of 2026-12-24 on the integrated RTL: 208 of 208 unit tests and 65 of 65 system builds pass. The other rows: see the index. Decisions recorded by Nguyen Quan on 2026-12-22 ("fix all RTL bugs; update the HDS so that RTL and HDS agree").
 
@@ -51,14 +53,14 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Symptom | TEST-036 is the planned cycle comparison between `m_canfd_btl` and `can_bit_timing_model.py` and has no testbench; the SVA properties for one sample between tx_points, the sample position `1 + len1`, and BRS + CRC delimiter length were not found. `tb_btl_edge.sv` does not compare tx_point or the resync phase, and `tb_btl_osc.sv` keeps phase errors within SJW so the shorten branch is not driven. This is the reason why PB-01 is not detected. REQ-BTL-006, REQ-BTL-007 and REQ-BTL-009 are therefore `not verified`. |
 | Expected | TEST-036 is the planned cycle comparison between `m_canfd_btl` and `can_bit_timing_model.py` and has no testbench; the SVA properties for one sample between tx_points, the sample position `1 + len1`, and BRS + CRC delimiter length were not found. `tb_btl_edge.sv` does not compare tx_point or the resync phase, and `tb_btl_osc.sv` keeps phase errors within SJW so the shorten branch is not driven. This is the reason why PB-01 is not detected. REQ-BTL-006, REQ-BTL-007 and REQ-BTL-009 are therefore `not verified`. |
 | Root-cause analysis | HDS traceability (TEST-036, SVA-010, SVA-011, SVA-014; lines 3783-3787); `verification/models/README.md` mentions TEST-036; no `tb_btl_cmp` file exists in `verification/tests`; a search for `SVA-010`, `SVA-011`, `SVA-014` finds only the HDS table; `rtl/` has no `assert property`.. Trigger: - |
-| Evidence | Review 2026-12-21 (RTL HEAD 1853791). Ledger `BUG-601/runs.json` (runs check PASS): before (pre-B1 RTL 1853791, copy in the session folder) `b6_btl_cmp_fd` FAIL, 204477 mismatches, 276 SVA-010 and 326 SVA-011 failures; after `regression_b6_btl_cmp_fd_20261222T155025_060328Z` PASS (160 tuples, 472014 clocks, 0 mismatches; 7922 SVA-010, 8255 SVA-011, 279 SVA-014 checks), `regression_b6_btl_cmp_cc_20261222T155101_053538Z` PASS. Each assertion fires on a mutated RTL copy (session `logs/B6_btl_mutants.txt`: two samples, sample off tick, soft-sync SEG1 length, BRS length). |
+| Evidence | Review 2026-12-21 (RTL HEAD 1853791). Ledger `BUG-601/runs.json` (runs check PASS): before (pre-B1 RTL 1853791, copy in the session folder) `b6_btl_cmp_fd` FAIL, 204477 mismatches, 276 SVA-010 and 326 SVA-011 failures; after `regression_b6_btl_cmp_fd_20261222T155025_060328Z` PASS (160 tuples, 472014 clocks, 0 mismatches; 7922 SVA-010, 8255 SVA-011, 279 SVA-014 checks), `regression_b6_btl_cmp_cc_20261222T155101_053538Z` PASS. Each assertion fires on a mutated RTL copy (session `logs/B6_btl_mutants.txt`: two samples, sample off tick, soft-sync SEG1 length, BRS length). Ledger pair: `preb1/regression_b6_btl_cmp_fd_20261222T154233_684069Z` FAIL, `regression_b6_btl_cmp_fd_20261222T155025_060328Z` PASS. |
 | Classification | Testbench defect |
 | Proposed action | write `tb_btl_cmp.sv` that drives the RTL and the model with the same random edge pattern, brp 1..4, SJW 1..4, nominal and data phase, and compares `sample`, `tx_point`, `sync_edge` every clock; add SVA-010, SVA-011 and SVA-014 as bound assertions. |
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Testbench added: `verification/tests/unit/tb_btl_cmp.sv` (TEST-036, every clock against `BtlCycle` of `can_bit_timing_model.py cmpvectors`), checker `verification/sva/m_canfd_btl_sva.sv` bound to `m_canfd_btl` (SVA-010, SVA-011, SVA-014), regression `b6_btl_cmp_fd`, `b6_btl_cmp_cc`. No RTL change. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Testbench added: `verification/tests/unit/tb_btl_cmp.sv` (TEST-036, every clock against `BtlCycle` of `can_bit_timing_model.py cmpvectors`), checker `verification/sva/m_canfd_btl_sva.sv` bound to `m_canfd_btl` (SVA-010, SVA-011, SVA-014), regression `b6_btl_cmp_fd`, `b6_btl_cmp_cc`. No RTL change. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-602 The assertions of the group (SVA-007, 015, 021, 026, 027, 028) do not exist
 
@@ -79,8 +81,8 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Checkers `canfd_sva_eml` (SVA-007, bound to m_canfd_eml), `canfd_sva_dom` (SVA-021, m_canfd_bsp), `canfd_sva_txpin` (SVA-015 and SVA-026 on the IP pins, m_canfd_top), `canfd_sva_pwr` (SVA-027, 028, m_canfd_pwr) added to `verification/sva/canfd_sva_bind.sv`, 25 labelled assertions a_sva_0nn_*, disabled in the CAN reset, hit counters and SVA-HIT lines. SVA-026 takes its window from REQ-PWR-007 (state SLEEP through WAKE_PEND and RESTART) because the row text "from INIT" predates DEC-138 (open question to the designer: reword the row). HDS 15.3 rows and status note, DV spec SVA row updated. No RTL change. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Checkers `canfd_sva_eml` (SVA-007, bound to m_canfd_eml), `canfd_sva_dom` (SVA-021, m_canfd_bsp), `canfd_sva_txpin` (SVA-015 and SVA-026 on the IP pins, m_canfd_top), `canfd_sva_pwr` (SVA-027, 028, m_canfd_pwr) added to `verification/sva/canfd_sva_bind.sv`, 25 labelled assertions a_sva_0nn_*, disabled in the CAN reset, hit counters and SVA-HIT lines. SVA-026 takes its window from REQ-PWR-007 (state SLEEP through WAKE_PEND and RESTART) because the row text "from INIT" predates DEC-138 (open question to the designer: reword the row). HDS 15.3 rows and status note, DV spec SVA row updated. No RTL change. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-603 No directed testbench carries TEST-040, TEST-050, TEST-064 and TEST-061; TEC/REC are not modelled
 
@@ -95,14 +97,14 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Symptom | the table-driven test of every rule 1-12 and exceptions 1 and 2, the dom_lim boundary test, the CC/FD CRC-error timing test and the random PN-model comparison are specified but not built; PB-11, PB-14, PB-15, PB-16 and F-28 would be caught by them. Audit correction: a Classical CAN CRC-error case exists at `verification/tests/unit/tb_bsp_iso_rx.sv:6` (`rx_crc`) and `tb_sys_delerr.sv:19` checks one `dom_lim` point; the missing parts are the FD CRC timing, the LEC/DLEC check of a CRC error, the table-driven counter rules and the `dom_lim` boundary points. |
 | Expected | the table-driven test of every rule 1-12 and exceptions 1 and 2, the dom_lim boundary test, the CC/FD CRC-error timing test and the random PN-model comparison are specified but not built; PB-11, PB-14, PB-15, PB-16 and F-28 would be caught by them. Audit correction: a Classical CAN CRC-error case exists at `verification/tests/unit/tb_bsp_iso_rx.sv:6` (`rx_crc`) and `tb_sys_delerr.sv:19` checks one `dom_lim` point; the missing parts are the FD CRC timing, the LEC/DLEC check of a CRC error, the table-driven counter rules and the `dom_lim` boundary points. |
 | Root-cause analysis | DV spec rows for "Error detection ... fault confinement" ("TEC / REC not modelled in the reference node"); `verification/tests` has no file with those IDs; `tb_sys_boff.sv` uses the default bo_cnt only; HDS DEC-121 (a receiver-only CRC error cannot be injected). Trigger: - |
-| Evidence | Review 2026-12-21 (RTL HEAD 1853791). Ledger `BUG-603/runs.json` (runs check PASS): before (pre-B1 RTL) `b6_t050` FAIL (dom_lim 1 raised at 16), `b6_t064` FAIL (no CRC error start); after PASS `regression_b6_t040a_20261222T155122_258022Z`, `regression_b6_t040b_20261222T155250_382578Z`, `regression_b6_t050_20261222T155425_060288Z`, `regression_b6_t064_20261222T155607_423593Z`, `regression_b6_pn_cmp_20261222T155848_816604Z` (400 cases, 0 mismatches; FAILs on a PN mutant with the payload-length check removed). New RTL bug found: BUG-612. |
+| Evidence | Review 2026-12-21 (RTL HEAD 1853791). Ledger `BUG-603/runs.json` (runs check PASS): before (pre-B1 RTL) `b6_t050` FAIL (dom_lim 1 raised at 16), `b6_t064` FAIL (no CRC error start); after PASS `regression_b6_t040a_20261222T155122_258022Z`, `regression_b6_t040b_20261222T155250_382578Z`, `regression_b6_t050_20261222T155425_060288Z`, `regression_b6_t064_20261222T155607_423593Z`, `regression_b6_pn_cmp_20261222T155848_816604Z` (400 cases, 0 mismatches; FAILs on a PN mutant with the payload-length check removed). New RTL bug found: BUG-612. Ledger pair: `preb1/regression_b6_t064_20261222T154726_369610Z` FAIL, `regression_b6_t064_20261222T155607_423593Z` PASS. |
 | Classification | Testbench defect |
 | Proposed action | build a receiver-side error injector (force `i_sample_val` of one node) and implement TEST-040/050/064 against a reference model of the counters. |
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Receiver-side injector `verification/tests/unit/can_rx_err_inj.sv`; `tb_bsp_eml_err.sv` (BSP + EML with a TEC/REC reference model) cases t040a, t040b (TEST-040), t050 (TEST-050), t064 (TEST-064); `tb_bsp_pn_cmp.sv` (TEST-061, silent BSP + PN against `can_pn_model.py cmpvectors`). Note: TEST-061 text says the counters do not change, HDS 10.15.6 / DEC-180 say they count as a listening node; the bench does not check counters. No RTL change. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Receiver-side injector `verification/tests/unit/can_rx_err_inj.sv`; `tb_bsp_eml_err.sv` (BSP + EML with a TEC/REC reference model) cases t040a, t040b (TEST-040), t050 (TEST-050), t064 (TEST-064); `tb_bsp_pn_cmp.sv` (TEST-061, silent BSP + PN against `can_pn_model.py cmpvectors`). Note: TEST-061 text says the counters do not change, HDS 10.15.6 / DEC-180 say they count as a listening node; the bench does not check counters. No RTL change. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-604 Frame-engine error counting in sleep is documented but not tested
 
@@ -117,14 +119,14 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Symptom | the HDS itself records that the silent state counts errors; the count of +49 per error was not known to the specification. |
 | Expected | the HDS itself records that the silent state counts errors; the count of +49 per error was not known to the specification. |
 | Root-cause analysis | HDS 10.15.6 "no test checks this"; PB-21. Trigger: - |
-| Evidence | Review 2026-12-21 (RTL HEAD 1853791). Ledger `BUG-604/runs.json` (runs check PASS): before (pre-B1 RTL) `b6_silent` FAIL (REC +41 per error) and `tb_sys_pwr` FAIL (REC +41 per error, PB-21); after `regression_b6_silent_20261222T155736_352796Z` PASS, `tb_sys_pwr_20261222T153442_463517Z` PASS (82 checks). |
+| Evidence | Review 2026-12-21 (RTL HEAD 1853791). Ledger `BUG-604/runs.json` (runs check PASS): before (pre-B1 RTL) `b6_silent` FAIL (REC +41 per error) and `tb_sys_pwr` FAIL (REC +41 per error, PB-21); after `regression_b6_silent_20261222T155736_352796Z` PASS, `tb_sys_pwr_20261222T153442_463517Z` PASS (82 checks). Ledger pair: `preb1/tb_sys_pwr_20261222T155058_533115Z` FAIL, `tb_sys_pwr_20261222T153442_463517Z` PASS. |
 | Classification | Testbench defect |
 | Proposed action | add the test of PB-21 to TEST-060. |
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | TEST-060 case "error counting in sleep (PB-21)" added to `verification/tests/system/tb_sys_pwr.sv` (3 stuff errors while asleep: REC + 3, TEC unchanged, no dominant bit, counters kept after wake-up); unit case `b6_silent`. The RTL fix is BUG-118 of B1. No RTL change. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | TEST-060 case "error counting in sleep (PB-21)" added to `verification/tests/system/tb_sys_pwr.sv` (3 stuff errors while asleep: REC + 3, TEC unchanged, no dominant bit, counters kept after wake-up); unit case `b6_silent`. The RTL fix is BUG-118 of B1. No RTL change. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-605 Verification evidence for the MSG requirements is largely missing
 
@@ -161,14 +163,14 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Symptom | the requirement is "verification shall cover CFG-FULL, CFG-MIN, CFG-TT, CFG-SAFE and the parameter extremes". Only elaboration and lint evidence exist for CFG-MIN; the combined effect of disabling FD, RXBUF, TXEVT, TS and DMA together has never run. Elaboration success also says nothing about the DMA/TDC/TT non-removal of F-48. |
 | Expected | the requirement is "verification shall cover CFG-FULL, CFG-MIN, CFG-TT, CFG-SAFE and the parameter extremes". Only elaboration and lint evidence exist for CFG-MIN; the combined effect of disabling FD, RXBUF, TXEVT, TS and DMA together has never run. Elaboration success also says nothing about the DMA/TDC/TT non-removal of F-48. |
 | Root-cause analysis | SYN.md:315-316, 327-329, 333 ("min ... Not simulated: can_node exposes no FD_EN, RXBUF_MAX or buffer-size defines", fdlite and fdlite_d16 not simulated, saf2 with DCLS not simulated); this review ran only elaboration (slang) at the extremes (work/legal/summary.json).. Trigger: - |
-| Evidence | Review 2026-12-21 (RTL HEAD 1853791); 2026-12-24 on the integrated RTL: b6y_cfg_min and b6y_cfg_ext PASS (both FAIL on the base RTL), sweep 17 of 17 and 33 of 33 |
+| Evidence | Review 2026-12-21 (RTL HEAD 1853791); 2026-12-24 on the integrated RTL: b6y_cfg_min and b6y_cfg_ext PASS (both FAIL on the base RTL), sweep 17 of 17 and 33 of 33. The ledger was built on 2026-12-24 from the stored run folders. Ledger pair: `b6y_base/regression_b6y_cfg_ext_20261222T221052_554818Z` FAIL, `regression_b6y_cfg_ext_20261222T220853_079489Z` PASS. |
 | Classification | Testbench defect |
 | Proposed action | add the missing build defines to can_node (FD_EN, RXBUF_MAX, TXBUF_MAX, DATA_MAX, MRAM_AW) and run a smoke, a reset and a register test on min, fdlite and an extreme-size build; add the TEST-030 script that runs the slang illegal and legal sweeps of this review. |
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Testbench only: build defines in `can_node.sv`; tests b6y_cfg_min, b6y_cfg_ext and b6y_param_sweep (17 legal, 33 illegal configurations). fdlite and fdlite_d16 are elaborated by the sweep, not simulated. Not committed. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Testbench only: build defines in `can_node.sv`; tests b6y_cfg_min, b6y_cfg_ext and b6y_param_sweep (17 legal, 33 illegal configurations). fdlite and fdlite_d16 are elaborated by the sweep, not simulated. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-607 No test selects the safety level presets
 
@@ -183,14 +185,14 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Symptom | PB-37 and the illegal-combination cases are not detectable by the current tests; the safety preset path is unverified. |
 | Expected | PB-37 and the illegal-combination cases are not detectable by the current tests; the safety preset path is unverified. |
 | Root-cause analysis | `verification/env/system/can_node.sv:85-92` (SAF_MASK_N sets explicit options); grep finds no SAF_LEVEL in the verification environment; lint only elaborates saf1 and saf2. TEST-030 and TEST-062 cases for the preset and for the elaboration stop cannot pass today.. Trigger: - |
-| Evidence | Review 2026-12-21 (RTL HEAD 1853791); 2026-12-24 on the integrated RTL: b6y_saf_l1 PASS (FAIL on the base RTL), b6y_saf_l2 PASS (FAIL without the fix of BUG-407), sweep 33 of 33 illegal rejected |
+| Evidence | Review 2026-12-21 (RTL HEAD 1853791); 2026-12-24 on the integrated RTL: b6y_saf_l1 PASS (FAIL on the base RTL), b6y_saf_l2 PASS (FAIL without the fix of BUG-407), sweep 33 of 33 illegal rejected. The ledger was built on 2026-12-24 from the stored run folders. Ledger pair: `regression_b6y_saf_l2_20261222T222146_308837Z` FAIL, `b6y_407/regression_b6y_saf_l2_20261222T222146_307328Z` PASS. |
 | Classification | Testbench defect |
 | Proposed action | Add system tests with SAF_LEVEL = 1 and 2 (forced ECC error, RAM no-ack, counter mismatch) and a compile-fail check for the illegal parameter set. |
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Testbench only: test tb_sys_saflvl with PARA_CANFD_SAF_LEVEL 1 and 2, and the illegal part of b6y_param_sweep. Not committed. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | Testbench only: test tb_sys_saflvl with PARA_CANFD_SAF_LEVEL 1 and 2, and the illegal part of b6y_param_sweep. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Status | Closed |
 
 ### BUG-608 Verification evidence for the TT requirements is thin
 
@@ -233,7 +235,7 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | The RTL was changed, no waiver was written (designer's order 2026-12-23). The rows that remain are not fixed, for the reasons in `spec/VLSIT_CAN_FD_CONTROLLER_LINT.md` section 10.4: the elaboration-time `$error` of REQ-PARAM-002, register names that contain `clk`, and copy indexes in the generated read decode. The check therefore still ends with FAIL. Equivalence of the changed modules: see the cleanup record of the session. Commit pending. |
+| Resolution | The RTL was changed, no waiver was written (designer's order 2026-12-23). The rows that remain are not fixed, for the reasons in `spec/VLSIT_CAN_FD_CONTROLLER_LINT.md` section 10.4: the elaboration-time `$error` of REQ-PARAM-002, register names that contain `clk`, and copy indexes in the generated read decode. The check therefore still ends with FAIL. Equivalence of the changed modules: see the cleanup record of the session. Commit pending. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
 | Status | Fixed except the listed rows - committed on fix/impl-2026-12-21 |
 
 ### BUG-610 RTL rule check fails with 266 errors and no waiver
@@ -255,7 +257,7 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Same change as BUG-609. The RTL was changed, no waiver was written (designer's order 2026-12-23). The rows that remain are not fixed, for the reasons in `spec/VLSIT_CAN_FD_CONTROLLER_LINT.md` section 10.4: the elaboration-time `$error` of REQ-PARAM-002, register names that contain `clk`, and copy indexes in the generated read decode. The check therefore still ends with FAIL. Equivalence of the changed modules: see the cleanup record of the session. Commit pending. |
+| Resolution | Same change as BUG-609. The RTL was changed, no waiver was written (designer's order 2026-12-23). The rows that remain are not fixed, for the reasons in `spec/VLSIT_CAN_FD_CONTROLLER_LINT.md` section 10.4: the elaboration-time `$error` of REQ-PARAM-002, register names that contain `clk`, and copy indexes in the generated read decode. The check therefore still ends with FAIL. Equivalence of the changed modules: see the cleanup record of the session. Commit pending. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
 | Status | Fixed except the listed rows - committed on fix/impl-2026-12-21 |
 
 ### BUG-611 Lint, rule-check, CDC and RDC evidence is older than the RTL
@@ -296,11 +298,11 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Evidence | `logs/B6_lec_bit.txt`: `FAIL lec bit1 (recessive sent, dominant read) lec=5 (4)`, `FAIL lec bit0 (dominant sent, recessive read) lec=4 (5)` |
 | Classification | RTL defect (or a register-description gap if the engineer keeps the current coding) |
 | Proposed action | swap the two codes: `reg_err_code <= w_rx_wire_bit ? 3'b101 : 3'b100;` and state the direction in the `lec`/`dlec` descriptions of the CSR workbook; register `b6_lec_bit` (+CASE=lec_bit) in the B6 block of `run_regression.py` after the fix. |
-| Engineer Confirmation | Fix RTL (per session goal 'auto fix bugs with less RTL changes') |
+| Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `rtl/m_canfd_bsp.sv:1938` codes swapped: `w_rx_wire_bit ? 3'b101 : 3'b100` (1 line). Ledger `BUG-612/runs.json` (runs check PASS): `BUG-612_before_1` FAIL (lec=5/4), `BUG-612_after_1` PASS (`b6_lec_bit`), neighbours `BUG-612_after_nb1` (`b6_t040a`) and `BUG-612_after_nb2` (`tb_sys_err`, 170 checks) PASS; `BUG-612_after_nb3` (`bsp_iso_rx`, expectation of the TX dombit probe updated from 4 to 5 in `tb_bsp_iso_rx.sv`: dominant sent, recessive read is a bit0 error) PASS; also `b6_t040b`, tb_sys_delerr 113, tb_sys_mode 168, tb_sys_lbkfd 221, tb_sys_fd 1171 PASS (`logs/B6_bug612_after.txt`). The direction text of the `lec`/`dlec` CSR descriptions is part of the B4 workbook regeneration. Commit pending. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | `rtl/m_canfd_bsp.sv:1938` codes swapped: `w_rx_wire_bit ? 3'b101 : 3'b100` (1 line). Ledger `BUG-612/runs.json` (runs check PASS): `BUG-612_before_1` FAIL (lec=5/4), `BUG-612_after_1` PASS (`b6_lec_bit`), neighbours `BUG-612_after_nb1` (`b6_t040a`) and `BUG-612_after_nb2` (`tb_sys_err`, 170 checks) PASS; `BUG-612_after_nb3` (`bsp_iso_rx`, expectation of the TX dombit probe updated from 4 to 5 in `tb_bsp_iso_rx.sv`: dominant sent, recessive read is a bit0 error) PASS; also `b6_t040b`, tb_sys_delerr 113, tb_sys_mode 168, tb_sys_lbkfd 221, tb_sys_fd 1171 PASS (`logs/B6_bug612_after.txt`). The direction text of the `lec`/`dlec` CSR descriptions is part of the B4 workbook regeneration. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. Decision basis: per session goal 'auto fix bugs with less RTL changes'. |
+| Status | Closed |
 
 ### BUG-613 A range fault at the Tx selection does not raise tx_can
 
@@ -318,11 +320,11 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Evidence | `logs/covA_before_txh_ramerr_run.log` (FAIL), `logs/covA_after_txh_ramerr_run.log` (TB PASS, 36 checks) |
 | Classification | RTL defect |
 | Proposed action | raise `tx_can` with `canc_ie` of the selected buffer in that branch (1 condition). |
-| Engineer Confirmation | Fix RTL (per session goal 'auto fix bugs with less RTL changes') |
+| Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-23 |
-| Resolution | `rtl/m_canfd_txh.sv`: `if (i_cfd_txb_cie_canc_ie[w_selected_idx]) reg_evt_tx_can <= 1'b1;` added in the select-time range fault branch (2 lines). Ledger `BUG-613/runs.json` (runs check PASS): `BUG-613_before_1` FAIL, `BUG-613_after_1` PASS (`cova_txh_ramerr`), neighbours `BUG-613_after_nb1` (`b2_txh_207`, one cancel gives one cdone and one tx_can) and `BUG-613_after_nb2` (`cova_txh_ramerr_ie0`: canc_ie 0 gives no tx_can) PASS. HDS unchanged (it already states the behaviour). Commit pending. Integration lint (2026-12-23): the index is cast `5'(w_selected_idx)` so the min / fdlite configurations get no new WIDTHEXPAND (lint of the integrated tree equal to the B4 result). |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | `rtl/m_canfd_txh.sv`: `if (i_cfd_txb_cie_canc_ie[w_selected_idx]) reg_evt_tx_can <= 1'b1;` added in the select-time range fault branch (2 lines). Ledger `BUG-613/runs.json` (runs check PASS): `BUG-613_before_1` FAIL, `BUG-613_after_1` PASS (`cova_txh_ramerr`), neighbours `BUG-613_after_nb1` (`b2_txh_207`, one cancel gives one cdone and one tx_can) and `BUG-613_after_nb2` (`cova_txh_ramerr_ie0`: canc_ie 0 gives no tx_can) PASS. HDS unchanged (it already states the behaviour). Integration lint (2026-12-23): the index is cast `5'(w_selected_idx)` so the min / fdlite configurations get no new WIDTHEXPAND (lint of the integrated tree equal to the B4 result). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. Decision basis: per session goal 'auto fix bugs with less RTL changes'. |
+| Status | Closed |
 
 ### BUG-614 A merged TT window whose frame succeeded sets ttb_miss
 
@@ -340,11 +342,11 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Evidence | `logs/covA_before_txh_tt_run.log` (FAIL), `logs/covA_after_txh_tt_run.log` (TB PASS, 87 checks; new sub-cases: window ends while the frame is on the bus with a started result (no miss) and with a no-start result (misses)) |
 | Classification | RTL defect |
 | Proposed action | mark the window as started also from the result of this clock (`w_tt_res_started`), and hold the window end while the active merged trigger of the window waits for its result. |
-| Engineer Confirmation | Fix RTL (per session goal 'auto fix bugs with less RTL changes') |
+| Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-23 |
-| Resolution | `rtl/m_canfd_txh.sv`: new `w_tt_res_started` (result valid, trigger valid, same buffer, started), used in the window-started condition; `w_tt_win_end` gated off while the active merged trigger of the window is in RESULT (12 lines incl. comments). Ledger `BUG-614/runs.json` (runs check PASS): `BUG-614_before_1` FAIL, `BUG-614_after_1` PASS (`cova_txh_tt`), neighbours `BUG-614_after_nb1` (`b2_txh_217`), `BUG-614_after_nb2` (`tb_sys_ttw`, TT_EN_N=1) and `BUG-614_after_nb3` (`tb_sys_tt`, TT_EN_N=1) PASS; also `tb_sys_ttb`, `b2_txh_220`, `cova_txh_cancel` and the 25 `cova_txh_*` builds PASS. HDS unchanged (REQ-TT-009 already states it). Commit pending. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | `rtl/m_canfd_txh.sv`: new `w_tt_res_started` (result valid, trigger valid, same buffer, started), used in the window-started condition; `w_tt_win_end` gated off while the active merged trigger of the window is in RESULT (12 lines incl. comments). Ledger `BUG-614/runs.json` (runs check PASS): `BUG-614_before_1` FAIL, `BUG-614_after_1` PASS (`cova_txh_tt`), neighbours `BUG-614_after_nb1` (`b2_txh_217`), `BUG-614_after_nb2` (`tb_sys_ttw`, TT_EN_N=1) and `BUG-614_after_nb3` (`tb_sys_tt`, TT_EN_N=1) PASS; also `tb_sys_ttb`, `b2_txh_220`, `cova_txh_cancel` and the 25 `cova_txh_*` builds PASS. HDS unchanged (REQ-TT-009 already states it). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. Decision basis: per session goal 'auto fix bugs with less RTL changes'. |
+| Status | Closed |
 
 ### BUG-615 Encoding of cfd_tt_tmark.tm_src: the CSR description and the RTL (and DEC-159) disagree
 
@@ -362,11 +364,11 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Evidence | `output/covB_csrenc/run.log` (session folder): 5 checks, 5 errors (2 of them this bug) |
 | Classification | Specification ambiguity |
 | Proposed action | Question to the engineer: which encoding is the product one? (A) keep the RTL and DEC-159 and correct the CSR description of `tm_src` (0 local, 1 cycle, 2 global, 3 reserved = local); (B) follow the CSR: swap the case items 2'd0 / 2'd1 in `p_com_tt_time_src` (2 lines) and change `tb_sys_ttm.sv` to `tm_src` 0. No change made (HDS ambiguous: brief rule). |
-| Engineer Confirmation | Update document (standing directive 2026-12-22: the HDS rules, RTL and HDS agree; DEC-159 and `tb_sys_ttm` use `tm_src` 1 = cycle time) |
+| Engineer Confirmation | Update document |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-23 |
-| Resolution | No RTL change. The CSR description of `cfd_tt_tmark.tm_src` becomes "0x0 local time; 0x1 cycle time; 0x2 global time (level 2); 0x3 reserved (local time)"; the change is part of the B4 workbook edit and regeneration (`spec/CAN_FD_Controller_CSR.xlsx`, `spec/regs_canfd.json`, generated `spec/csr`). HDS 10.13.9 states the code values. `covb_tt_enc` checks them (PASS). Commit pending. |
-| Status | Fixed - awaiting B4 workbook regeneration |
+| Resolution | No RTL change. The CSR description of `cfd_tt_tmark.tm_src` becomes "0x0 local time; 0x1 cycle time; 0x2 global time (level 2); 0x3 reserved (local time)"; the change is part of the B4 workbook edit and regeneration (`spec/CAN_FD_Controller_CSR.xlsx`, `spec/regs_canfd.json`, generated `spec/csr`). HDS 10.13.9 states the code values. `covb_tt_enc` checks them (PASS). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. Decision basis: standing directive 2026-12-22: the HDS rules, RTL and HDS agree; DEC-159 and `tb_sys_ttm` use `tm_src` 1 = cycle time. |
+| Status | Closed |
 
 ### BUG-616 Encoding of cfd_tt_clk.sws: the RTL does not follow the CSR description
 
@@ -384,11 +386,11 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Evidence | `output/covB_csrenc/run.log` (session folder): 3 of the 5 errors |
 | Classification | RTL defect (the decode ignores that code 0 is 'off': the CSR, ISO 11898-4 TTOCN.SWS and the HDS order all give 1 local, 2 cycle, 3 global) |
 | Proposed action | Question to the engineer: (A) follow the CSR and the HDS order: decode 1 local, 2 cycle, 3 global in `p_com_tt_time_src` (3 lines of the swatch case); (B) keep the RTL and correct the CSR description (1 cycle, 2 global, 3 local). The answer of BUG-615 should decide both fields together. No change made (code values not in the HDS, the two documents disagree: brief rule). |
-| Engineer Confirmation | Fix RTL (per session goal 'auto fix bugs with less RTL changes'; the CSR is the only source with code values and the HDS order agrees) |
+| Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-23 |
-| Resolution | `rtl/m_canfd_tt.sv` `p_com_tt_time_src`: the swatch case labels become 2'd1 local, 2'd2 cycle, 2'd3 global (3 labels, comment). Ledger `BUG-616/runs.json` (runs check PASS): `BUG-616_before_1` FAIL (`covb_tt_enc`, 3 sws errors), `BUG-616_after_1` PASS; neighbours `tt_b3_swatch`, `covb_tt_tsrc`, `covb_tt_tsrc_l1` PASS (`logs/BUG-616_after.txt` of the session). Lint TT_EN=1 L2=1 identical before and after (94 lines, `lint_before_tt.log` / `lint_after_tt.log`). HDS 10.13.9 states the code values. Commit pending. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | `rtl/m_canfd_tt.sv` `p_com_tt_time_src`: the swatch case labels become 2'd1 local, 2'd2 cycle, 2'd3 global (3 labels, comment). Ledger `BUG-616/runs.json` (runs check PASS): `BUG-616_before_1` FAIL (`covb_tt_enc`, 3 sws errors), `BUG-616_after_1` PASS; neighbours `tt_b3_swatch`, `covb_tt_tsrc`, `covb_tt_tsrc_l1` PASS (`logs/BUG-616_after.txt` of the session). Lint TT_EN=1 L2=1 identical before and after (94 lines, `lint_before_tt.log` / `lint_after_tt.log`). HDS 10.13.9 states the code values. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. Decision basis: per session goal 'auto fix bugs with less RTL changes'; the CSR is the only source with code values and the HDS order agrees. |
+| Status | Closed |
 
 ### BUG-617 spec/regs_canfd.json lags the generated register block
 
@@ -403,7 +405,7 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Symptom | regs_canfd.json versus debug.json: `cfd_ctrl.init` rw versus rwi; `cfd_ctrl.init_bo_en` missing versus [19] rw reset 1; `cfd_ctrl.init_stp_en` missing versus [20] rw reset 1; `cfd_pn_cfg.pnf_upd` missing versus [2] rwi reset 0; against the RTL port list: `cfd_ctrl.init is rw in the JSON but the block has the hardware load port i_hw_we_cfd_ctrl_init`, ports `o_cfd_ctrl_init_stp_en`, `o_cfd_ctrl_init_bo_en`, `o_cfd_pn_cfg_pnf_upd`, `i_hw_we_/i_hw_wdata_cfd_pn_cfg_pnf_upd` match no field. |
 | Expected | `spec/regs_canfd.json` describes the same registers as the workbook that generated `rtl/csr/m_vlsit_csr_canfd.sv`. The generation record `spec/csr/debug.json` (CSR_GENERATED.md, 2026-12-09), the RTL and the HDS (DEC-110: `cfd_ctrl.init` rwi, `cfd_pn_cfg.pnf_upd` [2] rwi; DEC-112: `init_stp_en` [20], `init_bo_en` [19] rw reset 1; REQ-ERR-003, REQ-PWR-001) agree; only `regs_canfd.json` is older. |
 | Root-cause analysis | The workbook changes of DEC-110 / DEC-112 (2026-11-11) were made in `CAN_FD_Controller_CSR.xlsx` and the block regenerated, but `spec/regs_canfd.json` was not exported again. The RTL behaviour is correct; the four fields are verified by `covc_csr_n1` / `_n8` from `spec/csr/debug.json` (reset values, rw / rwi rules, hardware load). Consumers of `regs_canfd.json` checked: `make_regpar_map.py` (names and offsets only) and `can_safety_model.py` (`cfd_saf_sts` / `cfd_saf_rct` only) are not affected. |
-| Evidence | `output/covC_json_compare.txt`, `output/covC_regs_canfd_vs_rtl.txt` (session folder); `covc_csr_n1` / `covc_csr_n8` PASS with `spec/csr/debug.json` |
+| Evidence | `output/covC_json_compare.txt`, `output/covC_regs_canfd_vs_rtl.txt` (session folder); `covc_csr_n1` / `covc_csr_n8` PASS with `spec/csr/debug.json`. 2026-12-24: `gen_csr_table.py --compare spec/regs_canfd.json spec/csr/debug.json` prints 0 differences on commit c0261b7; the engineer decision is still Pending. |
 | Classification | Specification defect (register description file out of date; no RTL change) |
 | Proposed action | Update document: in the B4 workbook regeneration export `spec/regs_canfd.json` from the same workbook, then `gen_csr_table.py --compare spec/regs_canfd.json spec/csr/debug.json` must print 0 differences. Not edited here (B4 owns the workbook and the JSON). |
 | Engineer Confirmation | Pending |
@@ -428,11 +430,11 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Evidence | Ledger `BUG-619/runs.json` (runs check PASS): `BUG-619_before_1` FAIL (RTL without the fix, 8 errors, `before_run.log`), `BUG-619_after_1` PASS (`after_run.log`); neighbours `cova_txh_fifo`, `cova_txh_cancel` PASS, `tb_sys_fifo` PASS (1234 checks); also `cova_txh_retry`, `b2_txh_208` PASS (`logs/BUG-619_after_nb.txt` of the session). Lint m_canfd_top default identical before/after (94 lines). |
 | Classification | RTL defect |
 | Proposed action | Move the get index to the current head when the buffer at the get index has no request (FIFO mode only). |
-| Engineer Confirmation | Fix RTL (per session goal 'auto fix bugs with less RTL changes') |
+| Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-23 |
-| Resolution | `rtl/m_canfd_txh.sv`: 3 lines plus comment in the FIFO index update: `if (!qmode && w_fifo_head_valid && !w_req_eff[ded_num + reg_fifo_gidx]) reg_fifo_gidx <= head_idx - ded_num;`. Test `b6x_txh_retry` registered in the B6-X block. Commit pending. |
-| Status | Fixed - committed on fix/impl-2026-12-21 |
+| Resolution | `rtl/m_canfd_txh.sv`: 3 lines plus comment in the FIFO index update: `if (!qmode && w_fifo_head_valid && !w_req_eff[ded_num + reg_fifo_gidx]) reg_fifo_gidx <= head_idx - ded_num;`. Test `b6x_txh_retry` registered in the B6-X block. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. Decision basis: per session goal 'auto fix bugs with less RTL changes'. |
+| Status | Closed |
 
 ## 4. Closing rules
 
@@ -440,4 +442,4 @@ A `Fix RTL` bug is Closed only when its Resolution names the commit and the fail
 
 ## Integration note (2026-12-24)
 
-All batches B1 to B6 are integrated and committed together on branch `fix/impl-2026-12-21`. The integrated regression passed: 208 of 208 unit runs and 65 of 65 system runs. Text above that says "awaiting B4", "awaiting regression" or "commit pending" describes the state before the integration. No bug is marked Closed: the commit hash and the close-check are still to be added.
+All batches B1 to B6 are integrated and committed together on branch `fix/impl-2026-12-21`. The integrated regression passed: 208 of 208 unit runs and 65 of 65 system runs. Text above that says "awaiting B4", "awaiting regression" or "commit pending" describes the state before the integration. The fixes are commit c0261b7, merged into main by b1ea66d. `Fix RTL` bugs were closed after `close-check` passed; `Update document` bugs were closed because the revised document is in that commit.

@@ -1,0 +1,23 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "regression_b6y_saf_l2_20261222T222146_308837Z",
+      "test": "b6y_saf_l2",
+      "config": "default",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL",
+      "note": "RTL without the fix of BUG-407"
+    },
+    {
+      "run_id": "b6y_407/regression_b6y_saf_l2_20261222T222146_307328Z",
+      "test": "b6y_saf_l2",
+      "config": "default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS",
+      "note": "RTL with the fix of BUG-407"
+    }
+  ]
+}

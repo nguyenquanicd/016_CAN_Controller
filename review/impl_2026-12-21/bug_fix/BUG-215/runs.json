@@ -14,8 +14,18 @@
       "test": "elab_illegal_params",
       "config": "full_vl5054",
       "seed": "1",
+      "rtl": "before",
+      "result": "FAIL",
+      "note": "B2 RTL without the top-level checks of batch B4 (11 of 13 rejected); entered as after on 2026-12-22, relabelled on 2026-12-24"
+    },
+    {
+      "run_id": "BUG-215_after_c0261b7",
+      "test": "elab_illegal_params",
+      "config": "full_vl5054",
+      "seed": "1",
       "rtl": "after",
-      "result": "FAIL"
+      "result": "PASS",
+      "note": "2026-12-24, RTL of commit c0261b7, 13 of 13 rejected"
     }
   ]
 }
