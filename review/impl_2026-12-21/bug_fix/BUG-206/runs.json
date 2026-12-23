@@ -1,0 +1,21 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-206_before_1",
+      "test": "b2_txh_206",
+      "config": "TXBUF_MAX8_vl5054",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-206_after_1",
+      "test": "b2_txh_206",
+      "config": "TXBUF_MAX8_vl5054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

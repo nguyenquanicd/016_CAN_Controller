@@ -1,0 +1,11 @@
+### pattern: w_flag_bit_err|ENUM_ST_OVL\)
+== rtl\m_canfd_bsp.sv (8)
+  411: logic w_flag_bit_err;
+  913: assign w_flag_bit_err = i_sample & ~reg_err_passive &
+  915: (reg_fsm_bsp_current_state == ENUM_ST_OVL)) &
+  1246: (w_fsm_bsp_nxt_state == ENUM_ST_OVL));
+  1684: (reg_fsm_bsp_current_state == ENUM_ST_OVL)) &
+  1715: (reg_fsm_bsp_current_state == ENUM_ST_OVL)) ? w_tx_wire_bit : 1'b1;
+  1946: if (w_flag_bit_err) begin
+  2081: (reg_fsm_bsp_current_state == ENUM_ST_OVL)) & ~w_rx_sof_start;
+RESULT: 8 hits in 37 files

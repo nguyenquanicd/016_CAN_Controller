@@ -1,0 +1,37 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-324_before_1",
+      "test": "tb_sys_san",
+      "config": "TT_EN_N=1,SAF_MASK_N=10240",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-324_after_1",
+      "test": "tb_sys_san",
+      "config": "TT_EN_N=1,SAF_MASK_N=10240",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-324_after_nb1",
+      "test": "tt_b3_cfgerr",
+      "config": "TT_EN=1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-324_after_nb2",
+      "test": "tt_b3_cache_ct",
+      "config": "TT_EN=1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

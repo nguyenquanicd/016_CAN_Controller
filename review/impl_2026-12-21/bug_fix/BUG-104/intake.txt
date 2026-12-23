@@ -1,0 +1,8 @@
+Testcase:              directed test (BFM or bus injector): force an error frame, then force a dominant bit in intermission bit 1 after the error delimiter; count recessive bits after
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_bsp.sv:1681, m_canfd_bsp.sv:984
+RESULT: READY BUG-104 (Fix RTL)

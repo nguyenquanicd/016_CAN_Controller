@@ -1,0 +1,8 @@
+Testcase:              directed test with two Tx triggers tew NTU apart and a pending event message (TEST-052, TEST-078).
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_tt.sv:1085, m_canfd_tt.sv:965
+RESULT: READY BUG-311 (Fix RTL)

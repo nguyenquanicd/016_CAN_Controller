@@ -1,0 +1,9 @@
+== rtl\m_canfd_tt.sv (7)
+  97: localparam logic [31:0] LPARA_EVT_CSM = 32'd13,
+  98: localparam logic [31:0] LPARA_EVT_SSM = 32'd14,
+  99: localparam logic [31:0] LPARA_EVT_SBC = 32'd15
+  883: reg_irq_event[LPARA_EVT_SSM] <= 1'b1;
+  889: reg_irq_event[LPARA_EVT_CSM] <= 1'b1;
+  1061: reg_irq_event[LPARA_EVT_SBC] <= 1'b1;
+  1076: reg_irq_event[LPARA_EVT_CSM] <= 1'b1;
+RESULT: 7 hits in 37 files

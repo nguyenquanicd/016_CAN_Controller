@@ -10,7 +10,12 @@
  */
 `timescale 1ns/1ps
 
-module m_canfd_flt (
+module m_canfd_flt #(
+  localparam logic [31:0] LPARA_ELEM_RANGE = 32'd0,
+  localparam logic [31:0] LPARA_ELEM_DUAL_ID = 32'd1,
+  localparam logic [31:0] LPARA_ELEM_MASK = 32'd2,
+  localparam logic [31:0] LPARA_ELEM_NONE = 32'd3
+) (
   // Candidate frame identifier and format
   input  wire  [28:0] i_id,
   input  wire         i_xtd,
@@ -42,21 +47,21 @@ module m_canfd_flt (
     if (w_format_match && i_elem_en) begin
       if (i_xtd) begin
         casez (i_elem_type)
-          2'd0: o_match = (w_id >= w_id1) & (w_id <= w_id2);
-          2'd1: o_match = (w_id == w_id1) | (w_id == w_id2);
-          2'd2: o_match = ((w_id & w_id2) == (w_id1 & w_id2));
-          2'd3: o_match = 1'b0;
+          2'(LPARA_ELEM_RANGE): o_match = (w_id >= w_id1) & (w_id <= w_id2);
+          2'(LPARA_ELEM_DUAL_ID): o_match = (w_id == w_id1) | (w_id == w_id2);
+          2'(LPARA_ELEM_MASK): o_match = ((w_id & w_id2) == (w_id1 & w_id2));
+          2'(LPARA_ELEM_NONE): o_match = 1'b0;
           default: o_match = 1'bx;
         endcase
       end else begin
         casez (i_elem_type)
-          2'd0: o_match = (w_id[28:18] >= w_id1[28:18]) &
-                          (w_id[28:18] <= w_id2[28:18]);
-          2'd1: o_match = (w_id[28:18] == w_id1[28:18]) |
-                          (w_id[28:18] == w_id2[28:18]);
-          2'd2: o_match = ((w_id[28:18] & w_id2[28:18]) ==
-                           (w_id1[28:18] & w_id2[28:18]));
-          2'd3: o_match = 1'b0;
+          2'(LPARA_ELEM_RANGE): o_match = (w_id[28:18] >= w_id1[28:18]) &
+                                         (w_id[28:18] <= w_id2[28:18]);
+          2'(LPARA_ELEM_DUAL_ID): o_match = (w_id[28:18] == w_id1[28:18]) |
+                                           (w_id[28:18] == w_id2[28:18]);
+          2'(LPARA_ELEM_MASK): o_match = ((w_id[28:18] & w_id2[28:18]) ==
+                                         (w_id1[28:18] & w_id2[28:18]));
+          2'(LPARA_ELEM_NONE): o_match = 1'b0;
           default: o_match = 1'bx;
         endcase
       end

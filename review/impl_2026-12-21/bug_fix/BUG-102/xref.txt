@@ -1,0 +1,59 @@
+== o_bus_integrating: assign 1, decl 1
+  m_canfd_bsp.sv:210  decl    -                        output logic                           o_bus_integrating,
+  m_canfd_bsp.sv:773  assign  p_com_outputs            o_bus_integrating = (reg_fsm_bsp_current_state == ENUM_ST_INTEG);
+== o_hard_sync_en: assign 1, decl 1
+  m_canfd_bsp.sv:211  decl    -                        output logic                           o_hard_sync_en,
+  m_canfd_bsp.sv:775  assign  p_com_outputs            o_hard_sync_en = (reg_fsm_bsp_current_state == ENUM_ST_INTEG) |
+== w_bo_recover: assign 1, decl 1, read 4
+  m_canfd_bsp.sv:360  decl    -                        logic w_bo_recover;
+  m_canfd_bsp.sv:546  assign  assign                   assign w_bo_recover = (reg_fsm_bsp_current_state == ENUM_ST_BUS_OFF) & ~i_cfd_ctrl_init &
+  m_canfd_bsp.sv:1766  read    p_ff_bus_observe         reg_bo_recover_d <= w_bo_recover;
+  m_canfd_bsp.sv:1772  read    p_ff_bus_observe         if (w_bo_recover && (!reg_bo_recover_d ||
+  m_canfd_bsp.sv:1782  read    p_ff_bus_observe         if ((reg_fsm_bsp_current_state == ENUM_ST_INTEG || w_bo_recover) && i_sync_edge)
+  m_canfd_bsp.sv:2003  read    p_ff_events              if ((reg_fsm_bsp_current_state == ENUM_ST_INTEG || w_bo_recover) && i_sample &&
+== w_bus_integrating: connect 3, decl 1
+  m_canfd_top.sv:489  decl    -                        logic w_bus_integrating;
+  m_canfd_top.sv:1395  connect p_ff_txreq_pend          .i_bus_integrating     (w_bus_integrating),
+  m_canfd_top.sv:1602  connect assign                   .o_bus_integrating           (w_bus_integrating),
+  m_canfd_top.sv:1792  connect assign                   .i_m_w_bus_integrating (w_bus_integrating),
+  NOTE: no assignment found; w_bus_integrating is an input or driven elsewhere
+== w_hard_sync_en: connect 3, decl 1
+  m_canfd_top.sv:490  decl    -                        logic w_hard_sync_en;
+  m_canfd_top.sv:1396  connect p_ff_txreq_pend          .i_hard_sync_en        (w_hard_sync_en),
+  m_canfd_top.sv:1603  connect assign                   .o_hard_sync_en              (w_hard_sync_en),
+  m_canfd_top.sv:1793  connect assign                   .i_m_w_hard_sync_en (w_hard_sync_en),
+  NOTE: no assignment found; w_hard_sync_en is an input or driven elsewhere
+== i_bus_integrating: decl 1, read 3
+  m_canfd_btl.sv:56  decl    -                        input  wire        i_bus_integrating,
+  m_canfd_btl.sv:272  read    p_com_btl_active         w_filtered_edge = i_bus_integrating & i_hard_sync_en & i_cfd_ctrl_efbi &
+  m_canfd_btl.sv:276  read    p_com_btl_active         if (i_bus_integrating && i_cfd_ctrl_efbi)
+  m_canfd_btl.sv:343  read    p_ff_btl_state           if (!i_bus_integrating || !i_cfd_ctrl_efbi) begin
+  NOTE: no assignment found; i_bus_integrating is an input or driven elsewhere
+== i_hard_sync_en: decl 1, read 4
+  m_canfd_btl.sv:57  decl    -                        input  wire        i_hard_sync_en,
+  m_canfd_btl.sv:272  read    p_com_btl_active         w_filtered_edge = i_bus_integrating & i_hard_sync_en & i_cfd_ctrl_efbi &
+  m_canfd_btl.sv:283  read    p_com_btl_active         w_hs_own = i_hs_edl & ~i_hard_sync_en & i_tx_dom & (w_seg == ENUM_SEG_1);
+  m_canfd_btl.sv:285  read    p_com_btl_active         ((~(i_hard_sync_en | i_hs_edl) &
+  m_canfd_btl.sv:360  read    p_ff_btl_state           if (i_hard_sync_en || i_hs_edl) begin
+  NOTE: no assignment found; i_hard_sync_en is an input or driven elsewhere
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 27 references in 37 files

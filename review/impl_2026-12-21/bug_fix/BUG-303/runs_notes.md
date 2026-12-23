@@ -1,0 +1,1 @@
+Runs with run ID *_before_1 were made with Verilator 5.020 (2026-12-22) and are superseded by *_before_v54 (Verilator 5.054, same checker messages, per instruction of the main agent). Structural runs (*_before_2 or BUG-316/320 *_before_1) do not use a simulator.

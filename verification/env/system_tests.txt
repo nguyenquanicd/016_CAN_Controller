@@ -71,3 +71,4 @@ tb_sys_san,TT_EN_N=1,SAF_MASK_N=10240
 # tb_sys_sand,TT_EN_N=1,SAF_MASK_N=10240  -- removed 2026-12-05: debug copy of tb_sys_san with shortened waits (triage 2026-12-04, group D); file kept
 tb_sys_trgp,TT_EN_N=1,SAF_MASK_N=2560
 tb_sys_txcp,TT_EN_N=1,SAF_MASK_N=2304
+tb_sys_b4_cfg,SAF_MASK_N=1

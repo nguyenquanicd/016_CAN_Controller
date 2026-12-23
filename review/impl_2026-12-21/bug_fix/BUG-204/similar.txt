@@ -1,0 +1,14 @@
+== rtl\m_canfd_rxh.sv (17)
+  255: logic [1:0] reg_store_generation;
+  271: logic [1:0] reg_gen_rxf0 [PARA_CANFD_RXF_MAX-1:0];
+  272: logic [1:0] reg_gen_rxf1 [PARA_CANFD_RXF_MAX-1:0];
+  273: logic [1:0] reg_gen_rxb [LPARA_RXBUF_ARRAY_NUM-1:0];
+  403: w_store_word1[23:22] = reg_store_generation;
+  539: reg_store_generation <= '0;
+  573: reg_gen_rxf0[w_gen_idx] <= '0;
+  574: reg_gen_rxf1[w_gen_idx] <= '0;
+  577: reg_gen_rxb[w_buf_idx] <= '0;
+  776: reg_store_generation <= reg_gen_rxf0[reg_rxf0_pidx] + 2'd1;
+  783: reg_store_generation <= reg_gen_rxf0[reg_rxf0_pidx] + 2'd1;
+  806: reg_store_generation <= reg_gen_rxf1[reg_rxf1_pidx] + 2'd1;
+RESULT: 17 hits in 37 files

@@ -158,6 +158,220 @@ class Btl:
         return out
 
 
+class BtlCycle:
+    """Cycle-level model of the m_canfd_btl interface (TEST-036, BUG-601 of the review 2026-12-21).
+
+    Btl above starts from the pin (two-flop synchronizer) and models the rules of REF-002 section 8. BtlCycle starts from
+    i_rx_sync (the synchronizer is in m_canfd_top, DEC-169) and adds the product decisions of the HDS that the RTL must
+    follow, so that the RTL can be compared with it in every clock:
+      - the edge is a recessive-to-dominant change between two successive clocks, at most one synchronization between two
+        sample points; an edge that needs no correction (SYNC_SEG, or a positive phase error of a node sending dominant,
+        rule 4) also counts as the synchronization of the bit (10.6.4);
+      - a resynchronization with |e| <= SJW restarts the bit like a hard synchronization; from PHASE_SEG2 the restart also
+        gives the transmit point of the next bit (DEC-174); otherwise SEG1 grows or PHASE_SEG2 shrinks by SJW in the edge
+        clock, whose quantum is still counted (BUG-101);
+      - hs_edl is the hard synchronization at the FDF/res edge; a node that sends dominant in SEG1 ignores it (rule 4);
+      - the edge filter of bus integration counts dominant NOMINAL quanta (REQ-BTL-004, TBD-031);
+      - the rate switch: at the sample point of a bit with rate_nom the nominal phase, with rate_data and a recessive sample
+        the data phase, both for PHASE_SEG2 of that bit (REQ-BTL-008); rate_err_nom in the data phase ends the data phase
+        at once with the nominal PHASE_SEG2 (ISO 11898-1:2024 6.6.21.3.1, Figure 31);
+      - prev_sample_rec makes the stored sample recessive (TDC transmitter at the CRC delimiter, ISO 7.3.5.1).
+    One call of cycle() is one CAN clock; outputs are the strobes registered in that clock and the state after it.
+    """
+
+    def __init__(self, nom, dat=None, fd=True):
+        self.nom, self.dat, self.fd = nom, (dat or nom), fd
+        self.rx_prev = 1
+        self.check()
+
+    def check(self):
+        """i_cfg_check: rebase the cell to the nominal configuration (the core is in INIT)."""
+        self.smp_q, self.synced, self.div, self.t = 1, False, 0, 0
+        self.len1, self.len2, self.ph, self.dom_run, self.sample_val = self.nom.tseg1, self.nom.tseg2, 'N', 0, 1
+
+    def seg(self):
+        return SYNC if self.t == 0 else (SEG1 if self.t <= self.len1 else SEG2)
+
+    def cycle(self, rx, hse=0, hs_edl=0, tx_dom=0, no_resync=0, dcand=0, ncand=0, err_nom=0, psr=0, integ=0, efbi=0):
+        out = {'sample': 0, 'tx_point': 0, 'sync_edge': 0, 'kind': ''}
+        errsw = self.fd and self.ph == 'D' and bool(err_nom)
+        act = self.dat if (self.fd and self.ph == 'D' and not errsw) else self.nom
+        len2c = self.nom.tseg2 if errsw else self.len2
+        tick = self.div == act.brp - 1
+        nom_tick = self.div == self.nom.brp - 1
+        pos = self.seg()
+        if integ and efbi:
+            edge = hse and nom_tick and self.dom_run >= 1 and rx == 0 and self.smp_q == 1 and not self.synced
+        else:
+            edge = rx == 0 and self.rx_prev == 1 and self.smp_q == 1 and not self.synced
+        acc = bool(edge) and not no_resync
+        hs = bool(hse or hs_edl)
+        noop = acc and ((not hs and (pos == SYNC or (pos == SEG1 and tx_dom))) or
+                        (hs_edl and not hse and tx_dom and pos == SEG1))
+        kind = ''
+        if acc and not noop:
+            if hs:
+                kind = 'hard'
+            elif pos == SEG1:
+                kind = 'restart1' if self.t <= act.sjw else 'soft1'
+            elif pos == SEG2:
+                kind = 'restart2' if (1 + self.len1 + len2c - self.t) <= act.sjw else 'soft2'
+        out['sync_edge'] = int(acc and not noop)
+        out['kind'] = kind or ('noop' if noop else '')
+        if not (integ and efbi):
+            self.dom_run = 0
+        elif nom_tick:
+            self.dom_run = min(self.dom_run + 1, 2) if rx == 0 else 0
+        len1u = self.len1 + (act.sjw if kind == 'soft1' else 0)
+        len2u = len2c - (act.sjw if kind == 'soft2' else 0)
+        n_len1, n_len2, n_t, n_div, n_ph, synced = self.len1, self.len2, self.t, self.div, self.ph, self.synced
+        if noop:
+            synced = True
+        if kind in ('soft1', 'soft2'):
+            n_len1, n_len2, synced = len1u, len2u, True
+        wrap = False
+        if kind in ('hard', 'restart1', 'restart2'):
+            n_t, n_div = (0, 1) if act.brp > 1 else (1, 0)
+            n_len1, n_len2, synced = act.tseg1, act.tseg2, True
+            out['tx_point'] = int(kind == 'restart2')
+        elif tick:
+            n_div = 0
+            if self.t == len1u:
+                out['sample'] = 1
+                self.sample_val = rx
+                self.smp_q = int(rx or psr)
+                synced = False
+                if ncand:
+                    n_ph, n_len2 = 'N', self.nom.tseg2
+                elif self.fd and dcand and rx == 1:
+                    n_ph, n_len2 = 'D', self.dat.tseg2
+            if self.t >= len1u + len2u:
+                wrap = True
+                n_t, n_len1, n_len2 = 0, act.tseg1, act.tseg2
+                out['tx_point'] = 1
+            else:
+                n_t = self.t + 1
+        else:
+            n_div = self.div + 1
+        if errsw:
+            n_ph = 'N'
+            if not (acc and not noop) and not wrap:
+                n_len2 = self.nom.tseg2
+        self.t, self.div, self.len1, self.len2, self.ph, self.synced = n_t, n_div, n_len1, n_len2, n_ph, synced
+        self.rx_prev = rx
+        return out
+
+
+def rtl_cfg(c):
+    """Effective tuples of the m_canfd_btl register codes (10.6.1): nominal codes are value - 1, dprop is the value."""
+    brp = c['nbrp'] + 1
+    nom = Cfg(brp, (c['nprop'] + 1) + (c['nphs1'] + 1), c['nphs2'] + 1, c['nsjw'] + 1)
+    dat = Cfg(c['dbrp'] + 1, c['dprop'] + (c['dphs1'] + 1), c['dphs2'] + 1, c['dsjw'] + 1)
+    return nom, dat
+
+
+def rand_rtl_cfg(rng, big=False):
+    """A legal timing tuple of REQ-BTL-001 to REQ-BTL-005, register codes; big selects the range extremes."""
+    while True:
+        if big:
+            brp = rng.choice((1, 1, 2, 32))
+            prop = rng.choice((1, rng.randint(1, 384), 384))
+            ph1 = rng.choice((1, rng.randint(1, 128), 128))
+            ph2 = rng.choice((2, rng.randint(2, 128), 128))
+        else:
+            brp = rng.choice((1, 1, 2, 2, 3, 4, 5, 8))
+            prop = rng.randint(1, 12)
+            ph1 = rng.randint(1, 10)
+            ph2 = rng.randint(2, 10)
+        tot = 1 + prop + ph1 + ph2
+        if not (8 <= tot <= 641) or tot * brp > (6000 if big else 600):
+            continue
+        sjw = rng.choice((1, min(ph1, ph2), rng.randint(1, min(ph1, ph2))))
+        for _ in range(50):
+            dprop = rng.choice((0, rng.randint(0, 6), rng.randint(0, 128) if big else 0))
+            dph1 = rng.choice((1, rng.randint(1, 6), 128 if big else 1))
+            dph2 = rng.choice((2, rng.randint(2, 6), 128 if big else 2))
+            dtot = 1 + dprop + dph1 + dph2
+            if 5 <= dtot <= 385 and dtot <= tot:
+                break
+        else:
+            continue
+        dsjw = rng.choice((1, min(dph1, dph2), rng.randint(1, min(dph1, dph2))))
+        return {'nbrp': brp - 1, 'nprop': prop - 1, 'nphs1': ph1 - 1, 'nphs2': ph2 - 1, 'nsjw': sjw - 1,
+                'dbrp': brp - 1, 'dprop': dprop, 'dphs1': dph1 - 1, 'dphs2': dph2 - 1, 'dsjw': dsjw - 1}
+
+
+def cmp_vectors(path, n_scen=160, seed=1, fd=True):
+    """Vectors of TEST-036 for tb_btl_cmp.sv: random i_rx_sync edges at every phase, glitches, random frame-engine
+    controls that change at the bit boundaries, and the expected outputs and state of BtlCycle in every clock.
+    Line per clock: 'IIII T L1 L2' (hex): bits 0..9 rx, hse, hs_edl, tx_dom, no_resync, rate_data, rate_nom, rate_err_nom,
+    prev_sample_rec, bus_integrating; bits 10..14 the expected sample, sample_val, tx_point, sync_edge, data_phase."""
+    rng = random.Random(seed)
+    kinds = {}
+    n_clk = 0
+    with open(path, 'w') as f:
+        for s in range(n_scen):
+            big = (s % 16 == 15)
+            c = rand_rtl_cfg(rng, big)
+            efbi = int(s % 5 == 3)
+            nom, dat = rtl_cfg(c)
+            m = BtlCycle(nom, dat, fd)
+            nbits = 8 if big else rng.randint(30, 70)
+            clocks = nbits * nom.bit_clocks
+            f.write('S %d %d %d %d %d %d %d %d %d %d %d %d\n' % (c['nbrp'], c['nprop'], c['nphs1'], c['nphs2'], c['nsjw'],
+                                                               c['dsjw'], c['dbrp'], c['dprop'], c['dphs1'], c['dphs2'],
+                                                               efbi, clocks))
+            lvl, left = 1, rng.randint(nom.bit_clocks, 3 * nom.bit_clocks)
+            hse, synced_once, hse_left = 1, False, 0
+            ctl = dict(hs_edl=0, tx_dom=0, no_resync=0, dcand=0, ncand=0, err_nom=0, psr=0, integ=0)
+            prev = {'sample': 0, 'tx_point': 0, 'kind': ''}
+            for k in range(clocks):
+                # receive level: runs of a few bit times with an offset (edges at every phase) and short glitches
+                left -= 1
+                if left <= 0:
+                    lvl ^= 1
+                    blen = (dat if m.ph == 'D' else nom).bit_clocks
+                    if rng.random() < 0.08:
+                        left = rng.randint(1, 2 * nom.brp)
+                    else:
+                        left = max(1, rng.randint(1, 4) * blen + rng.randint(-blen // 2, blen // 2))
+                boundary = prev['tx_point'] or prev['kind'] in ('hard', 'restart1')
+                if boundary:
+                    if hse_left > 0:
+                        hse_left -= 1
+                    if synced_once:
+                        hse = int(hse_left > 0)
+                        if hse == 0 and rng.random() < 0.04:
+                            hse, hse_left = 1, rng.randint(1, 3)
+                    ctl['hs_edl'] = int(rng.random() < 0.05)
+                    ctl['tx_dom'] = int(rng.random() < 0.3)
+                    ctl['no_resync'] = int(rng.random() < 0.1)
+                    ctl['dcand'] = int(m.ph == 'N' and rng.random() < 0.2)
+                    ctl['ncand'] = int(rng.random() < (0.25 if m.ph == 'D' else 0.03))
+                    ctl['err_nom'] = 0
+                    ctl['psr'] = int(rng.random() < 0.04)
+                if prev['sample'] and m.ph == 'D' and rng.random() < 0.1:
+                    ctl['err_nom'] = 1
+                integ = hse if efbi else int(rng.random() < 0.02)
+                o = m.cycle(lvl, hse, ctl['hs_edl'], ctl['tx_dom'], ctl['no_resync'], ctl['dcand'], ctl['ncand'],
+                            ctl['err_nom'], ctl['psr'], integ, efbi)
+                if o['kind'] == 'hard' and hse:
+                    synced_once = True
+                kinds[o['kind']] = kinds.get(o['kind'], 0) + 1
+                if ctl['err_nom'] and m.ph == 'N':
+                    kinds['err_switch'] = kinds.get('err_switch', 0) + 1
+                ins = (lvl | hse << 1 | ctl['hs_edl'] << 2 | ctl['tx_dom'] << 3 | ctl['no_resync'] << 4 | ctl['dcand'] << 5 |
+                       ctl['ncand'] << 6 | ctl['err_nom'] << 7 | ctl['psr'] << 8 | integ << 9 | o['sample'] << 10 |
+                       m.sample_val << 11 | o['tx_point'] << 12 | o['sync_edge'] << 13 | (m.ph == 'D') << 14)
+                f.write('%04x %03x %03x %02x\n' % (ins, m.t, m.len1, m.len2))
+                if ctl['err_nom'] and m.ph == 'N':
+                    ctl['err_nom'] = 0
+                prev = o
+                n_clk += 1
+        f.write('E\n')
+    return n_clk, kinds
+
+
 # ---------------------------------------------------------------- bus models used by the tests
 def stuffed(bits):
     """Dynamic bit stuffing of a bit list (a stuff bit after five equal bits)."""
@@ -340,5 +554,12 @@ if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'selftest'
     if cmd == 'selftest':
         sys.exit(selftest())
+    if cmd == 'cmpvectors':
+        # python can_bit_timing_model.py cmpvectors OUT [N_SCENARIOS] [SEED] [FD 0/1]
+        a = sys.argv[2:]
+        n, kinds = cmp_vectors(a[0], int(a[1]) if len(a) > 1 else 160, int(a[2]) if len(a) > 2 else 1,
+                               (a[3] != '0') if len(a) > 3 else True)
+        print('wrote %d clocks to %s; events %s' % (n, a[0], ' '.join('%s=%d' % kv for kv in sorted(kinds.items()) if kv[0])))
+        sys.exit(0)
     print(__doc__)
     sys.exit(1)

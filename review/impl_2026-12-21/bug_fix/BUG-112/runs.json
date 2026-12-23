@@ -1,0 +1,29 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-112_before_1",
+      "test": "b1_eml_mirror",
+      "config": "SAF_CNT_EN=1,verilator5.054",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-112_after_1",
+      "test": "b1_eml_mirror",
+      "config": "SAF_CNT_EN=1,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-112_after_nb1",
+      "test": "pwr_eml_dec112",
+      "config": "default,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

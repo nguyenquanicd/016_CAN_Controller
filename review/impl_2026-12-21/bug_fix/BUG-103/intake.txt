@@ -1,0 +1,8 @@
+Testcase:              system test with two nodes that start simultaneously, the DUT losing, with ts_sel = 1; compare `rx.timestamp` with the Tx stamp of the same SOF (add this case t
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_bsp.sv:1436, m_canfd_bsp.sv:1502, m_canfd_bsp.sv:1547, m_canfd_bsp.sv:822, m_canfd_ts.sv:82
+RESULT: READY BUG-103 (Fix RTL)

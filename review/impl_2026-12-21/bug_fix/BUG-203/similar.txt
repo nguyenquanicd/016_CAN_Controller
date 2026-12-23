@@ -1,0 +1,16 @@
+== rtl\m_canfd_rst.sv (3)
+  38: input  wire  i_rx_fifo_empty_bus,
+  39: input  wire  i_tx_hsk_idle_bus,
+  137: if (i_rx_fifo_empty_bus && i_tx_hsk_idle_bus)
+== rtl\m_canfd_rxh.sv (2)
+  91: output logic                           o_idle_bus,
+  459: assign o_idle_bus = (reg_state == ENUM_STATE_IDLE) & ~reg_ram_req & ~reg_rx_frame_pop;
+== rtl\m_canfd_top.sv (4)
+  1175: .i_rx_fifo_empty_bus  (w_rx_fifo_empty_bus),
+  1176: .i_tx_hsk_idle_bus    (w_idle_bus),
+  1848: .o_idle_bus               (w_rxh_idle_bus),
+  1995: .o_idle_bus                  (w_idle_bus),
+== rtl\m_canfd_txh.sv (2)
+  147: output logic                     o_idle_bus,
+  811: o_idle_bus = (reg_state == ENUM_STATE_IDLE) & ~reg_tt_trigger_pending &
+RESULT: 11 hits in 37 files

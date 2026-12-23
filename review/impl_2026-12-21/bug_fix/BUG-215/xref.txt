@@ -1,0 +1,96 @@
+== PARA_CANFD_TXH_PIPE_STAGES: assign 1, connect 1, decl 2, read 3
+  m_canfd_top.sv:118  decl    -                        parameter logic [31:0] PARA_CANFD_TXH_PIPE_STAGES = 32'd0,
+  m_canfd_top.sv:1932  connect assign                   .PARA_CANFD_TXH_PIPE_STAGES (PARA_CANFD_TXH_PIPE_STAGES)
+  m_canfd_txh.sv:48  decl    -                        parameter logic [31:0] PARA_CANFD_TXH_PIPE_STAGES = 32'd0,
+  m_canfd_txh.sv:679  read    p_com_tx_req_scan        if (PARA_CANFD_TXH_PIPE_STAGES == 32'd0) begin : gen_pipe_none
+  m_canfd_txh.sv:687  assign  p_com_normal_candidate   end else if (PARA_CANFD_TXH_PIPE_STAGES <= 32'd2) begin : gen_pipe
+  m_canfd_txh.sv:703  read    assign                   assign w_head = (PARA_CANFD_TXH_PIPE_STAGES == 32'd2) ? reg_head :
+  m_canfd_txh.sv:730  read    p_ff_normal_pipeline     reg_win_valid <= w_run & ((PARA_CANFD_TXH_PIPE_STAGES == 32'd1) |
+== w_normal_candidate: assign 3, decl 1, read 1
+  m_canfd_txh.sv:291  decl    -                        logic [5:0] w_normal_candidate;
+  m_canfd_txh.sv:682  assign  p_com_normal_candidate   w_normal_candidate = f_select_candidate(w_fifo_head_valid, 5'(w_fifo_head_idx),
+  m_canfd_txh.sv:713  assign  assign                   assign w_normal_candidate = (w_run & reg_win_valid & (reg_win_sig == w_signature)) ?
+  m_canfd_txh.sv:736  assign  assign                   assign w_normal_candidate = '0;
+  m_canfd_txh.sv:744  read    p_com_tx_candidate_sel   w_candidate_result = w_normal_candidate;
+== PARA_CANFD_TXBUF_MAX: connect 4, decl 32, read 23
+  m_canfd_cdc.sv:52  decl    -                        parameter logic [31:0] PARA_CANFD_TXBUF_MAX = 32'd32,
+  m_canfd_cdc.sv:77  decl    -                        localparam logic [31:0] LPARA_TTB_W = PARA_CANFD_TXBUF_MAX,
+  m_canfd_top.sv:110  decl    -                        parameter logic [31:0] PARA_CANFD_TXBUF_MAX = 32'd32,
+  m_canfd_top.sv:261  decl    -                        localparam logic [31:0] LPARA_CANFD_TTB_W = PARA_CANFD_TXBUF_MAX,
+  m_canfd_top.sv:676  decl    -                        logic [PARA_CANFD_TXBUF_MAX-1:0] w_ttb_miss_set_can;
+  m_canfd_top.sv:1220  connect p_ff_txreq_pend          .PARA_CANFD_TXBUF_MAX (PARA_CANFD_TXBUF_MAX),
+  m_canfd_top.sv:1926  connect assign                   .PARA_CANFD_TXBUF_MAX (PARA_CANFD_TXBUF_MAX),
+  m_canfd_top.sv:2260  connect assign                   .PARA_CANFD_TXBUF_MAX (PARA_CANFD_TXBUF_MAX),
+  m_canfd_top.sv:2638  connect assign                   .i_cfd_feat1_txbuf_max          (PARA_CANFD_TXBUF_MAX[5:0]),
+  m_canfd_tt.sv:21  decl    -                        parameter logic [31:0] PARA_CANFD_TXBUF_MAX = 32'd32,
+  m_canfd_tt.sv:58  decl    -                        localparam logic [31:0] LPARA_TTB_IDX_W = (PARA_CANFD_TXBUF_MAX <= 32'd2) ?
+  m_canfd_tt.sv:59  read    -                        32'd1 : $clog2(PARA_CANFD_TXBUF_MAX),
+  m_canfd_tt.sv:196  decl    -                        output logic [PARA_CANFD_TXBUF_MAX-1:0] o_ttb_miss_set_can,
+  m_canfd_tt.sv:277  decl    -                        logic [PARA_CANFD_TXBUF_MAX-1:0] reg_ttb_miss;
+  m_canfd_tt.sv:964  read    p_ff_tt_ctrl             (7'(w_trigger_msg) < 7'(PARA_CANFD_TXBUF_MAX))) begin
+  m_canfd_tt.sv:982  read    p_ff_tt_ctrl             end else if (7'(w_trigger_msg) >= 7'(PARA_CANFD_TXBUF_MAX)) begin
+  m_canfd_txh.sv:24  decl    -                        parameter logic [31:0] PARA_CANFD_TXBUF_MAX = 32'd32,
+  m_canfd_txh.sv:49  decl    -                        localparam logic [31:0] LPARA_SIG_W = 32'd168 + 32'd3 * PARA_CANFD_TXBUF_MAX,
+  m_canfd_txh.sv:52  decl    -                        localparam logic [31:0] LPARA_TXBUF_IDX_W = (PARA_CANFD_TXBUF_MAX <= 32'd2) ? 32'd1 : $clo
+  m_canfd_txh.sv:216  decl    -                        logic [31:0] reg_header0 [PARA_CANFD_TXBUF_MAX-1:0];
+  m_canfd_txh.sv:217  decl    -                        logic [31:0] reg_header1 [PARA_CANFD_TXBUF_MAX-1:0];
+  m_canfd_txh.sv:219  decl    -                        logic [PARA_CANFD_TXBUF_MAX-1:0] reg_key_par0;
+  m_canfd_txh.sv:220  decl    -                        logic [PARA_CANFD_TXBUF_MAX-1:0] reg_key_par1;
+  m_canfd_txh.sv:221  decl    -                        logic [PARA_CANFD_TXBUF_MAX-1:0] w_key_bad;
+  m_canfd_txh.sv:223  decl    -                        logic [PARA_CANFD_TXBUF_MAX*35-1:0] w_txb_key_flat;
+  m_canfd_txh.sv:224  decl    -                        logic [PARA_CANFD_TXBUF_MAX-1:0] w_txb_hdr_trtx;
+  m_canfd_txh.sv:225  decl    -                        logic [PARA_CANFD_TXBUF_MAX-1:0] reg_cache_valid;
+  m_canfd_txh.sv:226  decl    -                        logic [PARA_CANFD_TXBUF_MAX-1:0] reg_confirmed;
+  m_canfd_txh.sv:227  decl    -                        logic [PARA_CANFD_TXBUF_MAX-1:0] reg_late_cancel;
+  m_canfd_txh.sv:236  decl    -                        logic [7:0] reg_retry_count [PARA_CANFD_TXBUF_MAX-1:0];
+  m_canfd_txh.sv:384  decl    -                        input logic [PARA_CANFD_TXBUF_MAX-1:0] i_cache_vld);
+  m_canfd_txh.sv:388  read    -                        for (int unsigned w_idx = 0; w_idx < PARA_CANFD_TXBUF_MAX; w_idx++) begin
+  m_canfd_txh.sv:403  read    -                        for (int unsigned w_idx = 0; w_idx < PARA_CANFD_TXBUF_MAX; w_idx++) begin
+  m_canfd_txh.sv:426  read    -                        for (int unsigned w_idx = 0; w_idx < PARA_CANFD_TXBUF_MAX; w_idx++) begin
+  m_canfd_txh.sv:483  read    -                        for (int unsigned w_step = 0; w_step < PARA_CANFD_TXBUF_MAX; w_step++) begin
+  m_canfd_txh.sv:528  read    -                        for (genvar g_hdr = 0; g_hdr < PARA_CANFD_TXBUF_MAX; g_hdr = g_hdr + 1) begin : gen_hdr_fl
+  m_canfd_txh.sv:540  read    assign                   for (genvar g_key = 0; g_key < PARA_CANFD_TXBUF_MAX; g_key = g_key + 1) begin : gen_key
+  m_canfd_txh.sv:544  read    assign                   assign o_txc_par_event_bus = |(w_key_bad & reg_cache_valid & i_cfd_txb_req_req[PARA_CANFD_
+  m_canfd_txh.sv:562  decl    assign                   input logic [PARA_CANFD_TXBUF_MAX-1:0]    i_cache_vld,
+  m_canfd_txh.sv:563  decl    assign                   input logic [PARA_CANFD_TXBUF_MAX-1:0]    i_key_bad,
+  m_canfd_txh.sv:564  decl    assign                   input logic [PARA_CANFD_TXBUF_MAX-1:0]    i_confirmed,
+  m_canfd_txh.sv:565  decl    assign                   input logic [PARA_CANFD_TXBUF_MAX-1:0]    i_hdr_trtx,
+  m_canfd_txh.sv:566  decl    assign                   input logic [PARA_CANFD_TXBUF_MAX*35-1:0] i_key_flat);
+  m_canfd_txh.sv:572  read    assign                   for (int unsigned w_idx = 0; w_idx < PARA_CANFD_TXBUF_MAX; w_idx++) begin
+  m_canfd_txh.sv:574  read    assign                   if ((w_idx < 32'(i_total_cfg)) && (i_total_cfg <= 7'(PARA_CANFD_TXBUF_MAX)) &&
+  m_canfd_txh.sv:598  decl    assign                   input logic [PARA_CANFD_TXBUF_MAX-1:0] i_cache_vld,
+  m_canfd_txh.sv:599  decl    assign                   input logic [PARA_CANFD_TXBUF_MAX-1:0] i_confirmed,
+  m_canfd_txh.sv:600  decl    assign                   input logic [PARA_CANFD_TXBUF_MAX-1:0] i_hdr_trtx);
+  m_canfd_txh.sv:604  read    assign                   for (int unsigned w_idx = 0; w_idx < PARA_CANFD_TXBUF_MAX; w_idx++) begin
+  m_canfd_txh.sv:631  read    p_com_tx_element_size    (w_txb_total_cfg <= 7'(PARA_CANFD_TXBUF_MAX));
+  m_canfd_txh.sv:657  read    p_com_tx_req_scan        if (reg_active_tt_trigger && (32'(reg_active_idx) < PARA_CANFD_TXBUF_MAX)) begin
+  m_canfd_txh.sv:665  read    p_com_tx_req_scan        (32'(reg_tt_trigger_buf) < PARA_CANFD_TXBUF_MAX)) begin
+  m_canfd_txh.sv:748  read    p_com_tx_candidate_sel   if (reg_active_tt_trigger && (32'(reg_active_idx) < PARA_CANFD_TXBUF_MAX)) begin
+  m_canfd_txh.sv:754  read    p_com_tx_candidate_sel   (32'(reg_tt_trigger_buf) < PARA_CANFD_TXBUF_MAX)) begin
+  m_canfd_txh.sv:1009  read    p_ff_canfd_txh           for (int unsigned w_reset_idx = 0; w_reset_idx < PARA_CANFD_TXBUF_MAX; w_reset_idx++) begi
+  m_canfd_txh.sv:1047  read    p_ff_canfd_txh           (32'(i_tt_trigger_buf_bus) < PARA_CANFD_TXBUF_MAX) &&
+  m_canfd_txh.sv:1060  read    p_ff_canfd_txh           for (int unsigned w_clean_idx = 0; w_clean_idx < PARA_CANFD_TXBUF_MAX; w_clean_idx++) begi
+  m_canfd_txh.sv:1108  read    p_ff_canfd_txh           for (int unsigned w_srst_idx = 0; w_srst_idx < PARA_CANFD_TXBUF_MAX; w_srst_idx++)
+  m_canfd_txh.sv:1119  read    p_ff_canfd_txh           for (int unsigned w_srst_clr = 0; w_srst_clr < PARA_CANFD_TXBUF_MAX; w_srst_clr++) begin
+  NOTE: no assignment found; PARA_CANFD_TXBUF_MAX is an input or driven elsewhere
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 71 references in 37 files

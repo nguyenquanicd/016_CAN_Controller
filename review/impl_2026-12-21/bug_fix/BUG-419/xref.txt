@@ -1,0 +1,139 @@
+### xref o_irq_0 (rc=0)
+== o_irq_0: assign 1, connect 1, decl 2
+  m_canfd_irq.sv:71  decl    -                        output logic                             o_irq_0,
+  m_canfd_irq.sv:124  assign  assign                   assign o_irq_0 = i_irq_line0_en & ((|w_irq0_causes) | (o_tdc_irq_sts & ~i_tdc_irq_line));
+  m_canfd_top.sv:312  decl    -                        output logic                          o_irq_0,
+  m_canfd_top.sv:2192  connect assign                   .o_irq_0                 (o_irq_0),
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 4 references in 37 files
+
+### xref o_irq_1 (rc=0)
+== o_irq_1: assign 1, connect 1, decl 2
+  m_canfd_irq.sv:72  decl    -                        output logic                             o_irq_1
+  m_canfd_irq.sv:125  assign  assign                   assign o_irq_1 = i_irq_line1_en & ((|w_irq1_causes) | (o_tdc_irq_sts & i_tdc_irq_line));
+  m_canfd_top.sv:313  decl    -                        output logic                          o_irq_1,
+  m_canfd_top.sv:2193  connect assign                   .o_irq_1                 (o_irq_1),
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 4 references in 37 files
+
+### xref o_trcv_en (rc=0)
+== o_trcv_en: assign 1, connect 1, decl 2
+  m_canfd_pwr.sv:67  decl    -                        output logic        o_trcv_en,
+  m_canfd_pwr.sv:146  assign  assign                   assign o_trcv_en = ((reg_fsm_pwr_current_state == ENUM_ST_NORMAL) |
+  m_canfd_top.sv:308  decl    -                        output logic                          o_trcv_en,
+  m_canfd_top.sv:2397  connect assign                   .o_trcv_en          (o_trcv_en),
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 4 references in 37 files
+
+### xref o_mram_req (rc=0)
+== o_mram_req: assign 1, connect 1, decl 2, read 1
+  m_canfd_mram.sv:79  decl    -                        output logic                          o_mram_req,
+  m_canfd_mram.sv:219  assign  assign                   assign o_mram_req = (reg_mram_state == ENUM_STATE_WAIT_ACK);
+  m_canfd_top.sv:283  decl    -                        output logic                          o_mram_req,
+  m_canfd_top.sv:2074  connect assign                   .o_mram_req         (o_mram_req),
+  m_canfd_top.sv:3404  read    assign                   assign w_bus_quiet = w_idle_bus & w_rxh_idle_bus & w_rx_fifo_empty_bus & ~o_mram_req &
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 5 references in 37 files
+
+### xref o_saf_err_bus (rc=0)
+== o_saf_err_bus: assign 1, decl 1
+  m_canfd_safe.sv:152  decl    -                        output logic        o_saf_err_bus,
+  m_canfd_safe.sv:224  assign  assign                   assign o_saf_err_bus = (|i_saf_sts_bus) | (|w_fault_set_nxt_bus);
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 2 references in 37 files
+

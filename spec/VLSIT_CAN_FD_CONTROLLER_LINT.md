@@ -11,6 +11,8 @@
 
 ## 1. Summary
 
+**Current state: section 10 (2026-12-23): no waivers; 19 warnings remain, all in `000_Common`. The text below is the state of 2026-12-05.**
+
 - **Errors: 0** in every run (13 configurations, simulation and synthesis branch, Verilator and slang).
 - **Warnings now (CFG-FULL, `-Wall`):** 92 in the simulation branch, 77 in the synthesis branch (`VLSIT_SYNTHESIS`). slang: 2 warnings, the same two unconnected `o_rd_blk` ports.
 - **Over all 13 configurations of the synthesis branch:** 288 distinct warnings in 9 categories (section 4.3). Most are structural (open output pins, unused bits of wide bundles, logic removed by a parameter); none was found to be a functional defect of the CAN protocol logic.
@@ -268,7 +270,56 @@ Generator choice: the generator of today (3.7, a5ec92e) changes the APB error an
 - No test checks the error counters during sleep. HDS 10.15.6 now states the behavior from reading the RTL only.
 - HDS 10.12.6 and the WF-048 note still say "a failed attempt is an error or a lost arbitration". REQ-MSG-018 and the RTL do not count a lost arbitration. This inconsistency is older than DEC-180; it was corrected on 2026-12-06 by DEC-181 (ISO 11898-1:2024 6.5.3: a lost arbitration is not counted; `dar` still stops after a lost arbitration, a design choice).
 
+## 10. Removal of all waivers (2026-12-23, designer's order: fix the RTL first)
+
+The order: every warning and every waiver is fixed in the RTL when possible; what cannot be fixed is reported with its reason. Sections 5 and 8 describe the state of 2026-12-05 and are kept as history.
+
+### 10.1 Result
+
+Verilator `-Wall` and slang, 20 configurations, simulation and synthesis branch, no waiver:
+
+| | Before | After |
+|---|---|---|
+| Distinct Verilator warnings | 440 | 19, all in the shared library `000_Common` |
+| slang warnings | - | 0 |
+| Errors | 0 | 0 |
+| Waiver entries | 168 | 0 |
+
+### 10.2 What was changed
+
+| Old ID | Change in the RTL |
+|---|---|
+| L-02, L-04 | Six status outputs of `m_canfd_cdc` without a reader were removed. The other open outputs are connected to nets named `w_unused_*` in `m_canfd_top`. **This declares them as unused; it does not remove the logic.** The ports are kept because unit benches observe them. |
+| L-03 | Bits of a fixed-layout bundle or bus field without a function in the module are read by one named net `w_unused_*`, with a comment that gives the reason. This is a declaration, too. |
+| L-06 | Signals of a feature that a parameter leaves out: declared inside the generate branch of the feature, or read by a named net in the "not built" branch. |
+| L-08 | The generator writes the width as a comment, not as an unused constant. |
+| L-11 | The reset flop of the lockstep shadow is separate from the compare delay. |
+| L-12, L-13 | Explicit casts, or arrays read through a guarded index. |
+| L-16 | Generator patch `spec/csr/CSR_Generation_7230ab2_w1cs.patch`; the register block was generated again. |
+
+### 10.3 Warnings that remain, with the reason
+
+| Rule | Where | Count | Why it is not fixed here |
+|---|---|---|---|
+| SYNCASYNCNET | `000_Common/rtl_cells/VLSIT_CELL_SYNC_2FF_RN.sv`, instances `u_vlsit_rst_sync_0` and `_1` | 2 | This is what a reset synchronizer does: the flop chain is cleared asynchronously, and its output is the asynchronous reset of the domain. Without this structure the reset release would not be synchronous. |
+| BLKSEQ | `000_Common/rtl_lib/m_vlsit_rst_sync.sv` (5), `m_vlsit_afifo_cell_sync.sv` (7) | 12 | Variables of the metastability model (random state, counters), simulation branch only; absent with `VLSIT_SYNTHESIS`. The value is used again in the same clock, so a plain change to `<=` alters the model. The file belongs to the shared library that every IP uses. |
+| UNUSEDPARAM | the same two files (`LPARA_TYPE_DFF2`, `_SYNC2`, `_SYNC3`) | 5 | The constants select the cell in the synthesis branch; the simulation branch does not read them. Same shared library. |
+
+The last two groups can be fixed in `000_Common` itself. That changes all IPs and needs its own order.
+
+### 10.4 RTL rule check
+
+`vlsit_rtl_check.py` on all files of `rtl` and `rtl/csr`: 65 ERROR and 8 WARN remain, in three groups.
+
+| Rule | Where | Count | Why it is not fixed |
+|---|---|---|---|
+| P14 | `m_canfd_top` 47, `m_canfd_txh` 4, `m_canfd_rxh` 3, `m_canfd_mram` 1 | 55 | `$error` in a generate block is an IEEE 1800 elaboration task. It stops the build for an illegal parameter value (REQ-PARAM-002). The checker takes it for a simulation task. Placing it under `ifndef VLSIT_SYNTHESIS` would silence the checker but also remove the check from synthesis. |
+| NAM-TBL | `m_vlsit_csr_canfd` | 10 | Data ports whose register or field name contains `clk` (for example `cfd_tt_clk`, `clk_err`). They are not clocks. The names come from the register map; a new name would change the software interface. |
+| PAR-03 | `m_vlsit_csr_canfd` | 8 | The numbers are copy indexes of a repeated register in the read decode (`32'd2` with element `[2]`). A named constant would only repeat the number. |
+
 ## Appendix A — RTL rule check (not lint)
+
+**State of 2026-12-05; the current result is in section 10.4.**
 
 Current run: `vlsit_rtl_check.py check rtl`, report `lint/lint_20261205/rule_check_rtl_20261205.md`.
 

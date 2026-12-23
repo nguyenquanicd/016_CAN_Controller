@@ -1,0 +1,22 @@
+### pattern: i_cfd_ctrl_rest|i_rest\b
+== rtl\m_canfd_bsp.sv (5)
+  70: input  wire                            i_cfd_ctrl_rest,
+  587: ~i_cfd_ctrl_mon & ~i_cfd_ctrl_rest & i_timing_cfg_valid &
+  602: ~i_cfd_ctrl_mon & ~i_cfd_ctrl_rest & i_timing_cfg_valid &
+  741: (i_cfd_ctrl_rest && reg_fsm_bsp_current_state != ENUM_ST_ACK))
+  1245: w_rest_exc = i_cfd_ctrl_rest & ((w_fsm_bsp_nxt_state == ENUM_ST_ERR_FLAG) |
+== rtl\m_canfd_dcls.sv (2)
+  511: .i_cfd_ctrl_rest (d_w_cfg_can_10),
+  649: .i_cfd_ctrl_rest (d_w_cfg_can_10),
+== rtl\m_canfd_eml.sv (2)
+  45: input  wire        i_cfd_ctrl_rest,
+  167: end else if (i_cfd_ctrl_rest) begin
+== rtl\m_canfd_top.sv (3)
+  1493: .i_cfd_ctrl_rest             (w_cfg_can[10]),
+  1632: .i_cfd_ctrl_rest         (w_cfg_can[10]),
+  1963: .i_cfd_ctrl_rest             (w_cfd_ctrl_rest),
+== rtl\m_canfd_txh.sv (3)
+  105: input  wire                      i_cfd_ctrl_rest,
+  700: ~i_cfd_ctrl_rest & ~i_cfd_sts_bus_off & i_tx_permit & ~reg_active_tt_trigger &
+  902: ~i_cfd_ctrl_mon & ~i_cfd_ctrl_rest & ~i_cfd_sts_bus_off & i_tx_permit;
+RESULT: 15 hits in 37 files

@@ -1,0 +1,27 @@
+### similar /i_clk_stop_req\s*&/ (rc=0)
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_pwr.sv (3)
+  155: assign w_stop_cond = i_clk_stop_req & i_bus_idle & ~i_frame_active & ~w_tx_busy & ~i_init;
+  298: reg_clk_stop_ack <= i_clk_stop_req & i_init & ~i_frame_active;
+  299: reg_clkc_stop_ack <= i_clk_stop_req & i_init & ~i_frame_active &
+RESULT: 3 hits in 37 files
+
+### similar /reg_\w*stop\w*\s*<=/ (rc=0)
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_pwr.sv (6)
+  293: reg_clk_stop_ack <= 1'b0;
+  294: reg_clkc_stop_ack <= 1'b0;
+  298: reg_clk_stop_ack <= i_clk_stop_req & i_init & ~i_frame_active;
+  299: reg_clkc_stop_ack <= i_clk_stop_req & i_init & ~i_frame_active &
+  307: reg_stop_cond_d <= 1'b0;
+  311: reg_stop_cond_d <= w_stop_cond;
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_top.sv (6)
+  1444: reg_local_stop <= 1'b0;
+  1447: 2'b1?: reg_local_stop <= 1'b1;
+  1448: 2'b01: reg_local_stop <= 1'b0;
+  1449: default: reg_local_stop <= reg_local_stop;
+  3408: reg_clk_stop_ack_bus <= 1'b0;
+  3410: reg_clk_stop_ack_bus <= w_clk_stop_ack_cdc & w_bus_quiet;
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_tt.sv (2)
+  622: reg_stopwatch <= '0;
+  1095: reg_stopwatch <= w_swatch_value;
+RESULT: 14 hits in 37 files
+

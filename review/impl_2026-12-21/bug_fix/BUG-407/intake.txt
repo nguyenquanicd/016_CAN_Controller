@@ -1,0 +1,8 @@
+Testcase:              Elaborate with `-G PARA_CANFD_SAF_LEVEL=1` and check that `u_mram` has `PARA_CANFD_SAF_RAM_EN = 0` (done with the slang AST dump; see evidence/slang_ast_L2.log)
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_top.sv:1619, m_canfd_top.sv:2041, m_canfd_top.sv:221
+RESULT: READY BUG-407 (Fix RTL)

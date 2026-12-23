@@ -1,0 +1,45 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-616_before_1",
+      "test": "covb_tt_enc",
+      "config": "L2_EN=1",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-616_after_1",
+      "test": "covb_tt_enc",
+      "config": "L2_EN=1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-616_after_nb1",
+      "test": "tt_b3_swatch",
+      "config": "default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-616_after_nb2",
+      "test": "covb_tt_tsrc",
+      "config": "L2_EN=1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-616_after_nb3",
+      "test": "covb_tt_tsrc_l1",
+      "config": "default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

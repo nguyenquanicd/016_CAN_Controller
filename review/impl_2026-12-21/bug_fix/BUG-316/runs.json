@@ -1,0 +1,37 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-316_before_1",
+      "test": "struct_ecs_numcfg",
+      "config": "static",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-316_after_nb0",
+      "test": "tt_b3_ecs",
+      "config": "TT_EN=1,L2=1,EXTSYNC=1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-316_after_nb1",
+      "test": "tt_extsync",
+      "config": "EXTSYNC=1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-316_after_struct",
+      "test": "struct_ecs_numcfg",
+      "config": "static",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

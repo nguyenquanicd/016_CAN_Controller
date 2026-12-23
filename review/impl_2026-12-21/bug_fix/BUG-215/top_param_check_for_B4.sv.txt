@@ -1,0 +1,58 @@
+// BUG-215 - block for batch B4 (owner of rtl/m_canfd_top.sv). Insert before `endmodule` of m_canfd_top.
+// The B2 modules already stop the elaboration for their own parameters (m_canfd_txh: TXH_PIPE_STAGES,
+// TXBUF_MAX, TXE_MAX, DATA_MAX; m_canfd_rxh: RXFIFO_NUM, RXF_MAX, RXBUF_MAX; m_canfd_mram: MRAM_AW).
+// This block covers the remaining items of the HDS list (section 8, "Illegal combinations") plus
+// PARA_CANFD_RXHOLD_DEPTH (D-215 option A). Note: the lint configuration `dmahs_tsext` of
+// run_lint_configs.py uses PARA_CANFD_TS_W=64 with TS_EXT_EN=1; the HDS allows 16 or 32 only, so either the
+// HDS gets "64 with PARA_CANFD_TS_EXT_EN" or that configuration is illegal - B4 to decide before enabling
+// gen_err_ts_w. DATA_MAX > 8 without FD_EN is checked here (DATA_MAX legal set is checked in m_canfd_txh).
+  generate
+    if ((PARA_CANFD_NISO_EN == 32'd1) && (PARA_CANFD_FD_EN == 32'd0)) begin : gen_err_niso
+      $error("REQ-PARAM-002: PARA_CANFD_NISO_EN needs PARA_CANFD_FD_EN");
+    end
+    if (PARA_CANFD_TDC_EN != PARA_CANFD_FD_EN) begin : gen_err_tdc
+      $error("REQ-PARAM-002: PARA_CANFD_TDC_EN must equal PARA_CANFD_FD_EN");
+    end
+    if ((PARA_CANFD_TS_EXT_EN == 32'd1) && (PARA_CANFD_TS_EN == 32'd0)) begin : gen_err_ts_ext
+      $error("REQ-PARAM-002: PARA_CANFD_TS_EXT_EN needs PARA_CANFD_TS_EN");
+    end
+    if ((PARA_CANFD_TT_L2_EN == 32'd1) && (PARA_CANFD_TT_EN == 32'd0)) begin : gen_err_tt_l2
+      $error("REQ-PARAM-002: PARA_CANFD_TT_L2_EN needs PARA_CANFD_TT_EN");
+    end
+    if ((PARA_CANFD_TT_EXTSYNC_EN == 32'd1) && (PARA_CANFD_TT_L2_EN == 32'd0)) begin : gen_err_extsync
+      $error("REQ-PARAM-002: PARA_CANFD_TT_EXTSYNC_EN needs PARA_CANFD_TT_L2_EN");
+    end
+    if ((PARA_CANFD_TS_W != 32'd16) && (PARA_CANFD_TS_W != 32'd32)) begin : gen_err_ts_w   // see note above
+      $error("REQ-PARAM-002: PARA_CANFD_TS_W must be 16 or 32");
+    end
+    if ((PARA_CANFD_PN_NUM < 32'd1) || (PARA_CANFD_PN_NUM > 32'd8)) begin : gen_err_pn_num
+      $error("REQ-PARAM-002: PARA_CANFD_PN_NUM must be 1 to 8");
+    end
+    if ((PARA_CANFD_TT_EN == 32'd1) && ((PARA_CANFD_TRIG_NUM < 32'd1) || (PARA_CANFD_TRIG_NUM > 32'd64))) begin : gen_err_trig_num
+      $error("REQ-PARAM-002: PARA_CANFD_TRIG_NUM must be 1 to 64 with TT");
+    end
+    if (PARA_CANFD_DMA_HS > 32'd1) begin : gen_err_dma_hs
+      $error("REQ-PARAM-002: PARA_CANFD_DMA_HS must be 0 or 1");
+    end
+    if ((PARA_CANFD_DATA_MAX > 32'd8) && (PARA_CANFD_FD_EN == 32'd0)) begin : gen_err_data_fd
+      $error("REQ-PARAM-002: PARA_CANFD_DATA_MAX above 8 needs PARA_CANFD_FD_EN");
+    end
+    if (PARA_CANFD_SAF_LEVEL > 32'd2) begin : gen_err_saf_level
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_LEVEL must be 0 to 2");
+    end
+    if ((PARA_CANFD_SAF_TRG_EN == 32'd1) && (PARA_CANFD_TT_EN == 32'd0)) begin : gen_err_saf_trg
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_TRG_EN needs PARA_CANFD_TT_EN");
+    end
+    if ((PARA_CANFD_SAF_DMA_EN == 32'd1) && (PARA_CANFD_DMA_EN == 32'd0)) begin : gen_err_saf_dma
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_DMA_EN needs PARA_CANFD_DMA_EN");
+    end
+    if ((PARA_CANFD_SAF_AUTO_MASK > 32'd16383) ||
+        ((PARA_CANFD_SAF_AUTO_MASK[13:0] & ~LPARA_CANFD_SAF_BUILD[13:0]) != 14'd0)) begin : gen_err_auto_mask
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_AUTO_MASK has a bit of a mechanism that is not built");
+    end
+    if ((PARA_CANFD_RXHOLD_DEPTH < 32'd2) ||
+        ((PARA_CANFD_RXHOLD_DEPTH & (PARA_CANFD_RXHOLD_DEPTH - 32'd1)) != 32'd0)) begin : gen_err_rxhold
+      $error("REQ-PARAM-002: PARA_CANFD_RXHOLD_DEPTH must be a power of two of at least 2");
+    end
+    // "any option parameter other than the mask other than 0 or 1": one check per *_EN parameter (list in section 8).
+  endgenerate

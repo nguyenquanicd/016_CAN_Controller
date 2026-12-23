@@ -1,0 +1,19 @@
+### pattern: timestamp(_can)? *<=
+== rtl\m_canfd_bsp.sv (8)
+  1363: reg_rx_timestamp <= 32'd0;
+  1436: reg_rx_timestamp <= i_rx_timestamp_can;
+  1547: reg_rx_timestamp <= i_tx_timestamp_can;
+  1815: reg_tx_result_timestamp <= '0;
+  1882: reg_tx_result_timestamp <= '0;
+  1894: reg_tx_result_timestamp <= i_tx_timestamp_can;
+  1970: reg_tx_result_timestamp <= i_tx_timestamp_can;
+  1995: reg_tx_result_timestamp <= i_tx_timestamp_can;
+== rtl\m_canfd_rxh.sv (2)
+  517: reg_frame_timestamp <= '0;
+  636: reg_frame_timestamp <= i_rx_frame_timestamp;
+== rtl\m_canfd_ts.sv (4)
+  114: reg_rx_timestamp <= '0;
+  115: reg_tx_timestamp <= '0;
+  124: reg_rx_timestamp <= w_ts_selected;
+  126: reg_tx_timestamp <= w_ts_selected;
+RESULT: 14 hits in 37 files

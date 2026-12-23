@@ -6,8 +6,9 @@ import os
 import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CSR = os.path.join(HERE, '..', 'rtl', 'csr', 'm_vlsit_csr_canfd.sv')
-OUT = os.path.join(HERE, '..', 'research', 'top_cdc_bundle_proposal_2026-11-11.md')
+IP = os.path.join(HERE, '..', '..', '..')   # the tools moved to verification/env/tools
+CSR = os.path.join(IP, 'rtl', 'csr', 'm_vlsit_csr_canfd.sv')
+OUT = os.path.join(IP, 'research', 'top_cdc_bundle_proposal_2026-11-11.md')
 csr = open(CSR, encoding='utf-8').read()
 
 

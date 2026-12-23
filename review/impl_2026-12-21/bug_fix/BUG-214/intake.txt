@@ -1,0 +1,8 @@
+Testcase:              Directed test to be written by the fix (no existing test reaches it)
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       rtl/csr/m_vlsit_csr_canfd.sv:4521, rtl/m_canfd_rxh.sv:473
+RESULT: READY BUG-214 (Fix RTL)

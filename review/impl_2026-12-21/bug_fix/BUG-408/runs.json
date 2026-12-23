@@ -1,0 +1,21 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-408_before_1",
+      "test": "check_b4_structural.py elab_illegal",
+      "config": "slang -G (l2/extsync/trig rows)",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-408_after_1",
+      "test": "check_b4_structural.py elab_illegal",
+      "config": "slang -G (l2/extsync/trig rows)",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

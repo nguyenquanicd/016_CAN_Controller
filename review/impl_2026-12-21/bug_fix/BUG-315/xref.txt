@@ -1,0 +1,65 @@
+== reg_err_level: assign 15, decl 1, read 3
+  m_canfd_tt.sv:249  decl    -                        logic [1:0] reg_err_level;
+  m_canfd_tt.sv:545  read    p_com_sts                o_tt_err_level_can = reg_err_level;
+  m_canfd_tt.sv:605  assign  p_ff_tt_ctrl             reg_err_level <= '0;
+  m_canfd_tt.sv:657  read    p_ff_tt_ctrl             reg_err_level_prev <= reg_err_level;
+  m_canfd_tt.sv:658  read    p_ff_tt_ctrl             if (!i_init && (reg_err_level != reg_err_level_prev))
+  m_canfd_tt.sv:691  assign  p_ff_tt_ctrl             reg_err_level <= '0;
+  m_canfd_tt.sv:779  assign  p_ff_tt_ctrl             reg_err_level <= 2'(LPARA_TT_SEVERE);
+  m_canfd_tt.sv:807  assign  p_ff_tt_ctrl             reg_err_level <= 2'(LPARA_TT_SEVERE);
+  m_canfd_tt.sv:959  assign  p_ff_tt_ctrl             reg_err_level <= 2'(LPARA_TT_SEVERE);
+  m_canfd_tt.sv:985  assign  p_ff_tt_ctrl             reg_err_level <= 2'(LPARA_TT_SEVERE);
+  m_canfd_tt.sv:1004  assign  p_ff_tt_ctrl             reg_err_level <= 2'(LPARA_TT_SEVERE);
+  m_canfd_tt.sv:1009  assign  p_ff_tt_ctrl             reg_err_level <= 2'(LPARA_TT_SEVERE);
+  m_canfd_tt.sv:1015  assign  p_ff_tt_ctrl             reg_err_level <= 2'(LPARA_TT_SEVERE);
+  m_canfd_tt.sv:1032  assign  p_ff_tt_ctrl             reg_err_level <= 2'(LPARA_TT_SEVERE);
+  m_canfd_tt.sv:1112  assign  p_ff_tt_ctrl             reg_err_level <= 2'(LPARA_TT_SEVERE);
+  m_canfd_tt.sv:1123  assign  p_ff_tt_ctrl             3'b1??:   reg_err_level <= 2'(LPARA_TT_SEVERE);
+  m_canfd_tt.sv:1124  assign  p_ff_tt_ctrl             3'b01?:   reg_err_level <= 2'(LPARA_TT_ERR);
+  m_canfd_tt.sv:1125  assign  p_ff_tt_ctrl             3'b001:   reg_err_level <= 2'd1;
+  m_canfd_tt.sv:1126  assign  p_ff_tt_ctrl             default:  reg_err_level <= reg_err_level;
+== reg_tt_fail: assign 10, decl 1, read 7
+  m_canfd_tt.sv:251  decl    -                        logic reg_tt_fail;
+  m_canfd_tt.sv:512  read    p_com_reference_frame    i_tx_permit_power_can & ~reg_tt_fail;
+  m_canfd_tt.sv:520  read    p_ff_ref_hold            else if (i_init | i_sof_sample_can | reg_tt_fail)
+  m_canfd_tt.sv:532  read    p_com_tx_window          i_tx_permit_power_can & ~reg_tt_fail & ~i_init & i_cdc_ready_can) |
+  m_canfd_tt.sv:533  read    p_com_tx_window          reg_ref_hold | (w_ref_due & i_tm_en & i_tx_permit_power_can & ~reg_tt_fail);
+  m_canfd_tt.sv:544  read    p_com_sts                o_tt_fail_can = reg_tt_fail;
+  m_canfd_tt.sv:607  assign  p_ff_tt_ctrl             reg_tt_fail <= 1'b0;
+  m_canfd_tt.sv:693  assign  p_ff_tt_ctrl             reg_tt_fail <= 1'b0;
+  m_canfd_tt.sv:778  assign  p_ff_tt_ctrl             reg_tt_fail <= 1'b1;
+  m_canfd_tt.sv:806  assign  p_ff_tt_ctrl             reg_tt_fail <= 1'b1;
+  m_canfd_tt.sv:958  assign  p_ff_tt_ctrl             reg_tt_fail <= 1'b1;
+  m_canfd_tt.sv:984  assign  p_ff_tt_ctrl             reg_tt_fail <= 1'b1;
+  m_canfd_tt.sv:1008  assign  p_ff_tt_ctrl             reg_tt_fail <= 1'b1;
+  m_canfd_tt.sv:1014  assign  p_ff_tt_ctrl             reg_tt_fail <= 1'b1;
+  m_canfd_tt.sv:1031  assign  p_ff_tt_ctrl             reg_tt_fail <= 1'b1;
+  m_canfd_tt.sv:1111  assign  p_ff_tt_ctrl             reg_tt_fail <= 1'b1;
+  m_canfd_tt.sv:1122  read    p_ff_tt_ctrl             casez ({reg_tt_fail, reg_irq_event[LPARA_EVT_TXO], reg_irq_event[LPARA_EVT_TXU]})
+  m_canfd_tt.sv:1149  read    assign                   assign o_tt_active_can = (i_tt_mode != 2'd0) & ~reg_tt_fail;
+== w_tt_fail_can: connect 1, decl 1, read 1
+  m_canfd_top.sv:664  decl    -                        logic w_tt_fail_can;
+  m_canfd_top.sv:1286  read    p_ff_txreq_pend          .i_sts_can                     ({w_ts_count, w_tt_master_st_can, w_wake_src_bus, w_wake_sr
+  m_canfd_top.sv:2338  connect assign                   .o_tt_fail_can                (w_tt_fail_can),
+  NOTE: no assignment found; w_tt_fail_can is an input or driven elsewhere
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 40 references in 37 files

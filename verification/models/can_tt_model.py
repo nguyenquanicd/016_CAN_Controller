@@ -130,6 +130,121 @@ def tx_error_level(n_activated, ett):
     return 1 if n_activated < ett else 2 if n_activated > ett else 0
 
 
+def common_cycle(c1, c2):
+    """Two cycle codes are active in a common basic cycle (HDS 10.13.4)."""
+    return any(cycle_code_match(c1, k) and cycle_code_match(c2, k) for k in range(64))
+
+
+def hw_config_errors(trigs, is_master, tew):
+    """Configuration errors that HDS 10.13.4 lists as checked by the hardware (BUG-314; the software rules of D-314-2 are
+    not checked). trigs: the loaded words in list order (an EndOfList word may appear). Returns a list of strings."""
+    errs = []
+    watch_seen = False
+    for k, g in enumerate(trigs):
+        if g.t == END_LIST:
+            if not watch_seen:
+                errs.append('EndOfList word %d before any Watch trigger' % k)
+            break                                           # words after an EndOfList are not used
+        if g.t in (WATCH, WATCH_GAP):
+            watch_seen = True
+        if k and g.mark < trigs[k - 1].mark:
+            errs.append('trigger %d is not sorted by time mark' % k)
+        if g.t == TX_MERGED:
+            nxt = trigs[k + 1] if k + 1 < len(trigs) else None
+            if nxt is None or nxt.t not in (TX_SINGLE, TX_MERGED):
+                errs.append('merged trigger %d not followed by a single or merged trigger' % k)
+        if g.t == RX_TRIG:
+            prev_tx = [h for h in trigs[:k] if h.t in (TX_SINGLE, TX_MERGED)]
+            if prev_tx and common_cycle(prev_tx[-1].code, g.code) and prev_tx[-1].mark <= g.mark < prev_tx[-1].mark + tew:
+                errs.append('Rx trigger %d inside the Tx_Enable window of the previous Tx trigger' % k)
+            if k and trigs[k - 1].t == TX_MERGED:
+                errs.append('Rx trigger %d follows a merged trigger' % k)
+        if k and g.mark == trigs[k - 1].mark and common_cycle(g.code, trigs[k - 1].code):
+            errs.append('triggers %d and %d have the same mark in a common cycle' % (k - 1, k))
+        if not is_master and g.t in (TX_REF, TX_REF_GAP):
+            errs.append('reference trigger %d in a node that is not a potential master (run time)' % k)
+    return errs
+
+
+def cmp_vectors(path, n_lists=24, seed=1, trig_num=16, tew=4):
+    """Vectors of TEST-051 for tb_b6x_tt.sv CASE 1 (BUG-608 of the review 2026-12-21): a level-1 time slave runs random
+    trigger lists (Tx_Trigger_Single, Tx_Trigger_Merged chains, Rx_Trigger, a closing Watch_Trigger behind the next
+    reference, random cycle codes, matrix cycles of 1 to 64 basic cycles, 1 to trig_num words); about one list in four
+    carries one configuration error of 10.13.4 (unsorted, merged last or before an Rx trigger, Rx inside a Tx_Enable
+    window, equal marks in a common cycle, EndOfList before Watch, a Tx_Ref_Trigger in a slave).
+    Lines: 'L k ccm ntrig period cycles ett cfe' ; 'G type msg code mark' per word ; 'C count txmask mrgmask rxmask'
+    (hex, bit = message number = word index) per basic cycle ; 'E'."""
+    import random
+    rng = random.Random(seed)
+
+    def rnd_code():
+        per = rng.choice([1, 1, 2, 4, 8, 16, 32, 64])
+        return code_for(per, rng.randrange(per)) if per > 1 else rng.randint(0, 1)
+
+    nerr = 0
+    with open(path, 'w') as f:
+        for k in range(n_lists):
+            ccm = rng.choice([0, 1, 3, 7, 15, 63]) if k else 63
+            n_act = rng.randint(1, trig_num - 1)
+            trigs = []
+            m = 8
+            while len(trigs) < n_act:
+                r = rng.random()
+                if r < 0.25 and len(trigs) + 2 <= n_act:          # merged chain: merged then single (or merged, single)
+                    c = rnd_code()
+                    trigs.append(Trigger(TX_MERGED, m, len(trigs), c)); m += rng.randint(1, tew)
+                    trigs.append(Trigger(TX_SINGLE, m, len(trigs), c)); m += tew + rng.randint(1, 4)
+                elif r < 0.6:
+                    trigs.append(Trigger(TX_SINGLE, m, len(trigs), rnd_code())); m += tew + rng.randint(1, 4)
+                else:
+                    trigs.append(Trigger(RX_TRIG, m, len(trigs), rnd_code())); m += rng.randint(2, 6)
+            period = m + 12
+            kind = rng.randint(1, 7) if (k and rng.random() < 0.3) else 0
+            if kind == 1 and len(trigs) >= 2:
+                i = rng.randrange(1, len(trigs)); trigs[i].mark = trigs[i - 1].mark - 1
+            elif kind == 2:
+                trigs[-1] = Trigger(TX_MERGED, trigs[-1].mark, trigs[-1].msg, trigs[-1].code)
+            elif kind == 3:
+                trigs.append(Trigger(TX_MERGED, m, len(trigs), 0)); trigs.append(Trigger(RX_TRIG, m + 2, len(trigs), 0))
+                period = m + 14
+            elif kind == 4:
+                trigs.append(Trigger(TX_SINGLE, m, len(trigs), 0)); trigs.append(Trigger(RX_TRIG, m + rng.randint(0, tew - 1), len(trigs), 0))
+                period = m + 14
+            elif kind == 5:
+                trigs.append(Trigger(RX_TRIG, m, len(trigs), 0)); trigs.append(Trigger(RX_TRIG, m, len(trigs), 0))
+                period = m + 14
+            elif kind == 6:
+                trigs.append(Trigger(TX_REF, m, len(trigs), 0)); period = m + 14
+            elif kind == 7:
+                trigs.insert(rng.randrange(len(trigs) + 1), Trigger(END_LIST, 0xFFFF, 0, 0))
+            trigs = trigs[:trig_num - 1]
+            trigs.append(Trigger(WATCH, period + 20, 0, 0))   # behind the next reference: never reached
+            for i, g in enumerate(trigs):
+                if g.t in (TX_SINGLE, TX_MERGED, RX_TRIG):
+                    g.msg = i
+            errs = hw_config_errors(trigs, False, tew)
+            cfe = 1 if errs else 0
+            nerr += cfe
+            ncyc = 4 if cfe else min(3 * (ccm + 1) + 1, 70)
+            used = []
+            for g in trigs:
+                if g.t == END_LIST:
+                    break
+                used.append(g)
+            ett = sum(1 for c in range(ccm + 1) for g in used if g.t in (TX_SINGLE, TX_MERGED) and cycle_code_match(g.code, c))
+            f.write('L %d %d %d %d %d %d %d\n' % (k, ccm, len(trigs), period, ncyc, min(ett, 255), cfe))
+            for g in trigs:
+                f.write('G %d %d %d %d\n' % (g.t, g.msg, g.code, g.mark))
+            for j in range(ncyc):
+                c = j % (ccm + 1)
+                tx = sum(1 << g.msg for g in used if g.t in (TX_SINGLE, TX_MERGED) and cycle_code_match(g.code, c))
+                mg = sum(1 << g.msg for g in used if g.t == TX_MERGED and cycle_code_match(g.code, c))
+                rx = sum(1 << g.msg for g in used if g.t == RX_TRIG and cycle_code_match(g.code, c))
+                f.write('C %d %x %x %x\n' % (c, tx, mg, rx))
+        f.write('E\n')
+    return n_lists, nerr
+
+
 def selftest():
     ok = True
 
@@ -190,4 +305,10 @@ def selftest():
 
 
 if __name__ == '__main__':
+    if len(sys.argv) > 2 and sys.argv[1] == 'cmpvectors':
+        # python can_tt_model.py cmpvectors OUT [N_LISTS] [SEED]
+        a = sys.argv[2:]
+        n, ne = cmp_vectors(a[0], int(a[1]) if len(a) > 1 else 24, int(a[2]) if len(a) > 2 else 1)
+        print('wrote %s: %d lists, %d with a configuration error' % (a[0], n, ne))
+        sys.exit(0)
     sys.exit(selftest())

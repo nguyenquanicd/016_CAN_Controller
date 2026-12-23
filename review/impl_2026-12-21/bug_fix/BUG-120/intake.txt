@@ -1,0 +1,8 @@
+Testcase:              Directed test to be written by the fix (no existing test reaches it)
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        Specification defect
+Engineer Confirmation: Update document
+Status:                Open
+Root-cause refs:       m_canfd_bsp.sv:2113, m_canfd_crc.sv:17
+GATE: decision is 'Update document'; RTL must not be edited for this bug

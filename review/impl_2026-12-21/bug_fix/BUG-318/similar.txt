@@ -1,0 +1,7 @@
+== rtl\m_canfd_top.sv (1)
+  1986: .i_tt_mode_act_bus           (PARA_CANFD_TT_EN[0] & (|w_cfd_tt_cfg_tt_mode)),
+== rtl\m_canfd_tt.sv (3)
+  376: assign w_cache_start = reg_init_d & ~i_init & i_tt_en & (i_tt_mode != 2'd0);
+  529: o_tx_permit_can = (PARA_CANFD_TT_EN != 32'd1) | ~i_tt_en | (i_tt_mode == 2'd0) |
+  1149: assign o_tt_active_can = (i_tt_mode != 2'd0) & ~reg_tt_fail;
+RESULT: 4 hits in 37 files

@@ -1,0 +1,8 @@
+Testcase:              level-2 system test (master + slave) that applies `sgt` and checks the slave global time two cycles later; or an SVA that `global_offset` is unchanged by a refe
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_tt.sv:1051, m_canfd_tt.sv:744
+RESULT: READY BUG-303 (Fix RTL)

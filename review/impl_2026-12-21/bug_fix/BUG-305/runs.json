@@ -1,0 +1,29 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-305_before_1",
+      "test": "bsp_ttref_b3",
+      "config": "default",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-305_before_v54",
+      "test": "bsp_ttref_b3",
+      "config": "default",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-305_after_1",
+      "test": "bsp_ttref_b3",
+      "config": "default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

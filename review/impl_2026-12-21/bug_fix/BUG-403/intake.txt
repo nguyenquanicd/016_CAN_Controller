@@ -1,0 +1,8 @@
+Testcase:              directed test: raise i_trcv_wake in NORMAL, request sleep, observe o_wake_req (expected 1 after the entry).
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_pwr.sv:128, m_canfd_wake.sv:73
+RESULT: READY BUG-403 (Fix RTL)

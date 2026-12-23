@@ -1,0 +1,18 @@
+== rtl\m_canfd_rxh.sv (8)
+  217: logic [5:0] w_frame_payload_words;
+  223: logic [31:0] w_store_data;
+  295: for (genvar g_payload_word = 0; g_payload_word < LPARA_DATA_WORDS; g_payload_word = g_payload_word +
+  386: w_frame_payload_words = 6'((w_frame_payload_bytes + 7'd3) >> 2);
+  406: w_store_data = 32'd0;
+  407: if ((32'(reg_data_word_idx) < LPARA_DATA_WORDS) && (reg_data_word_idx < w_frame_payload_words))
+  408: w_store_data = w_frame_payload[reg_data_word_idx[LPARA_DATA_IDX_W-1:0]];
+  864: reg_ram_wdata <= w_store_data;
+== rtl\m_canfd_txh.sv (7)
+  256: logic [5:0] reg_payload_words;
+  984: reg_payload_words <= '0;
+  1188: reg_payload_words <= 6'((w_selected_payload_bytes + 7'd3) / 7'd4);
+  1191: reg_tx_frame[31:0] <= reg_header0[w_selected_idx];
+  1192: reg_tx_frame[63:32] <= {reg_header1[w_selected_idx][31:20], w_selected_payload_dlc,
+  1359: reg_tx_frame[128 + (reg_payload_word_idx * 32) +: 32] <= i_tx_ram_rdata;
+  1360: if ((reg_payload_word_idx + 6'd1) >= reg_payload_words)
+RESULT: 15 hits in 37 files

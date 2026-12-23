@@ -1,0 +1,24 @@
+### similar /ENUM_ST_NORMAL/ (rc=0)
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_pwr.sv (10)
+  81: ENUM_ST_NORMAL     = LPARA_PWR_NORMAL[2:0],
+  132: assign w_sleep_refuse = (reg_fsm_pwr_current_state == ENUM_ST_NORMAL) & i_sleep_req &
+  146: assign o_trcv_en = ((reg_fsm_pwr_current_state == ENUM_ST_NORMAL) |
+  151: assign o_tx_permit = (reg_fsm_pwr_current_state == ENUM_ST_NORMAL) & ~i_init;
+  164: ENUM_ST_NORMAL: begin
+  167: default: w_fsm_pwr_nxt_state = ENUM_ST_NORMAL;
+  176: 3'b01?: w_fsm_pwr_nxt_state = ENUM_ST_NORMAL;
+  191: w_fsm_pwr_nxt_state = ENUM_ST_NORMAL;
+  194: w_fsm_pwr_nxt_state = ENUM_ST_NORMAL;
+  202: reg_fsm_pwr_current_state <= ENUM_ST_NORMAL;
+RESULT: 10 hits in 37 files
+
+### similar /3'b100/ (rc=0)
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_bsp.sv (1)
+  1910: 4'b0001: reg_err_code <= w_rx_wire_bit ? 3'b100 : 3'b101;
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_mram.sv (1)
+  267: 3'b100: begin
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_pwr.sv (2)
+  166: 3'b100: w_fsm_pwr_nxt_state = ENUM_ST_SLEEP_PEND;
+  270: 3'b100: begin
+RESULT: 4 hits in 37 files
+

@@ -1,0 +1,45 @@
+== w_txb_key_flat: assign 1, decl 1, read 2
+  m_canfd_txh.sv:223  decl    -                        logic [PARA_CANFD_TXBUF_MAX*35-1:0] w_txb_key_flat;
+  m_canfd_txh.sv:530  assign  assign                   assign w_txb_key_flat[g_hdr*35 +: 35] = {reg_header1[g_hdr][31:27], reg_header0[g_hdr][28:
+  m_canfd_txh.sv:685  read    p_com_normal_candidate   reg_cache_valid, w_key_bad, reg_confirmed, w_txb_hdr_trtx, w_txb_key_flat);
+  m_canfd_txh.sv:710  read    p_com_pipeline_candidate reg_cache_valid, w_key_bad, reg_confirmed, w_txb_hdr_trtx, w_txb_key_flat);
+== reg_header0: assign 2, decl 1, read 7
+  m_canfd_txh.sv:216  decl    -                        logic [31:0] reg_header0 [PARA_CANFD_TXBUF_MAX-1:0];
+  m_canfd_txh.sv:530  read    assign                   assign w_txb_key_flat[g_hdr*35 +: 35] = {reg_header1[g_hdr][31:27], reg_header0[g_hdr][28:
+  m_canfd_txh.sv:531  read    assign                   reg_header0[g_hdr][30]};
+  m_canfd_txh.sv:541  read    assign                   assign w_key_bad[g_key] = i_txc_chk_en_bus & (^reg_header0[g_key] ^ reg_key_par0[g_key]) |
+  m_canfd_txh.sv:773  read    p_com_tx_candidate_sel   if (reg_header0[w_selected_idx][29])
+  m_canfd_txh.sv:775  read    p_com_tx_candidate_sel   if (!reg_header0[w_selected_idx][29] &&
+  m_canfd_txh.sv:1010  assign  p_ff_canfd_txh           reg_header0[w_reset_idx] <= '0;
+  m_canfd_txh.sv:1172  read    p_ff_canfd_txh           reg_active_header0 <= reg_header0[w_selected_idx];
+  m_canfd_txh.sv:1191  read    p_ff_canfd_txh           reg_tx_frame[31:0] <= reg_header0[w_selected_idx];
+  m_canfd_txh.sv:1255  assign  p_ff_canfd_txh           reg_header0[reg_cache_idx] <= i_tx_ram_rdata;
+== f_win_pair: assign 5, read 2
+  m_canfd_txh.sv:508  read    -                        function automatic logic [41:0] f_win_pair(input logic [41:0] i_a, i_b,
+  m_canfd_txh.sv:515  assign  -                        3'b0??: f_win_pair = i_b;
+  m_canfd_txh.sv:516  assign  -                        3'b10?: f_win_pair = i_a;
+  m_canfd_txh.sv:517  assign  -                        3'b111: f_win_pair = i_a;
+  m_canfd_txh.sv:518  assign  -                        3'b110: f_win_pair = i_b;
+  m_canfd_txh.sv:519  assign  -                        default: f_win_pair = '0;
+  m_canfd_txh.sv:589  read    assign                   w_node[w_i - 1] = f_win_pair(w_node[2*w_i - 1], w_node[2*w_i], i_prio_mode);
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 21 references in 37 files

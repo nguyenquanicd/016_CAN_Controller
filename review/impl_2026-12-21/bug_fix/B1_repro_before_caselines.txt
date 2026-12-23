@@ -1,0 +1,89 @@
+[b1_bsp_ts_arbloss] regression_b1_bsp_ts_arbloss_20261222T120658_959107Z
+FAIL BUG-103 ts_arbloss stored=1 id=123 rx timestamp=0, counter at the SOF sample=1136
+TB FAIL RTR_EN=1 CASE=ts_arbloss (1 failures)
+[b1_bsp_ovl_after_err] regression_b1_bsp_ovl_after_err_20261222T120749_589796Z
+FAIL BUG-104 ovl_delim_after_err overload flag 6 bits (6), overload delimiter 1 bits (expected 8)
+FAIL BUG-105 interm_after_ovl_err intermission after the overload frame 2 bits (expected 3), then state 1 (1 = IDLE)
+TB FAIL RTR_EN=1 CASE=ovl_after_err (2 failures)
+[b1_bsp_interm_after_ovl] regression_b1_bsp_interm_after_ovl_20261222T120843_719168Z
+FAIL BUG-105 interm_after_ovl_bit1 stored=1 overload delimiter 8 bits (8), intermission after it 2 bits (expected 3)
+FAIL BUG-105 interm_after_ovl_bit2 stored=1 overload delimiter 8 bits (8), intermission after it 1 bits (expected 3)
+TB FAIL RTR_EN=1 CASE=interm_after_ovl (2 failures)
+[b1_bsp_sof_after_ack2] regression_b1_bsp_sof_after_ack2_20261222T120930_680621Z
+FAIL BUG-106 sof_after_ack2 frames stored=1 (expected 2), last id=123 (expected 2B5)
+TB FAIL RTR_EN=1 CASE=sof_after_ack2 (1 failures)
+[b1_bsp_rtr_rx] regression_b1_bsp_rtr_rx_20261222T121010_292727Z
+PASS BUG-107 rtr_rx_success RTR_EN=1 rx_success=1 (expected 1) stored=1 (expected 1)
+TB PASS RTR_EN=1 CASE=rtr_rx (0 failures)
+[b1_bsp_rtr_rx_rtr0] regression_b1_bsp_rtr_rx_rtr0_20261222T121052_172934Z
+FAIL BUG-107 rtr_rx_success RTR_EN=0 rx_success=0 (expected 1) stored=0 (expected 0)
+TB FAIL RTR_EN=0 CASE=rtr_rx (1 failures)
+[b1_bsp_ovl_bit_err] regression_b1_bsp_ovl_bit_err_20261222T121141_732118Z
+FAIL BUG-108/BUG-115 ovl_bit_err_passive bit-error-in-flag events during the overload flag=0 (expected >= 1), overload entered=1
+TB FAIL RTR_EN=1 CASE=ovl_bit_err (1 failures)
+[b1_bsp_dlc_fd_off] regression_b1_bsp_dlc_fd_off_20261222T121211_838669Z
+FAIL BUG-109 dlc_fd_off DLC on the wire=12 (expected <= 8)
+TB FAIL RTR_EN=1 CASE=dlc_fd_off (1 failures)
+[b1_bsp_rx_crc_lec] regression_b1_bsp_rx_crc_lec_20261222T121245_105884Z
+FAIL BUG-110 rx_crc_lec error starts=0 (expected >= 1) last code=0 (expected 6 = CRC)
+TB FAIL RTR_EN=1 CASE=rx_crc_lec (1 failures)
+[b1_bsp_sts_rbrs_resi] regression_b1_bsp_sts_rbrs_resi_20261222T121326_289103Z
+FAIL BUG-113 sts_rbrs_resi stored=1 cfd_sts.rbrs=0 resi=0 (expected 1 1)
+TB FAIL RTR_EN=1 CASE=sts_rbrs_resi (1 failures)
+[b1_bsp_rx_brs_brse0] regression_b1_bsp_rx_brs_brse0_20261222T121401_969144Z
+FAIL BUG-121 rx_brs_brse0 stored=1 stored BRS=0 (expected 1, the received bit)
+TB FAIL RTR_EN=1 CASE=rx_brs_brse0 (1 failures)
+[b1_bsp_ovl_dom_after] regression_b1_bsp_ovl_dom_after_20261222T121430_911683Z
+FAIL BUG-114 ovl_dom_after dominant-after-flag events=1 (expected 0), stored=1
+TB FAIL RTR_EN=1 CASE=ovl_dom_after (1 failures)
+[b1_bsp_passive_ack_init] regression_b1_bsp_passive_ack_init_20261222T121501_276416Z
+FAIL BUG-116 passive_ack_init ACK-error flag reached=1, TEC events after INIT release=1 (expected 0)
+TB FAIL RTR_EN=1 CASE=passive_ack_init (1 failures)
+[b1_bsp_cfg_invalid] regression_b1_bsp_cfg_invalid_20261222T121532_156389Z
+FAIL BUG-117 cfg_invalid_silent dominant bits driven=1 (expected 0), samples outside INTEG=73 (expected 0)
+TB FAIL RTR_EN=1 CASE=cfg_invalid (1 failures)
+[b1_bsp_silent_flag] regression_b1_bsp_silent_flag_20261222T121605_356200Z
+FAIL BUG-118 silent_flag bit-error-in-flag events=6 (expected 0)
+TB FAIL RTR_EN=1 CASE=silent_flag (1 failures)
+[b1_bsp_mon_flag] regression_b1_bsp_mon_flag_20261222T121637_250475Z
+FAIL BUG-126 mon_flag bit-error-in-flag events=6 (expected 0)
+TB FAIL RTR_EN=1 CASE=mon_flag (1 failures)
+[b1_bsp_del_dom_stale] regression_b1_bsp_del_dom_stale_20261222T121708_890327Z
+PASS BUG-125 del_dom_control rule-6 event after 8 dominant delimiter samples (expected 8)
+FAIL BUG-125 del_dom_stale rule-6 event after 7 dominant delimiter samples (expected 8)
+TB FAIL RTR_EN=1 CASE=del_dom_stale (1 failures)
+[b1_bsp_rtr_tx] regression_b1_bsp_rtr_tx_20261222T121739_565750Z
+PASS BUG-119 rtr_tx RTR_EN=1 remote frames sent=1 (expected 1)
+TB PASS RTR_EN=1 CASE=rtr_tx (0 failures)
+[b1_bsp_rtr_tx_rtr0] regression_b1_bsp_rtr_tx_rtr0_20261222T121810_207550Z
+FAIL BUG-119 rtr_tx RTR_EN=0 remote frames sent=1 (expected 0)
+TB FAIL RTR_EN=0 CASE=rtr_tx (1 failures)
+[b1_bsp_dom_stk] regression_b1_bsp_dom_stk_20261222T121840_920586Z
+FAIL BUG-122 dom_stk lim=16 dom_stk raised at dominant sample 16 (expected 17)
+FAIL BUG-122 dom_stk lim=20 dom_stk raised at dominant sample 20 (expected 21)
+TB FAIL RTR_EN=1 CASE=dom_stk (2 failures)
+[b1_bsp_busoff_integ] regression_b1_bsp_busoff_integ_20261222T121909_048055Z
+FAIL BUG-102 busoff_integ recovery samples=20, samples with bus_integrating or hard_sync_en low=20 (expected 0)
+TB FAIL RTR_EN=1 CASE=busoff_integ (1 failures)
+[b1_btl_m1] regression_b1_btl_m1_20261222T121938_915679Z
+FAIL BUG-101 seg1_lengthen m=1 SJW=1 edge at tq 6 clock 0: sample distance 15 clocks (expected 14 = N 13 + SJW x m)
+FAIL BUG-101 seg1_lengthen_mid_tq m=1 SJW=1 edge at tq 6 clock 0: sample distance 15 clocks (expected 14 = N 13 + SJW x m)
+FAIL BUG-101 seg1_on_sample_clock m=1 SJW=1 edge at tq 8 clock 0: sample distance 15 clocks (expected 14 = N 13 + SJW x m)
+FAIL BUG-101 seg2_shorten m=1 SJW=1 edge at tq 9 clock 0: sample distance 13, bit start distance 13 (expected 12 = N 13 - SJW x m)
+FAIL BUG-101 seg2_shorten_late_clock m=1 SJW=1 edge at tq 9 clock 0: sample distance 13, bit start distance 13 (expected 12 = N 13 - SJW x m)
+FAIL BUG-117 cfg_fix_held 20 clocks after the check of an illegal tuple: valid=0 cfg_fix=0 (expected 0 1)
+PASS BUG-117 cfg_fix_cleared_by_legal_tuple after a legal tuple: valid=1 cfg_fix=0 (expected 1 0)
+TB FAIL NBRP=0 NSJW=0 (6 failures)
+[b1_btl_m2] regression_b1_btl_m2_20261222T121945_263585Z
+FAIL BUG-101 seg1_lengthen m=2 SJW=2 edge at tq 6 clock 0: sample distance 31 clocks (expected 30 = N 26 + SJW x m)
+FAIL BUG-101 seg1_lengthen_mid_tq m=2 SJW=2 edge at tq 6 clock 1: sample distance 31 clocks (expected 30 = N 26 + SJW x m)
+FAIL BUG-101 seg1_on_sample_clock m=2 SJW=2 edge at tq 8 clock 1: sample distance 31 clocks (expected 30 = N 26 + SJW x m)
+FAIL BUG-101 seg2_shorten m=2 SJW=2 edge at tq 9 clock 0: sample distance 23, bit start distance 23 (expected 22 = N 26 - SJW x m)
+FAIL BUG-101 seg2_shorten_late_clock m=2 SJW=2 edge at tq 9 clock 1: sample distance 23, bit start distance 23 (expected 22 = N 26 - SJW x m)
+FAIL BUG-117 cfg_fix_held 20 clocks after the check of an illegal tuple: valid=0 cfg_fix=0 (expected 0 1)
+PASS BUG-117 cfg_fix_cleared_by_legal_tuple after a legal tuple: valid=1 cfg_fix=0 (expected 1 0)
+TB FAIL NBRP=1 NSJW=1 (6 failures)
+[b1_eml_mirror] regression_b1_eml_mirror_20261222T121953_858421Z
+PASS control rest=0 TEC=7 (7) REC=8 (8) fault cycles=0 (expected 0)
+FAIL BUG-111/BUG-112 mirror_rest TEC 7->7 REC 8->8 (held) o_saf_fault cycles=18 (expected 0)
+TB FAIL (1 failures)

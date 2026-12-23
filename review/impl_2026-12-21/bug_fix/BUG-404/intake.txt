@@ -1,0 +1,8 @@
+Testcase:              directed test with a Tx request that completes 1-5 BUS clocks after sleep_req (TEST-125 case C varies the offset only up to the entry).
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_pwr.sv:131, m_canfd_pwr.sv:164, m_canfd_pwr.sv:313
+RESULT: READY BUG-404 (Fix RTL)

@@ -1,0 +1,8 @@
+FIXED   Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_cdone_hw_set' (x1)
+FIXED   Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_done_hw_set' (x1)
+FIXED   Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_fail_hw_set' (x1)
+FIXED   Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_rxb_nd_srst_clr_bus' (x1)
+FIXED   Warning-PINCONNECTEMPTY m_canfd_top.sv: Instance pin connected by name with empty reference: 'o_txb_sts_hw_clr' (x1)
+FIXED   Warning-UNUSEDSIGNAL m_canfd_top.sv: Bits of signal are not used: 'w_cfg_can'[N] (x1)
+FIXED   Warning-UNUSEDSIGNAL m_canfd_top.sv: Bits of signal are not used: 'w_cmd_can'[N] (x1)
+RESULT: PASS baseline=36 new=29 added=0 fixed=7

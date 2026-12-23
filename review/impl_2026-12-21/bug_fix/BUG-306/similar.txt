@@ -1,0 +1,8 @@
+== rtl\m_canfd_tt.sv (6)
+  65: localparam logic [31:0] LPARA_TRIG_TX_REF_GAP = 32'd1,
+  68: localparam logic [31:0] LPARA_TRIG_WATCH = 32'd4,
+  69: localparam logic [31:0] LPARA_TRIG_WATCH_GAP = 32'd5,
+  427: (w_trigger_type == 3'(LPARA_TRIG_TX_REF_GAP)))) | reg_gap_end_req | (reg_ref_late_req & i_bus_idle_c
+  942: 3'(LPARA_TRIG_TX_REF), 3'(LPARA_TRIG_TX_REF_GAP): begin
+  995: 3'(LPARA_TRIG_WATCH), 3'(LPARA_TRIG_WATCH_GAP): begin
+RESULT: 6 hits in 37 files

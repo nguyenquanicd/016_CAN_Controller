@@ -38,8 +38,8 @@ u_bsp.i_tx_timestamp_can = u_ts.o_tx_timestamp
 u_bsp.i_rx_timestamp_can = u_ts.o_rx_timestamp
 u_bsp.i_rx_frame_full_can = u_cdc.o_rx_full_can
 # Software reset pulse of the reset unit (u_dma and u_ts also take it).
-u_dma.i_soft_reset = u_rst.o_soft_rst_pulse_bus
-u_ts.i_soft_reset = u_rst.o_soft_rst_pulse_bus
+u_dma.i_soft_rst = u_rst.o_soft_rst_pulse_bus
+u_ts.i_soft_rst = u_rst.o_soft_rst_pulse_bus
 # DMA: FIFO indices and fill levels of the handlers, watermarks and flush timeout from the CSR.
 u_dma.i_rx0_fill = u_rxh.o_cfd_rxf0_sts_fill
 u_dma.i_rx1_fill = u_rxh.o_cfd_rxf1_sts_fill

@@ -43,6 +43,7 @@ module m_canfd_pwr #(
   input  wire         i_sleep_req,
   input  wire         i_wake_bus_en,
   input  wire         i_pn_active,
+  input  wire         i_pn_on,
   input  wire         i_wake_bus_event,
   input  wire         i_wake_trcv_event,
   input  wire         i_wake_frame_event,
@@ -97,6 +98,7 @@ module m_canfd_pwr #(
   logic reg_wake_src_wuf;
   logic reg_sleep_blocked;
   logic reg_clk_stop_ack;
+  logic reg_trcv_en;
   logic reg_clkc_stop_ack;
   logic reg_stop_cond_d;
   logic reg_wake_ack_done;
@@ -108,6 +110,7 @@ module m_canfd_pwr #(
   logic w_wake_trcv_ev;
   logic w_wake_frame_ev;
   logic reg_refuse_done;
+  logic reg_sleep_refused;
   logic w_bus_sel_eff;
   logic w_restart_active;
   logic w_trcv_delay_complete;
@@ -125,34 +128,43 @@ module m_canfd_pwr #(
   // The wake detector works only while the node sleeps or is about to (10.15.5)
   assign w_wake_listen = (reg_fsm_pwr_current_state == ENUM_ST_SLEEP_PEND) |
                          (reg_fsm_pwr_current_state == ENUM_ST_SLEEP);
+  // Gate the three wake events with the detector enable
   assign w_wake_bus_ev = i_wake_bus_event & w_wake_listen;
   assign w_wake_trcv_ev = i_wake_trcv_event & w_wake_listen;
   assign w_wake_frame_ev = i_wake_frame_event & w_wake_listen;
   // A sleep request is refused in the normal state with a Tx request pending or a TT mode active
   assign w_sleep_refuse = (reg_fsm_pwr_current_state == ENUM_ST_NORMAL) & i_sleep_req &
                           (i_tt_active | w_tx_busy);
+  // Show the wake status, retained until the software acknowledge
   assign o_wake_pend = (reg_fsm_pwr_current_state == ENUM_ST_WAKE_PEND);
   assign o_wake_req = reg_wake_req;
   assign o_wake_src_bus = reg_wake_src_bus;
   assign o_wake_src_trcv = reg_wake_src_trcv;
   assign o_wake_src_wuf = reg_wake_src_wuf;
   assign o_sleep_blocked = reg_sleep_blocked;
+
+  // Without the redundant bus pair the selection stays at the primary pair
   assign w_bus_sel_eff = (PARA_CANFD_RED_EN != 32'd0) ? reg_bus_sel : 1'b0;
   // Route the protocol bit and receive pin only through the selected bus pair.
   assign o_bus_sel = w_bus_sel_eff;
   assign o_can_rx = w_bus_sel_eff ? i_can_rx_b : i_can_rx;
   assign o_can_tx = w_bus_sel_eff ? 1'b1 : i_can_tx;
   assign o_can_tx_b = w_bus_sel_eff ? i_can_tx : 1'b1;
-  assign o_trcv_en = ((reg_fsm_pwr_current_state == ENUM_ST_NORMAL) |
-                      (reg_fsm_pwr_current_state == ENUM_ST_SLEEP_PEND) |
-                      (reg_fsm_pwr_current_state == ENUM_ST_RESTART)) &
-                     (i_trcv_on | i_trcv_auto);
+  // BUG-419: registered output (REQ-RTL-002): decode of the next power state, so it follows the
+  // state register
+  assign o_trcv_en = reg_trcv_en;
+
   // Power logic permits transmission in normal mode; TTCAN applies its separate window gate.
   assign o_tx_permit = (reg_fsm_pwr_current_state == ENUM_ST_NORMAL) & ~i_init;
+  // Show the registered clock-stop acknowledges of the BUS clock and the CAN clock
   assign o_clk_stop_ack = reg_clk_stop_ack;
   assign o_clkc_stop_ack = reg_clkc_stop_ack;
   // A clock stop request needs INIT: ask for it once, when idle with nothing pending.
-  assign w_stop_cond = i_clk_stop_req & i_bus_idle & ~i_frame_active & ~w_tx_busy & ~i_init;
+  // BUG-402: not while the partial-network filter listens (sleep-pending or sleep with pn_on):
+  // INIT would stop it
+  assign w_stop_cond = i_clk_stop_req & i_bus_idle & ~i_frame_active & ~w_tx_busy & ~i_init &
+                       ~(w_wake_listen & i_pn_on);
+  // Pulse the INIT request in the first clock of the stop condition
   assign o_init_set_clk = w_stop_cond & ~reg_stop_cond_d;
   // The done pulse ends sleep_req at the wake acknowledge and when the request was refused
   assign o_wake_ack_done = reg_wake_ack_done | reg_refuse_done;
@@ -162,7 +174,8 @@ module m_canfd_pwr #(
     w_fsm_pwr_nxt_state = reg_fsm_pwr_current_state;
     casez (reg_fsm_pwr_current_state)
       ENUM_ST_NORMAL: begin
-        casez ({i_sleep_req, i_tt_active, w_tx_busy})
+        // BUG-404: a refused request does not enter the sleep later while sleep_req is still high
+        casez ({i_sleep_req & ~reg_sleep_refused, i_tt_active, w_tx_busy})
           3'b100: w_fsm_pwr_nxt_state = ENUM_ST_SLEEP_PEND;
           default: w_fsm_pwr_nxt_state = ENUM_ST_NORMAL;
         endcase
@@ -190,7 +203,7 @@ module m_canfd_pwr #(
         if (!i_init && reg_trcv_delay_done && i_bus_idle && !i_sleep_req)
           w_fsm_pwr_nxt_state = ENUM_ST_NORMAL;
       end
-      default: begin
+      default: begin   // COV: unused state codes 5..7
         w_fsm_pwr_nxt_state = ENUM_ST_NORMAL;
       end
     endcase
@@ -204,7 +217,8 @@ module m_canfd_pwr #(
       reg_fsm_pwr_current_state <= w_fsm_pwr_nxt_state;
   end
 
-  // Retain wake causes until software acknowledges the wake request.
+  // Retain wake causes until software acknowledges the wake request; the acknowledge wins over a
+  // new event of the same clock.
   always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_wake_sts
     if (!i_rst_n_can) begin
       reg_wake_req <= 1'b0;
@@ -213,27 +227,26 @@ module m_canfd_pwr #(
       reg_wake_src_wuf <= 1'b0;
       reg_sleep_blocked <= 1'b0;
     end else begin
-      if (w_sleep_refuse)
-        reg_sleep_blocked <= 1'b1;
-      if (w_wake_bus_ev) begin
-        reg_wake_req <= 1'b1;
-        reg_wake_src_bus <= 1'b1;
-      end
-      if (w_wake_trcv_ev) begin
-        reg_wake_req <= 1'b1;
-        reg_wake_src_trcv <= 1'b1;
-      end
-      if (w_wake_frame_ev) begin
-        reg_wake_req <= 1'b1;
-        reg_wake_src_wuf <= 1'b1;
-      end
-      if (i_wake_ack) begin
-        reg_wake_req <= 1'b0;
-        reg_wake_src_bus <= 1'b0;
-        reg_wake_src_trcv <= 1'b0;
-        reg_wake_src_wuf <= 1'b0;
+      if (i_wake_ack)
         reg_sleep_blocked <= 1'b0;
-      end
+      else if (w_sleep_refuse)
+        reg_sleep_blocked <= 1'b1;
+      if (i_wake_ack)
+        reg_wake_src_bus <= 1'b0;
+      else if (w_wake_bus_ev)
+        reg_wake_src_bus <= 1'b1;
+      if (i_wake_ack)
+        reg_wake_src_trcv <= 1'b0;
+      else if (w_wake_trcv_ev)
+        reg_wake_src_trcv <= 1'b1;
+      if (i_wake_ack)
+        reg_wake_src_wuf <= 1'b0;
+      else if (w_wake_frame_ev)
+        reg_wake_src_wuf <= 1'b1;
+      if (i_wake_ack)
+        reg_wake_req <= 1'b0;
+      else if (w_wake_bus_ev || w_wake_trcv_ev || w_wake_frame_ev)
+        reg_wake_req <= 1'b1;
     end
   end
 
@@ -270,13 +283,24 @@ module m_canfd_pwr #(
         3'b100: begin
           reg_trcv_div <= reg_trcv_div + 6'd1;
         end
-        default: begin
+        default: begin   // COV: casez patterns 0??, 11?, 101, 100 cover all 8 values
           reg_trcv_div <= reg_trcv_div;
           reg_trcv_count <= reg_trcv_count;
           reg_trcv_delay_done <= reg_trcv_delay_done;
         end
       endcase
     end
+  end
+
+  // Enable the transceiver in the states that use the bus, when it is switched on (BUG-419)
+  always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_trcv_en
+    if (!i_rst_n_can)
+      reg_trcv_en <= 1'b0;
+    else
+      reg_trcv_en <= ((w_fsm_pwr_nxt_state == ENUM_ST_NORMAL) |
+                      (w_fsm_pwr_nxt_state == ENUM_ST_SLEEP_PEND) |
+                      (w_fsm_pwr_nxt_state == ENUM_ST_RESTART)) &
+                     (i_trcv_on | i_trcv_auto);
   end
 
   // Change the active bus pair only while the bus is idle or INIT is asserted.
@@ -295,9 +319,12 @@ module m_canfd_pwr #(
     end else begin
       // With INIT set the frame engine is in the integration state, not the idle state: only a
       // frame in progress keeps the acknowledges down
-      reg_clk_stop_ack <= i_clk_stop_req & i_init & ~i_frame_active;
-      reg_clkc_stop_ack <= i_clk_stop_req & i_init & ~i_frame_active &
-                           ~i_wake_bus_en & ~i_pn_active;
+      // BUG-402: the sleep state with the partial-network filter active replaces INIT for the BUS
+      // clock stop;
+      // BUG-409: no acknowledge with a Tx request pending; the CAN clock stop needs pn_on = 0
+      reg_clk_stop_ack <= i_clk_stop_req & (i_init | i_pn_active) & ~i_frame_active & ~w_tx_busy;
+      reg_clkc_stop_ack <= i_clk_stop_req & i_init & ~i_frame_active & ~w_tx_busy &
+                           ~i_wake_bus_en & ~i_pn_on;
     end
   end
 
@@ -312,6 +339,17 @@ module m_canfd_pwr #(
       reg_wake_ack_done <= i_wake_ack;
       reg_refuse_done <= w_sleep_refuse;
     end
+  end
+
+  // BUG-404: remember a refused sleep request until sleep_req falls (the done pulse clears it in
+  // BUS)
+  always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_sleep_refused
+    if (!i_rst_n_can)
+      reg_sleep_refused <= 1'b0;
+    else if (!i_sleep_req)
+      reg_sleep_refused <= 1'b0;
+    else if (w_sleep_refuse)
+      reg_sleep_refused <= 1'b1;
   end
 
 endmodule

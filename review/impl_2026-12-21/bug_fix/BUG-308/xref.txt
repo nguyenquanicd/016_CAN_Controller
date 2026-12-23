@@ -1,0 +1,44 @@
+== w_ntu_tick: assign 1, decl 1, read 8
+  m_canfd_tt.sv:291  decl    -                        logic w_ntu_tick;
+  m_canfd_tt.sv:375  assign  assign                   assign w_ntu_tick = w_micro_tick & (&reg_micro_cnt);
+  m_canfd_tt.sv:394  read    assign                   assign w_trg_read = w_ntu_tick & reg_cache_valid & ~reg_list_done & (w_cycle_match ? (reg_
+  m_canfd_tt.sv:416  read    assign                   assign w_trigger_tick_raw = w_ntu_tick & reg_cache_valid & ~reg_list_done & w_cycle_match 
+  m_canfd_tt.sv:894  read    p_ff_tt_ctrl             if (reg_ref_delay_act && w_ntu_tick) begin
+  m_canfd_tt.sv:938  read    p_ff_tt_ctrl             ((w_ntu_tick & reg_cache_valid & ~reg_list_done & ~w_cycle_match) | (w_trigger_tick_raw & 
+  m_canfd_tt.sv:939  read    p_ff_tt_ctrl             (w_ntu_tick & reg_cache_valid & ~reg_list_done & (w_trigger_mark < reg_cycle_time))})
+  m_canfd_tt.sv:1085  read    p_ff_tt_ctrl             if (w_ntu_tick && (reg_tx_window_left != 16'd0))
+  m_canfd_tt.sv:1089  read    p_ff_tt_ctrl             if (w_ntu_tick && (w_tmark_value == i_tmark)) begin
+  m_canfd_tt.sv:1106  read    p_ff_tt_ctrl             end else if (w_ntu_tick && (i_appwd_lim != 8'd0)) begin
+== reg_appwd_units: assign 4, decl 1, read 1
+  m_canfd_tt.sv:270  decl    -                        logic [7:0] reg_appwd_units;
+  m_canfd_tt.sv:620  assign  p_ff_tt_ctrl             reg_appwd_units <= '0;
+  m_canfd_tt.sv:705  assign  p_ff_tt_ctrl             reg_appwd_units <= '0;
+  m_canfd_tt.sv:1104  assign  p_ff_tt_ctrl             reg_appwd_units <= '0;
+  m_canfd_tt.sv:1109  read    p_ff_tt_ctrl             if (reg_appwd_units == (i_appwd_lim - 8'd1)) begin
+  m_canfd_tt.sv:1114  assign  p_ff_tt_ctrl             reg_appwd_units <= reg_appwd_units + 8'd1;
+== w_micro_tick: assign 1, decl 1, read 2
+  m_canfd_tt.sv:290  decl    -                        logic w_micro_tick;
+  m_canfd_tt.sv:374  assign  assign                   assign w_micro_tick = (reg_num_act != 17'd0) & (w_acc_sum >= {2'b00, reg_num_act});
+  m_canfd_tt.sv:375  read    assign                   assign w_ntu_tick = w_micro_tick & (&reg_micro_cnt);
+  m_canfd_tt.sv:753  read    p_ff_tt_ctrl             if (w_micro_tick) begin
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 20 references in 37 files

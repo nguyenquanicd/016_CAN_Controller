@@ -1,0 +1,13 @@
+### pattern: o_sts_[a-z_]+ *=
+== rtl\m_canfd_bsp.sv (10)
+  765: o_sts_act = 2'd0;
+  792: o_sts_act = 2'd0;
+  794: o_sts_act = 2'd1;
+  796: o_sts_act = reg_tx_role ? 2'd3 : 2'd2;
+  797: o_sts_init_ack = i_cfd_ctrl_init | ~i_cdc_ready_can |
+  800: o_sts_rfdf = reg_rx_frame_fd;
+  801: o_sts_rbrs = i_data_phase;
+  802: o_sts_resi = reg_rx_res;
+  803: o_sts_pxe = (reg_rx_frame_fd & reg_rx_res & ~i_cfd_ctrl_pxd) | reg_rest_pxe;
+  804: o_sts_dom_stk = reg_dom_stk;
+RESULT: 10 hits in 37 files

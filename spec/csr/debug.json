@@ -3,7 +3,7 @@
     "Module": "JSON debug file",
     "Function": "Used to check the configuration after generation",
     "Author": "Nguyen Hung Quan (user)",
-    "Generator": "PC",
+    "Generator": "HP",
     "Generator version": "3.5",
     "Page": "VLSI Technology",
     "Table - Configuration": [
@@ -816,7 +816,7 @@ Read-as-zero and write-ignored."
                 "Reset Value": "0x1",
                 "Description": "Clock stop sets init. When set, a clock stop request on i_clk_stop_req loads init with 1 once the controller is idle with nothing pending, so that the clock stop can be acknowledged.
 
-Usage: software clears it only if the clock stop must not stop the protocol engine by itself.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; software clears it only if the clock stop must not stop the protocol engine by itself.
 
 Values:
 0x0 a clock stop request does not set init;
@@ -833,7 +833,7 @@ Limits: none."
                 "Reset Value": "0x1",
                 "Description": "Bus-off sets init. When set, the controller loads init with 1 when it goes bus-off, so that the bus integration stops until software requests the restart by clearing init.
 
-Usage: software clears it only if it handles bus-off without a stop of the protocol engine.
+Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; software clears it only if it handles bus-off without a stop of the protocol engine.
 
 Values:
 0x0 bus-off does not set init;
@@ -1410,7 +1410,7 @@ Limits: none."
                 "Bit Type": "ro",
                 "Bit Field": "[13]",
                 "Reset Value": "0x0",
-                "Description": "Configuration correction or rejection. Indicates that a scalar timing value was clamped or an invalid cross-field timing tuple prevented INIT from clearing.
+                "Description": "Configuration correction or rejection. Indicates that a scalar timing value was clamped or an invalid cross-field timing tuple prevented INIT from clearing, or that a filter list size above its limit (sf_num above 128, ef_num above 64) is used as the limit. The flag stays 1 while the timing tuple is invalid.
 
 Usage: software reads this flag after attempting to leave INIT, then corrects timing registers.
 
@@ -1731,8 +1731,8 @@ Values:
 0x1 stuff error;
 0x2 form error;
 0x3 acknowledge error;
-0x4 bit1 error;
-0x5 bit0 error;
+0x4 bit1 error (the node sent a recessive bit and read a dominant bit);
+0x5 bit0 error (the node sent a dominant bit and read a recessive bit);
 0x6 CRC error;
 0x7 no change.
 
@@ -1754,8 +1754,8 @@ Values:
 0x1 stuff error;
 0x2 form error;
 0x3 acknowledge error;
-0x4 bit1 error;
-0x5 bit0 error;
+0x4 bit1 error (the node sent a recessive bit and read a dominant bit);
+0x5 bit0 error (the node sent a dominant bit and read a recessive bit);
 0x6 CRC error;
 0x7 no change.
 
@@ -6011,12 +6011,12 @@ Limits: The value is below the FIFO size.."
         "Bits": [
             {
                 "Bit Name": "newd",
-                "Bit Type": "w1c",
+                "Bit Type": "w1cs",
                 "Bit Field": "[31:0]",
                 "Reset Value": "0x0",
                 "Description": "New data flags of the dedicated Rx buffers 0 to 31. A bit is set by the controller when it has written a message in the buffer.
 
-Usage: software reads the buffer when its bit is set and writes 1 to the bit to clear it.
+Usage: software reads the buffer when its bit is set and writes 1 to the bit to clear it. A hardware set in the same clock as the software clear wins: the bit stays 1.
 
 Values:
 0x0 no new data;
@@ -6040,12 +6040,12 @@ Limits: Bits above the number of buffers stay 0.."
         "Bits": [
             {
                 "Bit Name": "newd",
-                "Bit Type": "w1c",
+                "Bit Type": "w1cs",
                 "Bit Field": "[31:0]",
                 "Reset Value": "0x0",
                 "Description": "New data flags of the dedicated Rx buffers 32 to 63. A bit is set by the controller when it has written a message in the buffer.
 
-Usage: software reads the buffer when its bit is set and writes 1 to the bit to clear it.
+Usage: software reads the buffer when its bit is set and writes 1 to the bit to clear it. A hardware set in the same clock as the software clear wins: the bit stays 1.
 
 Values:
 0x0 no new data;
@@ -6283,12 +6283,12 @@ Limits: A frame that has already started is sent to the end.."
         "Bits": [
             {
                 "Bit Name": "done",
-                "Bit Type": "w1c",
+                "Bit Type": "w1cs",
                 "Bit Field": "[31:0]",
                 "Reset Value": "0x0",
                 "Description": "Transmission done flags. Bit n is set by the controller when Tx buffer n was transmitted successfully.
 
-Usage: software reads it after the Tx complete interrupt and writes 1 to the bit to clear it.
+Usage: software reads it after the Tx complete interrupt and writes 1 to the bit to clear it. A hardware set in the same clock as the software clear wins: the bit stays 1.
 
 Values:
 0x0 not sent;
@@ -6312,12 +6312,12 @@ Limits: Bits above txbuf_max of cfd_feat1 stay 0.."
         "Bits": [
             {
                 "Bit Name": "cdn",
-                "Bit Type": "w1c",
+                "Bit Type": "w1cs",
                 "Bit Field": "[31:0]",
                 "Reset Value": "0x0",
                 "Description": "Cancellation finished flags. Bit n is set by the controller when the request of Tx buffer n was cancelled before the frame started.
 
-Usage: software reads it after the Tx cancelled interrupt and writes 1 to the bit to clear it.
+Usage: software reads it after the Tx cancelled interrupt and writes 1 to the bit to clear it. A hardware set in the same clock as the software clear wins: the bit stays 1.
 
 Values:
 0x0 not cancelled;
@@ -7219,12 +7219,12 @@ Limits: none."
         "Bits": [
             {
                 "Bit Name": "fail",
-                "Bit Type": "w1c",
+                "Bit Type": "w1cs",
                 "Bit Field": "[31:0]",
                 "Reset Value": "0x0",
                 "Description": "Retransmission limit reached flags. Bit n is set by the controller when the request of Tx buffer n was cancelled because the failed attempts exceeded retry_max of cfd_txr_cfg.
 
-Usage: software reads it after the Tx cancelled interrupt, together with cfd_txb_cdone, and writes 1 to clear it.
+Usage: software reads it after the Tx cancelled interrupt, together with cfd_txb_cdone, and writes 1 to clear it. A hardware set in the same clock as the software clear wins: the bit stays 1.
 
 Values:
 0x0 not failed;
@@ -7964,7 +7964,7 @@ Values:
 
 Unit: none.
 
-Limits: NumCfg is at least 4 times DenomCfg for level 1 and at least 8 times for level 2.."
+Limits: NumCfg is at least 8 times DenomCfg in level 1 and in level 2 (at most one micro tick per CAN clock); the IP does not check the ratio."
             }
           ]
         },
@@ -8027,7 +8027,7 @@ Limits: The value 0 is illegal and is treated as 1.."
         "Count or Default": "1",
         "Offset Stride": "4",
         "Maximum Count": "1",
-        "Reset Value": "0x00000000",
+        "Reset Value": "0x00000400",
         "Descriprtion": "CAN FD TTCAN matrix limits register. Sets the number of expected Tx triggers, the reference message length and the Tx_Enable window.",
         "Bits": [
             {
@@ -8058,13 +8058,13 @@ Limits: A message that cannot start inside the window is not sent in this time w
                 "Bit Name": "rdlc",
                 "Bit Type": "rw",
                 "Bit Field": "[11:8]",
-                "Reset Value": "0x0",
+                "Reset Value": "0x4",
                 "Description": "Reference message data length code. The DLC of the reference messages that a potential master sends.
 
 Usage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the TT registers are copied to the CAN domain with the configuration.
 
 Values:
-0x1 to 0x8 length, at least 1 for level 1 and 4 for level 2.
+0x1 to 0x8 length, at least 1 for level 1 and 4 for level 2; the reset value 0x4 is legal in both levels.
 
 Unit: DLC.
 
@@ -8424,10 +8424,10 @@ Read-as-zero and write-ignored."
 Usage: software writes it at any time; the global time needs level 2.
 
 Values:
-0x0 cycle time;
-0x1 local time;
-0x2 global time;
-0x3 reserved.
+0x0 local time;
+0x1 cycle time;
+0x2 global time (level 2);
+0x3 reserved (local time).
 
 Unit: none.
 

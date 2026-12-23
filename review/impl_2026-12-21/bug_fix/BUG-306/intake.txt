@@ -1,0 +1,8 @@
+Testcase:              system test of tb_sys_ttg with a Watch trigger added to the master list; SVA: no `wtr` while `gap_active` and `master_st == 1`.
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_tt.sv:944, m_canfd_tt.sv:995
+RESULT: READY BUG-306 (Fix RTL)

@@ -116,6 +116,65 @@ def receive(bits_stuffed, filters):
     return None, 'no match'
 
 
+def cmp_vectors(path, n_cases=400, seed=1, n_filt=8):
+    """Vectors of TEST-061 for tb_bsp_pn_cmp.sv (BUG-603 of the review 2026-12-21): random filters (1 to n_filt on) and
+    Classic frames (base and extended, DLC 0 to 15, data masks longer than the frame, CRC and stuff errors, frames with
+    the FDF/r0 bit recessive), and the index of the first matching filter that this model gives (-1: no wake-up).
+    Per case: 'C k swap', n_filt lines 'F on xtd id idm dlc_en dlc d0 d1 dm0 dm1' (hex), 'W wirebits', 'X idx reason'.
+    swap = 1: the testbench offers the filters of the NEXT case while this frame is on the bus (they must not apply)."""
+    import random
+    rng = random.Random(seed)
+    stats = {}
+    with open(path, 'w') as f:
+        for k in range(n_cases):
+            xtd = rng.random() < 0.35
+            ident = rng.getrandbits(29) if xtd else (rng.getrandbits(11) << 18)
+            dlc = rng.choice(list(range(9)) + [rng.randint(9, 15)])
+            data = [rng.getrandbits(8) for _ in range(8)]
+            kind = rng.choices(('ok', 'crc', 'stuff', 'fd'), (70, 10, 10, 10))[0]
+            bits = frame_bits(ident, xtd, dlc, data, fd=(kind == 'fd'), bad_crc=(kind == 'crc'))
+            wire = stuff(bits)
+            if kind == 'stuff':
+                p = rng.randint(14, len(wire) - 8)
+                wire = wire[:p] + [wire[p - 1]] * 6 + wire[p + 6:]
+            wire = wire + [1, 0, 1] + [1] * 7                    # CRC delimiter, ACK of another node, ACK delimiter, EOF
+            n = min(dlc, 8)
+            dval = sum(data[i] << (8 * i) for i in range(n))
+            filters, model = [], []
+            n_on = rng.randint(1, n_filt)
+            for i in range(n_filt):
+                on = i < n_on and rng.random() < 0.9
+                if rng.random() < 0.5:                       # derived from the frame: likely to match
+                    fx = xtd if rng.random() < 0.9 else (not xtd)
+                    fid = ident if fx else (ident & (0x7FF << 18))
+                    idm = (0x1FFFFFFF if fx else (0x7FF << 18)) & rng.choice((0x1FFFFFFF, rng.getrandbits(29), 0))
+                    if rng.random() < 0.2:
+                        fid ^= 1 << rng.randint(18 if not fx else 0, 28)
+                    dlc_en = rng.random() < 0.4
+                    fdlc = dlc if rng.random() < 0.7 else rng.randint(0, 15)
+                    nb = rng.randint(0, 8)                       # data mask bytes, may exceed the frame (never matches)
+                    dm = 0
+                    for b in range(nb):
+                        dm |= rng.choice((0xFF, rng.getrandbits(8))) << (8 * b)
+                    fdata = (dval ^ (rng.getrandbits(64) if rng.random() < 0.15 else 0)) & ((1 << 64) - 1)
+                else:
+                    fx = rng.random() < 0.5
+                    fid = rng.getrandbits(29) if fx else rng.getrandbits(11) << 18
+                    idm = rng.getrandbits(29) & (0x1FFFFFFF if fx else (0x7FF << 18))
+                    dlc_en, fdlc, dm, fdata = rng.random() < 0.3, rng.randint(0, 15), rng.getrandbits(64) & rng.choice((0, (1 << 64) - 1, 0xFF)), rng.getrandbits(64)
+                filters.append((int(on), int(fx), fid, idm, int(dlc_en), fdlc, fdata & 0xFFFFFFFF, fdata >> 32, dm & 0xFFFFFFFF, dm >> 32))
+                model.append(Wuf(fid, fx if on else None, idm, fdlc, dlc_en, fdata, dm))
+            idx, why = receive(wire[:-10], model)
+            stats[why] = stats.get(why, 0) + 1
+            f.write('C %d %d\n' % (k, int(rng.random() < 0.1)))
+            for fl in filters:
+                f.write('F %x %x %x %x %x %x %x %x %x %x\n' % fl)
+            f.write('W %s\n' % ''.join(str(b) for b in wire))
+            f.write('X %d %s\n' % (-1 if idx is None else idx, why.replace(' ', '_')))
+        f.write('E\n')
+    return stats
+
+
 def sleep_next(state, ev):
     """Power state machine: 'NORMAL' -> 'SLEEP_PEND' -> 'SLEEP' -> 'WAKE_PEND' -> 'RESTART' -> 'NORMAL'."""
     t = {
@@ -176,4 +235,10 @@ def selftest():
 
 
 if __name__ == '__main__':
+    if len(sys.argv) > 2 and sys.argv[1] == 'cmpvectors':
+        # python can_pn_model.py cmpvectors OUT [N_CASES] [SEED] [N_FILTERS]
+        a = sys.argv[2:]
+        st = cmp_vectors(a[0], int(a[1]) if len(a) > 1 else 400, int(a[2]) if len(a) > 2 else 1, int(a[3]) if len(a) > 3 else 8)
+        print('wrote %s: %s' % (a[0], ' '.join('%s=%d' % kv for kv in sorted(st.items()))))
+        sys.exit(0)
     sys.exit(selftest())

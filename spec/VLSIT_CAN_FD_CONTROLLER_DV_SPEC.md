@@ -32,7 +32,7 @@ Out of scope (not done for this IP; see section 10):
 
 - formal verification and SystemVerilog assertions (none exist in the code, section 9.2);
 - gate-level simulation, power-aware simulation, X-propagation checks;
-- measured code or functional coverage (scripts exist, no result exists, section 9.1).
+- functional coverage (not implemented; the measured code coverage is in section 9.1).
 
 ### 1.3 References
 
@@ -98,16 +98,16 @@ The work is done at four levels. Page 2 of the diagram (Figure 2) shows the orac
 | Frame coding (Classic, FD, CRC, stuffing, stuff count) | bsp_frame_tx / rx co-simulation, bsp_iso_rx, bsp_rand, stuf_fixed_form | fd, fd5, arb, smoke and every other test | B1, B2 | 4, 6, 13, 15 | Measured |
 | Bit timing, synchronisation, oscillator tolerance, TDC | btl_* (22 rows), tdc_* | fd5, lbkfd5 (TDC), clock offsets ±0.3 % in all tests | B1-B3 (clock ±0.3 %) | 1, 2 | Measured |
 | Arbitration, join at SOF (TBD-076) | - | arb | B3, B8 (join counters) | 1, 4 | Measured |
-| Error detection, error frames, fault confinement, bus-off | bsp_events_*, bsp_ack_tolerance | err, boff, delerr, fderr, fdrep, ovl, integ, esi | B4-B7 | 3, 7-12 | Measured; TEC / REC not modelled in the reference node |
+| Error detection, error frames, fault confinement, bus-off | bsp_events_*, bsp_ack_tolerance, b6_t040a/b, b6_t050, b6_t064, b6_silent (TEC/REC model in tb_bsp_eml_err) | err, boff, delerr, fderr, fdrep, ovl, integ, esi | B4-B7 | 3, 7-12 | Measured; TEC / REC modelled at unit level (B6, 2026-12-22), not in the reference node |
 | Operating modes (monitoring, restricted, loopback) | - | mode, monitor, lbkfd, lbkfd5 | - | all | Measured |
 | Rx filtering, FIFOs, Tx handler | rxh_nd_pair | flt, fifo, tout, txh pipeline bench | B1 | - | Measured |
 | Interrupts, timestamps, DMA | irq_event_map | irq, rvinj, ts, tsx, tsx16, dma | - | - | Measured |
 | Power, wake-up, partial networking | wake_faddr, pwr_eml_dec112 | pwr, pnwake, rv | - | - | Measured |
-| Time-triggered CAN | tt_cmd_done, tt_extsync* | tt, ttb, ttg, ttm, ttn, ttr, ttw, trgp, txcp, san | - | all | Runs; 11 builds fail on the scoreboard (section 8.2) |
+| Time-triggered CAN | tt_cmd_done, tt_extsync*, tt_b3_* (tb_tt_b3.sv, 20 cases), tt_miss_b3, bsp_ttref_b3 (BUG-301 to BUG-323, 2026-12-22) | tt, ttb, ttg, ttm, ttn, ttr, ttw, trgp, txcp, san | - | all | Runs; 11 builds fail on the scoreboard (section 8.2) |
 | Safety mechanisms SM-03 ... SM-16 | init_pnf, wprot_init_hold, cdc_cmd_stop | saf*, safev, clkm, regp, fsmc, dcls*, e2e, dma, trgp, txcp, san, rvstop, prot, lock, srst | - | all | Runs; e2e, dcls, rvstop, san fail (section 8.2) |
 | Parameter configurations | param_elab (35 configurations) | defines of system_tests.txt | - | - | Elaboration result not retained |
-| Code and functional coverage | run_bsp_coverage.py | run_sys_coverage.py | - | - | Not measured |
-| Assertions (SVA) | - | - | - | - | Not implemented |
+| Code coverage | run_bsp_coverage.py | run_sys_coverage.py | - | - | Measured 2026-12-24 (section 9.1); functional coverage not implemented |
+| Assertions (SVA) | b6_btl_cmp_fd/cc bind `verification/sva/m_canfd_btl_sva.sv` (SVA-010, 011, 014) | `verification/sva/canfd_sva_bind.sv` (24 rows of HDS 15.3, bound to any system test with `--assert`, 2026-12-22; SVA-007, 015, 021, 026, 027, 028 added by BUG-602, 2026-12-23) | - | - | Implemented; the system bind file is not part of the default system regression |
 
 ---
 
@@ -161,7 +161,7 @@ The node clocks differ on purpose: the CAN clock half periods are 12.5375 / 12.5
 | `verification/env/run_busmon_qual.py` | 129 | Qualification of the package and the monitor |
 | `verification/tests/env_qual/tb_iso_pkg_qual.sv`, `tb_busmon_qual.sv` | 119, 201 | Qualification benches |
 | `verification/models/can_frame_model.py` | 253 | Independent ISO frame model |
-| `verification/env/run_sys_coverage.py`, `run_bsp_coverage.py` | 148, 108 | Coverage scripts (no result exists) |
+| `verification/env/run_sys_coverage.py`, `run_bsp_coverage.py` | 148, 108 | Coverage scripts (the result of 2026-12-24 in section 9.1 was made with a union script of the review, not with these two) |
 
 Make targets (`Makefile:25-80`): `make verify` (unit regression), `make system TB=tb_sys_NAME`, `make system-suite SYSTEM_TESTS=...`, `make system-all`, `make txh-pipeline`, `make txh-baseline`, `make txh-negative`, `make txh-functions`, `make lint`, `make rule`, `make elaborate`, `make dead-reg`.
 
@@ -503,7 +503,7 @@ Stated rationale: "The RAM is the testbench model, so the check does not read th
 **Build command.**
 
 - `verilator --binary --timing -Wno-fatal -Wno-lint -Wno-style`.
-- Coverage flags if `VLSIT_COV=1`.
+- Coverage flags if `VLSIT_COV=1` (line, branch, toggle) or `VLSIT_COV=line` (line and branch only).
 - `-MAKEFLAGS -j$VLSIT_MAKE_JOBS (4) OPT_FAST/OPT_GLOBAL=$VLSIT_OPT (-O2)`.
 - `-f filelist.f` (cwd rtl/), `-I env/system -I tests/system`.
 - Sources: can_iso_pkg, can_bus_monitor, can_bfm, can_node, can_bus, then the test (:30-41).
@@ -512,7 +512,7 @@ Stated rationale: "The RAM is the testbench model, so the check does not read th
 **Simulation.**
 
 - Timeout `VLSIT_SIM_TIMEOUT_S` (1800) (:44-46).
-- Run arguments from `VLSIT_RUN_ARGS`, plus the coverage file when `VLSIT_COV=1` (:91-93).
+- Run arguments from `VLSIT_RUN_ARGS`, plus the coverage file when `VLSIT_COV` is `1` or `line` (:91-93).
 
 **Pass rule** (:110-117). All of these must hold:
 
@@ -750,7 +750,7 @@ BUG section 17 classifies the 101 RTL fixes by the strength of the evidence that
 - The reference node does not model TDC, error counters, error-passive behaviour or bus-off, so these are judged only by DUT-to-DUT tests and the monitor.
 - The monitor checks the wire, not which node had to react; a node that fails to flag while another node flags is not detected by the monitor.
 - The scoreboard does not check that every requested frame appeared.
-- No coverage is measured, so the completeness of the stimulus is not known (section 9).
+- Statement and branch coverage is measured (section 9.1); functional coverage is not, so the completeness of the scenarios is not known.
 
 ---
 
@@ -1007,6 +1007,12 @@ Pass rule per test: `check_pass(pattern)` needs the pattern and no "FAIL" anywhe
 | 42 | bsp_rand | tb_bsp_rand | – | +VECTORS=sim/rand_vectors.txt | combined constrained-random campaign of 924 cases (:171) |
 | 43 | bsp_frame_tx | tb_bsp_frame_cosim | MODE=0 | +VECTORS=sim/vectors.txt | BSP transmit wire bits against the frame model; pattern `PASS MODE=0: \d+ frames` (:173) |
 | 44 | bsp_frame_rx | tb_bsp_frame_cosim | MODE=1 | +VECTORS=sim/vectors.txt | BSP receive, ACK and content against the model (:175) |
+| B6-1 | b6_btl_cmp_fd / b6_btl_cmp_cc | tb_btl_cmp (+ sva/m_canfd_btl_sva.sv, --assert) | FD=1 / FD=0 | +VECTORS=sim/btl_cmp_vectors_fd1/0.txt | TEST-036: m_canfd_btl against BtlCycle (can_bit_timing_model.py cmpvectors) every clock: sample, sample_val, tx_point, sync_edge, data_phase, t, len1, len2; 160 random tuples, brp 1-32 (BUG-601) |
+| B6-2 | b6_t040a / b6_t040b | tb_bsp_eml_err | - | +CASE=t040a/t040b | TEST-040: every counter rule, exceptions 1 and 2, LEC codes, REC 127/128/255, bus-off and recovery against the counter model (BUG-603) |
+| B6-3 | b6_t050 | tb_bsp_eml_err | - | +CASE=t050 | TEST-050: dom_lim 0/1/16/32/255 at limit-1/limit/limit+1, arbitration and data phase (BUG-603) |
+| B6-4 | b6_t064 | tb_bsp_eml_err | - | +CASE=t064 | TEST-064: receiver-only CC / ISO FD CRC errors (injector), no ACK, flag 3 / 4 bits after the CRC delimiter (BUG-603) |
+| B6-5 | b6_silent | tb_bsp_eml_err | - | +CASE=silent | PB-21: a silent node counts REC+1 per error (BUG-604; system part in tb_sys_pwr) |
+| B6-6 | b6_pn_cmp | tb_bsp_pn_cmp | - | +VECTORS=sim/pn_cmp_vectors.txt | TEST-061: silent BSP + m_canfd_pn against can_pn_model.py cmpvectors, 400 cases, filter swap during a frame (BUG-603) |
 
 #### 7.2.2 Unit testbench files
 
@@ -1033,10 +1039,144 @@ Pass rule per test: `check_pass(pattern)` needs the pattern and no "FAIL" anywhe
 | tb_tt_extsync.sv | ECS/SGT one done pulse per command; no effect without EXTSYNC (:3-9) |
 | tb_wake_faddr.sv | DEC-113/138 WAKE detector, fault address priority, EML bus-off pulse (:2-4) |
 | tb_wprot_init_hold.sv | DEC-112 WPROT: INIT not clearable while the clock stop hold is high (:2-3) |
+| tb_btl_cmp.sv | TEST-036 cycle comparison of m_canfd_btl with BtlCycle (B6, BUG-601) |
+| tb_bsp_eml_err.sv | TEST-040/050/064 and PB-21: BSP + EML with a TEC/REC reference model (B6, BUG-603/604) |
+| can_rx_err_inj.sv | Receiver-side error injector: changes only the level one node reads at its sample point (B6, BUG-603) |
+| tb_bsp_pn_cmp.sv | TEST-061: silent BSP + PN filter against can_pn_model.py (B6, BUG-603) |
+| ../../sva/m_canfd_btl_sva.sv | SVA-010, SVA-011, SVA-014 checker bound to m_canfd_btl; compiled only by b6_btl_cmp_* (B6, BUG-601) |
 
 There are 21 unit testbench files. tb_bsp_frame_cosim, tb_btl_* and others are reused with several parameter sets.
 
-### 7.3 Oracle qualification
+#### 7.2.3 Bug-fix unit tests of batch B2 (implementation review 2026-12-21)
+
+Fail-before/pass-after tests of BUG-201 to BUG-220 (review/impl_2026-12-21/bug_fix/B2_bug_report.md). Each test prints `TB PASS` only when the behaviour required by the HDS clause named in the bug is seen. Run with Verilator 5.054 through `run_regression.py`.
+
+| Test | Bench | Parameters | Checks (HDS) |
+|---|---|---|---|
+| b2_txh_201 | tb_b2_txh | – | Tx event fill when a software acknowledge and a push meet (10.12.9) |
+| b2_txh_206 | tb_b2_txh | TXBUF_MAX=8 | request bits above the build limit are cleared and do not block sleep (10.12.1, 10.15.3) |
+| b2_txh_207 | tb_b2_txh | – | no RAM access for a buffer whose request clear is pending; one cancel gives one cdone (10.12.9) |
+| b2_txh_208 | tb_b2_txh | – | a cancel bit without a request does not cancel a later request (10.12.9) |
+| b2_txh_211 | tb_b2_txh | – | base frame key ignores word 0 bits 17:0 (10.12.3) |
+| b2_txh_216 | tb_b2_txh | – | unused bytes of the last payload word are zero (section 9) |
+| b2_txh_217 | tb_b2_txh | TT | merged arbitrating window sends the highest-priority pending buffer (10.13.3) |
+| b2_txh_220 | tb_b2_txh | – | a cancelled periodic buffer keeps no stale request clear; a later request is kept and sent (10.12.9, REQ-TT-009) |
+| b2_rxh_202 | tb_b2_rxh | – | soft-reset pulse with a new frame at the FIFO head clears indexes and fill (10.10) |
+| b2_rxh_203 | tb_b2_rxh | W=2 | soft-reset pulse during a store; drain waits for the Rx handler idle (10.10; BUG-203, BUG-213) |
+| b2_rxh_204 | tb_b2_rxh | – | overwrite store marks the generation odd before the data (10.11.5) |
+| b2_rxh_205 | tb_b2_rxh | – | `sf_num` above 128 does not stop the receive path (10.11.7) |
+| b2_rxh_209 | tb_b2_rxh + CSR | – | a software clear of a new-data bit survives a hardware set of another bit (10.11.5); passes since the B4 CSR regeneration (access `w1cs`, 2026-12-22) |
+| b2_rxh_214 | tb_b2_rxh + CSR | – | the soft reset clears the new-data flags and `hp_vld` (10.10) |
+| b2_mram_210 | tb_b2_mram | AW=10 | an out-of-range request is acknowledged once (10.5, REQ-MSG-022) |
+| b2_top_212 | tb_b2_top | WDT_EN=1, LEVEL=0 | AUTO_MASK bit 1 enables the Message RAM watchdog from reset (18.3.3) |
+| b2_top_218 | tb_b2_top | WDT_EN=0, LEVEL=1 | a level preset builds the Message RAM watchdog (section 8, 18.3.3) |
+
+BUG-215 is checked by `review/impl_2026-12-21/bug_fix/BUG-215/elab_illegal_params.sh` (each illegal parameter value must stop the elaboration with a `REQ-PARAM-002` message).
+
+`tb_rxh_nd_pair` encodes the full-word new-data load of DEC-113 (`hw_wdata = current OR set`). Since the B4 CSR regeneration (2026-12-22) the top no longer uses those Rx handler outputs: the new-data, done, cancel-done and fail flags use the per-bit set of the access `w1cs`. The test stays as a unit check of the outputs that remain on `m_canfd_rxh`.
+
+Fail-before/pass-after tests of BUG-401 to BUG-422 (`review/impl_2026-12-21/bug_fix/B4_bug_report.md`, 2026-12-22):
+
+| Test | Bench | Parameters | Checks (HDS) |
+|---|---|---|---|
+| pwr_b4_trcvlvl | tb_pwr_b4 | CASE=1 | a transceiver wake level already high at the sleep entry wakes the node (BUG-403, 10.15) |
+| pwr_b4_refuse | tb_pwr_b4 | CASE=2 | a refused sleep request never becomes a sleep entry (BUG-404, REQ-PWR-004) |
+| pwr_b4_stopack_tx | tb_pwr_b4 | CASE=3 | no clock stop acknowledge with a Tx request pending (BUG-409, REQ-PWR-008) |
+| pwr_b4_stopack_pn | tb_pwr_b4 | CASE=4 | no CAN clock stop acknowledge with `pn_on` = 1 (BUG-409, REQ-PWR-008) |
+| pwr_b4_pnstop | tb_pwr_b4 | CASE=5 | a clock stop in a partial-networking sleep does not request INIT (BUG-402) |
+| wprot_b4_initbits | tb_wprot_b4 | – | `init_bo_en` and `init_stp_en` are protected outside INIT with CCE (BUG-417) |
+| tb_sys_b4_cfg | system, N2 DMA_EN=0 / SAF_LEVEL=2 | SAF_MASK_N=1 | cases B4-405, 415, 407, 117, 219 and 401: no DMA request without DMA (BUG-405); `saf_cor` and `saf_unc` interrupt bits (BUG-415); SAF_LEVEL 2 builds the counter compare (BUG-407); `cfg_fix` held while the tuple is invalid (BUG-117); a software W1C and a hardware done set in the same clock (BUG-219); a bus-off INIT load against a same-clock write (BUG-401) |
+| check_b4_structural.py | Python + slang (Windows, `OSS_CAD_SUITE`) | `elab_illegal`, `feat_removal`, `saf_level`, `regpar_scope`, `readme_status`, `output_regs`, `sva006` | BUG-406/408/411/413/418, 412/405, 407, 414, 416, 419, 420 |
+
+Simulation assertions: `verification/sva/canfd_sva_bind.sv` (BUG-420, BUG-421) is bound to the RTL when the file and `--assert` are added to the `run_system.py` command (section 9).
+
+Existing benches adjusted to the B4 fixes (2026-12-22): `tb_sys_pwr` (SYS-C-19) and `tb_sys_rv` (SYS-C-40) set `init_stp_en` with an INIT and CCE sequence, because the bit is protected outside INIT with CCE (BUG-417); `tb_sys_san`, `tb_sys_sand`, `tb_sys_trgp` and `tb_sys_dmad` reach `u_tt` and `u_dma` through the generate blocks `gen_tt` and `gen_dma` (BUG-412, BUG-405); SVA-029 checks `o_saf_err` one BUS clock after the flags, because the output is a register (BUG-419).
+
+#### 7.2.4 Coverage-closure unit tests COV-A (implementation review 2026-12-21)
+
+Directed and constrained-random unit tests that close the code coverage of `m_canfd_txh`, `m_canfd_rxh`, `m_canfd_mram` and `m_canfd_dma` (block `COV-A` of `run_regression.py`). Every case checks the behaviour against the HDS; a bench prints `TB PASS` only with zero failed checks. Exclusions of unreachable points: `verification/coverage/cov_exclusions.txt`.
+
+| Test | Bench | Parameters | Checks (HDS) |
+|---|---|---|---|
+| cova_txh_sizes / _d8 / _d48 | tb_cova_txh CASE=1 | DATA_MAX 64 / 8 / 48 | element sizes 8..64 B, DLC 15, Classic DLC > 8, DLC sweep 0..15 Classic and FD (DLC sent, data words read), DLC and payload cut to DATA_MAX, remote frame (10.12.1, section 9) |
+| cova_txh_fifo / _p1 / _p2 | tb_cova_txh CASE=2 | PIPE 0 / 1 / 2 | Tx FIFO order and indexes, stale get index after a smaller FIFO size, queue order, cancel inside the FIFO, prio_mode, express buffer (10.12.3, 10.12.4, 10.12.8) |
+| cova_txh_cancel | tb_cova_txh CASE=3 | – | cancellation in every handler state, late cancel, canc_ie, cancel without request (BUG-208) (10.12.9) |
+| cova_txh_ramerr / _txe4 | tb_cova_txh CASE=4 | TXE_MAX 32 / 4 | RAM errors in each fetch / event word, range faults at cache and at selection (tx_can with canc_ie, BUG-613), event lost / full / invalid size (10.12.2, 10.12.5, DEC-028, DEC-063) |
+| cova_txh_retry | tb_cova_txh CASE=5 | – | retransmission limit codes 0..7, lost arbitration re-offer, dar (10.12.5, 10.12.6) |
+| cova_txh_evt / _off | tb_cova_txh CASE=6 | TXEVT_EN 1 / 0 | Tx event words, mm16, watermark, full, lost, acknowledge wrap; no write without the event FIFO (10.12.5) |
+| cova_txh_trtx / _off | tb_cova_txh CASE=7 | TRTX_EN 1 / 0 | trigger transmit data request and confirm (10.12.7) |
+| cova_txh_tt | tb_cova_txh CASE=8 | – | TT descriptors, window expiry in every state, merged window miss rules incl. window end while the frame is on the bus (BUG-614), expiry of a started merged retry in fetch / send / result, RAM error of an expired fetch, periodic buffer with an empty header cache (10.13.5, REQ-TT-009) |
+| cova_txh_buf1 / _aw8 | tb_cova_txh CASE=9 | TXBUF_MAX=1 / MRAM_AW=8 | request above the build limit, one-buffer FIFO, sections inside and beyond a 256-word RAM |
+| cova_txh_srst / _srst_w2 | tb_cova_txh CASE=10 | RAMW 0 / 2 | soft reset in idle (flags, cache, FIFO and event indexes cleared), during a frame (pending until the result), during the header cache fill (10.10) |
+| cova_txh_evt_w2 | tb_cova_txh CASE=6 | RAMW=2 | CASE 6 with Message RAM wait states on every event word |
+| cova_txh_fifo_ie0 / _cancel_ie0 / _ramerr_ie0 / _retry_ie0 / _tt_ie0 | tb_cova_txh CASE 2/3/4/5/8 | IE=0 | the same cases with every done_ie / canc_ie bit 0: cdone / done without tx_done / tx_can |
+| cova_rxh_full / _min / _mid | tb_cova_rxh | full; RXFIFO_NUM=1 RXF_MAX=4 RXBUF_MAX=0 DATA_MAX=8 RTR_EN=0 TS_EN=0; RXBUF_MAX=16 DATA_MAX=24 TS_W=16 | element sizes and layout, Classic DLC cap, DATA_MAX cut, remote frames (rrfs/rrfe, RTR_EN), RAM error on standard / extended filter words, FIFO 1 watermark / full / blocking / overwrite, acknowledge validity, high-priority actions 4/5, buffer index limits, nd0/nd1, span beyond the RAM (ram_flt), RAM error in every store step, DLC sweep 0..15 Classic / FD, FIFO 0 watermark / full / blocking / overwrite / size 0, global rules anfs / anfe incl. reject, non-matching filter lists, soft reset with and without a frame, drain while busy (10.11, 10.10) |
+| cova_mram_tt / _nott / _saf / _saf_aw8 | tb_cova_mram | TT_EN, WDT_EN, RAM_EN, AW, SEED | 6000 clocks of random Rx/Tx/TT traffic against a round-robin model (grant order, owner-only acknowledge, port fields, read data, idle clock, range rejection), ECC flags, access watchdog per client incl. tx_fetch_timeout, limit 0, auto enable (DEC-090, REQ-MSG-022, BUG-210, SM-07) |
+| cova_dma_hs0 / _hs1 / _saf / _saf_hs1 | tb_cova_dma | HS, SAF_DMA, SAF_SAN | single service and status-confirmed re-arm, burst at the watermark, flush timeout, Tx channels, soft reset, four-phase handshake, request watchdog, handshake sanity (10.14, SM-14, SM-16(b)) |
+
+#### 7.2.5 Coverage-closure unit tests COV-B (implementation review 2026-12-21)
+
+Directed and constrained-random unit tests that close the code coverage of the remaining non-CSR leaves `m_canfd_flt`, `_ts`, `_wake`, `_pn`, `_pwr`, `_wprot`, `_eml`, `_btl`, `_bsp`, `_tt` and `_cdc` (block `COV-B` of `run_regression.py`, names `covb_*`). Every case checks the behaviour against the HDS section given; a bench prints `TB PASS` only with zero failed checks. Unreachable points are excluded with their proof in `verification/coverage/cov_exclusions.txt` (section COV-B).
+
+| Test | Bench | Parameters | Checks (HDS) |
+|---|---|---|---|
+| covb_flt | tb_covb_flt | – | element types 0 range (id1 > id2 never matches), 1 dual, 2 classic mask, 3 disabled, element disabled, base/extended mismatch, 11-bit base compare; 40 directed and 4000 random cases against the table (10.11.2) |
+| covb_ts / _ts_off | tb_covb_ts | TS_EN 1 / 0 | counter rate for ts_pres 0 and 3, counter held with ts_sel 0, SOF capture = counter of the SOF clock, ts_sel 2 without TS_EXT_EN and 3 give 0; TS_EN 0: counter and stamps 0 for every control, no wrap (REQ-TS-001/002, DEC-133, parameter table) |
+| covb_wake | tb_covb_wake | – | wup_len 0/1/2/17/255: no event at limit - 1, one event after exactly wup_len x 8 dominant clocks (0 = 1), one event in a 5000-clock run, re-arm after a recessive clock, none with wake_bus 0, transceiver pin passed on as a level of the same length (10.15.5, BUG-403) |
+| covb_pn | tb_covb_pn | – | remote frames: identifier/DLC filter wakes, a data mask never matches (no data field), DLC 12 = 8 bytes, extended remote frame vs base filter, first matching filter index, CRC error (10.15.6) |
+| covb_pwr | tb_covb_pwr | – | wake event (bus, transceiver, frame) in SLEEP_PEND goes to WAKE_PEND without SLEEP with only its source flag, acknowledge clears; RESTART without trcv_on/trcv_auto ends at INIT clear, with trcv_on after trcv_dly x 64 clocks; permit, silent and o_trcv_en per state; wake event in NORMAL ignored (10.15.2-10.15.7) |
+| covb_wprot | tb_covb_wprot | – | protected fields of the mixed words cfd_tt_wd (appwd_lim), cfd_tt_clk (sws), cfd_tt_gap (tmg, epe) kept with INIT/CCE closed or the lock closed, commands pass, open gate passes the write, lock violation only for a changed protected field; setup and access phases; 16 gate combinations and 600 random writes (11.4, DEC-138, DEC-142) |
+| covb_eml / _eml_saf | tb_covb_eml | SAF_CNT 0 / 1 | TEC/REC against an independent saturating model (rules 1-8, table order, saturation 256/255) driven to TEC 249..256 and REC 247..255, warning/passive/bus-off and entry events, restricted operation, rule-12 recovery after max(bo_cnt, 128) idle-11 occurrences with recovery_done and cfg_fix for bo_cnt < 128; SM-06 mirror never differs (10.8.3) |
+| covb_btl_fd / _btl_cc | tb_covb_btl | FD 1 / 0 | nprop codes 384..511 clamp to 384 tq (bit time measured between sample points) and raise cfg_fix; FD build: data clamps and dbrp != nbrp reported; Classic build: the data tuple is not checked; nphs2 code 0 clamps to 2 tq (10.6.1) |
+| covb_bsp_d8 / _d12 / _d16 / _d20 / _d24 / _d32 / _d48 / _d64 | tb_covb_bsp | DATA_MAX | FD Tx element with DLC 15 sent as the largest DLC that fits with the first DATA_MAX bytes, bus bits equal to can_frame_model.frame_bits; a 64-byte frame received, acknowledged and delivered with DLC 15 and the first DATA_MAX bytes; bit error at r0 of an extended Classic frame (code 5, state R0) and in the stuff count of an FD frame (code of the sent level, state SBC) (10.7.6, REQ-FUNC-017, 10.8.1) |
+| covb_tt_codes | tb_covb_tt CASE=1 | – | Rx triggers with cycle codes of every period 1..64 against a model of the cycle-code table over 66 basic cycles (ccm 63), last entry skipped in other cycles (10.13.3) |
+| covb_tt_tsrc / _tsrc_l1 | tb_covb_tt CASE=2 | L2 1 / 0 | tm_src 2 compares the global time (local without level 2), tm_src 0 / 1 select the cycle and the local time; sws 1 / 2 / 3 capture three different time bases (10.13.9, REQ-TT-007); the code values are open (BUG-615, BUG-616, reproduction CASE=12 not in the regression) |
+| covb_tt_cache | tb_covb_tt CASE=3 | RAM_LAT=6 | INIT during a trigger read: response taken and dropped, no read in INIT, complete reload; RAM error during the load: fault event, no cfe / tt_fail, no partial schedule (10.13.4, DEC-097, BUG-324) |
+| covb_tt_gtw | tb_covb_tt CASE=4 | L2=1 | global time wrap raises gtw once; Disc reference raises dis and aligns the offset directly (10.13.8) |
+| covb_tt_mtx_slave / _mtx_master | tb_covb_tt CASE=5 / 6 | – | txo (S2) / txu / none at the matrix-cycle end against ett, slave and master; master reference results cancel / error / lost arbitration raise txu and start no basic cycle (10.13.3, 10.13.5, 10.13.10) |
+| covb_tt_trig | tb_covb_tt CASE=7 | – | a Tx trigger inside a running window keeps the tag; full descriptor FIFO drops the trigger and sets ttb_miss; Tx buffer beyond the build gives no descriptor; Tx_Ref_Trigger without tm_en and a matching mark below the cycle time raise cfe (S3) (10.13.3-10.13.5) |
+| covb_tt_backup | tb_covb_tt CASE=8 | – | backup master sends after refo NTU, the current master at its mark, a received reference cancels the offset (REQ-TT-003, DEC-160) |
+| covb_tt_gap_master / _gap_slave | tb_covb_tt CASE=9 / 10 | – | master in a gap ignores Watch and Watch_Trigger_Gap, ends the gap at Tx_Ref_Trigger_Gap and by fgp; slave: no wtr out of synchronisation without a message, wtr with a message (D-317-1), gap start at the Watch trigger, wtr at the Watch_Trigger_Gap (10.13.6, 10.13.7) |
+| covb_tt_appwd | tb_covb_tt CASE=11 | – | apw exactly appwd_lim x 256 NTU after the last kick, S3; a kick restarts the count (REQ-TT-008) |
+| covb_cdc | tb_covb_cdc | – | sgt and ecs cross with the payload captured at their edge, one CAN command per held command, a new edge is a new command (CDC-008, BUG-316) |
+
+#### 7.2.6 Coverage-closure unit tests COV-C: generated register block (implementation review 2026-12-21)
+
+Unit test of the generated register block `m_vlsit_csr_canfd` alone (block `COV-C` of `run_regression.py`, names `covc_csr_*`, bench `verification/tests/unit/tb_covc_csr.sv`). The bench holds no register value: before the build `run_regression.py` runs `verification/env/tools/gen_csr_table.py`, which reads `spec/csr/debug.json` (the register record written by the generation that produced the RTL) and the port list of `rtl/csr/m_vlsit_csr_canfd.sv` and writes `verification/sim/covc_csr_table.svh`: the port signals and the block instance, one entry per offset (a repeated register gives one entry per index up to its maximum count of 8) with the rw, rwi, w1c and ro masks and the reset value, the read value of the ro bits from their input ports, the output-port value of the writable fields, and the tasks that drive the ro inputs and the hardware loads. A field of the description without its port, or a port without a field, is a mismatch that fails the bench. After a regeneration of the workbook the test runs again unchanged. `gen_csr_table.py --compare <json a> <json b>` lists the field differences of two register descriptions (used to compare `spec/regs_canfd.json` with `spec/csr/debug.json`, BUG-617). Every check reads the register over APB4 and compares the output ports of its fields with the model; the bench prints `TB PASS` only with zero failed checks.
+
+| Test | Bench | Parameters | Checks (HDS) |
+|---|---|---|---|
+| covc_csr_n1 / _n8 | tb_covc_csr | CSR_PNF_N 1 / 8 (all `PARA_CFD_PNF_*_COUNT`, legal 1..8 = PARA_CANFD_PN_NUM), SEED 1 / 2 | (1) reset value of every offset with the ro inputs at their reset value, then twice with random ro inputs (read mux of every ro field, reserved bits 0); (2) per register all ones, all zeros, 0xA5A5A5A5, 0x5A5A5A5A and a walking one: rw and rwi take the write, w1c clears the written ones (set before by the hardware load), ro and reserved bits keep their value, the whole map is read back after each register (no aliasing); (3) hardware load of every rwi / w1c field alone and in the clock of a software write: rwi = the written lanes win, w1c = the hardware load wins; (4) byte strobes with `i_slverr_en` = 0 (600 random writes, only the selected lanes change, PSTRB 0 changes nothing; an unaligned access changes nothing and reads 0); (5) PSLVERR with `i_slverr_en` = 1 for an unaligned read or write and a partial strobe write, and with `i_protect_en` = 1 for PPROT[1] = 1, without register change; PPROT[1] = 0, or `i_protect_en` = 0, passes; (6) every unmapped word of 0x000..0x3FC, the repeat indexes above the built count and 0x400..0xFFFC read 0 without PSLVERR and ignore writes; (7) 1500 random accesses against the model and a reset in the middle (every register back to its reset value) (11.4, REQ-IF-001, ERR-010). About 52 000 checks per build. |
+
+The two builds take every `PARA_CFD_PNF_*_COUNT > n` decision of the read decode both ways for n = 1..7. The point that stays unreachable for every legal parameter value (the read decode of index 0 with a count of 0) is excluded with its proof in `verification/coverage/cov_exclusions.txt` (section COV-C). The asynchronous variant `PARA_ASYNCHRONOUS = 1` of the block is not used by the IP (`m_canfd_top` sets 0) and is not built.
+
+#### 7.2.8 Reduced, extreme and safety-preset system builds B6-Y (implementation review 2026-12-21, BUG-606, BUG-607)
+
+System builds (three `m_canfd_top` nodes, the reference node `can_bfm` and the bus monitor of section 7.1) run from `run_regression.py` (block `B6-Y`, names `b6y_*`); the pass needs `TB PASS`, no `FAIL` line, `BUSMON SUMMARY ... fail=0` and `BUSMON-SB SUMMARY ... unmatched=0`. `verification/env/system/can_node.sv` got the build defines `FD_EN_N`, `NISO_EN_N`, `RTR_EN_N`, `TDC_EN_N`, `TXEVT_EN_N`, `TRTX_EN_N`, `TS_EN_N`, `TOUT_EN_N`, `DMA_EN_N`, `PN_EN_N`, `PN_NUM_N`, `RED_EN_N`, `MRAM_AW_N`, `RXFIFO_NUM_N`, `RXBUF_MAX_N`, `TXBUF_MAX_N`, `RXHOLD_DEPTH_N`, `RXF_MAX_N`, `TXE_MAX_N`, `DATA_MAX_N` and `SAF_LEVEL_N` (defaults = the defaults of `m_canfd_top`, so every other build is unchanged); its Message RAM map follows `DATA_MAX_N` (element size), the build limits (numbers of buffers and elements) and a compact map below 1024 words. Every expectation of the two benches is computed from the defines and the HDS, not read from the RTL.
+
+| Test | Bench | Build | Checks (HDS) |
+|---|---|---|---|
+| b6y_cfg_min | tb_sys_cfgx | CFG-MIN of HDS section 8 exactly (FD, NISO, RTR, TDC, TXEVT, TRTX, TS, TOUT, DMA, PN, RED, IRQ_INJ off; RXFIFO_NUM 1, RXBUF_MAX 0, TXBUF_MAX 4, MRAM_AW 10, RXHOLD_DEPTH 2, DATA_MAX 8) | X1 cfd_version, cfd_feat0[16:0] / data_max and cfd_feat1 equal the build (REQ-PARAM-001), cfd_nbt read-back; X2 Classic frame stored by both receivers, Rx word 2 = 0 and cfd_ts_cnt = 0 with TS_EN 0 (section 9); X3 an element with FDF = 1 is sent as a Classical frame with DLC 8 and no FD frame is on the bus (REQ-FUNC-003, BUG-109); X4 no Tx event written although EFC is set (TXEVT_EN 0); X5 a request bit at index TXBUF_MAX is ignored and sends nothing (REQ-MSG-006); X6 an FD frame of the reference node is refused by every node (no element, LEC 2 form error, REQ-FUNC-003) and a remote frame is acknowledged but not stored (REQ-FUNC-002); X7 no DMA request output rises (DMA_EN 0); X8 reset of one node: cfd_ctrl INIT 1, cfd_nbt, cfd_ecnt, cfd_rxf0_sts, cfd_txe_sts 0, then it sends and receives again. 135 checks |
+| b6y_cfg_ext | tb_sys_cfgx | size extremes with FD: MRAM_AW 8 (256 words), TXBUF_MAX 1, RXF_MAX 2, TXE_MAX 1, RXBUF_MAX 1, RXFIFO_NUM 1, DATA_MAX 12, TS_W 16; high extremes PN_NUM 8, RXHOLD_DEPTH 8, TXH_PIPE_STAGES 2; NISO, TRTX, TOUT, DMA, RED, IRQ_INJ off | X1 to X8 as above with the FD branches: X2 timestamp non-zero below 2^16; X3 FD frame with BRS and 12 data bytes (DLC 9) stored; X4 one Tx event (marker low byte, mm16 0) and the FIFO of one element full; X5 request of buffer 1 ignored, three frames into an Rx FIFO of two elements give fill 2, full and lost (blocking, REQ-MSG-004); X6 remote frame stored with RTR (RTR_EN 1). 143 checks |
+| b6y_saf_l1 | tb_sys_saflvl | `PARA_CANFD_SAF_LEVEL` = 1 alone (every `PARA_CANFD_SAF_xx_EN` 0) | S1 cfd_feat0 safety bits and cfd_feat1 saf_level / saf_inj / saf_dup equal the preset of HDS 18.3.1 written in the bench (RAM, WDT, REG, LOCK, INJ); S2 a forced TEC difference with cnt_chk_en 1 sets nothing (CNT not in level 1); S3 corrected RAM error: ram_cor only, o_saf_err, frame stored; uncorrectable: ram_unc and INIT (stop); S5 clean traffic in both directions with ram_chk_en and par_chk_en on: no flag, no INIT; S4 a RAM that answers after more than cfd_mram_wdt.limit clocks: ram_wdt and o_saf_err; S6 each of the 14 flags forced through cfd_saf_inj is set exactly when its owner is in the preset (REQ-SAFE-004, PB-37) |
+| b6y_saf_l2 | tb_sys_saflvl | `PARA_CANFD_SAF_LEVEL` = 2 alone, TT_EN 0, DMA_EN 1 (CFG-SAFE without DUP) | S1 to S6 with the level-2 preset (adds CLK, CNT, FSM, E2E, TXC, SAN, DMA; TRG absent without TT; DUP never); S2 cnt_cmp, o_saf_err and INIT (stop) by the counter compare SM-06; S5 with cnt, fsm, e2e, txc, ram and par checks on |
+| b6y_param_sweep | `verification/env/tools/param_sweep.py` (Verilator `--lint-only`) | 17 legal configurations (default, CFG-MIN, fdlite, fdlite_d16, lower and upper size limits, TT with TRIG_NUM 1 and 64, TS_W 16 with TS_EXT, DMA_HS 1, SAF_LEVEL 1, 2, 2 with TT, 2 without DMA, 2 with DUP, 2 with the full AUTO_MASK of the level, SAF_TRG_EN with TT) and 33 illegal combinations of HDS section 8 | TEST-030 / TEST-062: every legal configuration elaborates without error; every illegal one stops with an error that names REQ-PARAM-002. Run only when named: `python run_regression.py b6y_param_sweep` |
+
+Requirement mapping of this block (REQ-VER-002 and the cases of TEST-030, TEST-032, TEST-062 that the review found without evidence):
+
+| Requirement / test row | Clause | Evidence | Status |
+|---|---|---|---|
+| REQ-VER-002 | CFG-MIN | b6y_cfg_min (simulation of the exact HDS set) | covered |
+| REQ-VER-002 | parameter extremes of section 8 | b6y_cfg_ext (lower size limits, PN_NUM 8, RXHOLD_DEPTH 8, TXH_PIPE_STAGES 2, TS_W 16); upper size limits = the default build of every system test; the other values elaborate in b6y_param_sweep | covered (simulation of the lower limits, elaboration of all) |
+| REQ-VER-002 | CFG-SAFE | b6y_saf_l2 (level 2 preset); DUP builds tb_sys_dcls* (7.1) | covered |
+| REQ-VER-002 | CFG-FULL, CFG-TT | every default system build; tb_sys_tt* (7.1) | covered before this block |
+| REQ-FUNC-002 | RTR_EN 0: remote frame acknowledged, not stored | b6y_cfg_min X6 | covered; "counted as a successful reception (REC rule 8)" not checked |
+| REQ-FUNC-003 | FD_EN 0: no FD transmit; a received FD frame is a form error and not stored | b6y_cfg_min X3, X6 | covered |
+| REQ-PARAM-001 | option flags show the absence; outputs of a disabled feature tied low | X1 (cfd_feat0/feat1), X2 (TS), X4 (TXEVT), X7 (DMA outputs) | partly: "no bit of its state shall remain" is a synthesis question (F-48) and is not simulated |
+| REQ-PARAM-002 | illegal combinations stop the elaboration | b6y_param_sweep (illegal part) | covered 2026-12-24: 33 of 33 illegal combinations stop the elaboration, 17 of 17 legal ones elaborate |
+| REQ-SAFE-004 / TEST-062 | a preset builds the mechanisms of its level; a preset leaves out TRG without TT and DMA without DMA without an error; DUP from no level | b6y_saf_l1, b6y_saf_l2 (S1, S6), b6y_param_sweep (legal part) | covered 2026-12-24 for level 1 and level 2 (with the fix of BUG-407) |
+| TEST-032 (CFG-SAFE part) | RAM error, access watchdog, counter compare in the preset build | b6y_saf_l1 / _l2 S2 to S4 | covered for RAM, WDT, CNT; CLK, FSM, E2E, TXC, SAN, DMA detection only in their explicit-option builds (7.1) |
+
 
 #### 7.3.1 tb_busmon_qual.sv (no DUT)
 
@@ -1136,6 +1276,22 @@ The earlier monitor runs `…T114135_812542Z` (clkdev fail=987) and `…T121807_
 - Six mutants also have a second folder with the same stamp ±2 ms and no run.log.
 - The aggregated log `verification/sim/busmon_pkgmut_rest.log:211-212` reads "PKG MUTANTS: 4 killed of 10" followed by "BUSMON QUAL: PASS {'iso_pkg_mutants': True}". With the current code (:81-82) that combination is impossible, so that log came from a partial run (`PKGMUT` subset of 4) under a different script version. This is unknown.
 - HDS:3856 reports "10 of 10 killed".
+
+#### 7.2.9 Model compare tests B6-X (implementation review 2026-12-21)
+
+| Test | Bench | Build options | What is checked |
+|---|---|---|---|
+| b6x_txh_cmp | tb_b6x_txh | MODE=1 | B6-X TXH vs can_tx_model (TEST-044): candidates, priority keys, FIFO/queue, express, TRTX (BUG-605) |
+| b6x_txh_retry | tb_b6x_txh | MODE=1 | B6-X TXH vs can_tx_model (TEST-045 retry profile): order, cancel, retry codes, dar, FIFO get index (BUG-605, BUG-619) |
+| b6x_txh_budget | tb_b6x_txh | MODE=2 | B6-X TXH (TEST-046, REQ-MSG-016): re-scan and fetch time within the 10.12.5 budget for wait states 0..7 (BUG-605) |
+| b6x_rxh_cmp | tb_b6x_rxh | MODE=1 | B6-X RXH vs can_rx_model (TEST-042, TEST-014, TEST-019): filters, store, acknowledge, overwrite, blocking (BUG-605) |
+| b6x_rxh_budget | tb_b6x_rxh | MODE=2 | B6-X RXH (TEST-043, REQ-MSG-013/014): frames through m_canfd_cdc, store within the budget (BUG-605) |
+| b6x_tt_seq | tb_b6x_tt | CASE=1 | B6-X TT vs can_tt_model (TEST-051): random trigger lists of a level-1 time slave (BUG-608) |
+| b6x_tt_ntu | tb_b6x_tt | CASE=2 | B6-X TT (TEST-054): network time unit generator, level 1 (BUG-608) |
+| b6x_tt_ntu_l2 | tb_b6x_tt | CASE=2, L2=1 | B6-X TT (TEST-054): network time unit generator, level 2 (BUG-608) |
+| b6x_tt_drift | tb_b6x_tt | CASE=3, L2=1 | B6-X TT (TEST-054): level 2 drift compensation -5000 to +5000 ppm, limit SDL (BUG-608) |
+
+All tests of this table pass on 2026-12-24 (part of the 208 unit tests of section 9.1).
 
 ### 7.4 Tx handler pipeline, tools and models
 
@@ -1447,19 +1603,69 @@ The claim "51 of 51" is therefore **verifiable from files for the 44 TESTS rows 
 - Optional test-name arguments.
 - Output: `verification/sim/cov_bsp_<stamp>/`, kept.
 
-**Measured results: none found.**
+**Measured results (2026-12-24, RTL of the batch-integration tree of the implementation review 2026-12-21).**
 
-- No folder `syscov_*` or `cov_bsp_*`, and no `cov*.dat` or `.info`, exists anywhere in the IP tree.
-- `find -iname '*cov*'` under the IP returns only the two scripts.
-- No coverage percentage of the RTL appears in the HDS.
-- **Latest coverage numbers: unknown.**
+Tests: 208 of 208 unit tests and 65 of 65 system builds pass; 273 coverage data files, merged as a union per source point (a point is covered when any build covers it). Tool: Verilator 5.054.
+
+| Data | Statement | Branch | Statement + branch | Without exclusions | Toggle |
+|---|---|---|---|---|---|
+| Unit tests only | 403/403 (100.0%) | 1950/1998 (97.6%) | 2353/2401 (98.0%) | 2353/2443 (96.3%) | 49.5% |
+| Unit and system tests | 409/409 (100.0%) | 2006/2006 (100.0%) | 2415/2415 (100.0%) | 2415/2457 (98.3%) | 49.5% |
+
+The target of 95 % applies to statement + branch. 42 points are excluded as unreachable, each with a reason in `verification/coverage/cov_exclusions.txt`. Limits of these numbers:
+
+- Toggle is reported only and has no target. It comes from the unit tests without the `b6y_*` builds; the system builds were made without toggle points.
+- A generate branch that no build elaborates has no points and is not in the denominator. The known case is the asynchronous register clock of the CSR block (`PARA_ASYNCHRONOUS` = 1, with `m_vlsit_csr_sync`): the top ties the parameter to 0.
+- `m_canfd_cfgfix`, `m_canfd_e2e_sig`, `m_canfd_safe` and `m_canfd_sync_bit` contain only continuous assignments and instances, so they have no statement or branch points.
+- Functional coverage (covergroups) is not implemented.
+
+| File | Statement | Branch | Statement + branch | Excluded | Without exclusions | Toggle |
+|---|---|---|---|---|---|---|
+| m_canfd_apbchk.sv | 1/1 (100.0%) | 8/8 (100.0%) | 9/9 (100.0%) | 0 | 9/9 (100.0%) | - |
+| m_canfd_bsp.sv | 37/37 (100.0%) | 455/455 (100.0%) | 492/492 (100.0%) | 9 | 492/501 (98.2%) | 3680/5064 (72.7%) |
+| m_canfd_btl.sv | 11/11 (100.0%) | 79/79 (100.0%) | 90/90 (100.0%) | 0 | 90/90 (100.0%) | 709/812 (87.3%) |
+| m_canfd_cdc.sv | 10/10 (100.0%) | 50/50 (100.0%) | 60/60 (100.0%) | 0 | 60/60 (100.0%) | 343/4722 (7.3%) |
+| m_canfd_cfgfix.sv | - | - | - | 0 | - | 2/6 (33.3%) |
+| m_canfd_clkmon.sv | 2/2 (100.0%) | 9/9 (100.0%) | 11/11 (100.0%) | 0 | 11/11 (100.0%) | - |
+| m_canfd_crc.sv | 1/1 (100.0%) | 7/7 (100.0%) | 8/8 (100.0%) | 0 | 8/8 (100.0%) | 336/336 (100.0%) |
+| m_canfd_dcls.sv | 2/2 (100.0%) | 4/4 (100.0%) | 6/6 (100.0%) | 0 | 6/6 (100.0%) | - |
+| m_canfd_dcls_dly.sv | 3/3 (100.0%) | 2/2 (100.0%) | 5/5 (100.0%) | 0 | 5/5 (100.0%) | - |
+| m_canfd_dma.sv | 5/5 (100.0%) | 30/30 (100.0%) | 35/35 (100.0%) | 0 | 35/35 (100.0%) | 324/1368 (23.7%) |
+| m_canfd_e2e_sig.sv | - | - | - | 0 | - | 11029/41868 (26.3%) |
+| m_canfd_eml.sv | 8/8 (100.0%) | 23/23 (100.0%) | 31/31 (100.0%) | 0 | 31/31 (100.0%) | 318/344 (92.4%) |
+| m_canfd_faddr.sv | 1/1 (100.0%) | 6/6 (100.0%) | 7/7 (100.0%) | 0 | 7/7 (100.0%) | 57/268 (21.3%) |
+| m_canfd_flt.sv | 1/1 (100.0%) | 12/12 (100.0%) | 13/13 (100.0%) | 2 | 13/15 (86.7%) | 362/362 (100.0%) |
+| m_canfd_irq.sv | 5/5 (100.0%) | 11/11 (100.0%) | 16/16 (100.0%) | 0 | 16/16 (100.0%) | 101/1388 (7.3%) |
+| m_canfd_mram.sv | 3/3 (100.0%) | 56/56 (100.0%) | 59/59 (100.0%) | 6 | 59/65 (90.8%) | 1351/1710 (79.0%) |
+| m_canfd_pn.sv | 6/6 (100.0%) | 31/31 (100.0%) | 37/37 (100.0%) | 1 | 37/38 (97.4%) | 5535/6656 (83.2%) |
+| m_canfd_pwr.sv | 9/9 (100.0%) | 56/56 (100.0%) | 65/65 (100.0%) | 2 | 65/67 (97.0%) | 130/220 (59.1%) |
+| m_canfd_regpar.sv | 2/2 (100.0%) | 9/9 (100.0%) | 11/11 (100.0%) | 0 | 11/11 (100.0%) | 161/478 (33.7%) |
+| m_canfd_rst.sv | 3/3 (100.0%) | 13/13 (100.0%) | 16/16 (100.0%) | 1 | 16/17 (94.1%) | 19/46 (41.3%) |
+| m_canfd_rxh.sv | 19/19 (100.0%) | 186/186 (100.0%) | 205/205 (100.0%) | 4 | 205/209 (98.1%) | 2781/5326 (52.2%) |
+| m_canfd_safe.sv | - | - | - | 0 | - | 53/642 (8.3%) |
+| m_canfd_stuf.sv | 4/4 (100.0%) | 44/44 (100.0%) | 48/48 (100.0%) | 2 | 48/50 (96.0%) | 104/106 (98.1%) |
+| m_canfd_sync_bit.sv | - | - | - | 0 | - | 8/8 (100.0%) |
+| m_canfd_sync_hsk.sv | 2/2 (100.0%) | 15/15 (100.0%) | 17/17 (100.0%) | 0 | 17/17 (100.0%) | 133/1350 (9.9%) |
+| m_canfd_tdc.sv | 3/3 (100.0%) | 24/24 (100.0%) | 27/27 (100.0%) | 0 | 27/27 (100.0%) | 74/208 (35.6%) |
+| m_canfd_top.sv | 7/7 (100.0%) | 17/17 (100.0%) | 24/24 (100.0%) | 0 | 24/24 (100.0%) | 229/10696 (2.1%) |
+| m_canfd_ts.sv | 4/4 (100.0%) | 31/31 (100.0%) | 35/35 (100.0%) | 0 | 35/35 (100.0%) | 166/766 (21.7%) |
+| m_canfd_tt.sv | 14/14 (100.0%) | 205/205 (100.0%) | 219/219 (100.0%) | 4 | 219/223 (98.2%) | 2298/3890 (59.1%) |
+| m_canfd_tt_miss.sv | 1/1 (100.0%) | 3/3 (100.0%) | 4/4 (100.0%) | 0 | 4/4 (100.0%) | 41/980 (4.2%) |
+| m_canfd_txh.sv | 46/46 (100.0%) | 260/260 (100.0%) | 306/306 (100.0%) | 11 | 306/317 (96.5%) | 4567/8746 (52.2%) |
+| m_canfd_txpause.sv | 1/1 (100.0%) | 6/6 (100.0%) | 7/7 (100.0%) | 0 | 7/7 (100.0%) | 6/18 (33.3%) |
+| m_canfd_wake.sv | 1/1 (100.0%) | 7/7 (100.0%) | 8/8 (100.0%) | 0 | 8/8 (100.0%) | 79/84 (94.0%) |
+| m_canfd_wprot.sv | 2/2 (100.0%) | 10/10 (100.0%) | 12/12 (100.0%) | 0 | 12/12 (100.0%) | 424/916 (46.3%) |
+| m_vlsit_csr_canfd.sv | 195/195 (100.0%) | 337/337 (100.0%) | 532/532 (100.0%) | 0 | 532/532 (100.0%) | 30748/34210 (89.9%) |
+| **Total** | 409/409 (100.0%) | 2006/2006 (100.0%) | 2415/2415 (100.0%) | 42 | 2415/2457 (98.3%) | 66168/133594 (49.5%) |
+
+Data files: 273. Not built in any run: m_vlsit_csr_sync.sv
 
 ### 9.2 HDS coverage and assertion section (15.3, HDS:3755-3802)
 
 - HDS:3757 states: "The acceptance criteria below describe future regression results; they are not recorded results. No regression has run for this package."
 - **COV list:** COV-001..COV-013.
   - COV-001 is in the SVA-001 row (:3753). The others are at :3762-3767 and :3789-3794.
-  - Criteria are "All hit" (COV-013 "Planned").
+  - Criteria are "All hit" (COV-013 "Planned"; COV-013 is withdrawn on 2026-12-22: REQ-TT-018 is not supported, BUG-313).
   - None is implemented: the rtl/ and verification/ trees contain no `covergroup` and no `cover property`.
 - **HDS 15.5.5 (HDS:3959):** "Functional coverage … Not done as listed; line and toggle coverage of the RTL is measured separately (run_sys_coverage.py)". HDS:3961: "The coverage goals above are not part of the pass rule."
 - **The only coverage-style counters in a test** are the join counters of tb_sys_bfm (:99-105, check :226), reported in TEST-128 (HDS:3732).
@@ -1481,7 +1687,7 @@ The claim "51 of 51" is therefore **verifiable from files for the 44 TESTS rows 
 
 ### 9.4 Summary of the coverage position
 
-- **Code coverage: not measured.** The scripts exist and would give line and toggle coverage per RTL file; no output exists.
+- **Code coverage: measured 2026-12-24.** Statement + branch 100.0 % after 42 exclusions, 98.3 % without exclusions (section 9.1).
 - **Functional coverage: not implemented.** No covergroup or cover property exists. The only coverage-style counters are the join counters of `tb_sys_bfm`.
 - **Assertions: not implemented.** The HDS SVA rows describe intended properties; none is in the code.
 - **Requirement coverage: not counted.** HDS section 19 maps requirements to TEST / SVA / COV rows, but no count and no machine-readable map exist, and 18 system builds are named by no TEST row (section 10, item 11).
@@ -1525,7 +1731,7 @@ The items below were found while collecting the facts for this document. They ar
 14. **tb_sys_ttm** case title "gap commands nig and fgp" (tb_sys_ttm.sv:92) is copied from ttn. The header says the test is the gap end by the time mark `tmg` (:8).
 15. **tb_sys_rv header** lists cases A, B, C, E, F, G, H (:9-15). The code also runs case C2 (:165).
 16. **tb_sys_smoke has no header** (purpose, checks, requirements), unlike the template used by the other files.
-17. **Coverage claims have no results.** HDS 15.5.5 (HDS:3959) says RTL line and toggle coverage "is measured separately (run_sys_coverage.py)". No coverage output (`syscov_*`, `cov_bsp_*`, `cov.dat`) exists in the IP tree. HDS:3757 also says "No regression has run for this package", which conflicts with 15.5.6, which records regressions.
+17. **Coverage claims have no results** (resolved for code coverage on 2026-12-24, section 9.1; the text below is the state of 2026-12-04). HDS 15.5.5 (HDS:3959) says RTL line and toggle coverage "is measured separately (run_sys_coverage.py)". No coverage output (`syscov_*`, `cov_bsp_*`, `cov.dat`) exists in the IP tree. HDS:3757 also says "No regression has run for this package", which conflicts with 15.5.6, which records regressions.
 18. **SVA rows marked "Verification / No failure"** (SVA-001..004, 006, 007, 010-024, 026-029) have no SVA in rtl/ or verification/. HDS:3757 calls the criteria "planned; not measured", but the column value "No failure" reads like a result.
 19. **The unit regression "51 of 51" is evidenced for 44 rows only.** No stored summary exists for the 7 model and elaboration rows, and `sim/param_elab/*.log` are empty files. HDS TEST-105 still cites "unit regression 44 of 44".
 20. **busmon_pkgmut_rest.log:211-212** prints "PKG MUTANTS: 4 killed of 10" followed by "BUSMON QUAL: PASS". The current run_busmon_qual.py:81-82 cannot produce that combination. HDS:3856 claims 10 of 10. The per-mutant folders do show all 10 killed.
@@ -1538,7 +1744,7 @@ The items below were found while collecting the facts for this document. They ar
 
 | # | Gap | Effect |
 |---|---|---|
-| G1 | No measured code or functional coverage | Completeness of stimulus unknown |
+| G1 | No functional coverage (code coverage measured, section 9.1) | Completeness of the scenarios unknown |
 | G2 | No SVA, no formal | Interface and FSM properties are checked only where a test looks |
 | G3 | No system-level mutation campaign on the DUT | The strength of the test checks is unmeasured |
 | G4 | Scoreboard does not report requested frames that never appeared | A lost transmission is caught only if a test checks it |
@@ -1556,7 +1762,7 @@ The items below were found while collecting the facts for this document. They ar
 Ordered by the risk they remove.
 
 1. **Triage the 18 failing builds.** For the 11 TT builds, confirm that the unmatched dlc-1 frames are TT reference messages and declare them with `sb_allow_unmatched`, or better, teach the scoreboard to accept reference messages from the TT configuration of the node. For e2e and dcls, confirm whether the flipped Tx payload explains the unmatched frames and declare it. For initx and rvstop, decide whether a mid-frame stop must be declared to the monitor or is a DUT defect. For txcd, dmad, sand and ttx0, either remove the debug copies from `system_tests.txt` or fix them; txcd is a distinct scenario and needs a TEST row.
-2. **Measure coverage.** Run `run_sys_coverage.py` and `run_bsp_coverage.py` within the 30-minute budget per build, keep the merged data, and record line and toggle numbers per module in the HDS.
+2. **Measure coverage** (code coverage done 2026-12-24, section 9.1; repeat after each RTL change). Run `run_sys_coverage.py` and `run_bsp_coverage.py` within the 30-minute budget per build, keep the merged data, and record line and toggle numbers per module in the HDS.
 3. **Add a requested-but-missing check to the scoreboard.** Track every TXB_REQ and every `bfm.send`, and fail at the end of the test for any request that neither completed nor was cancelled or declared.
 4. **Run a system-level mutation campaign** on a small set of RTL mutants per feature group to measure the strength of the test checks.
 5. **Add SVA** for the APB interface, the message RAM interface and the CDC handshakes, at least in simulation.

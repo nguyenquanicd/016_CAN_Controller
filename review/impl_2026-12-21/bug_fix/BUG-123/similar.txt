@@ -1,0 +1,49 @@
+### pattern: mirror|_m\b|dup
+== rtl\csr\m_vlsit_csr_canfd.sv (39)
+  234: input  wire                                     i_cfd_feat1_saf_dup,
+  1046: output logic                                    o_cfd_saf_ctrl_dup_chk_en,
+  1069: output logic                                    o_cfd_saf_sts_dup_cmp,
+  1070: input  wire                                     i_hw_wdata_cfd_saf_sts_dup_cmp,
+  1071: input  wire                                     i_hw_we_cfd_saf_sts_dup_cmp,
+  1111: output logic                                    o_cfd_saf_inj_inj_dup_cmp,
+  1130: output logic                                    o_cfd_saf_rct_r_dup_cmp,
+  1146: input  wire                                     i_cfd_saf_auto_auto_dup,
+  2036: logic reg_cfd_saf_ctrl_dup_chk_en;
+  2037: logic w_cfd_saf_ctrl_dup_chk_en_nxt;
+  2072: logic reg_cfd_saf_sts_dup_cmp;
+  2073: logic w_cfd_saf_sts_dup_cmp_nxt;
+== rtl\m_canfd_bsp.sv (7)
+  1263: if (PARA_CANFD_SAF_FSM_BUILD == 32'd1) begin : gen_fsm_dup
+  1264: logic [4:0] reg_fsm_dup_n;
+  1265: always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_fsm_dup
+  1267: reg_fsm_dup_n <= ~5'(ENUM_ST_INTEG);
+  1269: reg_fsm_dup_n <= ~5'(w_fsm_bsp_nxt_state);
+  1271: assign o_st_cmp_event = ((reg_fsm_dup_n ^ 5'(reg_fsm_bsp_current_state)) != 5'h1F);
+  1272: end else begin : gen_no_fsm_dup
+== rtl\m_canfd_eml.sv (41)
+  242: logic [8:0] reg_tec_mirror;
+  243: logic [7:0] reg_rec_mirror;
+  244: logic [8:0] w_tec_nxt_m;
+  245: logic [7:0] w_rec_nxt_m;
+  249: always_comb begin : p_com_cnt_nxt_mirror
+  250: w_tec_nxt_m = reg_tec_mirror;
+  251: w_rec_nxt_m = reg_rec_mirror;
+  253: if (i_evt_rx_err && (w_rec_nxt_m < 8'(LPARA_REC_MAX)))
+  254: w_rec_nxt_m = $bits(w_rec_nxt_m)'(w_rec_nxt_m + 8'd1);
+  256: if (w_rec_nxt_m > 8'(LPARA_REC_MAX_BEFORE_PLUS8))
+  257: w_rec_nxt_m = 8'(LPARA_REC_MAX);
+  259: w_rec_nxt_m = $bits(w_rec_nxt_m)'(w_rec_nxt_m + 8'(LPARA_CNT_STEP));
+== rtl\m_canfd_top.sv (18)
+  1048: logic w_cfd_saf_ctrl_dup_chk_en;
+  1060: logic w_cfd_saf_sts_dup_cmp;
+  1074: logic w_cfd_saf_inj_inj_dup_cmp;
+  1088: logic w_cfd_saf_rct_r_dup_cmp;
+  1198: .i_cfg_word_saf_ctrl_current ({w_cfd_saf_ctrl_unlock_key, 3'd0, w_cfd_saf_ctrl_san_chk_en, w_cfd_saf
+  1302: .i_cmd_bus                     ({w_cfd_saf_rct_r_san_err, w_cfd_saf_rct_r_dup_cmp, w_cfd_saf_rct_r_d
+  2441: .i_saf_run_en_bus      ({w_cfd_saf_ctrl_san_chk_en, w_cfd_saf_ctrl_dup_chk_en, w_cfd_saf_ctrl_dma_ch
+  2445: .i_saf_reaction_bus    ({w_cfd_saf_rct_r_san_err, w_cfd_saf_rct_r_dup_cmp, w_cfd_saf_rct_r_dma_wdt, 
+  2447: .i_saf_inj_field       ({w_cfd_saf_inj_inj_san_err, w_cfd_saf_inj_inj_dup_cmp, w_cfd_saf_inj_inj_dma
+  2450: .i_saf_sts_bus         ({w_cfd_saf_sts_san_err, w_cfd_saf_sts_dup_cmp, w_cfd_saf_sts_dma_wdt, w_cfd_
+  2631: .i_cfd_feat1_saf_dup            (w_saf_build_mask_bus[12]),
+  3250: .o_cfd_saf_ctrl_dup_chk_en      (w_cfd_saf_ctrl_dup_chk_en),
+RESULT: 105 hits in 37 files

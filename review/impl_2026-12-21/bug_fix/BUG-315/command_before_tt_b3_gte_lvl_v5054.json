@@ -1,0 +1,21 @@
+[
+  "/opt/verilator-5.054/bin/verilator_bin",
+  "--binary",
+  "--timing",
+  "-Wno-fatal",
+  "-Wno-lint",
+  "-Wno-style",
+  "--top-module",
+  "tb_tt_b3",
+  "--Mdir",
+  "/mnt/c/AIUsage/sessions/2026-12-21_can-impl-review/wt/B3/016_CAN_Controller/verification/sim/regression_tt_b3_gte_lvl_20261222T002229_162116Z",
+  "-MAKEFLAGS",
+  "PYTHON3=/usr/bin/python3",
+  "-CFLAGS",
+  "-D_GLIBCXX_USE_CXX11_ABI=0",
+  "-GCASE=12",
+  "-GL2=1",
+  "-f",
+  "filelist.f",
+  "/mnt/c/AIUsage/sessions/2026-12-21_can-impl-review/wt/B3/016_CAN_Controller/verification/tests/unit/tb_tt_b3.sv"
+]

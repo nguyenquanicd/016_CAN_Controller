@@ -1,0 +1,12 @@
+### pattern: LPARA_IDLE_BITS|LPARA_INTERM_BITS
+== rtl\m_canfd_bsp.sv (9)
+  45: localparam logic [31:0] LPARA_IDLE_BITS = 32'd11,
+  46: localparam logic [31:0] LPARA_INTERM_BITS = 32'd3,
+  585: (reg_idle_count >= 4'(LPARA_INTERM_BITS)) &
+  609: (reg_idle_count >= 4'(LPARA_IDLE_BITS))) |
+  615: (reg_idle_count >= 4'(LPARA_IDLE_BITS));
+  1007: (reg_idle_count >= 4'(LPARA_IDLE_BITS - 32'd1)))})
+  1751: if (reg_idle_count < 4'(LPARA_IDLE_BITS))
+  1773: (i_sample && w_rx_wire_bit && reg_idle_count == 4'(LPARA_IDLE_BITS - 32'd1))))
+  2005: (reg_idle_count == 4'(LPARA_IDLE_BITS - 32'd1)))
+RESULT: 9 hits in 37 files

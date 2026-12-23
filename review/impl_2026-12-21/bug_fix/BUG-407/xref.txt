@@ -1,0 +1,152 @@
+### xref LPARA_CANFD_SAF_BUILD (rc=0)
+== LPARA_CANFD_SAF_BUILD: decl 1, read 17
+  m_canfd_top.sv:233  decl    -                        localparam logic [31:0] LPARA_CANFD_SAF_BUILD = LPARA_CANFD_SAF_EXPLICIT | (LPARA_CANFD_SA
+  m_canfd_top.sv:1226  read    p_ff_txreq_pend          .PARA_CANFD_SAF_E2E_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[7]})
+  m_canfd_top.sv:1480  read    assign                   .PARA_CANFD_SAF_FSM_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[6]}),
+  m_canfd_top.sv:1481  read    assign                   .PARA_CANFD_SAF_E2E_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[7]})
+  m_canfd_top.sv:1658  read    assign                   if (LPARA_CANFD_SAF_BUILD[12]) begin : gen_dcls
+  m_canfd_top.sv:1834  read    assign                   .PARA_CANFD_SAF_E2E_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[7]})
+  m_canfd_top.sv:1931  read    assign                   .PARA_CANFD_SAF_TXC_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[8]}),
+  m_canfd_top.sv:2043  read    assign                   .PARA_CANFD_SAF_E2E_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[7]})
+  m_canfd_top.sv:2129  read    assign                   .PARA_CANFD_SAF_DMA_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[10]}),
+  m_canfd_top.sv:2130  read    assign                   .PARA_CANFD_SAF_SAN_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[13]})
+  m_canfd_top.sv:2263  read    assign                   .PARA_CANFD_SAF_TRG_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[9]}),
+  m_canfd_top.sv:2264  read    assign                   .PARA_CANFD_SAF_SAN_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[13]}),
+  m_canfd_top.sv:2474  read    assign                   if (LPARA_CANFD_SAF_BUILD[2]) begin : gen_regpar
+  m_canfd_top.sv:2492  read    assign                   assign w_clk_chk_en_bus = LPARA_CANFD_SAF_BUILD[4] & (w_cfd_saf_ctrl_clk_chk_en | (PARA_CA
+  m_canfd_top.sv:2494  read    assign                   if (LPARA_CANFD_SAF_BUILD[4]) begin : gen_clkmon
+  m_canfd_top.sv:2515  read    assign                   if (LPARA_CANFD_SAF_BUILD[13]) begin : gen_apbchk
+  m_canfd_top.sv:2537  read    assign                   assign w_txc_chk_en_bus = LPARA_CANFD_SAF_BUILD[8] & (w_cfd_saf_ctrl_txc_chk_en | (PARA_CA
+  m_canfd_top.sv:2540  read    assign                   assign w_trg_chk_en_can = LPARA_CANFD_SAF_BUILD[9] & (w_cmd_can[5 + 9] | (PARA_CANFD_SAF_A
+  NOTE: no assignment found; LPARA_CANFD_SAF_BUILD is an input or driven elsewhere
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 18 references in 37 files
+
+### xref PARA_CANFD_SAF_RAM_EN (rc=0)
+== PARA_CANFD_SAF_RAM_EN: connect 2, decl 3, read 13
+  m_canfd_mram.sv:29  decl    -                        parameter logic [31:0] PARA_CANFD_SAF_RAM_EN = 32'd0,
+  m_canfd_mram.sv:392  read    p_ff_mram_ctrl           if ((PARA_CANFD_SAF_RAM_EN == 32'd1) && i_mram_err_cor)
+  m_canfd_mram.sv:394  read    p_ff_mram_ctrl           if ((PARA_CANFD_SAF_RAM_EN == 32'd1) && i_mram_err_unc)
+  m_canfd_mram.sv:400  read    p_ff_mram_ctrl           reg_rx_err_cor <= (PARA_CANFD_SAF_RAM_EN == 32'd1) & i_mram_err_cor;
+  m_canfd_mram.sv:401  read    p_ff_mram_ctrl           reg_rx_err_unc <= (PARA_CANFD_SAF_RAM_EN == 32'd1) & i_mram_err_unc;
+  m_canfd_mram.sv:402  read    p_ff_mram_ctrl           reg_rx_err <= (PARA_CANFD_SAF_RAM_EN == 32'd1) & i_mram_err_unc;
+  m_canfd_mram.sv:407  read    p_ff_mram_ctrl           reg_tx_err_cor <= (PARA_CANFD_SAF_RAM_EN == 32'd1) & i_mram_err_cor;
+  m_canfd_mram.sv:408  read    p_ff_mram_ctrl           reg_tx_err_unc <= (PARA_CANFD_SAF_RAM_EN == 32'd1) & i_mram_err_unc;
+  m_canfd_mram.sv:409  read    p_ff_mram_ctrl           reg_tx_err <= (PARA_CANFD_SAF_RAM_EN == 32'd1) & i_mram_err_unc;
+  m_canfd_mram.sv:414  read    p_ff_mram_ctrl           reg_tt_err_cor <= (PARA_CANFD_SAF_RAM_EN == 32'd1) & i_mram_err_cor;
+  m_canfd_mram.sv:415  read    p_ff_mram_ctrl           reg_tt_err_unc <= (PARA_CANFD_SAF_RAM_EN == 32'd1) & i_mram_err_unc;
+  m_canfd_mram.sv:416  read    p_ff_mram_ctrl           reg_tt_err <= (PARA_CANFD_SAF_RAM_EN == 32'd1) & i_mram_err_unc;
+  m_canfd_safe.sv:21  decl    -                        parameter logic [31:0] PARA_CANFD_SAF_RAM_EN = 32'd0,
+  m_canfd_safe.sv:112  read    -                        (PARA_CANFD_SAF_RAM_EN  == 32'd1)
+  m_canfd_top.sv:142  decl    -                        parameter logic [31:0] PARA_CANFD_SAF_RAM_EN = 32'd0,
+  m_canfd_top.sv:228  read    -                        (PARA_CANFD_SAF_WDT_EN == 32'd1), (PARA_CANFD_SAF_RAM_EN == 32'd1)
+  m_canfd_top.sv:2042  connect assign                   .PARA_CANFD_SAF_RAM_EN (PARA_CANFD_SAF_RAM_EN),
+  m_canfd_top.sv:2423  connect assign                   .PARA_CANFD_SAF_RAM_EN (PARA_CANFD_SAF_RAM_EN),
+  NOTE: no assignment found; PARA_CANFD_SAF_RAM_EN is an input or driven elsewhere
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 18 references in 37 files
+
+### xref PARA_CANFD_SAF_WDT_EN (rc=0)
+== PARA_CANFD_SAF_WDT_EN: connect 2, decl 3, read 3
+  m_canfd_mram.sv:25  decl    -                        parameter logic [31:0] PARA_CANFD_SAF_WDT_EN = 32'd0,
+  m_canfd_mram.sv:227  read    assign                   assign w_wdt_active = (PARA_CANFD_SAF_WDT_EN == 32'd1) & i_wdt_en;
+  m_canfd_safe.sv:25  decl    -                        parameter logic [31:0] PARA_CANFD_SAF_WDT_EN = 32'd0,
+  m_canfd_safe.sv:111  read    -                        (PARA_CANFD_SAF_WDT_EN  == 32'd1),
+  m_canfd_top.sv:146  decl    -                        parameter logic [31:0] PARA_CANFD_SAF_WDT_EN = 32'd0,
+  m_canfd_top.sv:228  read    -                        (PARA_CANFD_SAF_WDT_EN == 32'd1), (PARA_CANFD_SAF_RAM_EN == 32'd1)
+  m_canfd_top.sv:2041  connect assign                   .PARA_CANFD_SAF_WDT_EN (PARA_CANFD_SAF_WDT_EN),
+  m_canfd_top.sv:2424  connect assign                   .PARA_CANFD_SAF_WDT_EN (PARA_CANFD_SAF_WDT_EN),
+  NOTE: no assignment found; PARA_CANFD_SAF_WDT_EN is an input or driven elsewhere
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 8 references in 37 files
+
+### xref PARA_CANFD_SAF_CNT_EN (rc=0)
+== PARA_CANFD_SAF_CNT_EN: connect 2, decl 3, read 3
+  m_canfd_eml.sv:17  decl    -                        parameter logic [31:0] PARA_CANFD_SAF_CNT_EN = 32'd0,
+  m_canfd_eml.sv:241  read    assign                   if (PARA_CANFD_SAF_CNT_EN == 32'd1) begin : gen_safety_cnt
+  m_canfd_safe.sv:41  decl    -                        parameter logic [31:0] PARA_CANFD_SAF_CNT_EN = 32'd0,
+  m_canfd_safe.sv:107  read    -                        (PARA_CANFD_SAF_CNT_EN  == 32'd1),
+  m_canfd_top.sv:163  decl    -                        parameter logic [31:0] PARA_CANFD_SAF_CNT_EN = 32'd0,
+  m_canfd_top.sv:226  read    -                        (PARA_CANFD_SAF_E2E_EN == 32'd1), (PARA_CANFD_SAF_FSM_EN == 32'd1), (PARA_CANFD_SAF_CNT_EN
+  m_canfd_top.sv:1619  connect assign                   .PARA_CANFD_SAF_CNT_EN (PARA_CANFD_SAF_CNT_EN)
+  m_canfd_top.sv:2428  connect assign                   .PARA_CANFD_SAF_CNT_EN (PARA_CANFD_SAF_CNT_EN),
+  NOTE: no assignment found; PARA_CANFD_SAF_CNT_EN is an input or driven elsewhere
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 8 references in 37 files
+

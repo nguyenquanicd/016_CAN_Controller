@@ -1,0 +1,8 @@
+Testcase:              Directed test: write `creq[3]` with `req[3]=0`, then write the element and `req[3]`; the frame must be sent.
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       rtl/csr/m_vlsit_csr_canfd.sv:4639, rtl/m_canfd_txh.sv:398
+RESULT: READY BUG-208 (Fix RTL)

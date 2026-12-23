@@ -1,0 +1,45 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-118_before_1",
+      "test": "b1_bsp_silent_flag",
+      "config": "RTR_EN=1,verilator5.054",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-118_after_1",
+      "test": "b1_bsp_silent_flag",
+      "config": "RTR_EN=1,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-118_after_nb1",
+      "test": "b1_bsp_mon_flag",
+      "config": "default,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-118_after_nb2",
+      "test": "b1_bsp_ovl_bit_err",
+      "config": "default,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-118_after_nb3",
+      "test": "bsp_events_dat",
+      "config": "default,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

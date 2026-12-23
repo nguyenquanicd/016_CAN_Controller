@@ -1,0 +1,21 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-210_before_1",
+      "test": "b2_mram_210",
+      "config": "AW10_vl5054",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-210_after_1",
+      "test": "b2_mram_210",
+      "config": "AW10_vl5054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

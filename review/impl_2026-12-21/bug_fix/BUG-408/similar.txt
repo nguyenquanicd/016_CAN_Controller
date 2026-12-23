@@ -1,0 +1,25 @@
+### similar /PARA_CANFD_TT_(L2|EXTSYNC)_EN/ (rc=0)
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_top.sv (5)
+  77: parameter logic [31:0] PARA_CANFD_TT_L2_EN = 32'd0,
+  81: parameter logic [31:0] PARA_CANFD_TT_EXTSYNC_EN = 32'd0,
+  2266: .PARA_CANFD_TT_L2_EN (PARA_CANFD_TT_L2_EN),
+  2267: .PARA_CANFD_TT_EXTSYNC_EN (PARA_CANFD_TT_EXTSYNC_EN),
+  2617: .i_cfd_feat0_tt_l2_en           (PARA_CANFD_TT_L2_EN[0]),
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_tt.sv (15)
+  45: parameter logic [31:0] PARA_CANFD_TT_L2_EN = 32'd0,
+  49: parameter logic [31:0] PARA_CANFD_TT_EXTSYNC_EN = 32'd0,
+  465: ((PARA_CANFD_TT_L2_EN != 32'd1) |
+  480: w_tmark_value = (PARA_CANFD_TT_L2_EN == 32'd1) ? w_global_time : reg_local_time;
+  487: w_swatch_value = (PARA_CANFD_TT_L2_EN == 32'd1) ? w_global_time : reg_local_time;
+  506: if (PARA_CANFD_TT_L2_EN == 32'd1) begin
+  550: o_tt_global_time_can = (PARA_CANFD_TT_L2_EN == 32'd1) ? w_global_time : 16'd0;
+  551: o_tt_qgtp_can = (PARA_CANFD_TT_L2_EN == 32'd1) & reg_global_phase_valid;
+  552: o_tt_qcs_can = (PARA_CANFD_TT_L2_EN == 32'd1) & reg_qcs;
+  739: if ((PARA_CANFD_TT_EXTSYNC_EN == 32'd1) && w_ecs_rise) begin
+  744: if ((PARA_CANFD_TT_EXTSYNC_EN == 32'd1) && i_tt_sgt_cmd_can) begin
+  762: if (&reg_micro_cnt && (PARA_CANFD_TT_L2_EN == 32'd1) && (w_global_time == 16'hFFFF))
+  775: (i_tm_en && (PARA_CANFD_TT_L2_EN == 32'd1) &&
+  828: if (PARA_CANFD_TT_L2_EN == 32'd1) begin
+  1052: if (i_tm_en && (PARA_CANFD_TT_L2_EN == 32'd1)) begin
+RESULT: 20 hits in 37 files
+

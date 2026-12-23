@@ -90,7 +90,7 @@ module tb_sys_sand;
   // acknowledge of the DMA request of Rx FIFO 0 of N2, 200 ns after it rose, as long as `dma_auto` is set
   logic dma_auto = 1'b1;
   always @(posedge n2.o_dma_req_rx0) if (dma_auto) begin #200; n2.dma_ack_rx0 = 1'b1; #100; n2.dma_ack_rx0 = 1'b0; end
-  always @(n0.dut.u_tt.reg_sched_idx) if ($time > 3300000) $display("DBG %0t idx %0d mark %0d order_bad %b idx_bad %b valid %b done %b san_idx_d %0d ev %b", $time, n0.dut.u_tt.reg_sched_idx, n0.dut.u_tt.w_trigger_mark, n0.dut.u_tt.gen_trg_san.w_order_bad, n0.dut.u_tt.gen_trg_san.w_idx_bad, n0.dut.u_tt.reg_cache_valid, n0.dut.u_tt.reg_list_done, n0.dut.u_tt.gen_trg_san.reg_san_idx_d, n0.dut.u_tt.o_san_event_can);
+  always @(n0.dut.gen_tt.u_tt.reg_sched_idx) if ($time > 3300000) $display("DBG %0t idx %0d mark %0d order_bad %b idx_bad %b valid %b done %b san_idx_d %0d ev %b", $time, n0.dut.gen_tt.u_tt.reg_sched_idx, n0.dut.gen_tt.u_tt.w_trigger_mark, n0.dut.gen_tt.u_tt.gen_trg_san.w_order_bad, n0.dut.gen_tt.u_tt.gen_trg_san.w_idx_bad, n0.dut.gen_tt.u_tt.reg_cache_valid, n0.dut.gen_tt.u_tt.reg_list_done, n0.dut.gen_tt.u_tt.gen_trg_san.reg_san_idx_d, n0.dut.gen_tt.u_tt.o_san_event_can);
   initial begin
     #2000;
     fork
@@ -126,11 +126,11 @@ module tb_sys_sand;
     rd(0, 16'h30C, v); chk(v[13] == 1'b0, $sformatf("phase A: N0 san_err %b, expected 0", v[13]));
     rd(2, 16'h30C, v); chk(v[13] == 1'b0, $sformatf("phase A: N2 san_err %b, expected 0", v[13]));
     // Phase B (a): the second trigger word gets a mark below the first one
-    n0.dut.u_tt.reg_trigger_cache[1][15:0] = 16'd5;
+    n0.dut.gen_tt.u_tt.reg_trigger_cache[1][15:0] = 16'd5;
     #(2 * 402 * NTU_NS);
     rd(0, 16'h30C, v); $display("  N0 cfd_saf_sts %h", v);
     chk(v[13] == 1'b1, $sformatf("phase B: N0 san_err %b after the trigger order was broken, expected 1", v[13]));
-    n0.dut.u_tt.reg_trigger_cache[1][15:0] = 16'd400;
+    n0.dut.gen_tt.u_tt.reg_trigger_cache[1][15:0] = 16'd400;
     n_apb_write(0, 16'h30C, 32'h3FFF);
     // Phase C (b): an acknowledge while the request is low
     #(2 * 402 * NTU_NS);
@@ -151,9 +151,9 @@ module tb_sys_sand;
       k = 0;
       while (n2.o_dma_req_rx0 !== 1'b1 && k < 1200) begin #1000; k++; end
       chk(n2.o_dma_req_rx0 === 1'b1, "phase D: the request of N2 rises for the next stored frame");
-      force n2.dut.u_dma.gen_dma_ch[0].reg_dma_req = 1'b0;
+      force n2.dut.gen_dma.u_dma.gen_dma_ch[0].reg_dma_req = 1'b0;
       #200;
-      release n2.dut.u_dma.gen_dma_ch[0].reg_dma_req;
+      release n2.dut.gen_dma.u_dma.gen_dma_ch[0].reg_dma_req;
       #5000;
       dma_auto = 1'b1;
     end

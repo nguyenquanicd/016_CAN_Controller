@@ -1,0 +1,8 @@
+Testcase:              directed test: in sleep inject a stuff-error pattern on the bus and read cfd_ecnt after the wake-up (expect REC 1, not 49); an assertion `i_pwr_silent /-> !evt_
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_bsp.sv:1946, m_canfd_bsp.sv:740, m_canfd_bsp.sv:913
+RESULT: READY BUG-118 (Fix RTL)

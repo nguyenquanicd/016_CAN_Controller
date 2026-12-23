@@ -1,0 +1,8 @@
+Testcase:              Directed test with a RAM model that lets a reader sample word 1, one data word, and word 1 again at each point of the store; or a formal property that between t
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       rtl/m_canfd_rxh.sv:860
+RESULT: READY BUG-204 (Fix RTL)

@@ -1,0 +1,37 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "preb1/regression_b6_silent_20261222T154904_817455Z",
+      "test": "b6_silent",
+      "config": "default",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "preb1/tb_sys_pwr_20261222T155058_533115Z",
+      "test": "tb_sys_pwr",
+      "config": "default",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "regression_b6_silent_20261222T155736_352796Z",
+      "test": "b6_silent",
+      "config": "default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "tb_sys_pwr_20261222T153442_463517Z",
+      "test": "tb_sys_pwr",
+      "config": "default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

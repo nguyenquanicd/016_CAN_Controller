@@ -1,0 +1,29 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-304_before_1",
+      "test": "tt_miss_b3",
+      "config": "default",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-304_before_v54",
+      "test": "tt_miss_b3",
+      "config": "default",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-304_after_1",
+      "test": "tt_miss_b3",
+      "config": "default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

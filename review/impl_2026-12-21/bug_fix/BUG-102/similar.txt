@@ -1,0 +1,32 @@
+### pattern: ENUM_ST_INTEG\)|w_bo_recover|bus_integrating
+== rtl\m_canfd_bsp.sv (15)
+  210: output logic                           o_bus_integrating,
+  360: logic w_bo_recover;
+  546: assign w_bo_recover = (reg_fsm_bsp_current_state == ENUM_ST_BUS_OFF) & ~i_cfd_ctrl_init &
+  558: (reg_fsm_bsp_current_state == ENUM_ST_INTEG));
+  566: (reg_fsm_bsp_current_state == ENUM_ST_INTEG) |
+  769: o_frame_active = (reg_fsm_bsp_current_state != ENUM_ST_INTEG) &
+  773: o_bus_integrating = (reg_fsm_bsp_current_state == ENUM_ST_INTEG);
+  775: o_hard_sync_en = (reg_fsm_bsp_current_state == ENUM_ST_INTEG) |
+  790: (reg_fsm_bsp_current_state != ENUM_ST_INTEG);
+  799: (reg_fsm_bsp_current_state == ENUM_ST_INTEG);
+  1267: reg_fsm_dup_n <= ~5'(ENUM_ST_INTEG);
+  1766: reg_bo_recover_d <= w_bo_recover;
+== rtl\m_canfd_btl.sv (4)
+  56: input  wire        i_bus_integrating,
+  272: w_filtered_edge = i_bus_integrating & i_hard_sync_en & i_cfd_ctrl_efbi &
+  276: if (i_bus_integrating && i_cfd_ctrl_efbi)
+  343: if (!i_bus_integrating || !i_cfd_ctrl_efbi) begin
+== rtl\m_canfd_dcls.sv (6)
+  175: input  wire i_m_w_bus_integrating,
+  257: logic s_w_bus_integrating;
+  409: assign w_out_vec = {i_m_w_sample, i_m_w_sample_val, i_m_w_tx_point, i_m_w_sync_edge, i_m_w_data_phas
+  419: assign w_sh_vec = {s_w_sample, s_w_sample_val, s_w_tx_point, s_w_sync_edge, s_w_data_phase, s_w_timi
+  458: .i_bus_integrating (s_w_bus_integrating),
+  620: .o_bus_integrating (s_w_bus_integrating),
+== rtl\m_canfd_top.sv (4)
+  489: logic w_bus_integrating;
+  1395: .i_bus_integrating     (w_bus_integrating),
+  1602: .o_bus_integrating           (w_bus_integrating),
+  1792: .i_m_w_bus_integrating (w_bus_integrating),
+RESULT: 29 hits in 37 files

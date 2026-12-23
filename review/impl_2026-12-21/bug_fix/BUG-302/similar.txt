@@ -1,0 +1,7 @@
+== rtl\m_canfd_tt.sv (5)
+  602: reg_cycle_count <= '0;
+  681: reg_cycle_count <= '0;
+  869: reg_cycle_count <= i_rx_frame_can[133:128];
+  1043: reg_cycle_count <= '0;
+  1046: reg_cycle_count <= reg_cycle_count + 6'd1;
+RESULT: 5 hits in 37 files

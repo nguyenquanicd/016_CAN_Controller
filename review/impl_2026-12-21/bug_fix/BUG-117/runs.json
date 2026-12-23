@@ -1,0 +1,69 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-117_before_1",
+      "test": "b1_bsp_cfg_invalid",
+      "config": "RTR_EN=1,verilator5.054",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-117_before_2",
+      "test": "b1_btl_m1",
+      "config": "NBRP=0,NSJW=0,verilator5.054",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-117_after_1",
+      "test": "b1_bsp_cfg_invalid",
+      "config": "RTR_EN=1,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-117_after_nb1",
+      "test": "btl_range",
+      "config": "default,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-117_after_nb2",
+      "test": "wprot_init_hold",
+      "config": "default,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-117_after_nb3",
+      "test": "b1_btl_m1",
+      "config": "default,verilator5.054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "tb_sys_b4_cfg_20261222T191339_959756Z",
+      "test": "tb_sys_b4_cfg:B4-117",
+      "config": "sys SAF_MASK_N=1",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "tb_sys_b4_cfg_20261222T191339_912581Z",
+      "test": "tb_sys_b4_cfg:B4-117",
+      "config": "sys SAF_MASK_N=1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

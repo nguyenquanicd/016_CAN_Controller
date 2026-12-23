@@ -1,0 +1,33 @@
+### pattern: \+ 8'd1 >=|\+ *[0-9]+'d1 >=|>= w_dom_limit|dom_lim
+== rtl\csr\m_vlsit_csr_canfd.sv (8)
+  787: output logic [7:0]                              o_cfd_dom_cfg_dom_lim,
+  1773: logic [7:0] reg_cfd_dom_cfg_dom_lim;
+  1774: logic [7:0] w_cfd_dom_cfg_dom_lim_nxt;
+  5082: assign w_cfd_dom_cfg_dom_lim_nxt = (w_we_cfd_dom_cfg & (|w_wmask[7:0])) ? ((reg_wdata[7:0] & w_wmask
+  5087: reg_cfd_dom_cfg_dom_lim <= 8'h20;
+  5089: reg_cfd_dom_cfg_dom_lim <= w_cfd_dom_cfg_dom_lim_nxt;
+  5094: assign o_cfd_dom_cfg_dom_lim = reg_cfd_dom_cfg_dom_lim;
+  5099: w_cfd_dom_cfg_value[7:0] = reg_cfd_dom_cfg_dom_lim;
+== rtl\m_canfd_bsp.sv (8)
+  76: input  wire  [7:0]                     i_cfd_dom_cfg_dom_lim,
+  386: logic [7:0] w_dom_limit;
+  1790: if (i_cfd_dom_cfg_dom_lim == 8'd0) begin
+  1798: always_comb begin : p_com_dom_limit
+  1799: w_dom_limit = (i_cfd_dom_cfg_dom_lim < 8'd16) ?
+  1800: 8'd16 : i_cfd_dom_cfg_dom_lim;
+  1803: (i_cfd_dom_cfg_dom_lim != 8'd0) &
+  1805: (reg_dom_count + 8'd1 >= w_dom_limit);
+== rtl\m_canfd_dcls.sv (1)
+  517: .i_cfd_dom_cfg_dom_lim (d_w_cfg_can_46_39),
+== rtl\m_canfd_rxh.sv (2)
+  356: if ((i_num == 7'd0) || ({1'b0, i_index} + 7'd1 >= i_num))
+  740: end else if ({1'b0, reg_filter_idx} + 8'd1 >= reg_filter_count) begin
+== rtl\m_canfd_top.sv (5)
+  954: logic [7:0] w_cfd_dom_cfg_dom_lim;
+  1235: .i_cfg_bus                     ({w_cfd_tt_cfg_refo, w_cfd_tt_gap_tmg, w_cfd_tt_gap_epe, w_cfd_trig_c
+  1499: .i_cfd_dom_cfg_dom_lim       (w_cfg_can[46:39]),
+  2472: assign w_cfg_bus_vec = {w_cfd_tt_cfg_refo, w_cfd_tt_gap_tmg, w_cfd_tt_gap_epe, w_cfd_trig_cfg_num, w
+  3063: .o_cfd_dom_cfg_dom_lim          (w_cfd_dom_cfg_dom_lim),
+== rtl\m_canfd_wake.sv (1)
+  81: if (!reg_dom_seen && (reg_dom_count + 11'd1 >= w_wup_limit)) begin
+RESULT: 25 hits in 37 files

@@ -1,0 +1,8 @@
+Testcase:              directed simulation with brp = 1 and 2, SJW = 1 and 2, an edge in SEG2 with error > SJW and one in SEG1, comparing the sample and `tx_point` clock with `can_bit
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_btl.sv:359, m_canfd_btl.sv:379, m_canfd_btl.sv:395
+RESULT: READY BUG-101 (Fix RTL)

@@ -1,0 +1,56 @@
+== reg_tx_frame: assign 5, decl 1, read 1
+  m_canfd_txh.sv:246  decl    -                        logic [LPARA_FRAME_W-1:0] reg_tx_frame;
+  m_canfd_txh.sv:809  read    p_com_tx_outputs         o_tx_frame_bus = reg_tx_frame;
+  m_canfd_txh.sv:974  assign  p_ff_canfd_txh           reg_tx_frame <= '0;
+  m_canfd_txh.sv:1190  assign  p_ff_canfd_txh           reg_tx_frame <= '0;
+  m_canfd_txh.sv:1191  assign  p_ff_canfd_txh           reg_tx_frame[31:0] <= reg_header0[w_selected_idx];
+  m_canfd_txh.sv:1192  assign  p_ff_canfd_txh           reg_tx_frame[63:32] <= {reg_header1[w_selected_idx][31:20], w_selected_payload_dlc,
+  m_canfd_txh.sv:1359  assign  p_ff_canfd_txh           reg_tx_frame[128 + (reg_payload_word_idx * 32) +: 32] <= i_tx_ram_rdata;
+== reg_payload_words: assign 2, decl 1, read 1
+  m_canfd_txh.sv:256  decl    -                        logic [5:0] reg_payload_words;
+  m_canfd_txh.sv:984  assign  p_ff_canfd_txh           reg_payload_words <= '0;
+  m_canfd_txh.sv:1188  assign  p_ff_canfd_txh           reg_payload_words <= 6'((w_selected_payload_bytes + 7'd3) / 7'd4);
+  m_canfd_txh.sv:1360  read    p_ff_canfd_txh           if ((reg_payload_word_idx + 6'd1) >= reg_payload_words)
+== reg_payload_word_idx: assign 3, decl 1, read 4
+  m_canfd_txh.sv:257  decl    -                        logic [5:0] reg_payload_word_idx;
+  m_canfd_txh.sv:833  read    p_com_tx_outputs         o_tx_ram_addr = reg_element_base + 32'd2 + {26'd0, reg_payload_word_idx};
+  m_canfd_txh.sv:985  assign  p_ff_canfd_txh           reg_payload_word_idx <= '0;
+  m_canfd_txh.sv:1189  assign  p_ff_canfd_txh           reg_payload_word_idx <= '0;
+  m_canfd_txh.sv:1331  read    p_ff_canfd_txh           reg_fault_addr <= reg_element_base + 32'd2 + {26'd0, reg_payload_word_idx};
+  m_canfd_txh.sv:1359  read    p_ff_canfd_txh           reg_tx_frame[128 + (reg_payload_word_idx * 32) +: 32] <= i_tx_ram_rdata;
+  m_canfd_txh.sv:1360  read    p_ff_canfd_txh           if ((reg_payload_word_idx + 6'd1) >= reg_payload_words)
+  m_canfd_txh.sv:1363  assign  p_ff_canfd_txh           reg_payload_word_idx <= reg_payload_word_idx + 6'd1;
+== w_selected_payload_bytes: assign 6, decl 1, read 5
+  m_canfd_txh.sv:272  decl    -                        logic [6:0] w_selected_payload_bytes;
+  m_canfd_txh.sv:762  assign  p_com_tx_candidate_sel   w_selected_payload_bytes = 7'd0;
+  m_canfd_txh.sv:766  assign  p_com_tx_candidate_sel   w_selected_payload_bytes = f_dlc_bytes(reg_header1[w_selected_idx][19:16],
+  m_canfd_txh.sv:771  assign  p_com_tx_candidate_sel   w_selected_payload_bytes = 7'd8;
+  m_canfd_txh.sv:774  assign  p_com_tx_candidate_sel   w_selected_payload_bytes = 7'd0;
+  m_canfd_txh.sv:776  read    p_com_tx_candidate_sel   (w_selected_payload_bytes > 7'((w_element_words_cfg - 6'd2) * 6'd4))) begin
+  m_canfd_txh.sv:777  assign  p_com_tx_candidate_sel   w_selected_payload_bytes = 7'((w_element_words_cfg - 6'd2) * 6'd4);
+  m_canfd_txh.sv:778  read    p_com_tx_candidate_sel   w_selected_payload_dlc = f_max_dlc(32'(w_selected_payload_bytes));
+  m_canfd_txh.sv:780  read    p_com_tx_candidate_sel   if (w_selected_payload_bytes > 7'(PARA_CANFD_DATA_MAX)) begin
+  m_canfd_txh.sv:781  assign  p_com_tx_candidate_sel   w_selected_payload_bytes = 7'(PARA_CANFD_DATA_MAX);
+  m_canfd_txh.sv:1188  read    p_ff_canfd_txh           reg_payload_words <= 6'((w_selected_payload_bytes + 7'd3) / 7'd4);
+  m_canfd_txh.sv:1209  read    p_ff_canfd_txh           end else if (w_selected_payload_bytes == 7'd0)
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 31 references in 37 files

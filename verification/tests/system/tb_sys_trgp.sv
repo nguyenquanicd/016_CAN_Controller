@@ -122,7 +122,7 @@ module tb_sys_trgp;
     rd(0, 16'h30C, v); $display("  N0 cfd_saf_sts %h", v);
     chk(v[10] == 1'b0, $sformatf("phase A: trg_par %b with a clean cache, expected 0", v[10]));
     // Phase B: flip one bit of the cache word of the Tx trigger (the mark)
-    n0.dut.u_tt.reg_trigger_cache[0][3] = ~n0.dut.u_tt.reg_trigger_cache[0][3];
+    n0.dut.gen_tt.u_tt.reg_trigger_cache[0][3] = ~n0.dut.gen_tt.u_tt.reg_trigger_cache[0][3];
     #(2 * 402 * NTU_NS);
     rd(0, 16'h30C, v); $display("  N0 cfd_saf_sts %h", v);
     chk(v[10] == 1'b1, $sformatf("phase B: trg_par %b after one flipped bit, expected 1", v[10]));

@@ -326,7 +326,7 @@
         {
           "name": "init",
           "bits": "[0]",
-          "type": "rw",
+          "type": "rwi",
           "reset": "0x1",
           "description": "Initialization. Stops the protocol engine so that the configuration can be changed; it is also set by the hardware on bus-off, on a clock stop and on a safety stop.\n\nUsage: software clears it after the configuration to start the bus integration; software sets it to stop; bus-off and safety errors set it and software clears it again.\n\nValues:\n0x0 the controller takes part in the bus communication (reset value is 1);\n0x1 the controller is stopped and its pins are recessive.\n\nUnit: none.\n\nLimits: none."
         },
@@ -441,6 +441,20 @@
           "type": "rw",
           "reset": "0x0",
           "description": "Transmit pause. After the controller has itself sent a frame successfully it waits two extra bit times after the intermission before it starts the next transmission; a received frame, an error frame and a failed transmission do not start the pause.\n\nUsage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored.\n\nValues:\n0x0 no pause;\n0x1 two extra bit times of pause.\n\nUnit: none.\n\nLimits: none."
+        },
+        {
+          "name": "init_bo_en",
+          "bits": "[19]",
+          "type": "rw",
+          "reset": "0x1",
+          "description": "Bus-off sets init. When set, the controller loads init with 1 when it goes bus-off, so that the bus integration stops until software requests the restart by clearing init.\n\nUsage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; software clears it only if it handles bus-off without a stop of the protocol engine.\n\nValues:\n0x0 bus-off does not set init;\n0x1 bus-off sets init.\n\nUnit: none.\n\nLimits: none."
+        },
+        {
+          "name": "init_stp_en",
+          "bits": "[20]",
+          "type": "rw",
+          "reset": "0x1",
+          "description": "Clock stop sets init. When set, a clock stop request on i_clk_stop_req loads init with 1 once the controller is idle with nothing pending, so that the clock stop can be acknowledged.\n\nUsage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; software clears it only if the clock stop must not stop the protocol engine by itself.\n\nValues:\n0x0 a clock stop request does not set init;\n0x1 a clock stop request sets init.\n\nUnit: none.\n\nLimits: none."
         }
       ]
     },
@@ -608,7 +622,7 @@
           "bits": "[13]",
           "type": "ro",
           "reset": "0x0",
-          "description": "Configuration correction or rejection. Indicates that a scalar timing value was clamped or an invalid cross-field timing tuple prevented INIT from clearing.\n\nUsage: software reads this flag after attempting to leave INIT, then corrects timing registers.\n\nValues:\n0x0 no correction or invalid tuple is pending;\n0x1 a timing value was clamped or the tuple is invalid.\n\nUnit: none.\n\nLimits: An invalid cross-field tuple is never silently repaired; the controller remains in INIT until software corrects it."
+          "description": "Configuration correction or rejection. Indicates that a scalar timing value was clamped or an invalid cross-field timing tuple prevented INIT from clearing, or that a filter list size above its limit (sf_num above 128, ef_num above 64) is used as the limit. The flag stays 1 while the timing tuple is invalid.\n\nUsage: software reads this flag after attempting to leave INIT, then corrects timing registers.\n\nValues:\n0x0 no correction or invalid tuple is pending;\n0x1 a timing value was clamped or the tuple is invalid.\n\nUnit: none.\n\nLimits: An invalid cross-field tuple is never silently repaired; the controller remains in INIT until software corrects it."
         },
         {
           "name": "red_act",
@@ -734,14 +748,14 @@
           "bits": "[2:0]",
           "type": "ro",
           "reset": "0x0",
-          "description": "Last error code of the arbitration phase and of Classic frames.\n\nUsage: software reads it; hardware updates it, the value is a snapshot from the CAN domain.\n\nValues:\n0x0 no error;\n0x1 stuff error;\n0x2 form error;\n0x3 acknowledge error;\n0x4 bit1 error;\n0x5 bit0 error;\n0x6 CRC error;\n0x7 no change.\n\nUnit: none.\n\nLimits: none."
+          "description": "Last error code of the arbitration phase and of Classic frames.\n\nUsage: software reads it; hardware updates it, the value is a snapshot from the CAN domain.\n\nValues:\n0x0 no error;\n0x1 stuff error;\n0x2 form error;\n0x3 acknowledge error;\n0x4 bit1 error (the node sent a recessive bit and read a dominant bit);\n0x5 bit0 error (the node sent a dominant bit and read a recessive bit);\n0x6 CRC error;\n0x7 no change.\n\nUnit: none.\n\nLimits: none."
         },
         {
           "name": "dlec",
           "bits": "[5:3]",
           "type": "ro",
           "reset": "0x0",
-          "description": "Last error code of the data phase of FD frames.\n\nUsage: software reads it; hardware updates it, the value is a snapshot from the CAN domain.\n\nValues:\n0x0 no error;\n0x1 stuff error;\n0x2 form error;\n0x3 acknowledge error;\n0x4 bit1 error;\n0x5 bit0 error;\n0x6 CRC error;\n0x7 no change.\n\nUnit: none.\n\nLimits: none."
+          "description": "Last error code of the data phase of FD frames.\n\nUsage: software reads it; hardware updates it, the value is a snapshot from the CAN domain.\n\nValues:\n0x0 no error;\n0x1 stuff error;\n0x2 form error;\n0x3 acknowledge error;\n0x4 bit1 error (the node sent a recessive bit and read a dominant bit);\n0x5 bit0 error (the node sent a dominant bit and read a recessive bit);\n0x6 CRC error;\n0x7 no change.\n\nUnit: none.\n\nLimits: none."
         }
       ]
     },
@@ -2482,9 +2496,9 @@
         {
           "name": "newd",
           "bits": "[31:0]",
-          "type": "w1c",
+          "type": "w1cs",
           "reset": "0x0",
-          "description": "New data flags of the dedicated Rx buffers 0 to 31. A bit is set by the controller when it has written a message in the buffer.\n\nUsage: software reads the buffer when its bit is set and writes 1 to the bit to clear it.\n\nValues:\n0x0 no new data;\n0x1 new data (write 1 to clear).\n\nUnit: none.\n\nLimits: Bits above the number of buffers stay 0.."
+          "description": "New data flags of the dedicated Rx buffers 0 to 31. A bit is set by the controller when it has written a message in the buffer.\n\nUsage: software reads the buffer when its bit is set and writes 1 to the bit to clear it. A hardware set in the same clock as the software clear wins: the bit stays 1.\n\nValues:\n0x0 no new data;\n0x1 new data (write 1 to clear).\n\nUnit: none.\n\nLimits: Bits above the number of buffers stay 0.."
         }
       ]
     },
@@ -2496,9 +2510,9 @@
         {
           "name": "newd",
           "bits": "[31:0]",
-          "type": "w1c",
+          "type": "w1cs",
           "reset": "0x0",
-          "description": "New data flags of the dedicated Rx buffers 32 to 63. A bit is set by the controller when it has written a message in the buffer.\n\nUsage: software reads the buffer when its bit is set and writes 1 to the bit to clear it.\n\nValues:\n0x0 no new data;\n0x1 new data (write 1 to clear).\n\nUnit: none.\n\nLimits: Bits above the number of buffers stay 0.."
+          "description": "New data flags of the dedicated Rx buffers 32 to 63. A bit is set by the controller when it has written a message in the buffer.\n\nUsage: software reads the buffer when its bit is set and writes 1 to the bit to clear it. A hardware set in the same clock as the software clear wins: the bit stays 1.\n\nValues:\n0x0 no new data;\n0x1 new data (write 1 to clear).\n\nUnit: none.\n\nLimits: Bits above the number of buffers stay 0.."
         }
       ]
     },
@@ -2538,9 +2552,9 @@
         {
           "name": "done",
           "bits": "[31:0]",
-          "type": "w1c",
+          "type": "w1cs",
           "reset": "0x0",
-          "description": "Transmission done flags. Bit n is set by the controller when Tx buffer n was transmitted successfully.\n\nUsage: software reads it after the Tx complete interrupt and writes 1 to the bit to clear it.\n\nValues:\n0x0 not sent;\n0x1 sent (write 1 to clear).\n\nUnit: none.\n\nLimits: Bits above txbuf_max of cfd_feat1 stay 0.."
+          "description": "Transmission done flags. Bit n is set by the controller when Tx buffer n was transmitted successfully.\n\nUsage: software reads it after the Tx complete interrupt and writes 1 to the bit to clear it. A hardware set in the same clock as the software clear wins: the bit stays 1.\n\nValues:\n0x0 not sent;\n0x1 sent (write 1 to clear).\n\nUnit: none.\n\nLimits: Bits above txbuf_max of cfd_feat1 stay 0.."
         }
       ]
     },
@@ -2552,9 +2566,9 @@
         {
           "name": "cdn",
           "bits": "[31:0]",
-          "type": "w1c",
+          "type": "w1cs",
           "reset": "0x0",
-          "description": "Cancellation finished flags. Bit n is set by the controller when the request of Tx buffer n was cancelled before the frame started.\n\nUsage: software reads it after the Tx cancelled interrupt and writes 1 to the bit to clear it.\n\nValues:\n0x0 not cancelled;\n0x1 cancelled (write 1 to clear).\n\nUnit: none.\n\nLimits: Bits above txbuf_max of cfd_feat1 stay 0.."
+          "description": "Cancellation finished flags. Bit n is set by the controller when the request of Tx buffer n was cancelled before the frame started.\n\nUsage: software reads it after the Tx cancelled interrupt and writes 1 to the bit to clear it. A hardware set in the same clock as the software clear wins: the bit stays 1.\n\nValues:\n0x0 not cancelled;\n0x1 cancelled (write 1 to clear).\n\nUnit: none.\n\nLimits: Bits above txbuf_max of cfd_feat1 stay 0.."
         }
       ]
     },
@@ -2636,9 +2650,9 @@
         {
           "name": "fail",
           "bits": "[31:0]",
-          "type": "w1c",
+          "type": "w1cs",
           "reset": "0x0",
-          "description": "Retransmission limit reached flags. Bit n is set by the controller when the request of Tx buffer n was cancelled because the failed attempts exceeded retry_max of cfd_txr_cfg.\n\nUsage: software reads it after the Tx cancelled interrupt, together with cfd_txb_cdone, and writes 1 to clear it.\n\nValues:\n0x0 not failed;\n0x1 retransmission limit reached (write 1 to clear).\n\nUnit: none.\n\nLimits: Bits above txbuf_max of cfd_feat1 stay 0.."
+          "description": "Retransmission limit reached flags. Bit n is set by the controller when the request of Tx buffer n was cancelled because the failed attempts exceeded retry_max of cfd_txr_cfg.\n\nUsage: software reads it after the Tx cancelled interrupt, together with cfd_txb_cdone, and writes 1 to clear it. A hardware set in the same clock as the software clear wins: the bit stays 1.\n\nValues:\n0x0 not failed;\n0x1 retransmission limit reached (write 1 to clear).\n\nUnit: none.\n\nLimits: Bits above txbuf_max of cfd_feat1 stay 0.."
         }
       ]
     },
@@ -3080,6 +3094,13 @@
           "type": "rw",
           "reset": "0x0",
           "description": "Partial networking enable. The wake-up frame filters are used during sleep instead of a wake-up by any dominant bit.\n\nUsage: software sets it before it requests sleep, after the filters are programmed.\n\nValues:\n0x0 wake-up by a dominant bit if wake_bus is set;\n0x1 wake-up only by a matching frame.\n\nUnit: none.\n\nLimits: none."
+        },
+        {
+          "name": "pnf_upd",
+          "bits": "[2]",
+          "type": "rwi",
+          "reset": "0x0",
+          "description": "Wake-up filter update. Software writes 1 after it has programmed the wake-up filters; the filters are copied to the CAN domain as one bundle and hardware clears this bit when the copy is complete.\n\nUsage: software writes the cfd_pnf_* registers, then writes 1; it must not change a filter register until the bit reads 0.\n\nValues:\n0x0 no update pending;\n0x1 update the wake-up filters.\n\nUnit: none.\n\nLimits: none."
         }
       ]
     },
@@ -3317,7 +3338,7 @@
           "bits": "[15:0]",
           "type": "rw",
           "reset": "0x0",
-          "description": "TUR numerator. The numerator NumCfg is 0x10000 plus this value (bit 16 is fixed to 1); NumCfg divided by DenomCfg is the number of CAN clock periods in one network time unit, with fractions.\n\nUsage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the TT registers are copied to the CAN domain with the configuration; choose the largest suitable values for the best accuracy; after the configuration it changes only with ecs of cfd_tt_clk.\n\nValues:\n0x0000 to 0xFFFF numerator minus 0x10000.\n\nUnit: none.\n\nLimits: NumCfg is at least 4 times DenomCfg for level 1 and at least 8 times for level 2.."
+          "description": "TUR numerator. The numerator NumCfg is 0x10000 plus this value (bit 16 is fixed to 1); NumCfg divided by DenomCfg is the number of CAN clock periods in one network time unit, with fractions.\n\nUsage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the TT registers are copied to the CAN domain with the configuration; choose the largest suitable values for the best accuracy; after the configuration it changes only with ecs of cfd_tt_clk.\n\nValues:\n0x0000 to 0xFFFF numerator minus 0x10000.\n\nUnit: none.\n\nLimits: NumCfg is at least 8 times DenomCfg in level 1 and in level 2 (at most one micro tick per CAN clock); the IP does not check the ratio."
         }
       ]
     },
@@ -3358,8 +3379,8 @@
           "name": "rdlc",
           "bits": "[11:8]",
           "type": "rw",
-          "reset": "0x0",
-          "description": "Reference message data length code. The DLC of the reference messages that a potential master sends.\n\nUsage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the TT registers are copied to the CAN domain with the configuration.\n\nValues:\n0x1 to 0x8 length, at least 1 for level 1 and 4 for level 2.\n\nUnit: DLC.\n\nLimits: The value is at most 8 (Classic frames only).."
+          "reset": "0x4",
+          "description": "Reference message data length code. The DLC of the reference messages that a potential master sends.\n\nUsage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the TT registers are copied to the CAN domain with the configuration.\n\nValues:\n0x1 to 0x8 length, at least 1 for level 1 and 4 for level 2; the reset value 0x4 is legal in both levels.\n\nUnit: DLC.\n\nLimits: The value is at most 8 (Classic frames only).."
         },
         {
           "name": "tew",
@@ -3506,7 +3527,7 @@
           "bits": "[17:16]",
           "type": "rw",
           "reset": "0x0",
-          "description": "Time mark source. Selects the time that is compared with the time mark.\n\nUsage: software writes it at any time; the global time needs level 2.\n\nValues:\n0x0 cycle time;\n0x1 local time;\n0x2 global time;\n0x3 reserved.\n\nUnit: none.\n\nLimits: none."
+          "description": "Time mark source. Selects the time that is compared with the time mark.\n\nUsage: software writes it at any time; the global time needs level 2.\n\nValues:\n0x0 local time;\n0x1 cycle time;\n0x2 global time (level 2);\n0x3 reserved (local time).\n\nUnit: none.\n\nLimits: none."
         }
       ]
     },

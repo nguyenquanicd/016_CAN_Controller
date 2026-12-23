@@ -234,8 +234,8 @@ module tb_bsp_iso_rx;
     restart(0);
     mode = 2; frame_fd(11'h555); want_acc = 1; tx_frame_valid = 1;
     wait_bits(60);
-    report("TX dombit", s_err && (first_ev == 2) && (s_code == 3'b100),
-           $sformatf("err_start=%0d first_event=%0d first error code=%0d (4 = bit error, recessive read)", s_err, first_ev, s_code));
+    report("TX dombit", s_err && (first_ev == 2) && (s_code == 3'b101),   // BUG-612: dominant sent, recessive read = bit0 error (5)
+           $sformatf("err_start=%0d first_event=%0d first error code=%0d (5 = bit0 error, recessive read)", s_err, first_ev, s_code));
   endtask
 
   // ---- suspend cases ----

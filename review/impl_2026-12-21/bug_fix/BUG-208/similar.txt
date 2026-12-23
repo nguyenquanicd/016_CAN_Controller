@@ -1,0 +1,33 @@
+== rtl\csr\m_vlsit_csr_canfd.sv (12)
+  688: output logic [31:0]                             o_cfd_txb_cancel_creq,
+  689: input  wire  [31:0]                             i_hw_wdata_cfd_txb_cancel_creq,
+  690: input  wire                                     i_hw_we_cfd_txb_cancel_creq,
+  1685: logic [31:0] reg_cfd_txb_cancel_creq;
+  1686: logic [31:0] w_cfd_txb_cancel_creq_nxt;
+  4638: assign w_cfd_txb_cancel_creq_nxt = (w_we_cfd_txb_cancel & (|w_wmask[31:0])) ? ((reg_wdata[31:0] & w_
+  4639: | ((i_hw_we_cfd_txb_cancel_creq ? i_hw_wdata_cfd_txb_cancel_creq : reg_cfd_txb_cancel_creq) & ~w_wma
+  4640: : (i_hw_we_cfd_txb_cancel_creq ? i_hw_wdata_cfd_txb_cancel_creq : reg_cfd_txb_cancel_creq);
+  4645: reg_cfd_txb_cancel_creq <= 32'h0;
+  4647: reg_cfd_txb_cancel_creq <= w_cfd_txb_cancel_creq_nxt;
+  4652: assign o_cfd_txb_cancel_creq = reg_cfd_txb_cancel_creq;
+  4657: w_cfd_txb_cancel_value[31:0] = reg_cfd_txb_cancel_creq;
+== rtl\m_canfd_top.sv (5)
+  925: logic [31:0] w_cfd_txb_cancel_creq;
+  1950: .i_cfd_txb_cancel_creq       (w_cfd_txb_cancel_creq),
+  3005: .o_cfd_txb_cancel_creq          (w_cfd_txb_cancel_creq),
+  3006: .i_hw_wdata_cfd_txb_cancel_creq (w_cancel_hw_wdata),
+  3007: .i_hw_we_cfd_txb_cancel_creq    (w_cancel_hw_we),
+== rtl\m_canfd_txh.sv (30)
+  90: input  wire  [31:0]              i_cfd_txb_cancel_creq,
+  238: logic [31:0] reg_cancel_clear_pending;
+  399: input logic [31:0] i_creq_vec);
+  404: if (i_req_vec[w_idx] && i_creq_vec[w_idx] && !w_result[5])
+  642: w_cancel_scan_result = f_first_pending_cancel(i_cfd_txb_req_req, i_cfd_txb_cancel_creq);
+  692: assign w_signature = {i_cfd_txb_req_req, i_cfd_txb_cancel_creq, i_cfd_txb_trtx_conf,
+  863: o_cancel_hw_we = |reg_cancel_clear_pending;
+  864: o_cancel_hw_wdata = i_cfd_txb_cancel_creq & ~reg_cancel_clear_pending;
+  914: i_cfd_txb_cancel_creq[reg_active_idx];
+  966: reg_cancel_clear_pending <= '0;
+  1066: reg_cancel_clear_pending[w_clean_idx] <= 1'b0;
+  1069: if (i_cfd_txb_cancel_creq[w_clean_idx] == 1'b0)
+RESULT: 47 hits in 37 files

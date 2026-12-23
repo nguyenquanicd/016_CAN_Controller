@@ -1,0 +1,61 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-315_before_1",
+      "test": "tt_b3_gte_lvl",
+      "config": "TT_EN=1,L2=1",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-315_before_2",
+      "test": "struct_s3_reaction",
+      "config": "static",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-315_before_v54",
+      "test": "tt_b3_gte_lvl",
+      "config": "TT_EN=1,L2=1",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-315_after_1",
+      "test": "tt_b3_gte_lvl",
+      "config": "TT_EN=1,L2=1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-315_after_nb1",
+      "test": "tt_b3_busoff",
+      "config": "TT_EN=1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-315_after_nb2",
+      "test": "tt_b3_cfgerr",
+      "config": "TT_EN=1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-315_after_struct",
+      "test": "struct_s3_reaction",
+      "config": "static",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

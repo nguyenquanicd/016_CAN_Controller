@@ -226,6 +226,7 @@ module m_canfd_safe #(
   assign o_init_set_bus = |((i_saf_sts_bus | w_fault_set_nxt_bus) & i_saf_reaction_bus) |
                           (i_init_bo_event_bus & i_init_bo_en_bus) |
                           (i_init_stp_event_bus & i_init_stp_en_bus);
+  // Request INIT for stop reactions of the CAN domain and give the lock state to the write filter.
   assign o_init_set_can = |(o_fault_event_can & i_saf_reaction_can);
   assign o_saf_lock_en = w_flag_en_bus[8];
   assign o_saf_key_valid = ~w_saf_build[3] | (i_saf_unlock_key == 16'hA5C3);

@@ -1,0 +1,61 @@
+### pattern: timing_cfg_valid|cfg_fix
+== rtl\csr\m_vlsit_csr_canfd.sv (2)
+  291: input  wire                                     i_cfd_sts_cfg_fix,
+  2839: w_cfd_sts_value[13] = i_cfd_sts_cfg_fix;
+== rtl\m_canfd_bsp.sv (5)
+  95: input  wire                            i_timing_cfg_valid,
+  96: input  wire                            i_btl_cfg_fix_event,
+  587: ~i_cfd_ctrl_mon & ~i_cfd_ctrl_rest & i_timing_cfg_valid &
+  602: ~i_cfd_ctrl_mon & ~i_cfd_ctrl_rest & i_timing_cfg_valid &
+  798: ~i_timing_cfg_valid | i_btl_cfg_fix_event |
+== rtl\m_canfd_btl.sv (11)
+  74: output logic       o_timing_cfg_valid,
+  75: output logic       o_cfg_fix_event
+  138: logic reg_timing_cfg_valid;
+  139: logic reg_cfg_fix_event;
+  149: assign o_timing_cfg_valid = reg_timing_cfg_valid;
+  150: assign o_cfg_fix_event = reg_cfg_fix_event;
+  321: reg_timing_cfg_valid <= 1'b0;
+  322: reg_cfg_fix_event <= 1'b0;
+  326: reg_cfg_fix_event <= 1'b0;
+  329: reg_timing_cfg_valid <= w_cfg_tuple_valid;
+  330: reg_cfg_fix_event <= w_scalar_fix | ~w_cfg_tuple_valid;
+== rtl\m_canfd_cfgfix.sv (4)
+  15: input  wire  i_btl_cfg_fix,
+  16: input  wire  i_eml_cfg_fix,
+  19: output logic o_cfg_fix
+  23: assign o_cfg_fix = i_btl_cfg_fix | i_eml_cfg_fix;
+== rtl\m_canfd_dcls.sv (13)
+  101: input  wire i_m_w_timing_cfg_valid,
+  102: input  wire i_m_w_cfg_fix_event,
+  193: input  wire i_m_w_eml_cfg_fix_event,
+  262: logic s_w_cfg_fix_event;
+  265: logic s_w_eml_cfg_fix_event;
+  340: logic s_w_timing_cfg_valid;
+  409: assign w_out_vec = {i_m_w_sample, i_m_w_sample_val, i_m_w_tx_point, i_m_w_sync_edge, i_m_w_data_phas
+  419: assign w_sh_vec = {s_w_sample, s_w_sample_val, s_w_tx_point, s_w_sync_edge, s_w_data_phase, s_w_timi
+  472: .o_timing_cfg_valid (s_w_timing_cfg_valid),
+  473: .o_cfg_fix_event (s_w_cfg_fix_event)
+  532: .i_timing_cfg_valid (s_w_timing_cfg_valid),
+  533: .i_btl_cfg_fix_event (s_w_cfg_fix_event),
+== rtl\m_canfd_eml.sv (6)
+  68: output logic       o_cfg_fix_event,
+  91: logic reg_cfg_fix;
+  238: assign o_cfg_fix_event = reg_cfg_fix;
+  328: reg_cfg_fix <= 1'b0;
+  338: reg_cfg_fix <= 1'b0;
+  340: reg_cfg_fix <= 1'b1;
+== rtl\m_canfd_top.sv (17)
+  415: logic w_timing_cfg_valid;
+  416: logic w_cfg_fix_event;
+  506: logic w_eml_cfg_fix_event;
+  1127: logic w_cfg_fix;
+  1286: .i_sts_can                     ({w_ts_count, w_tt_master_st_can, w_wake_src_bus, w_wake_src_trcv, w_
+  1409: .o_timing_cfg_valid    (w_timing_cfg_valid),
+  1410: .o_cfg_fix_event       (w_cfg_fix_event)
+  1514: .i_timing_cfg_valid          (w_timing_cfg_valid),
+  1515: .i_btl_cfg_fix_event         (w_cfg_fix_event),
+  1645: .o_cfg_fix_event         (w_eml_cfg_fix_event),
+  1718: .i_m_w_timing_cfg_valid (w_timing_cfg_valid),
+  1719: .i_m_w_cfg_fix_event (w_cfg_fix_event),
+RESULT: 58 hits in 37 files

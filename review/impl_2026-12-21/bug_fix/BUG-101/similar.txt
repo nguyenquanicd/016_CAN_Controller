@@ -1,0 +1,9 @@
+### pattern: else if \(w_tick\)|w_edge_accept && !w_edge_noop|else if \(w_.*tick
+== rtl\m_canfd_btl.sv (4)
+  345: end else if (w_nom_tick) begin
+  359: if (w_edge_accept && !w_edge_noop) begin
+  405: end else if (w_tick) begin
+  441: if (!(w_edge_accept && !w_edge_noop) && !(w_tick && (reg_t >= w_cell_end)))
+== rtl\m_canfd_tt.sv (1)
+  1106: end else if (w_ntu_tick && (i_appwd_lim != 8'd0)) begin
+RESULT: 5 hits in 37 files

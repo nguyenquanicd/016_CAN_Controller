@@ -1,0 +1,29 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "preb1/regression_b6_btl_cmp_fd_20261222T154233_684069Z",
+      "test": "b6_btl_cmp_fd",
+      "config": "FD=1",
+      "seed": "12",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "regression_b6_btl_cmp_fd_20261222T155025_060328Z",
+      "test": "b6_btl_cmp_fd",
+      "config": "FD=1",
+      "seed": "12",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "regression_b6_btl_cmp_cc_20261222T155101_053538Z",
+      "test": "b6_btl_cmp_cc",
+      "config": "FD=0",
+      "seed": "11",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

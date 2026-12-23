@@ -1,0 +1,21 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-416_before_1",
+      "test": "check_b4_structural.py readme_status",
+      "config": "document",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-416_after_1",
+      "test": "check_b4_structural.py readme_status",
+      "config": "document",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

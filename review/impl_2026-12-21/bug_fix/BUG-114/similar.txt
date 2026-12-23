@@ -1,0 +1,26 @@
+### pattern: reg_evt_rx_dom_after_flag|dom_after_flag
+== rtl\m_canfd_bsp.sv (6)
+  172: output logic                           o_evt_rx_dom_after_flag,
+  311: logic reg_evt_rx_dom_after_flag;
+  1822: reg_evt_rx_dom_after_flag <= 1'b0;
+  1858: reg_evt_rx_dom_after_flag <= 1'b0;
+  2011: reg_evt_rx_dom_after_flag <= 1'b1;
+  2041: assign o_evt_rx_dom_after_flag = reg_evt_rx_dom_after_flag;
+== rtl\m_canfd_dcls.sv (6)
+  154: input  wire i_m_w_evt_rx_dom_after_flag,
+  279: logic s_w_evt_rx_dom_after_flag;
+  409: assign w_out_vec = {i_m_w_sample, i_m_w_sample_val, i_m_w_tx_point, i_m_w_sync_edge, i_m_w_data_phas
+  419: assign w_sh_vec = {s_w_sample, s_w_sample_val, s_w_tx_point, s_w_sync_edge, s_w_data_phase, s_w_timi
+  592: .o_evt_rx_dom_after_flag (s_w_evt_rx_dom_after_flag),
+  641: .i_evt_rx_dom_after_flag (s_w_evt_rx_dom_after_flag),
+== rtl\m_canfd_eml.sv (4)
+  35: input  wire        i_evt_rx_dom_after_flag,
+  101: if (i_evt_rx_dom_after_flag) begin
+  151: assign w_rx_err_event = i_evt_rx_err | i_evt_rx_dom_after_flag |
+  255: if (i_evt_rx_dom_after_flag) begin
+== rtl\m_canfd_top.sv (4)
+  468: logic w_evt_rx_dom_after_flag;
+  1574: .o_evt_rx_dom_after_flag     (w_evt_rx_dom_after_flag),
+  1624: .i_evt_rx_dom_after_flag (w_evt_rx_dom_after_flag),
+  1771: .i_m_w_evt_rx_dom_after_flag (w_evt_rx_dom_after_flag),
+RESULT: 20 hits in 37 files

@@ -53,7 +53,7 @@ L.append('u_safe.i_saf_inj_field = EXPR:{%s}' % ', '.join('u_csr.o_cfd_saf_inj_i
 L.append('u_safe.i_saf_inj_pin = EXPR:i_saf_inj')
 L.append('u_safe.i_saf_sts_bus = EXPR:{%s}' % ', '.join('u_csr.o_cfd_saf_sts_' + f for f in reversed(t.SAF_FLAGS)))
 
-L.append('u_dma.i_enable = EXPR:{u_csr.o_cfd_dma_cfg_txe_dma, u_csr.o_cfd_dma_cfg_tx_dma, '
+L.append('u_dma.i_en = EXPR:{u_csr.o_cfd_dma_cfg_txe_dma, u_csr.o_cfd_dma_cfg_tx_dma, '
          'u_csr.o_cfd_dma_cfg_rx1_dma, u_csr.o_cfd_dma_cfg_rx0_dma}')
 L.append("u_dma.i_burst = EXPR:{u_csr.o_cfd_dma_cfg_txe_burst, 1'b0, u_csr.o_cfd_dma_cfg_rx1_burst, "
          "u_csr.o_cfd_dma_cfg_rx0_burst}")
@@ -61,6 +61,6 @@ L.append('u_dma.i_ack = EXPR:{i_dma_ack_txe, i_dma_ack_tx, i_dma_ack_rx1, i_dma_
 L.append('u_ts.i_tout_on = u_csr.o_cfd_tout_cfg_tout_on')
 L.append('u_ts.i_tout_sel = u_csr.o_cfd_tout_cfg_tout_sel')
 L.append('u_ts.i_tout_period = u_csr.o_cfd_tout_cfg_tout_per')
-L.append('u_ts.i_ts_enable = EXPR:PARA_CANFD_TS_EN[0]')
+L.append('u_ts.i_ts_en = EXPR:PARA_CANFD_TS_EN[0]')
 open(os.path.join(HERE, 'top_conn_misc2.txt'), 'w', encoding='utf-8', newline='\n').write('\n'.join(L) + '\n')
 print(len(L), 'lines')

@@ -1,0 +1,41 @@
+== w_flag_bit_err: assign 1, decl 1, read 1
+  m_canfd_bsp.sv:411  decl    -                        logic w_flag_bit_err;
+  m_canfd_bsp.sv:913  assign  assign                   assign w_flag_bit_err = i_sample & ~reg_err_passive &
+  m_canfd_bsp.sv:1946  read    p_ff_events              if (w_flag_bit_err) begin
+== reg_err_passive: assign 3, decl 1, read 4
+  m_canfd_bsp.sv:342  decl    -                        logic reg_err_passive;
+  m_canfd_bsp.sv:734  read    p_com_tx_bit             ENUM_ST_ERR_FLAG: w_tx_logic_bit = reg_err_passive;
+  m_canfd_bsp.sv:913  read    assign                   assign w_flag_bit_err = i_sample & ~reg_err_passive &
+  m_canfd_bsp.sv:980  read    assign                   (~((reg_fsm_bsp_current_state == ENUM_ST_ERR_FLAG) & reg_err_passive) |
+  m_canfd_bsp.sv:1357  assign  p_ff_frame_context       reg_err_passive <= 1'b0;
+  m_canfd_bsp.sv:1517  assign  p_ff_frame_context       reg_err_passive <= i_err_passive;
+  m_canfd_bsp.sv:1521  assign  p_ff_frame_context       reg_err_passive <= i_err_passive;
+  m_canfd_bsp.sv:1667  read    p_ff_field_count         (reg_fsm_bsp_current_state == ENUM_ST_ERR_FLAG) && reg_err_passive))
+== w_flag_done: assign 1, decl 1, read 4
+  m_canfd_bsp.sv:443  decl    -                        logic w_flag_done;
+  m_canfd_bsp.sv:979  assign  assign                   assign w_flag_done = (reg_err_count == 4'd5) &
+  m_canfd_bsp.sv:1222  read    p_com_fsm_bsp            if (w_frame_step && w_flag_done)
+  m_canfd_bsp.sv:1664  read    p_ff_field_count         if (w_flag_done)
+  m_canfd_bsp.sv:1685  read    p_ff_field_count         w_frame_step & w_flag_done),
+  m_canfd_bsp.sv:1936  read    p_ff_events              w_flag_done) begin
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 17 references in 37 files

@@ -1,0 +1,17 @@
+### pattern: PARA_CANFD_RTR_EN
+== rtl\m_canfd_bsp.sv (2)
+  37: parameter logic [31:0] PARA_CANFD_RTR_EN = 32'd1,
+  994: ~(reg_rx_rtr & ~reg_frame_fd & (PARA_CANFD_RTR_EN != 32'd1));
+== rtl\m_canfd_dcls.sv (2)
+  28: parameter logic [31:0] PARA_CANFD_RTR_EN = 32'd1,
+  496: .PARA_CANFD_RTR_EN (PARA_CANFD_RTR_EN),
+== rtl\m_canfd_rxh.sv (2)
+  38: parameter logic [31:0] PARA_CANFD_RTR_EN = 32'd1,
+  640: ((PARA_CANFD_RTR_EN == 32'd0) ||
+== rtl\m_canfd_top.sv (5)
+  25: parameter logic [31:0] PARA_CANFD_RTR_EN = 32'd1,
+  1478: .PARA_CANFD_RTR_EN (PARA_CANFD_RTR_EN),
+  1662: .PARA_CANFD_RTR_EN (PARA_CANFD_RTR_EN),
+  1831: .PARA_CANFD_RTR_EN (PARA_CANFD_RTR_EN),
+  2628: .i_cfd_feat0_rtr_en             (PARA_CANFD_RTR_EN[0]),
+RESULT: 11 hits in 37 files

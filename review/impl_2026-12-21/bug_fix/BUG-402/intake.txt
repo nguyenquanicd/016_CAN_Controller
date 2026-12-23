@@ -1,0 +1,8 @@
+Testcase:              system test: sleep with a matching filter, assert i_clk_stop_req, send the matching frame: expect o_wake_req; SVA `o_pn_active && frame_active_decoding`.
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_bsp.sv:1241, m_canfd_bsp.sv:607, m_canfd_pwr.sv:155
+RESULT: READY BUG-402 (Fix RTL)

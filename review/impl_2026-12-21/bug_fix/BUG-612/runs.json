@@ -1,0 +1,45 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-612_before_1",
+      "test": "b6_lec_bit",
+      "config": "full",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-612_after_1",
+      "test": "b6_lec_bit",
+      "config": "full",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-612_after_nb1",
+      "test": "b6_t040a",
+      "config": "full",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-612_after_nb2",
+      "test": "tb_sys_err",
+      "config": "full",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-612_after_nb3",
+      "test": "bsp_iso_rx",
+      "config": "full",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

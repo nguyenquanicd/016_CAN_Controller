@@ -1,0 +1,15 @@
+### pattern: mirror
+== rtl\m_canfd_eml.sv (13)
+  242: logic [8:0] reg_tec_mirror;
+  243: logic [7:0] reg_rec_mirror;
+  249: always_comb begin : p_com_cnt_nxt_mirror
+  250: w_tec_nxt_m = reg_tec_mirror;
+  251: w_rec_nxt_m = reg_rec_mirror;
+  304: always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_safety_mirror
+  306: reg_tec_mirror <= 9'd0;
+  307: reg_rec_mirror <= 8'd0;
+  309: reg_tec_mirror <= 9'd0;
+  310: reg_rec_mirror <= 8'd0;
+  312: reg_tec_mirror <= w_tec_nxt_m;
+  313: reg_rec_mirror <= w_rec_nxt_m;
+RESULT: 13 hits in 37 files

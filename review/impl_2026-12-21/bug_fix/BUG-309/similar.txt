@@ -1,0 +1,14 @@
+== rtl\m_canfd_tdc.sv (5)
+  50: logic reg_tdc_rx_armed;
+  98: assign w_tdc_echo_qual = reg_tdc_rx_armed & ~i_rx_sync &
+  138: reg_tdc_rx_armed <= 1'b0;
+  147: reg_tdc_rx_armed <= i_rx_sync;
+  151: reg_tdc_rx_armed <= 1'b1;
+== rtl\m_canfd_tt.sv (6)
+  273: logic reg_swatch_armed;
+  623: reg_swatch_armed <= 1'b1;
+  707: reg_swatch_armed <= 1'b1;
+  1094: if (w_swatch_edge && w_swatch_en && reg_swatch_armed) begin
+  1096: reg_swatch_armed <= 1'b0;
+  1099: reg_swatch_armed <= 1'b1;
+RESULT: 11 hits in 37 files

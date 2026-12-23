@@ -1,0 +1,28 @@
+### pattern: i_pwr_silent|i_cfd_ctrl_mon|pwr_silent
+== rtl\m_canfd_bsp.sv (7)
+  68: input  wire                            i_cfd_ctrl_mon,
+  69: input  wire                            i_pwr_silent,
+  587: ~i_cfd_ctrl_mon & ~i_cfd_ctrl_rest & i_timing_cfg_valid &
+  602: ~i_cfd_ctrl_mon & ~i_cfd_ctrl_rest & i_timing_cfg_valid &
+  731: if (!reg_tx_role && reg_frame_good && !reg_crc_bad && !i_cfd_ctrl_mon)
+  740: if (i_cfd_ctrl_init || !i_cdc_ready_can || i_bus_off || i_cfd_ctrl_mon || i_pwr_silent ||
+  1980: if (w_rx_end_good && !i_pwr_silent) begin
+== rtl\m_canfd_dcls.sv (6)
+  72: input  wire i_x_w_pwr_silent,
+  232: logic d_w_pwr_silent;
+  374: assign w_in_vec = {i_x_w_rx_sync, i_x_w_cfg_can_69_61, i_x_w_cfg_can_92_84, i_x_w_cfg_can_76_70, i_x
+  384: assign {d_w_rx_sync, d_w_cfg_can_69_61, d_w_cfg_can_92_84, d_w_cfg_can_76_70, d_w_cfg_can_83_77, d_w
+  509: .i_cfd_ctrl_mon (d_w_cfg_can_6),
+  510: .i_pwr_silent (d_w_pwr_silent),
+== rtl\m_canfd_top.sv (6)
+  340: logic w_pwr_silent;
+  1491: .i_cfd_ctrl_mon              (w_cfg_can[6]),
+  1492: .i_pwr_silent                (w_pwr_silent),
+  1690: .i_x_w_pwr_silent (w_pwr_silent),
+  1962: .i_cfd_ctrl_mon              (w_cfd_ctrl_mon),
+  2390: .o_silent           (w_pwr_silent),
+== rtl\m_canfd_txh.sv (3)
+  104: input  wire                      i_cfd_ctrl_mon,
+  699: ~i_srst_busy_bus & ~reg_srst_pend & ~i_cfd_ctrl_init & ~i_cfd_ctrl_mon &
+  902: ~i_cfd_ctrl_mon & ~i_cfd_ctrl_rest & ~i_cfd_sts_bus_off & i_tx_permit;
+RESULT: 22 hits in 37 files

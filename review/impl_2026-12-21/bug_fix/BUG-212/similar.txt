@@ -1,0 +1,35 @@
+== rtl\csr\m_vlsit_csr_canfd.sv (8)
+  1045: output logic                                    o_cfd_saf_ctrl_auto_off,
+  2034: logic reg_cfd_saf_ctrl_auto_off;
+  2035: logic w_cfd_saf_ctrl_auto_off_nxt;
+  6252: assign w_cfd_saf_ctrl_auto_off_nxt = (w_we_cfd_saf_ctrl & (|w_wmask[11])) ? ((reg_wdata[11] & w_wmas
+  6292: reg_cfd_saf_ctrl_auto_off <= 1'h0;
+  6307: reg_cfd_saf_ctrl_auto_off <= w_cfd_saf_ctrl_auto_off_nxt;
+  6325: assign o_cfd_saf_ctrl_auto_off = reg_cfd_saf_ctrl_auto_off;
+  6343: w_cfd_saf_ctrl_value[11] = reg_cfd_saf_ctrl_auto_off;
+== rtl\m_canfd_safe.sv (32)
+  77: parameter logic [31:0] PARA_CANFD_SAF_AUTO_MASK = 32'd0,
+  121: input  wire         i_saf_auto_off_bus,
+  122: input  wire         i_saf_auto_off_can,
+  176: w_saf_build[13] & (i_saf_run_en_bus[12] | (PARA_CANFD_SAF_AUTO_MASK[13] & ~i_saf_auto_off_bus)),
+  177: w_saf_build[12] & (i_saf_run_en_bus[11] | (PARA_CANFD_SAF_AUTO_MASK[12] & ~i_saf_auto_off_bus)),
+  178: w_saf_build[10] & (i_saf_run_en_bus[10] | (PARA_CANFD_SAF_AUTO_MASK[10] & ~i_saf_auto_off_bus)),
+  179: w_saf_build[9]  & (i_saf_run_en_bus[9]  | (PARA_CANFD_SAF_AUTO_MASK[9]  & ~i_saf_auto_off_bus)),
+  180: w_saf_build[8]  & (i_saf_run_en_bus[8]  | (PARA_CANFD_SAF_AUTO_MASK[8]  & ~i_saf_auto_off_bus)),
+  181: w_saf_build[3]  & (i_saf_run_en_bus[3]  | (PARA_CANFD_SAF_AUTO_MASK[3]  & ~i_saf_auto_off_bus)),
+  182: w_saf_build[7]  & (i_saf_run_en_bus[7]  | (PARA_CANFD_SAF_AUTO_MASK[7]  & ~i_saf_auto_off_bus)),
+  183: w_saf_build[6]  & (i_saf_run_en_bus[6]  | (PARA_CANFD_SAF_AUTO_MASK[6]  & ~i_saf_auto_off_bus)),
+  184: w_saf_build[5]  & (i_saf_run_en_bus[5]  | (PARA_CANFD_SAF_AUTO_MASK[5]  & ~i_saf_auto_off_bus)),
+== rtl\m_canfd_top.sv (11)
+  208: parameter logic [31:0] PARA_CANFD_SAF_AUTO_MASK = 32'd0,
+  1047: logic w_cfd_saf_ctrl_auto_off;
+  1198: .i_cfg_word_saf_ctrl_current ({w_cfd_saf_ctrl_unlock_key, 3'd0, w_cfd_saf_ctrl_san_chk_en, w_cfd_saf
+  1302: .i_cmd_bus                     ({w_cfd_saf_rct_r_san_err, w_cfd_saf_rct_r_dup_cmp, w_cfd_saf_rct_r_d
+  2437: .PARA_CANFD_SAF_AUTO_MASK (PARA_CANFD_SAF_AUTO_MASK),
+  2443: .i_saf_auto_off_bus    (w_cfd_saf_ctrl_auto_off),
+  2444: .i_saf_auto_off_can    (w_cmd_can[18]),
+  2492: assign w_clk_chk_en_bus = LPARA_CANFD_SAF_BUILD[4] & (w_cfd_saf_ctrl_clk_chk_en | (PARA_CANFD_SAF_AU
+  2537: assign w_txc_chk_en_bus = LPARA_CANFD_SAF_BUILD[8] & (w_cfd_saf_ctrl_txc_chk_en | (PARA_CANFD_SAF_AU
+  2540: assign w_trg_chk_en_can = LPARA_CANFD_SAF_BUILD[9] & (w_cmd_can[5 + 9] | (PARA_CANFD_SAF_AUTO_MASK[9
+  3249: .o_cfd_saf_ctrl_auto_off        (w_cfd_saf_ctrl_auto_off),
+RESULT: 51 hits in 37 files

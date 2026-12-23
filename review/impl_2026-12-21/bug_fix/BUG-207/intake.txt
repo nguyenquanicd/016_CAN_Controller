@@ -1,0 +1,8 @@
+Testcase:              Directed test: send one frame without EFC and watch `o_tx_ram_req` after the result (expect no access before the next real fetch); SVA-018 extended with "no Mes
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       rtl/csr/m_vlsit_csr_canfd.sv:4614, rtl/m_canfd_txh.sv:641
+RESULT: READY BUG-207 (Fix RTL)

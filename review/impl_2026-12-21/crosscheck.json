@@ -1,0 +1,608 @@
+{
+  "spec": "C:/HQuan/012_MyGithub/VLSIT_OPEN_IP_CORE/016_CAN_Controller/spec/VLSIT_CAN_FD_CONTROLLER_HDS.md",
+  "rtl": "rtl_inventory_top.json",
+  "spec_ports": 50,
+  "rtl_ports": 50,
+  "spec_parameters": 46,
+  "rtl_parameters": 47,
+  "mismatches": [
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_CELL_TYPE",
+      "spec": {
+        "default": "0",
+        "range": "0 two discrete DFF stages, 1 VLSIT 2-FF synchronizer cell; synthesis cell mapping is selected by `VLSIT_SYNTHESIS`"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 134
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_DATA_MAX",
+      "spec": {
+        "default": "64",
+        "range": "8, 12, 16, 20, 24, 32, 48, 64"
+      },
+      "rtl": {
+        "default": "32'd64",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 130
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_DMA_EN",
+      "spec": {
+        "default": "1",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd1",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 57
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_DMA_HS",
+      "spec": {
+        "default": "0",
+        "range": "0 pulse, 1 four-phase level"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 61
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_FD_EN",
+      "spec": {
+        "default": "1",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd1",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 17
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_IRQ_INJ_EN",
+      "spec": {
+        "default": "1",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd1",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 94
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_MRAM_AW",
+      "spec": {
+        "default": "14",
+        "range": "8 to 14"
+      },
+      "rtl": {
+        "default": "32'd14",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 98
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_NISO_EN",
+      "spec": {
+        "default": "1",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd1",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 21
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_PN_EN",
+      "spec": {
+        "default": "1",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd1",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 65
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_PN_NUM",
+      "spec": {
+        "default": "4",
+        "range": "1 to 8"
+      },
+      "rtl": {
+        "default": "32'd4",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 69
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_RED_EN",
+      "spec": {
+        "default": "1",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd1",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 90
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_RTR_EN",
+      "spec": {
+        "default": "1",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd1",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 25
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_RXBUF_MAX",
+      "spec": {
+        "default": "64",
+        "range": "0 to 64"
+      },
+      "rtl": {
+        "default": "32'd64",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 106
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_RXFIFO_NUM",
+      "spec": {
+        "default": "2",
+        "range": "1, 2"
+      },
+      "rtl": {
+        "default": "32'd2",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 102
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_RXF_MAX",
+      "spec": {
+        "default": "64",
+        "range": "2 to 64"
+      },
+      "rtl": {
+        "default": "32'd64",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 122
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_RXHOLD_DEPTH",
+      "spec": {
+        "default": "2",
+        "range": "Power of two, at least 2"
+      },
+      "rtl": {
+        "default": "32'd2",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 114
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_SAF_AUTO_MASK",
+      "spec": {
+        "default": "0",
+        "range": "0 to 16383"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 208
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_SAF_CLK_EN",
+      "spec": {
+        "default": "0",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 158
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_SAF_CNT_EN",
+      "spec": {
+        "default": "0",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 163
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_SAF_DMA_EN",
+      "spec": {
+        "default": "0",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 183
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_SAF_DUP_EN",
+      "spec": {
+        "default": "0",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 191
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_SAF_DUP_HELD_EN",
+      "spec": {
+        "default": "0",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 197
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_SAF_E2E_EN",
+      "spec": {
+        "default": "0",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 171
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_SAF_FSM_EN",
+      "spec": {
+        "default": "0",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 167
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_SAF_INJ_EN",
+      "spec": {
+        "default": "0",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 187
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_SAF_LEVEL",
+      "spec": {
+        "default": "0",
+        "range": "0 none, 1 basic, 2 full"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 138
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_SAF_LOCK_EN",
+      "spec": {
+        "default": "0",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 154
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_SAF_RAM_EN",
+      "spec": {
+        "default": "0",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 142
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_SAF_REG_EN",
+      "spec": {
+        "default": "0",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 150
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_SAF_SAN_EN",
+      "spec": {
+        "default": "0",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 202
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_SAF_TRG_EN",
+      "spec": {
+        "default": "0",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 179
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_SAF_TXC_EN",
+      "spec": {
+        "default": "0",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 175
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_SAF_WDT_EN",
+      "spec": {
+        "default": "0",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 146
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_TDC_EN",
+      "spec": {
+        "default": "1",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd1",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 29
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_TOUT_EN",
+      "spec": {
+        "default": "1",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd1",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 53
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_TRIG_NUM",
+      "spec": {
+        "default": "16",
+        "range": "1 to 64"
+      },
+      "rtl": {
+        "default": "32'd16",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 85
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_TRTX_EN",
+      "spec": {
+        "default": "1",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd1",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 37
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_TS_EN",
+      "spec": {
+        "default": "1",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd1",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 41
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_TS_EXT_EN",
+      "spec": {
+        "default": "0",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 49
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_TS_W",
+      "spec": {
+        "default": "32",
+        "range": "16, 32"
+      },
+      "rtl": {
+        "default": "32'd32",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 45
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_TT_EN",
+      "spec": {
+        "default": "0",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 73
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_TT_EXTSYNC_EN",
+      "spec": {
+        "default": "0",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 81
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_TT_L2_EN",
+      "spec": {
+        "default": "0",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd0",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 77
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_TXBUF_MAX",
+      "spec": {
+        "default": "32",
+        "range": "1 to 32"
+      },
+      "rtl": {
+        "default": "32'd32",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 110
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_TXEVT_EN",
+      "spec": {
+        "default": "1",
+        "range": "0, 1"
+      },
+      "rtl": {
+        "default": "32'd1",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 33
+      }
+    },
+    {
+      "kind": "parameter_default",
+      "object": "PARA_CANFD_TXE_MAX",
+      "spec": {
+        "default": "32",
+        "range": "1 to 32"
+      },
+      "rtl": {
+        "default": "32'd32",
+        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "line": 126
+      }
+    }
+  ]
+}

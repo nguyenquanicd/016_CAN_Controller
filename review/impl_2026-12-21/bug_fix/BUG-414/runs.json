@@ -1,0 +1,21 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-414_before_1",
+      "test": "check_b4_structural.py regpar_scope",
+      "config": "source map",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-414_after_1",
+      "test": "check_b4_structural.py regpar_scope",
+      "config": "source map",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

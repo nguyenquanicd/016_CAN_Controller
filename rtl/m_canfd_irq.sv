@@ -79,6 +79,8 @@ module m_canfd_irq #(
   logic [PARA_CANFD_EVENT_W-1:0] w_irq1_causes;
   logic [PARA_CANFD_TT_EVENT_W-1:0] reg_tt_irq_inj_d;
   logic reg_tdc_irq_inj_d;
+  logic reg_irq_0;
+  logic reg_irq_1;
   logic [PARA_CANFD_TT_EVENT_W-1:0] w_tt_irq_inj_edge;
   logic [PARA_CANFD_TT_EVENT_W-1:0] w_tt_event_effective;
   logic [PARA_CANFD_EVENT_W-1:0] w_irq_event_effective;
@@ -106,6 +108,7 @@ module m_canfd_irq #(
   // Combine crossed CAN events, BUS events, injection edges and TTCAN summaries for the main bank.
   assign w_irq_event_effective = i_event_bus | i_event_local_bus | w_irq_inj_edge |
                                  w_tt_summary_event;
+  // Load a raw flag when its event occurs or when the software reset clears it.
   assign o_irq_raw_hw_we = w_irq_event_effective | w_srst_clr;
   assign o_irq_sts = i_irq_raw & i_irq_en;
   // Keep all detailed TTCAN causes in their independent CSR bank.
@@ -121,8 +124,20 @@ module m_canfd_irq #(
   // Route the enabled main causes and the TDC cause to their selected IRQ outputs.
   assign w_irq0_causes = o_irq_sts & ~i_irq_line_sel;
   assign w_irq1_causes = o_irq_sts & i_irq_line_sel;
-  assign o_irq_0 = i_irq_line0_en & ((|w_irq0_causes) | (o_tdc_irq_sts & ~i_tdc_irq_line));
-  assign o_irq_1 = i_irq_line1_en & ((|w_irq1_causes) | (o_tdc_irq_sts & i_tdc_irq_line));
+  // BUG-419: the interrupt lines leave the IP from flops (REQ-RTL-002), one BUS clock after the
+  // status
+  always_ff @(posedge i_clk_bus, negedge i_rst_n_bus) begin : p_ff_irq_line
+    if (!i_rst_n_bus) begin
+      reg_irq_0 <= 1'b0;
+      reg_irq_1 <= 1'b0;
+    end else begin
+      reg_irq_0 <= i_irq_line0_en & ((|w_irq0_causes) | (o_tdc_irq_sts & ~i_tdc_irq_line));
+      reg_irq_1 <= i_irq_line1_en & ((|w_irq1_causes) | (o_tdc_irq_sts & i_tdc_irq_line));
+    end
+  end
+  // Drive the interrupt pins from the flops.
+  assign o_irq_0 = reg_irq_0;
+  assign o_irq_1 = reg_irq_1;
 
   // Summarize enabled TTCAN error and schedule groups into the main IRQ causes.
   always_comb begin : p_com_tt_summary

@@ -29,6 +29,9 @@ module m_canfd_ts #(
   parameter logic [31:0] PARA_CANFD_TOUT_EN = 32'd1,
   localparam logic [31:0] LPARA_CANFD_TS_W_EFF =
     (PARA_CANFD_TS_EN == 32'd1) ? PARA_CANFD_TS_W : 32'd1,
+  localparam logic [31:0] LPARA_TS_W_SHORT = 32'd16,
+  localparam logic [31:0] LPARA_TS_SEL_INT = 32'd1,
+  localparam logic [31:0] LPARA_TS_SEL_EXT = 32'd2,
   localparam logic [31:0] LPARA_TIMEOUT_CONT = 32'd0,
   localparam logic [31:0] LPARA_TIMEOUT_RX0 = 32'd1,
   localparam logic [31:0] LPARA_TIMEOUT_TXE = 32'd2,
@@ -39,7 +42,7 @@ module m_canfd_ts #(
   input  wire         i_rst_n_can,
 
   // Timestamp configuration and sample-point events
-  input  wire         i_ts_enable,
+  input  wire         i_ts_en,
   input  wire  [3:0]  i_ts_pres,
   input  wire  [1:0]  i_ts_sel,
   input  wire  [31:0] i_ts_ext,
@@ -53,7 +56,7 @@ module m_canfd_ts #(
   // BUS timeout clock and reset
   input  wire         i_clk_bus,
   input  wire         i_rst_n_bus,
-  input  wire         i_soft_reset,
+  input  wire         i_soft_rst,
 
   // Timeout configuration and restart sources
   input  wire         i_tout_on,
@@ -73,7 +76,10 @@ module m_canfd_ts #(
   logic reg_ts_wrap_event;
   logic [15:0] reg_tout_count;
   logic reg_tout_event;
+  logic [31:0] w_ts_src;
   logic [31:0] w_ts_selected;
+  logic w_ts_run;
+  logic w_ts_step;
   logic w_tout_restart;
   logic [15:0] w_tout_reload;
 
@@ -87,55 +93,61 @@ module m_canfd_ts #(
 
   // Select the source: 0 stopped (the stamps are zero), 1 internal counter, 2 external vector
   // (needs PARA_CANFD_TS_EXT_EN), 3 reserved (zero), as in cfd_ts_cfg.ts_sel
-  always_comb begin : p_com_timestamp_source
-    w_ts_selected = 32'd0;
+  always_comb begin : p_com_timestamp_src
+    w_ts_src = 32'd0;
     if (PARA_CANFD_TS_EN == 32'd1) begin
-      if (i_ts_sel == 2'd1)
-        w_ts_selected = 32'(reg_ts_count);
-      else if ((i_ts_sel == 2'd2) && (PARA_CANFD_TS_EXT_EN == 32'd1))
-        w_ts_selected = i_ts_ext;
+      if (i_ts_sel == 2'(LPARA_TS_SEL_INT))
+        w_ts_src = 32'(reg_ts_count);
+      else if ((i_ts_sel == 2'(LPARA_TS_SEL_EXT)) && (PARA_CANFD_TS_EXT_EN == 32'd1))
+        w_ts_src = i_ts_ext;
     end
-    // A 16-bit build stores and shows 16 bits whatever the source is
-    if (PARA_CANFD_TS_W == 32'd16)
-      w_ts_selected[31:16] = 16'd0;
   end
 
+  // A 16-bit build stores and shows 16 bits whatever the source is.
+  assign w_ts_selected = (PARA_CANFD_TS_W == LPARA_TS_W_SHORT) ? {16'd0, w_ts_src[15:0]} : w_ts_src;
   assign o_ts_count = w_ts_selected;
+
+  // Reload a zero period as 1; restart the event modes on the new entry of the selected FIFO.
   assign w_tout_reload = (i_tout_period == 16'd0) ? 16'd1 : i_tout_period;
   assign w_tout_restart = ((i_tout_sel == 2'(LPARA_TIMEOUT_RX0)) & i_rx0_new) |
                            ((i_tout_sel == 2'(LPARA_TIMEOUT_TXE)) & i_txe_new) |
                            ((i_tout_sel == 2'(LPARA_TIMEOUT_RX1)) & i_rx1_new);
 
-  // Advance the free-running timestamp and capture it at the SOF sample point.
+  // The counter runs only on the internal source and steps at the end of the prescaler period.
+  assign w_ts_run = (PARA_CANFD_TS_EN == 32'd1) & i_ts_en & (i_ts_sel == 2'(LPARA_TS_SEL_INT));
+  assign w_ts_step = w_ts_run & (reg_ts_div >= i_ts_pres);
+
+  // Advance the free-running timestamp; the wrap event marks the step from the maximum to zero.
+  // Without PARA_CANFD_TS_EN the counter never advances: load its reset value (no reset-only
+  // register, no latch).
   always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_timestamp
     if (!i_rst_n_can) begin
       reg_ts_count <= '0;
       reg_ts_div <= '0;
-      reg_rx_timestamp <= '0;
-      reg_tx_timestamp <= '0;
       reg_ts_wrap_event <= 1'b0;
     end else begin
-      reg_ts_wrap_event <= 1'b0;
-      // Without PARA_CANFD_TS_EN the counter never advances: load its reset value (no reset-only
-      // register, no latch).
       if (PARA_CANFD_TS_EN != 32'd1)
         reg_ts_count <= '0;
+      else if (w_ts_step)
+        reg_ts_count <= reg_ts_count + 1'b1;
+      if (w_ts_run && !w_ts_step)
+        reg_ts_div <= reg_ts_div + 4'd1;
+      else
+        reg_ts_div <= '0;
+      reg_ts_wrap_event <= w_ts_step & (&reg_ts_count);
+    end
+  end
+
+  // Capture the selected timestamp at the SOF sample points.
+  always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_sof_capture
+    if (!i_rst_n_can) begin
+      reg_rx_timestamp <= '0;
+      reg_tx_timestamp <= '0;
+    end else begin
       if (i_rx_sof_sample)
         reg_rx_timestamp <= w_ts_selected;
       if (i_tx_sof_sample)
         reg_tx_timestamp <= w_ts_selected;
-      if ((PARA_CANFD_TS_EN == 32'd1) && i_ts_enable && (i_ts_sel == 2'd1)) begin
-        if (reg_ts_div >= i_ts_pres) begin
-          reg_ts_div <= '0;
-          if (&reg_ts_count)
-            reg_ts_wrap_event <= 1'b1;
-          reg_ts_count <= reg_ts_count + 1'b1;
-        end else begin
-          reg_ts_div <= reg_ts_div + 4'd1;
-        end
-      end else begin
-        reg_ts_div <= '0;
-      end
     end
   end
 
@@ -144,7 +156,7 @@ module m_canfd_ts #(
     if (!i_rst_n_bus) begin
       reg_tout_count <= '0;
       reg_tout_event <= 1'b0;
-    end else if (i_soft_reset) begin
+    end else if (i_soft_rst) begin
       reg_tout_count <= '0;
       reg_tout_event <= 1'b0;
     end else begin

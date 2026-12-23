@@ -8,7 +8,10 @@ configuration and lists every such register bit with its source line.
 
 Usage (from the rtl folder):
   python ../verification/env/tools/dead_reg_check.py --out <dir> [--configs default,all_on,...]
-Configurations: default, all_off, all_on and flip:<PARA> (the binary enable inverted from its default).
+Configurations: default, all_off, all_on and flip:<PARA> (the binary enable inverted from its default). Since BUG-411
+(2026-12-22) an illegal combination stops the elaboration, so each configuration is made legal by legalize():
+the flipped enable keeps its value and its prerequisites or dependents follow (for example flip:FD_EN also clears
+NISO_EN and TDC_EN and sets DATA_MAX = 8).
 Exit code: 0 no dead register in any configuration, 1 findings, 2 tool error.
 """
 import argparse, json, os, re, shutil, subprocess, sys
@@ -26,16 +29,46 @@ for m in re.finditer(r"parameter logic \[31:0\] (PARA_CANFD_[A-Z0-9_]+) = 32'd(\
         ENABLES[name] = val
 
 
+# Prerequisites of the HDS section 8 illegal-combination list (REQ-PARAM-002, elaboration $error since BUG-411,
+# 2026-12-22): an enable at 1 needs its prerequisite at 1; TDC_EN equals FD_EN; DATA_MAX above 8 needs FD_EN.
+P = 'PARA_CANFD_'
+NEEDS = {P + 'NISO_EN': P + 'FD_EN', P + 'TS_EXT_EN': P + 'TS_EN', P + 'TT_L2_EN': P + 'TT_EN',
+         P + 'TT_EXTSYNC_EN': P + 'TT_L2_EN', P + 'SAF_TRG_EN': P + 'TT_EN', P + 'SAF_DMA_EN': P + 'DMA_EN'}
+
+
+def legalize(params, lead=None):
+    # Make an enable vector legal: the flipped (lead) parameter keeps its value, the others follow it.
+    v = dict(ENABLES)
+    v.update(params)
+    forced = {lead}
+    if lead == P + 'TDC_EN':
+        v[P + 'FD_EN'] = v[lead]
+    for _ in range(4):
+        for k, need in NEEDS.items():
+            if k in v and need in v and v[k] == 1 and v[need] == 0:
+                if k in forced:
+                    v[need] = 1
+                    forced.add(need)
+                else:
+                    v[k] = 0
+        if P + 'TDC_EN' in v and P + 'FD_EN' in v:
+            v[P + 'TDC_EN'] = v[P + 'FD_EN']
+    out = {k: x for k, x in v.items() if k in params or x != ENABLES.get(k)}
+    if v.get(P + 'FD_EN') == 0:
+        out[P + 'DATA_MAX'] = 8
+    return out
+
+
 def config_params(cfg):
     if cfg == 'default':
         return {}
     if cfg == 'all_off':
-        return {k: 0 for k in ENABLES}
+        return legalize({k: 0 for k in ENABLES})
     if cfg == 'all_on':
-        return {k: 1 for k in ENABLES}
+        return legalize({k: 1 for k in ENABLES})
     if cfg.startswith('flip:'):
         k = cfg[5:]
-        return {k: 1 - ENABLES[k]}
+        return legalize({k: 1 - ENABLES[k]}, lead=k)
     raise SystemExit(f'unknown configuration {cfg}')
 
 

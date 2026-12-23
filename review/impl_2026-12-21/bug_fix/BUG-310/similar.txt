@@ -1,0 +1,6 @@
+== rtl\m_canfd_tt.sv (4)
+  394: assign w_trg_read = w_ntu_tick & reg_cache_valid & ~reg_list_done & (w_cycle_match ? (reg_cycle_time
+  416: assign w_trigger_tick_raw = w_ntu_tick & reg_cache_valid & ~reg_list_done & w_cycle_match &
+  938: ((w_ntu_tick & reg_cache_valid & ~reg_list_done & ~w_cycle_match) | (w_trigger_tick_raw & w_trg_par_
+  939: (w_ntu_tick & reg_cache_valid & ~reg_list_done & (w_trigger_mark < reg_cycle_time))})
+RESULT: 4 hits in 37 files

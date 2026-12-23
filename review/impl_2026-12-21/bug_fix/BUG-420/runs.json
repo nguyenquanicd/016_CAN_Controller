@@ -1,0 +1,29 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-420_before_1",
+      "test": "check_b4_structural.py sva006",
+      "config": "source",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-420_after_1",
+      "test": "check_b4_structural.py sva006",
+      "config": "source",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "tb_sys_smoke_20261222T192157_253880Z",
+      "test": "tb_sys_smoke + canfd_sva_bind.sv --assert (SVA-006)",
+      "config": "sys default, SVA",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

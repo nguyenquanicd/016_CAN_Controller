@@ -1,0 +1,8 @@
+Testcase:              TEST-084 extended: program the nominal total of 5 TQ, clear INIT, observe `o_can_tx` and cfd_sts.cfg_fix while another node sends.
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_bsp.sv:586, m_canfd_bsp.sv:602, m_canfd_bsp.sv:797, m_canfd_btl.sv:328
+RESULT: READY BUG-117 (Fix RTL)

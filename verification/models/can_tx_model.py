@@ -120,6 +120,8 @@ class Tx:
 
     def _advance(self, b):
         if self.fifo and not self.q and b >= self.ded:
+            # the get index moves past the buffer that left the FIFO (10.12.8), then over buffers without a request
+            self.get = (b - self.ded + 1) % self.fifo
             while not self.req[self.ded + self.get % self.fifo] and any(self.req[self.ded:]):
                 self.get = (self.get + 1) % self.fifo
 
@@ -236,5 +238,150 @@ def selftest():
     return 0 if ok else 1
 
 
+def cmp_vectors(path, n_scen=40, seed=1, profile='cmp'):
+    """Vectors of TEST-044 (profile 'cmp') and TEST-045 (profile 'retry') for tb_b6x_txh.sv MODE 1 (BUG-605 of the
+    review 2026-12-21). The buffer chosen for every frame comes from Tx.start(), the request, done, cancelled and failed
+    flags from the Tx class; on top of the class: lost arbitration (the held frame is offered again, the counter keeps
+    its value, REQ-MSG-018), dar (an error or a lost arbitration ends the attempt: cdone, with fail after an error,
+    DEC-181) and the Tx event FIFO without acknowledge (a full FIFO loses the event, the frame is sent, REQ-MSG-017).
+    'retry' toggles prio_mode between attempts so that the attempts of different buffers interleave, with retry_max
+    0, 1, 2 or 255 and every RTL code.
+    Lines: 'S k W ded fifo qmode prio_mode exp_en retry_max dar esz txe_num', 'B b w0 w1' (hex), 'Q mask', 'C mask',
+    'K mask' (confirm), 'P prio_mode', 'D dreq', 'T kind buf' (kind 0 sent, 2 error, 3 lost arbitration; buf -1: no
+    frame), 'Z req done cdone fail txe_fill txe_lost' (hex masks, decimal counts), 'E'."""
+    import random
+    rng = random.Random(seed)
+    stats = {}
+    nb_max = 32
+    with open(path, 'w') as f:
+        for k in range(n_scen):
+            w = rng.randint(0, 7)
+            ded = rng.randint(1, nb_max) if rng.random() < 0.6 else rng.randint(0, 8)
+            fifo = rng.randint(0, nb_max - ded) if ded < nb_max else 0
+            if ded + fifo == 0:
+                ded = 1
+            qmode = rng.randint(0, 1)
+            pm = rng.randint(0, 1)
+            exp_en = int(rng.random() < 0.4)
+            retry = rng.choice([0, 1, 2, 255]) if profile == 'retry' else rng.choice([0, 0, 1, 2, 3])
+            dar = int(rng.random() < (0.25 if profile == 'retry' else 0.1))
+            esz = rng.randint(0, 7)
+            txe_num = rng.randint(1, 4)
+            f.write('S %d %d %d %d %d %d %d %d %d %d %d\n' % (k, w, ded, fifo, qmode, pm, exp_en, retry, dar, esz, txe_num))
+            m = Tx(ded, fifo, bool(qmode), retry_max=retry, prio_mode=pm, exp_en=bool(exp_en))
+            n = ded + fifo
+            efc = [0] * n
+            put = 0
+            txe_fill = txe_lost = 0
+            held = False
+
+            def mask(v):
+                return sum(1 << i for i in range(n) if v[i])
+
+            def write(b):
+                xtd = int(rng.random() < 0.3)
+                if xtd:
+                    ident = rng.getrandbits(29)
+                    w0 = (1 << 30) | ident
+                else:
+                    base = rng.choice([rng.getrandbits(11), 0x100, 0x101, 0x7FF])
+                    ident = base << 18
+                    w0 = ident | rng.getrandbits(18)                 # bits 17:0 are not part of the key (BUG-211)
+                prio = rng.randint(0, 31) if rng.random() < 0.7 else rng.choice([0, 1])
+                rtl = rng.randint(0, 7)
+                trtx = rng.random() < 0.15
+                efc[b] = int(rng.random() < 0.4)
+                dlc = rng.randint(0, 15)
+                w1 = (prio << 27) | (rtl << 24) | (efc[b] << 23) | (int(trtx) << 22) | (dlc << 16) | rng.getrandbits(16)
+                m.write(b, ident, xtd, prio, rtl, trtx)
+                f.write('B %d %08x %08x\n' % (b, w0, w1))
+
+            for b in range(n):
+                write(b)
+            for step in range(rng.randint(25, 45)):
+                r = rng.random()
+                if not held and r < 0.30:
+                    sel = []
+                    for _ in range(rng.randint(1, 4)):
+                        if fifo and not qmode and rng.random() < 0.4:
+                            b = ded + put
+                            if not m.req[b] and b not in sel:
+                                put = (put + 1) % fifo
+                                sel.append(b)
+                        else:
+                            b = rng.randrange(n)
+                            if not m.req[b] and (b < ded or qmode) and b not in sel:
+                                sel.append(b)
+                    for b in sel:
+                        if rng.random() < 0.3:
+                            write(b)
+                        m.request(b)
+                    if sel:
+                        f.write('Q %x\n' % sum(1 << b for b in sel))
+                elif not held and r < 0.36:
+                    pend = [b for b in range(n) if m.req[b]]
+                    if pend:
+                        b = rng.choice(pend)
+                        m.cancel(b)
+                        f.write('C %x\n' % (1 << b))
+                elif not held and r < 0.42:
+                    pend = [b for b in range(n) if m.data_request(b)]
+                    if pend:
+                        b = rng.choice(pend)
+                        m.confirm(b)
+                        f.write('K %x\n' % (1 << b))
+                elif not held and r < (0.55 if profile == 'retry' else 0.45):
+                    m.prio_mode = 1 - m.prio_mode
+                    f.write('P %d\n' % m.prio_mode)
+                else:
+                    f.write('D %x\n' % mask([m.data_request(b) for b in range(n)]))
+                    b = m.cur if held else m.start()
+                    if b is None:
+                        f.write('T 9 -1\n')
+                        stats['none'] = stats.get('none', 0) + 1
+                    else:
+                        p = (0.25, 0.60, 0.15) if profile == 'retry' else (0.55, 0.30, 0.15)
+                        kind = rng.choices((0, 2, 3), p)[0]
+                        f.write('T %d %d\n' % (kind, b))
+                        stats['kind%d' % kind] = stats.get('kind%d' % kind, 0) + 1
+                        held = False
+                        if kind == 3 and not dar:
+                            held = True                                 # offered again without a new scan
+                        elif kind == 3 or (kind == 2 and dar):
+                            m.req[b] = False; m.cached[b] = False; m.canc[b] = True
+                            m.fail[b] = m.fail[b] or kind == 2
+                            m.tries[b] = 0; m.cur = None; m._advance(b)
+                            stats['dar'] = stats.get('dar', 0) + 1
+                        else:
+                            res = m.result(kind == 0)
+                            stats[res] = stats.get(res, 0) + 1
+                            if res == 'sent' and efc[b]:
+                                if txe_fill < txe_num:
+                                    txe_fill += 1
+                                else:
+                                    txe_lost += 1
+                    if not held:
+                        f.write('Z %x %x %x %x %d %d\n' % (mask(m.req), mask(m.done), mask(m.canc), mask(m.fail),
+                                                            txe_fill, txe_lost))
+            if held:                                       # end the held attempt with a success
+                b = m.cur
+                f.write('D %x\nT 0 %d\n' % (mask([m.data_request(x) for x in range(n)]), b))
+                m.result(True)
+                if efc[b]:
+                    if txe_fill < txe_num:
+                        txe_fill += 1
+                    else:
+                        txe_lost += 1
+                f.write('Z %x %x %x %x %d %d\n' % (mask(m.req), mask(m.done), mask(m.canc), mask(m.fail), txe_fill, txe_lost))
+        f.write('E\n')
+    return stats
+
+
 if __name__ == '__main__':
+    if len(sys.argv) > 2 and sys.argv[1] == 'cmpvectors':
+        # python can_tx_model.py cmpvectors OUT [N_SCENARIOS] [SEED] [cmp|retry]
+        a = sys.argv[2:]
+        st = cmp_vectors(a[0], int(a[1]) if len(a) > 1 else 40, int(a[2]) if len(a) > 2 else 1, a[3] if len(a) > 3 else 'cmp')
+        print('wrote %s: %s' % (a[0], ' '.join('%s=%s' % kv for kv in sorted(st.items()))))
+        sys.exit(0)
     sys.exit(selftest())

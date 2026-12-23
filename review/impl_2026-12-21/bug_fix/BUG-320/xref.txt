@@ -1,0 +1,48 @@
+== i_rx_frame_can: decl 2, read 15
+  m_canfd_cdc.sv:121  decl    -                        input  wire  [LPARA_CANFD_FRAME_W-1:0] i_rx_frame_can,
+  m_canfd_cdc.sv:421  read    assign                   .i_data ({i_rx_frame_can[LPARA_CANFD_FRAME_W-1:128], i_rx_frame_can[95:64], i_rx_frame_can
+  m_canfd_cdc.sv:424  read    assign                   assign w_afifo_wr_vec = {w_rx_sig_src_can, i_rx_frame_can};
+  m_canfd_cdc.sv:429  read    assign                   assign w_afifo_wr_vec = i_rx_frame_can;
+  m_canfd_tt.sv:153  decl    -                        input  wire  [LPARA_FRAME_W-1:0]        i_rx_frame_can,
+  m_canfd_tt.sv:438  read    assign                   assign w_ref_master_mark = i_rx_frame_can[159:144];
+  m_canfd_tt.sv:463  read    assign                   assign w_rx_ref_match = i_rx_frame_valid_can & ~i_rx_frame_can[29] &
+  m_canfd_tt.sv:464  read    assign                   ~i_rx_frame_can[53] & (i_rx_frame_can[30] == i_ref_xtd) &
+  m_canfd_tt.sv:466  read    assign                   (i_rx_frame_can[51:48] >= 4'(LPARA_REF_DLC_L2_MIN))) &
+  m_canfd_tt.sv:467  read    assign                   (i_ref_xtd ? (i_rx_frame_can[28:3] == i_ref_id[28:3]) :
+  m_canfd_tt.sv:468  read    assign                   ((i_rx_frame_can[28:21] == i_ref_id[28:21]) &
+  m_canfd_tt.sv:469  read    assign                   (i_rx_frame_can[17:0] == 18'd0)));
+  m_canfd_tt.sv:829  read    p_ff_tt_ctrl             if (!reg_global_phase_valid || i_rx_frame_can[136])
+  m_canfd_tt.sv:838  read    p_ff_tt_ctrl             casez ({i_rx_frame_can[136], reg_ref_history_valid,
+  m_canfd_tt.sv:869  read    p_ff_tt_ctrl             reg_cycle_count <= i_rx_frame_can[133:128];
+  m_canfd_tt.sv:871  read    p_ff_tt_ctrl             if (i_rx_frame_can[133:128] == 6'd0)
+  m_canfd_tt.sv:882  read    p_ff_tt_ctrl             reg_gap_pending <= (i_tt_mode == 2'(LPARA_TT_MODE_EVT_SYNC)) & i_rx_frame_can[135];
+  NOTE: no assignment found; i_rx_frame_can is an input or driven elsewhere
+== o_tt_ref_frame_can: assign 6, decl 1
+  m_canfd_tt.sv:173  decl    -                        output logic [LPARA_FRAME_W-1:0]        o_tt_ref_frame_can,
+  m_canfd_tt.sv:501  assign  p_com_reference_frame    o_tt_ref_frame_can = '0;
+  m_canfd_tt.sv:502  assign  p_com_reference_frame    o_tt_ref_frame_can[30:0] = {i_ref_xtd, 1'b0, w_ref_id_effective};
+  m_canfd_tt.sv:503  assign  p_com_reference_frame    o_tt_ref_frame_can[53:48] = {2'b00, i_ref_dlc};
+  m_canfd_tt.sv:505  assign  p_com_reference_frame    o_tt_ref_frame_can[135:128] = w_ref_byte0;
+  m_canfd_tt.sv:507  assign  p_com_reference_frame    o_tt_ref_frame_can[143:136] = w_ref_byte1;
+  m_canfd_tt.sv:508  assign  p_com_reference_frame    o_tt_ref_frame_can[159:144] = w_global_time;
+== parameter branches in m_vlsit_csr_canfd.sv: lines 2164, 2165, 2205, 2272, 2278, 2284, 2290, 2296, 2302, 2308, 2341, 2342, 5150, 5180, 5200, 5225, 5245, 5265, 5285, 7119
+== parameter branches in m_canfd_bsp.sv: lines 939, 994, 1262, 1263, 1281, 1282, 1290, 1385, 1388, 1422, 1461, 1463
+== parameter branches in m_canfd_btl.sv: lines 200, 208, 235, 247, 248, 417
+== parameter branches in m_canfd_cdc.sv: lines 65, 96, 416, 417, 569, 570, 608, 609
+== parameter branches in m_canfd_clkmon.sv: lines 57, 72
+== parameter branches in m_canfd_dcls.sv: lines 388, 389, 422, 423
+== parameter branches in m_canfd_dma.sv: lines 106, 189, 221, 222, 267, 268, 275
+== parameter branches in m_canfd_eml.sv: lines 241
+== parameter branches in m_canfd_irq.sv: lines 27
+== parameter branches in m_canfd_mram.sv: lines 181, 186, 187, 227, 392, 394, 400, 401, 402, 407, 408, 409, 414, 415, 416
+== parameter branches in m_canfd_pn.sv: lines 117, 145, 146
+== parameter branches in m_canfd_pwr.sv: lines 140
+== parameter branches in m_canfd_regpar.sv: lines 40
+== parameter branches in m_canfd_rxh.sv: lines 53, 294, 429, 430, 640, 799, 809, 890, 891
+== parameter branches in m_canfd_safe.sv: lines 90, 91, 94, 95, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
+== parameter branches in m_canfd_sync_bit.sv: lines 26
+== parameter branches in m_canfd_top.sv: lines 224, 225, 226, 227, 228, 231, 232, 257, 260, 1657, 2316, 2473, 2493, 2514, 2623
+== parameter branches in m_canfd_ts.sv: lines 31, 92, 95, 99, 121, 127, 153
+== parameter branches in m_canfd_tt.sv: lines 63, 386, 387, 397, 398, 465, 480, 487, 506, 529, 550, 551, 552, 739, 744, 762, 775, 828, 1052
+== parameter branches in m_canfd_txh.sv: lines 527, 538, 539, 607, 678, 679, 687, 703, 730, 802, 1037, 1309, 1433
+RESULT: 24 references in 37 files

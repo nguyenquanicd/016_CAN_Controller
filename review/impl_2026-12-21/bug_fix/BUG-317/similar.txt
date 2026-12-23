@@ -1,0 +1,9 @@
+== rtl\m_canfd_tt.sv (7)
+  87: localparam logic [31:0] LPARA_EVT_IWT = 32'd3,
+  872: reg_matrix_ok <= (reg_sync_state != 2'(LPARA_SYNC_OUT));
+  885: if (reg_sync_state == 2'(LPARA_SYNC_OUT))
+  1002: end else if (reg_sync_state == 2'(LPARA_SYNC_OUT)) begin
+  1003: reg_irq_event[LPARA_EVT_IWT] <= 1'b1;
+  1044: reg_matrix_ok <= (reg_sync_state != 2'(LPARA_SYNC_OUT));
+  1072: if (reg_sync_state == 2'(LPARA_SYNC_OUT))
+RESULT: 7 hits in 37 files

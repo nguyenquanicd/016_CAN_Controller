@@ -1,0 +1,16 @@
+== rtl\m_canfd_rxh.sv (9)
+  545: reg_rxf0_fill <= '0;
+  548: reg_rxf1_fill <= '0;
+  611: reg_rxf0_fill <= '0;
+  614: reg_rxf1_fill <= '0;
+  623: reg_rxf0_fill <= reg_rxf0_fill - w_ack0_count;
+  630: reg_rxf1_fill <= reg_rxf1_fill - w_ack1_count;
+  960: reg_rxf0_fill <= reg_rxf0_fill + 7'd1;
+  983: reg_rxf1_fill <= reg_rxf1_fill + 7'd1;
+  1007: reg_rxf0_fill <= reg_rxf0_fill;
+== rtl\m_canfd_txh.sv (4)
+  981: reg_txe_fill <= '0;
+  1087: reg_txe_fill <= reg_txe_fill - w_event_pop_count;
+  1089: reg_txe_fill <= reg_txe_fill + 6'd1;
+  1114: reg_txe_fill <= '0;
+RESULT: 13 hits in 37 files

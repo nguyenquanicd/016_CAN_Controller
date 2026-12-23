@@ -1,0 +1,21 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-421_before_1",
+      "test": "SVA presence and run (assert property in rtl/ and verification/; tb_sys_smoke + bind --assert)",
+      "config": "source + sys default",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "tb_sys_smoke_20261222T192157_253880Z",
+      "test": "SVA presence and run (assert property in rtl/ and verification/; tb_sys_smoke + bind --assert)",
+      "config": "source + sys default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

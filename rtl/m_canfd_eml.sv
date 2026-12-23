@@ -81,8 +81,8 @@ module m_canfd_eml #(
   logic [2:0] reg_lec;
   logic [2:0] reg_dlec;
   logic [7:0] w_recovery_limit;
-  logic w_tx_err_event;
-  logic w_rx_err_event;
+  logic [2:0] w_tec_add8;
+  logic [2:0] w_rec_add8;
   logic w_recover_now;
   logic reg_init_d;
   logic reg_warn_d;
@@ -91,65 +91,69 @@ module m_canfd_eml #(
   logic reg_cfg_fix;
   logic w_restart_req;
 
+  // Add the error step of 8 to the transmit error counter; at 249 or more the result is bus-off.
+  // Without the event the count passes unchanged. Used for each of the three transmit events.
+  function automatic logic [8:0] f_tec_add8(
+    input logic [8:0] i_cnt,
+    input logic       i_evt
+  );
+    logic [8:0] w_sum;
+    w_sum = (i_cnt >= 9'(LPARA_TEC_PLUS8_THR)) ? 9'(LPARA_TEC_BUS_OFF) :
+                                                 9'(i_cnt + 9'(LPARA_CNT_STEP));
+    f_tec_add8 = i_evt ? w_sum : i_cnt;
+  endfunction
+
+  // Add the error step of 8 to the receive error counter, saturated at 255. Without the event the
+  // count passes unchanged. Used for each of the three receive events that add 8.
+  function automatic logic [7:0] f_rec_add8(
+    input logic [7:0] i_cnt,
+    input logic       i_evt
+  );
+    logic [7:0] w_sum;
+    w_sum = (i_cnt > 8'(LPARA_REC_MAX_BEFORE_PLUS8)) ? 8'(LPARA_REC_MAX) :
+                                                       8'(i_cnt + 8'(LPARA_CNT_STEP));
+    f_rec_add8 = i_evt ? w_sum : i_cnt;
+  endfunction
+
+  // Next transmit error counter: the error events (one bit each) in the protocol-table order, then
+  // the decrement of a successful frame, which a frame with an error event does not get.
+  // The main counter and its safety mirror each have their own copy of this logic.
+  function automatic logic [8:0] f_tec_nxt(
+    input logic [8:0] i_cnt,
+    input logic [2:0] i_add8,
+    input logic       i_ok
+  );
+    logic [8:0] w_sum;
+    w_sum = f_tec_add8(f_tec_add8(f_tec_add8(i_cnt, i_add8[0]), i_add8[1]), i_add8[2]);
+    f_tec_nxt = (i_ok && (i_add8 == 3'd0) && (w_sum != 9'd0)) ? 9'(w_sum - 9'd1) : w_sum;
+  endfunction
+
+  // Next receive error counter: the single step, the steps of 8 in the protocol-table order, then
+  // the decrement of a successful frame, which a frame with an error event does not get and which
+  // returns a passive count to 127. The main counter and its mirror each have their own copy.
+  function automatic logic [7:0] f_rec_nxt(
+    input logic [7:0] i_cnt,
+    input logic       i_add1,
+    input logic [2:0] i_add8,
+    input logic       i_ok
+  );
+    logic [7:0] w_one;
+    logic [7:0] w_sum;
+    logic [7:0] w_dec;
+    w_one = (i_add1 && (i_cnt < 8'(LPARA_REC_MAX))) ? 8'(i_cnt + 8'd1) : i_cnt;
+    w_sum = f_rec_add8(f_rec_add8(f_rec_add8(w_one, i_add8[0]), i_add8[1]), i_add8[2]);
+    w_dec = (w_sum > 8'(LPARA_REC_PASSIVE - 32'd1)) ? 8'(LPARA_REC_PASSIVE - 32'd1) :
+            ((w_sum != 8'd0) ? 8'(w_sum - 8'd1) : w_sum);
+    f_rec_nxt = (i_ok && !i_add1 && (i_add8 == 3'd0)) ? w_dec : w_sum;
+  endfunction
+
+  // Order the counter events: bit 0 is applied first (protocol-table order).
+  assign w_tec_add8 = {i_evt_tx_dom_seq8, i_evt_tx_bit_err_flag, i_evt_tx_err_count};
+  assign w_rec_add8 = {i_evt_rx_dom_seq8, i_evt_rx_bit_err_flag, i_evt_rx_dom_after_flag};
+
   // Apply counter updates in the protocol-table order and saturate at their maxima.
-  always_comb begin : p_com_cnt_nxt
-    w_tec_nxt = reg_tec;
-    w_rec_nxt = reg_rec;
-
-    if (i_evt_rx_err && (w_rec_nxt < 8'(LPARA_REC_MAX)))
-      w_rec_nxt = $bits(w_rec_nxt)'(w_rec_nxt + 8'd1);
-    if (i_evt_rx_dom_after_flag) begin
-      if (w_rec_nxt > 8'(LPARA_REC_MAX_BEFORE_PLUS8))
-        w_rec_nxt = 8'(LPARA_REC_MAX);
-      else
-        w_rec_nxt = $bits(w_rec_nxt)'(w_rec_nxt + 8'(LPARA_CNT_STEP));
-    end
-
-    if (i_evt_tx_err_count) begin
-      if (w_tec_nxt >= 9'(LPARA_TEC_PLUS8_THR))
-        w_tec_nxt = 9'(LPARA_TEC_BUS_OFF);
-      else
-        w_tec_nxt = $bits(w_tec_nxt)'(w_tec_nxt + 9'(LPARA_CNT_STEP));
-    end
-    if (i_evt_tx_bit_err_flag) begin
-      if (w_tec_nxt >= 9'(LPARA_TEC_PLUS8_THR))
-        w_tec_nxt = 9'(LPARA_TEC_BUS_OFF);
-      else
-        w_tec_nxt = $bits(w_tec_nxt)'(w_tec_nxt + 9'(LPARA_CNT_STEP));
-    end
-    if (i_evt_rx_bit_err_flag) begin
-      if (w_rec_nxt > 8'(LPARA_REC_MAX_BEFORE_PLUS8))
-        w_rec_nxt = 8'(LPARA_REC_MAX);
-      else
-        w_rec_nxt = $bits(w_rec_nxt)'(w_rec_nxt + 8'(LPARA_CNT_STEP));
-    end
-    if (i_evt_tx_dom_seq8) begin
-      if (w_tec_nxt >= 9'(LPARA_TEC_PLUS8_THR))
-        w_tec_nxt = 9'(LPARA_TEC_BUS_OFF);
-      else
-        w_tec_nxt = $bits(w_tec_nxt)'(w_tec_nxt + 9'(LPARA_CNT_STEP));
-    end
-    if (i_evt_rx_dom_seq8) begin
-      if (w_rec_nxt > 8'(LPARA_REC_MAX_BEFORE_PLUS8))
-        w_rec_nxt = 8'(LPARA_REC_MAX);
-      else
-        w_rec_nxt = $bits(w_rec_nxt)'(w_rec_nxt + 8'(LPARA_CNT_STEP));
-    end
-
-    if (i_evt_tx_success && !w_tx_err_event && (w_tec_nxt != 9'd0))
-      w_tec_nxt = $bits(w_tec_nxt)'(w_tec_nxt - 9'd1);
-    if (i_evt_rx_success && !w_rx_err_event) begin
-      if (w_rec_nxt > 8'(LPARA_REC_PASSIVE - 32'd1))
-        w_rec_nxt = 8'(LPARA_REC_PASSIVE - 32'd1);
-      else if (w_rec_nxt != 8'd0)
-        w_rec_nxt = $bits(w_rec_nxt)'(w_rec_nxt - 8'd1);
-    end
-  end
-
-  // Qualify success events so a failed frame cannot also decrement its error counter.
-  assign w_tx_err_event = i_evt_tx_err_count | i_evt_tx_bit_err_flag | i_evt_tx_dom_seq8;
-  assign w_rx_err_event = i_evt_rx_err | i_evt_rx_dom_after_flag |
-                          i_evt_rx_bit_err_flag | i_evt_rx_dom_seq8;
+  assign w_tec_nxt = f_tec_nxt(reg_tec, w_tec_add8, i_evt_tx_success);
+  assign w_rec_nxt = f_rec_nxt(reg_rec, i_evt_rx_err, w_rec_add8, i_evt_rx_success);
 
   // Clamp the software bus-off recovery setting and detect its required correction event.
   assign w_recovery_limit = (i_bo_cnt < 8'(LPARA_REC_MIN)) ? 8'(LPARA_REC_MIN) : i_bo_cnt;
@@ -246,59 +250,8 @@ module m_canfd_eml #(
 
     // The mirror has its own copy of the next-state logic: a fault in the update logic of the
     // main counters is seen by the compare (R9, DEC-171). Synthesis must keep the copies apart.
-    always_comb begin : p_com_cnt_nxt_mirror
-      w_tec_nxt_m = reg_tec_mirror;
-      w_rec_nxt_m = reg_rec_mirror;
-
-      if (i_evt_rx_err && (w_rec_nxt_m < 8'(LPARA_REC_MAX)))
-        w_rec_nxt_m = $bits(w_rec_nxt_m)'(w_rec_nxt_m + 8'd1);
-      if (i_evt_rx_dom_after_flag) begin
-        if (w_rec_nxt_m > 8'(LPARA_REC_MAX_BEFORE_PLUS8))
-          w_rec_nxt_m = 8'(LPARA_REC_MAX);
-        else
-          w_rec_nxt_m = $bits(w_rec_nxt_m)'(w_rec_nxt_m + 8'(LPARA_CNT_STEP));
-      end
-
-      if (i_evt_tx_err_count) begin
-        if (w_tec_nxt_m >= 9'(LPARA_TEC_PLUS8_THR))
-          w_tec_nxt_m = 9'(LPARA_TEC_BUS_OFF);
-        else
-          w_tec_nxt_m = $bits(w_tec_nxt_m)'(w_tec_nxt_m + 9'(LPARA_CNT_STEP));
-      end
-      if (i_evt_tx_bit_err_flag) begin
-        if (w_tec_nxt_m >= 9'(LPARA_TEC_PLUS8_THR))
-          w_tec_nxt_m = 9'(LPARA_TEC_BUS_OFF);
-        else
-          w_tec_nxt_m = $bits(w_tec_nxt_m)'(w_tec_nxt_m + 9'(LPARA_CNT_STEP));
-      end
-      if (i_evt_rx_bit_err_flag) begin
-        if (w_rec_nxt_m > 8'(LPARA_REC_MAX_BEFORE_PLUS8))
-          w_rec_nxt_m = 8'(LPARA_REC_MAX);
-        else
-          w_rec_nxt_m = $bits(w_rec_nxt_m)'(w_rec_nxt_m + 8'(LPARA_CNT_STEP));
-      end
-      if (i_evt_tx_dom_seq8) begin
-        if (w_tec_nxt_m >= 9'(LPARA_TEC_PLUS8_THR))
-          w_tec_nxt_m = 9'(LPARA_TEC_BUS_OFF);
-        else
-          w_tec_nxt_m = $bits(w_tec_nxt_m)'(w_tec_nxt_m + 9'(LPARA_CNT_STEP));
-      end
-      if (i_evt_rx_dom_seq8) begin
-        if (w_rec_nxt_m > 8'(LPARA_REC_MAX_BEFORE_PLUS8))
-          w_rec_nxt_m = 8'(LPARA_REC_MAX);
-        else
-          w_rec_nxt_m = $bits(w_rec_nxt_m)'(w_rec_nxt_m + 8'(LPARA_CNT_STEP));
-      end
-
-      if (i_evt_tx_success && !w_tx_err_event && (w_tec_nxt_m != 9'd0))
-        w_tec_nxt_m = $bits(w_tec_nxt_m)'(w_tec_nxt_m - 9'd1);
-      if (i_evt_rx_success && !w_rx_err_event) begin
-        if (w_rec_nxt_m > 8'(LPARA_REC_PASSIVE - 32'd1))
-          w_rec_nxt_m = 8'(LPARA_REC_PASSIVE - 32'd1);
-        else if (w_rec_nxt_m != 8'd0)
-          w_rec_nxt_m = $bits(w_rec_nxt_m)'(w_rec_nxt_m - 8'd1);
-      end
-    end
+    assign w_tec_nxt_m = f_tec_nxt(reg_tec_mirror, w_tec_add8, i_evt_tx_success);
+    assign w_rec_nxt_m = f_rec_nxt(reg_rec_mirror, i_evt_rx_err, w_rec_add8, i_evt_rx_success);
 
     // Keep a physically separate counter mirror for the optional comparison mechanism.
     always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_safety_mirror
@@ -308,6 +261,10 @@ module m_canfd_eml #(
       end else if (w_recover_now) begin
         reg_tec_mirror <= 9'd0;
         reg_rec_mirror <= 8'd0;
+      end else if (i_cfd_ctrl_rest) begin
+        // Restricted operation freezes the mirror like the primary counters (BUG-111, BUG-112)
+        reg_tec_mirror <= reg_tec_mirror;
+        reg_rec_mirror <= reg_rec_mirror;
       end else begin
         reg_tec_mirror <= w_tec_nxt_m;
         reg_rec_mirror <= w_rec_nxt_m;

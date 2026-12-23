@@ -1,0 +1,75 @@
+### similar /^\s*m_canfd_\w+\s*#?\s*\(?\s*$/ (rc=0)
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_bsp.sv (1)
+  1294: m_canfd_e2e_sig #(
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_cdc.sv (19)
+  352: m_canfd_sync_bit #(
+  418: m_canfd_e2e_sig #(
+  436: m_canfd_sync_bit #(
+  491: m_canfd_sync_bit #(
+  531: m_canfd_sync_hsk #(
+  571: m_canfd_e2e_sig #(
+  590: m_canfd_sync_hsk #(
+  615: m_canfd_e2e_sig #(
+  649: m_canfd_sync_hsk #(
+  678: m_canfd_sync_hsk #(
+  713: m_canfd_sync_hsk #(
+  789: m_canfd_sync_bit #(
+  800: m_canfd_sync_bit #(
+  809: m_canfd_sync_bit #(
+  912: m_canfd_sync_hsk #(
+  949: m_canfd_sync_hsk #(
+  972: m_canfd_sync_bit #(
+  994: m_canfd_sync_hsk #(
+  1039: m_canfd_sync_hsk #(
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_clkmon.sv (1)
+  59: m_canfd_sync_bit #(
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_dcls.sv (7)
+  375: m_canfd_dcls_dly #(
+  396: m_canfd_dcls_dly #(
+  410: m_canfd_dcls_dly #(
+  427: m_canfd_dcls_dly #(
+  440: m_canfd_btl #(
+  493: m_canfd_bsp #(
+  635: m_canfd_eml #(
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_mram.sv (1)
+  197: m_canfd_e2e_sig #(
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_rst.sv (2)
+  79: m_canfd_sync_bit #(
+  88: m_canfd_sync_bit #(
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_rxh.sv (1)
+  437: m_canfd_e2e_sig #(
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_sync_hsk.sv (2)
+  49: m_canfd_sync_bit #(
+  58: m_canfd_sync_bit #(
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_top.sv (24)
+  1153: m_canfd_sync_bit #(
+  1163: m_canfd_rst #(
+  1216: m_canfd_cdc #(
+  1366: m_canfd_sync_bit #(
+  1377: m_canfd_btl #(
+  1456: m_canfd_sync_bit #(
+  1475: m_canfd_bsp #(
+  1618: m_canfd_eml #(
+  1659: m_canfd_dcls #(
+  1825: m_canfd_rxh #(
+  1924: m_canfd_txh #(
+  2038: m_canfd_mram #(
+  2095: m_canfd_ts #(
+  2127: m_canfd_dma #(
+  2161: m_canfd_irq #(
+  2201: m_canfd_sync_bit #(
+  2211: m_canfd_pn #(
+  2258: m_canfd_tt #(
+  2362: m_canfd_pwr #(
+  2411: m_canfd_sync_bit #(
+  2421: m_canfd_safe #(
+  2475: m_canfd_regpar #(
+  2495: m_canfd_clkmon #(
+  3391: m_canfd_sync_bit #(
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_tt.sv (2)
+  329: m_canfd_sync_bit #(
+  339: m_canfd_sync_bit #(
+== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_wake.sv (1)
+  52: m_canfd_sync_bit #(
+RESULT: 61 hits in 37 files
+

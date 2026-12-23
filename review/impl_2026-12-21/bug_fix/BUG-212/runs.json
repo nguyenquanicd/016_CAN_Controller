@@ -1,0 +1,37 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-212_before_1",
+      "test": "b2_top_212",
+      "config": "WDT_EN1_LEVEL0_vl5054",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-218_before_1",
+      "test": "b2_top_218",
+      "config": "WDT_EN0_LEVEL1_vl5054",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-212_after_1",
+      "test": "b2_top_212",
+      "config": "WDT_EN1_LEVEL0_vl5054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-218_after_1",
+      "test": "b2_top_218",
+      "config": "WDT_EN0_LEVEL1_vl5054",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

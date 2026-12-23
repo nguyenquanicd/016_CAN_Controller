@@ -80,7 +80,8 @@ module tb_sys_fifo;
         if (ovw) begin
           if (k == 0) gen_base = gen;
           if (k < num - repl) chk(gen == gen_base, $sformatf("%s element %0d: generation %0d, expected %0d", nm, k, gen, gen_base));
-          else                chk(gen == (gen_base + 1) % 4, $sformatf("%s element %0d: generation %0d, expected %0d (written twice)", nm, k, gen, (gen_base + 1) % 4));
+          // BUG-204 (HDS 10.11.5): the generation is even at rest and steps by 2 per write (odd while a write is in progress)
+          else                chk(gen == (gen_base + 2) % 4, $sformatf("%s element %0d: generation %0d, expected %0d (written twice)", nm, k, gen, (gen_base + 2) % 4));
         end
       end
       if (k == 0) begin

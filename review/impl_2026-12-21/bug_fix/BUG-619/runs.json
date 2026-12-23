@@ -1,0 +1,45 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-619_before_1",
+      "test": "b6x_txh_retry",
+      "config": "MODE1_vec_retry",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-619_after_1",
+      "test": "b6x_txh_retry",
+      "config": "MODE1_vec_retry",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-619_after_nb1",
+      "test": "cova_txh_fifo",
+      "config": "default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-619_after_nb2",
+      "test": "cova_txh_cancel",
+      "config": "default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-619_after_nb3",
+      "test": "tb_sys_fifo",
+      "config": "default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

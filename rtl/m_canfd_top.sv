@@ -189,10 +189,13 @@ module m_canfd_top #(
   // Parameter values: 0, 1; default is 0.
   // Parameter unit: none
   parameter logic [31:0] PARA_CANFD_SAF_DUP_EN = 32'd0,
-  // Parameter Description: Safety: the wide frame bundles (Tx frame and TT reference frame in, Rx frame out) of the duplicated core (SM-15)
-  //   get no delay line: they are held by their producer for more clocks than the shift of the shadow core, which reads the same held
+  // Parameter Description: Safety: the wide frame bundles (Tx frame and TT reference frame in, Rx
+  // frame out) of the duplicated core (SM-15)
+  //   get no delay line: they are held by their producer for more clocks than the shift of the
+  //   shadow core, which reads the same held
   //   bundle later (DEC-170). Used only when PARA_CANFD_SAF_DUP_EN is 1
-  // Parameter values: 0 = delayed and compared in every clock, 1 = held (about 2300 flip-flops fewer at 64 data bytes, measured by generic synthesis); default is 0.
+  // Parameter values: 0 = delayed and compared in every clock, 1 = held (about 2300 flip-flops
+  // fewer at 64 data bytes, measured by generic synthesis); default is 0.
   // Parameter unit: none
   parameter logic [31:0] PARA_CANFD_SAF_DUP_HELD_EN = 32'd0,
   // Parameter Description: Safety: lightweight sanity checks of the trigger sequence, the
@@ -208,9 +211,25 @@ module m_canfd_top #(
   parameter logic [31:0] PARA_CANFD_SAF_AUTO_MASK = 32'd0,
   localparam logic [31:0] LPARA_CANFD_FRAME_W = 32'd32 * (32'd4 + (PARA_CANFD_DATA_MAX / 32'd4)),
   localparam logic [31:0] LPARA_CANFD_TT_EVENT_W = 32'd16,
+  // Largest filter list sizes (HDS cfd_sf_cfg, cfd_ef_cfg)
+  localparam logic [31:0] LPARA_CANFD_SF_MAX = 32'd128,
+  // Legal parameter limits of HDS section 8 and the delay of the lockstep shadow
+  localparam logic [31:0] LPARA_CANFD_TS_W_MIN = 32'd16,
+  localparam logic [31:0] LPARA_CANFD_TS_W_MAX = 32'd32,
+  localparam logic [31:0] LPARA_CANFD_PN_NUM_MAX = 32'd8,
+  localparam logic [31:0] LPARA_CANFD_TRIG_NUM_MAX = 32'd64,
+  localparam logic [31:0] LPARA_CANFD_CC_DATA_MAX = 32'd8,
+  localparam logic [31:0] LPARA_CANFD_SAF_LEVEL_MAX = 32'd2,
+  localparam logic [31:0] LPARA_CANFD_SAF_MASK_MAX = 32'd16383,
+  localparam logic [31:0] LPARA_CANFD_RXHOLD_MIN = 32'd2,
+  localparam logic [31:0] LPARA_CANFD_DCLS_DLY = 32'd2,
+  localparam logic [31:0] LPARA_CANFD_EF_MAX = 32'd64,
   localparam logic [31:0] LPARA_CANFD_EVENT_W = 32'd32,
   localparam logic [31:0] LPARA_CANFD_CMD_W = 32'd33,
   localparam logic [31:0] LPARA_CANFD_CFG_W = 32'd306,
+  // Register parity vector (BUG-414): the configuration bundle and the protected BUS-only
+  // configuration registers
+  localparam logic [31:0] LPARA_CANFD_REGPAR_W = 32'd682,
   // Status bundle CAN to BUS (CDC-004): bits 132:0 the status fields, bits 164:133 the timestamp
   // counter value read as cfd_ts_cnt (DEC-182, CDC review 2026-12-08 F-01)
   localparam logic [31:0] LPARA_CANFD_STS_W = 32'd165,
@@ -218,8 +237,10 @@ module m_canfd_top #(
   // minor number in bits 15:0
   localparam logic [31:0] LPARA_CANFD_VER = {16'h0001, 16'h0000},
   localparam logic [31:0] LPARA_CANFD_VER_W = 32'd32,
-  // Safety mechanisms that are built (the same expression as in m_canfd_safe; bit order RAM, WDT, REG, LOCK, CLK, CNT, FSM, E2E,
-  // TXC, TRG, DMA, INJ, DUP, SAN); the producers of the fault events take their build bit from here (TBD-060)
+  // Safety mechanisms that are built (the same expression as in m_canfd_safe; bit order RAM, WDT,
+  // REG, LOCK, CLK, CNT, FSM, E2E,
+  // TXC, TRG, DMA, INJ, DUP, SAN); the producers of the fault events take their build bit from
+  // here (TBD-060)
   localparam logic [31:0] LPARA_CANFD_SAF_EXPLICIT = {
     18'd0, (PARA_CANFD_SAF_SAN_EN == 32'd1), (PARA_CANFD_SAF_DUP_EN == 32'd1), (PARA_CANFD_SAF_INJ_EN == 32'd1),
     (PARA_CANFD_SAF_DMA_EN == 32'd1), (PARA_CANFD_SAF_TRG_EN == 32'd1), (PARA_CANFD_SAF_TXC_EN == 32'd1),
@@ -228,7 +249,7 @@ module m_canfd_top #(
     (PARA_CANFD_SAF_WDT_EN == 32'd1), (PARA_CANFD_SAF_RAM_EN == 32'd1)
   },
   localparam logic [31:0] LPARA_CANFD_SAF_PRESET =
-      (PARA_CANFD_SAF_LEVEL == 32'd1) ? 32'h0000_080F : ((PARA_CANFD_SAF_LEVEL == 32'd2) ? 32'h0000_2FFF : 32'd0),
+      (PARA_CANFD_SAF_LEVEL == 32'd1) ? 32'h0000_080F : ((PARA_CANFD_SAF_LEVEL == LPARA_CANFD_SAF_LEVEL_MAX) ? 32'h0000_2FFF : 32'd0),
   localparam logic [31:0] LPARA_CANFD_SAF_FEATURE = {18'd0, 3'b111, (PARA_CANFD_DMA_EN == 32'd1), (PARA_CANFD_TT_EN == 32'd1), 9'h1FF},
   localparam logic [31:0] LPARA_CANFD_SAF_BUILD = LPARA_CANFD_SAF_EXPLICIT | (LPARA_CANFD_SAF_PRESET & LPARA_CANFD_SAF_FEATURE),
   localparam logic [31:0] LPARA_CANFD_PNF_W = 32'd193 * PARA_CANFD_PN_NUM,
@@ -253,7 +274,8 @@ module m_canfd_top #(
   localparam logic [31:0] LPARA_CANFD_PNF_ON_W = 32'd1 * PARA_CANFD_PN_NUM,
   localparam logic [31:0] LPARA_CANFD_PNF_ON_LSB = 32'd0 * PARA_CANFD_PN_NUM,
   localparam logic [31:0] LPARA_CANFD_RXB_W = 32'd64,
-  // Width of the Rx new-data vector given to m_canfd_tt: at least one bit so that PARA_CANFD_RXBUF_MAX = 0 elaborates (the bit is 0)
+  // Width of the Rx new-data vector given to m_canfd_tt: at least one bit so that
+  // PARA_CANFD_RXBUF_MAX = 0 elaborates (the bit is 0)
   localparam logic [31:0] LPARA_CANFD_RXB_TT_W = (PARA_CANFD_RXBUF_MAX == 32'd0) ? 32'd1 : PARA_CANFD_RXBUF_MAX,
   localparam logic [31:0] LPARA_CANFD_FAULT_W = 32'd14,
   localparam logic [31:0] LPARA_CANFD_CMD_DONE_W = 32'd6,
@@ -342,6 +364,7 @@ module m_canfd_top #(
   logic [3:0] reg_wksrc_lvl_d_bus;
   logic [3:0] w_wksrc_we_bus;
   logic reg_txreq_pend_bus;
+  logic w_txh_req_pend_bus;
   logic w_txreq_pend_can;
   logic w_soft_rst_pulse_bus;
   logic w_soft_rst_done_bus;
@@ -386,8 +409,47 @@ module m_canfd_top #(
   logic [LPARA_CANFD_TT_EVENT_W-1:0] w_tt_irq_event_bus;
   logic w_tdc_timeout_event_bus;
   logic [LPARA_CANFD_CMD_W-1:0] w_cmd_can;
+  // Outputs of sub-modules that this integration does not use
+  logic [31:0] w_unused_tt_ref_result_ts;
+  logic w_unused_evt_crc_err;
+  logic w_unused_evt_stuff_err;
+  logic w_unused_evt_form_err;
+  logic w_unused_evt_ack_err;
+  logic w_unused_evt_pxe;
+  logic [7:0] w_unused_recovery_count;
+  logic w_unused_recovery_done;
+  logic w_unused_rxb_nd0_hw_we;
+  logic [31:0] w_unused_rxb_nd0_hw_wdata;
+  logic w_unused_rxb_nd1_hw_we;
+  logic [31:0] w_unused_rxb_nd1_hw_wdata;
+  logic w_unused_done_hw_we;
+  logic [31:0] w_unused_done_hw_wdata;
+  logic w_unused_cdone_hw_we;
+  logic [31:0] w_unused_cdone_hw_wdata;
+  logic w_unused_fail_hw_we;
+  logic [31:0] w_unused_fail_hw_wdata;
+  logic w_unused_rx_err_cor;
+  logic w_unused_rx_err_unc;
+  logic w_unused_tx_err_cor;
+  logic w_unused_tx_err_unc;
+  logic w_unused_tx_fetch_timeout;
+  logic [13:0] w_unused_saf_run_mask_bus;
+  logic w_unused_saf_irq_event_bus;
+  logic w_unused_cfd_hpm_sts_hp_vld;
+  logic w_unused_cfd_rx_sts_ovr;
+  logic w_unused_cfd_wksrc_slp_blk;
+  logic w_unused_cfd_wksrc_src_wuf;
+  logic w_unused_cfd_wksrc_src_trcv;
+  logic w_unused_cfd_wksrc_src_bus;
+  logic w_unused_layout;
+
   logic w_tt_sgt_cmd_can;
   logic [15:0] w_tt_gpre_can;
+  logic w_tt_ecs_cmd_can;          // ECS command with its NumCfg (BUG-316)
+  logic [15:0] w_tt_numcfg_ecs_can;
+  logic w_tt_swe_raw_can;          // cfd_ttirq_raw.swe in CLK-CAN (BUG-309)
+  logic w_tt_s3_can;               // TT S3 condition, hardware INIT request (BUG-315)
+  logic w_tt_s3_bus;
   logic w_wake_ack_can;
   logic w_tt_ram_req_ready_can;
   logic w_tt_ram_req_bus;
@@ -523,7 +585,7 @@ module m_canfd_top #(
   logic [15:0] w_cfd_saf_clk_win_len;
   logic [15:0] w_cfd_saf_clk2_tol;
   logic [15:0] w_cfd_saf_clk2_exp_cnt;
-  logic [LPARA_CANFD_CFG_W-1:0] w_cfg_bus_vec;
+  logic [LPARA_CANFD_REGPAR_W-1:0] w_cfg_bus_vec;
   logic w_dma_san_event;
   logic w_apb_san_event;
   logic w_wr_blocked_apb;
@@ -554,7 +616,6 @@ module m_canfd_top #(
   logic w_cfd_irq_rx1_lst;
   logic [31:0] w_cfd_rxb_nd0_set;
   logic [31:0] w_cfd_rxb_nd1_set;
-  logic w_cfd_hpm_sts_hp_vld_set;
   logic w_cfd_hpm_sts_hp_fifo;
   logic [5:0] w_cfd_hpm_sts_hp_idx;
   logic [6:0] w_cfd_hpm_sts_hp_fidx;
@@ -585,12 +646,10 @@ module m_canfd_top #(
   logic [31:0] w_cancel_hw_wdata;
   logic w_confirm_hw_we;
   logic [31:0] w_confirm_hw_wdata;
-  logic w_done_hw_we;
-  logic [31:0] w_done_hw_wdata;
-  logic w_cdone_hw_we;
-  logic [31:0] w_cdone_hw_wdata;
-  logic w_fail_hw_we;
-  logic [31:0] w_fail_hw_wdata;
+  logic [31:0] w_done_hw_set;
+  logic [31:0] w_cdone_hw_set;
+  logic [31:0] w_fail_hw_set;
+  logic w_txb_sts_hw_clr;
   logic [31:0] w_cfd_txb_dreq_data_req;
   logic w_cfd_txf_sts_full;
   logic [4:0] w_cfd_txf_sts_pidx;
@@ -635,7 +694,7 @@ module m_canfd_top #(
   logic [15:0] w_tout_count;
   logic w_tout_event;
   logic [LPARA_CANFD_DMA_CH_NUM-1:0] w_flush;
-  logic [LPARA_CANFD_DMA_CH_NUM-1:0] w_req_status;
+  logic [LPARA_CANFD_DMA_CH_NUM-1:0] w_req_sts;
   logic [LPARA_CANFD_EVENT_W-1:0] w_irq_raw_hw_data;
   logic [LPARA_CANFD_EVENT_W-1:0] w_irq_raw_hw_we;
   logic [LPARA_CANFD_EVENT_W-1:0] w_irq_sts;
@@ -687,6 +746,9 @@ module m_canfd_top #(
   logic w_wake_bus;
   logic w_tx_permit_bus;
   logic w_rxh_idle_bus;
+  logic w_rx_drain_ovr_bus;
+  logic w_cfd_hpm_sts_hp_vld_hw_we;
+  logic w_cfd_hpm_sts_hp_vld_hw_wdata;
   logic w_clk_stop_ack_cdc;
   logic w_bus_quiet;
   logic reg_clk_stop_ack_bus;
@@ -704,8 +766,10 @@ module m_canfd_top #(
   logic w_saf_key_valid;
   logic [13:0] w_fault_set_bus;
   logic [13:0] w_fault_event_can;
-  logic w_saf_irq_event_bus;
   logic w_init_set_bus;
+  logic reg_init_req_bus;
+  logic w_saf_err_bus;
+  logic reg_saf_err_bus;
   logic w_miss_ready_bus;
   logic [31:0] w_cfd_ttb_miss_wdata;
   logic w_cfd_ttb_miss_we;
@@ -1112,10 +1176,7 @@ module m_canfd_top #(
   logic w_evt_err_wrn;
   logic w_evt_err_psv;
   logic w_evt_bus_off;
-  logic w_rxb_nd0_hw_we;
-  logic [31:0] w_rxb_nd0_hw_wdata;
-  logic w_rxb_nd1_hw_we;
-  logic [31:0] w_rxb_nd1_hw_wdata;
+  logic w_rxb_nd_srst_clr_bus;
   logic [2:0] w_tt_cmd_done_can;
   logic w_tt_active_can;
   logic w_tt_in_gap_can;
@@ -1134,6 +1195,8 @@ module m_canfd_top #(
   // a clear by software is not overwritten by the held level
   assign w_wksrc_lvl_bus = {w_sts_bus[127], w_sts_bus[128], w_sts_bus[129], w_sts_bus[130]};
   assign w_wksrc_we_bus = w_wksrc_lvl_bus ^ reg_wksrc_lvl_d_bus;
+
+  // Previous level of the wake-up flags.
   always_ff @(posedge i_clk_bus, negedge w_rst_n_bus) begin : p_ff_wksrc_lvl
     if (!w_rst_n_bus)
       reg_wksrc_lvl_d_bus <= 4'd0;
@@ -1147,7 +1210,7 @@ module m_canfd_top #(
     if (!w_rst_n_bus)
       reg_txreq_pend_bus <= 1'b0;
     else
-      reg_txreq_pend_bus <= |w_cfd_txb_req_req;
+      reg_txreq_pend_bus <= w_txh_req_pend_bus;
   end
 
   m_canfd_sync_bit #(
@@ -1172,7 +1235,7 @@ module m_canfd_top #(
     .o_rst_n_bus          (w_rst_n_bus),
     .o_ready_bus          (w_ready_bus),
     .i_srst_req_bus       (w_cfd_srst_soft_rst),
-    .i_rx_fifo_empty_bus  (w_rx_fifo_empty_bus),
+    .i_rx_fifo_empty_bus  (w_rx_fifo_empty_bus & w_rxh_idle_bus),
     .i_tx_hsk_idle_bus    (w_idle_bus),
     .o_soft_rst_busy_bus  (w_soft_rst_busy_bus),
     .o_soft_rst_pulse_bus (w_soft_rst_pulse_bus),
@@ -1223,7 +1286,8 @@ module m_canfd_top #(
     .PARA_CANFD_STS_W (LPARA_CANFD_STS_W),
     .PARA_CANFD_PNF_W (LPARA_CANFD_PNF_W),
     .PARA_CANFD_CMD_W (LPARA_CANFD_CMD_W),
-    .PARA_CANFD_SAF_E2E_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[7]})
+    .PARA_CANFD_SAF_E2E_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[7]}),
+    .PARA_CANFD_TT_EN (PARA_CANFD_TT_EN)
   ) u_cdc (
     .i_clk_can                     (i_clk_can),
     .i_rst_n_can                   (w_rst_n_can),
@@ -1237,7 +1301,6 @@ module m_canfd_top #(
     .o_cfg_can                     (w_cfg_can),
     .i_rx_frame_valid_can          (w_rx_frame_valid_can),
     .i_rx_frame_can                (w_rx_frame_can),
-    .o_rx_overflow_can             (),
     .o_rx_full_can                 (w_rx_full_can),
     .i_rx_frame_pop_bus            (w_rx_frame_pop),
     .o_rx_frame_valid_bus          (w_rx_frame_valid_bus),
@@ -1245,8 +1308,6 @@ module m_canfd_top #(
     .o_rx_frame_bus                (w_rx_frame_bus),
     .o_rx_sig_bus                  (w_rx_sig_bus),
     .o_tx_e2e_event_can            (w_cdc_e2e_event_can),
-    .o_rx_near_empty_bus           (),
-    .o_rx_underflow_bus            (),
     .i_tx_frame_valid_bus          (w_tx_frame_valid_bus),
     .o_tx_frame_ready_bus          (w_tx_frame_ready_bus),
     .i_tx_frame_bus                (w_tx_frame_bus),
@@ -1282,13 +1343,10 @@ module m_canfd_top #(
     .o_tx_res_trig_started_bus     (w_tx_res_trig_started_bus),
     .o_tx_res_trig_expired_bus     (w_tx_res_trig_expired_bus),
     .i_sts_valid_can               (1'b1),
-    .o_sts_ready_can               (),
     .i_sts_can                     ({w_ts_count, w_tt_master_st_can, w_wake_src_bus, w_wake_src_trcv, w_wake_src_wuf, w_sleep_blocked, w_tt_in_gap_can, w_bus_sel, w_cfg_fix, w_tt_qcs_can, w_tt_qgtp_can, w_tt_stopwatch_can, w_tt_local_time_can, w_tt_global_time_can, w_tt_cycle_time_can, w_tt_sync_state_can, w_tt_cycle_count_can, w_tt_err_level_can, w_tt_fail_can, w_pn_wake_idx, w_dlec, w_lec, w_rec, w_tec, w_wake_pend, w_sleep, w_bus_off, w_err_passive, w_err_warning, w_sts_act, w_sts_init_ack, w_sts_resi, w_sts_rbrs, w_sts_rfdf, w_sts_pxe, w_sts_dom_stk, w_tdcv}),
-    .o_sts_valid_bus               (),
     .i_sts_ready_bus               (1'b1),
     .o_sts_bus                     (w_sts_bus),
     .i_pnf_valid_bus               (w_cfd_pn_cfg_pnf_upd),
-    .o_pnf_ready_bus               (),
     .i_pnf_bus                     ({w_cfd_pnf_dm1_pnf_dm1, w_cfd_pnf_dm0_pnf_dm0, w_cfd_pnf_d1_pnf_d1, w_cfd_pnf_d0_pnf_d0, w_cfd_pnf_dlc_pnf_dlc, w_cfd_pnf_dlc_pnf_dlc_en, w_cfd_pnf_idm_pnf_idm, w_cfd_pnf_id_pnf_id, w_cfd_pnf_id_pnf_xtd, w_cfd_pnf_id_pnf_on}),
     .o_pnf_valid_can               (w_pnf_valid_can),
     .i_pnf_ready_can               (w_pnf_cfg_ready),
@@ -1305,6 +1363,10 @@ module m_canfd_top #(
     .i_tt_gpre_bus                 (w_cfd_tt_gpre_gt_pre),
     .o_tt_sgt_cmd_can              (w_tt_sgt_cmd_can),
     .o_tt_gpre_can                 (w_tt_gpre_can),
+    .i_tt_ecs_cmd_bus              (w_cfd_tt_clk_ecs),
+    .i_tt_numcfg_bus               (w_cfd_tt_turn_numcfg),
+    .o_tt_ecs_cmd_can              (w_tt_ecs_cmd_can),
+    .o_tt_numcfg_can               (w_tt_numcfg_ecs_can),
     .i_wake_can                    (w_wake_req),
     .o_wake_bus                    (w_wake_bus),
     .i_wake_ack_bus                (w_cfd_wake_wake_ack),
@@ -1360,8 +1422,10 @@ module m_canfd_top #(
     .o_rxb_set_can                 (w_rxb_set_can)
   );
 
-  // Synchronizer of the CAN receive level (pin or loopback, selected by the power controller): the only place where the receive level crosses
-  // into the CAN clock domain. It is outside the lockstep core (SM-15, DEC-169): a synchronizer must not be inside a duplicated block, and
+  // Synchronizer of the CAN receive level (pin or loopback, selected by the power controller): the
+  // only place where the receive level crosses
+  // into the CAN clock domain. It is outside the lockstep core (SM-15, DEC-169): a synchronizer
+  // must not be inside a duplicated block, and
   // the one synchronized level feeds the main core and, delayed, the shadow core.
   m_canfd_sync_bit #(
     .PARA_CANFD_CELL_TYPE    (PARA_CANFD_CELL_TYPE),
@@ -1411,34 +1475,61 @@ module m_canfd_top #(
   );
 
   // Measures the CAN-FD transmitter loop delay, delays eligible Tx-bit points to the secondary
-  m_canfd_tdc u_tdc (
-    .i_clk_can           (i_clk_can),
-    .i_rst_n_can         (w_rst_n_can),
-    .i_sample            (w_sample),
-    .i_rx_sync           (w_rx_sync),
-    .i_tx_point          (w_tx_point),
-    .i_tx_bit            (w_can_tx_nxt),
-    .i_tdc_frame_active  (w_tdc_frame_active),
-    .i_tdc_measure_start (w_tdc_measure_start),
-    .i_cfd_tdc_tdco      (w_cfg_can[107:100]),
-    .i_cfd_tdc_tdcf      (w_cfg_can[99:93]),
-    .o_tdc_active        (w_tdc_active),
-    .o_tdc_bit_err       (w_tdc_bit_err),
-    .o_tdc_timeout       (w_tdc_timeout),
-    .o_tdcv              (w_tdcv)
-  );
+  // BUG-412: with PARA_CANFD_TDC_EN = 0 the delay compensation is absent (REQ-PARAM-001)
+  generate
+    if (PARA_CANFD_TDC_EN == 32'd1) begin : gen_tdc
+      m_canfd_tdc u_tdc (
+        .i_clk_can           (i_clk_can),
+        .i_rst_n_can         (w_rst_n_can),
+        .i_sample            (w_sample),
+        .i_rx_sync           (w_rx_sync),
+        .i_tx_point          (w_tx_point),
+        .i_tx_bit            (w_can_tx_nxt),
+        .i_tdc_frame_active  (w_tdc_frame_active),
+        .i_tdc_measure_start (w_tdc_measure_start),
+        .i_cfd_tdc_tdco      (w_cfg_can[107:100]),
+        .i_cfd_tdc_tdcf      (w_cfg_can[99:93]),
+        .o_tdc_active        (w_tdc_active),
+        .o_tdc_bit_err       (w_tdc_bit_err),
+        .o_tdc_timeout       (w_tdc_timeout),
+        .o_tdcv              (w_tdcv)
+      );
+    end else begin : gen_no_tdc
+      logic w_unused_tdc;
+
+      // Without TDC these signals have no reader.
+      assign w_unused_tdc = ^{w_can_tx_nxt,
+        w_tdc_frame_active,
+        w_tdc_measure_start,
+        w_cfg_can[107:93]};
+
+      // Outputs of the absent compensation.
+      assign w_tdc_active = '0;
+      assign w_tdc_bit_err = '0;
+      assign w_tdc_timeout = '0;
+      assign w_tdcv = '0;
+    end
+  endgenerate
 
   // New Tx starts of the frame engine need the power permission and the TT window (TBD-033)
-  // REQ-BTL-005 (DEC-082): the transmitter delay compensation is used only with the common prescaler m = 1 or 2,
-  // that is a nominal prescaler code of 0 or 1 (a code above 31 is clamped to m = 32, so it is excluded too)
-  assign w_tdc_ena_eff = w_cfg_can[11] & (w_cfg_can[69:62] == 8'd0);
+  // REQ-BTL-005 (DEC-082): the transmitter delay compensation is used only with the common
+  // prescaler m = 1 or 2,
+  // that is a nominal prescaler code of 0 or 1 (a code above 31 is clamped to m = 32, so it is
+  // excluded too)
+  // BUG-412
+  assign w_tdc_ena_eff = (PARA_CANFD_TDC_EN == 32'd1) & w_cfg_can[11] & (w_cfg_can[69:62] == 8'd0);
 
+  // Tx permission of the frame engine: power state, TT window and transmit pause.
   assign w_bsp_tx_permit = w_tx_permit & w_tt_tx_permit_can & w_txpause_ok;
 
-  // Local retained stop (RV-005, DEC-171): a stop reaction of a fault that starts in the CAN domain forces INIT for the CAN
-  // domain at once, without waiting for the event crossing, the hardware load of cfd_ctrl.init and the INIT crossing. It
-  // is retained until the BUS-domain INIT (loaded by the same reaction) has reached the CAN domain, so there is no gap and
-  // no new software release rule; with the BUS clock stopped the stop is kept until the clock restarts.
+  // Local retained stop (RV-005, DEC-171): a stop reaction of a fault that starts in the CAN
+  // domain forces INIT for the CAN
+  // domain at once, without waiting for the event crossing, the hardware load of cfd_ctrl.init and
+  // the INIT crossing. It
+  // is retained until the BUS-domain INIT (loaded by the same reaction) has reached the CAN
+  // domain, so there is no gap and
+  // no new software release rule; with the BUS clock stopped the stop is kept until the clock
+  // restarts.
   always_ff @(posedge i_clk_can, negedge w_rst_n_can) begin : p_ff_local_stop
     if (!w_rst_n_can) begin
       reg_local_stop <= 1'b0;
@@ -1450,9 +1541,12 @@ module m_canfd_top #(
       endcase
     end
   end
+
+  // INIT of the CAN domain: the crossed register bit or the retained local stop.
   assign w_init_eff_can = w_init_can | reg_local_stop;
 
-  // Transmit pause (cfd_ctrl.tx_pause, DEC-171): quasi-static bit brought to the CAN clock, then the pause counter
+  // Transmit pause (cfd_ctrl.tx_pause, DEC-171): quasi-static bit brought to the CAN clock, then
+  // the pause counter
   m_canfd_sync_bit #(
     .PARA_CANFD_CELL_TYPE (PARA_CANFD_CELL_TYPE)
   ) u_canfd_sync_bit_txpause (
@@ -1569,7 +1663,7 @@ module m_canfd_top #(
     .o_tt_ref_result_cancel      (w_tt_ref_result_cancel),
     .o_tt_ref_result_err         (w_tt_ref_result_err),
     .o_tt_ref_result_arb_lost    (w_tt_ref_result_arb_lost),
-    .o_tt_ref_result_timestamp   (),
+    .o_tt_ref_result_timestamp   (w_unused_tt_ref_result_ts),
     .o_evt_rx_err                (w_evt_rx_err),
     .o_evt_rx_dom_after_flag     (w_evt_rx_dom_after_flag),
     .o_evt_tx_err_count          (w_evt_tx_err_count),
@@ -1592,11 +1686,11 @@ module m_canfd_top #(
     .o_sts_resi                  (w_sts_resi),
     .o_sts_pxe                   (w_sts_pxe),
     .o_sts_dom_stk               (w_sts_dom_stk),
-    .o_evt_crc_err               (),
-    .o_evt_stuff_err             (),
-    .o_evt_form_err              (),
-    .o_evt_ack_err               (),
-    .o_evt_pxe                   (),
+    .o_evt_crc_err               (w_unused_evt_crc_err),
+    .o_evt_stuff_err             (w_unused_evt_stuff_err),
+    .o_evt_form_err              (w_unused_evt_form_err),
+    .o_evt_ack_err               (w_unused_evt_ack_err),
+    .o_evt_pxe                   (w_unused_evt_pxe),
     .o_evt_dom_to                (w_evt_dom_to),
     .o_cfg_check                 (w_cfg_check),
     .o_bus_integrating           (w_bus_integrating),
@@ -1616,7 +1710,8 @@ module m_canfd_top #(
 
   // CAN fault-confinement counters, error-state flags, bus-off recovery counter, and last-erro
   m_canfd_eml #(
-    .PARA_CANFD_SAF_CNT_EN (PARA_CANFD_SAF_CNT_EN)
+    // BUG-407: the build bit includes the SAF_LEVEL preset
+    .PARA_CANFD_SAF_CNT_EN ({31'd0, LPARA_CANFD_SAF_BUILD[5]})
   ) u_eml (
     .i_clk_can               (i_clk_can),
     .i_rst_n_can             (w_rst_n_can),
@@ -1640,8 +1735,8 @@ module m_canfd_top #(
     .o_err_warning           (w_err_warning),
     .o_err_passive           (w_err_passive),
     .o_bus_off               (w_bus_off),
-    .o_recovery_count        (),
-    .o_recovery_done         (),
+    .o_recovery_count        (w_unused_recovery_count),
+    .o_recovery_done         (w_unused_recovery_done),
     .o_cfg_fix_event         (w_eml_cfg_fix_event),
     .o_lec                   (w_lec),
     .o_dlec                  (w_dlec),
@@ -1653,7 +1748,7 @@ module m_canfd_top #(
   );
 
   // SM-15: lockstep check of the CAN core (a delayed shadow copy of btl, tdc, bsp and eml)
-  // BEGIN GENERATED DCLS (tools/make_dcls.py)
+  // BEGIN GENERATED DCLS (verification/env/tools/make_dcls.py)
   generate
     if (LPARA_CANFD_SAF_BUILD[12]) begin : gen_dcls
       m_canfd_dcls #(
@@ -1662,160 +1757,161 @@ module m_canfd_top #(
         .PARA_CANFD_RTR_EN (PARA_CANFD_RTR_EN),
         .PARA_CANFD_DATA_MAX (PARA_CANFD_DATA_MAX),
         .PARA_CANFD_DCLS_HELD (PARA_CANFD_SAF_DUP_HELD_EN),
-        .PARA_CANFD_DCLS_DLY (32'd2)
+        .PARA_CANFD_DCLS_DLY (LPARA_CANFD_DCLS_DLY)
       ) u_dcls (
         .i_clk_can           (i_clk_can),
         .i_rst_n_can         (w_rst_n_can),
-        .i_x_w_rx_sync (w_rx_sync),
-        .i_x_w_cfg_can_69_61 (w_cfg_can[69:61]),
-        .i_x_w_cfg_can_92_84 (w_cfg_can[92:84]),
-        .i_x_w_cfg_can_76_70 (w_cfg_can[76:70]),
-        .i_x_w_cfg_can_83_77 (w_cfg_can[83:77]),
-        .i_x_w_cfg_can_60_54 (w_cfg_can[60:54]),
-        .i_x_w_cfg_can_53_47 (w_cfg_can[53:47]),
-        .i_x_w_cfg_can_16_12 (w_cfg_can[16:12]),
-        .i_x_w_cfg_can_38_31 (w_cfg_can[38:31]),
-        .i_x_w_cfg_can_23_17 (w_cfg_can[23:17]),
-        .i_x_w_cfg_can_30_24 (w_cfg_can[30:24]),
-        .i_x_w_cfg_can_2 (w_cfg_can[2]),
-        .i_x_w_cfg_can_107_100 (w_cfg_can[107:100]),
-        .i_x_w_cfg_can_99_93 (w_cfg_can[99:93]),
-        .i_x_w_ready_can (w_ready_can),
-        .i_x_w_init_eff_can (w_init_eff_can),
-        .i_x_w_cfg_can_3 (w_cfg_can[3]),
-        .i_x_w_cfg_can_0 (w_cfg_can[0]),
-        .i_x_w_cfg_can_7 (w_cfg_can[7]),
-        .i_x_w_cfg_can_9 (w_cfg_can[9]),
-        .i_x_w_cfg_can_6 (w_cfg_can[6]),
-        .i_x_w_pwr_silent (w_pwr_silent),
-        .i_x_w_cfg_can_10 (w_cfg_can[10]),
-        .i_x_w_cfg_can_5 (w_cfg_can[5]),
-        .i_x_w_cfg_can_4 (w_cfg_can[4]),
-        .i_x_w_cfg_can_1 (w_cfg_can[1]),
-        .i_x_w_tdc_ena_eff (w_tdc_ena_eff),
-        .i_x_w_cfg_can_8 (w_cfg_can[8]),
-        .i_x_w_cfg_can_46_39 (w_cfg_can[46:39]),
-        .i_x_w_bsp_tx_permit (w_bsp_tx_permit),
-        .i_x_w_rx_full_can (w_rx_full_can),
-        .i_x_w_tx_timestamp (w_tx_timestamp),
-        .i_x_w_rx_timestamp (w_rx_timestamp),
-        .i_x_w_tx_result_ready_can (w_tx_result_ready_can),
-        .i_x_w_tt_ref_result_ready_can (w_tt_ref_result_ready_can),
-        .i_x_w_tx_frame_valid_can (w_tx_frame_valid_can),
-        .i_x_w_tx_frame_can (w_tx_frame_can),
-        .i_x_w_tx_trigger_tag_valid_can (w_tx_trigger_tag_valid_can),
-        .i_x_w_tx_trigger_buf_can (w_tx_trigger_buf_can),
-        .i_x_w_tx_trigger_window_seq_can (w_tx_trigger_window_seq_can),
-        .i_x_w_tx_window_seq_can (w_tx_window_seq_can),
-        .i_x_w_tt_ref_frame_valid_can (w_tt_ref_frame_valid_can),
-        .i_x_w_tt_ref_frame_can (w_tt_ref_frame_can),
-        .i_x_w_cfg_can_116_109 (w_cfg_can[116:109]),
-        .i_m_w_sample (w_sample),
-        .i_m_w_sample_val (w_sample_val),
-        .i_m_w_tx_point (w_tx_point),
-        .i_m_w_sync_edge (w_sync_edge),
-        .i_m_w_data_phase (w_data_phase),
-        .i_m_w_timing_cfg_valid (w_timing_cfg_valid),
-        .i_m_w_cfg_fix_event (w_cfg_fix_event),
-        .i_m_w_tdc_active (w_tdc_active),
-        .i_m_w_tdc_bit_err (w_tdc_bit_err),
-        .i_m_w_tdc_timeout (w_tdc_timeout),
-        .i_m_w_tdcv (w_tdcv),
-        .i_m_w_tx_frame_ready_can (w_tx_frame_ready_can),
-        .i_m_w_tt_ref_frame_ready_can (w_tt_ref_frame_ready_can),
-        .i_m_w_rx_frame_valid_can (w_rx_frame_valid_can),
-        .i_m_w_rx_frame_can (w_rx_frame_can),
-        .i_m_w_rx_sof_sample (w_rx_sof_sample),
-        .i_m_w_rx_frame_start (w_rx_frame_start),
-        .i_m_w_rx_frame_abort (w_rx_frame_abort),
-        .i_m_w_rx_id_bit_valid (w_rx_id_bit_valid),
-        .i_m_w_rx_id_bit (w_rx_id_bit),
-        .i_m_w_rx_id_bit_idx (w_rx_id_bit_idx),
-        .i_m_w_rx_ide_valid (w_rx_ide_valid),
-        .i_m_w_rx_ide (w_rx_ide),
-        .i_m_w_rx_rtr_valid (w_rx_rtr_valid),
-        .i_m_w_rx_rtr (w_rx_rtr),
-        .i_m_w_rx_fdf_valid (w_rx_fdf_valid),
-        .i_m_w_rx_fdf (w_rx_fdf),
-        .i_m_w_rx_dlc_bit_valid (w_rx_dlc_bit_valid),
-        .i_m_w_rx_dlc_bit (w_rx_dlc_bit),
-        .i_m_w_rx_dlc_bit_idx (w_rx_dlc_bit_idx),
-        .i_m_w_rx_data_bit_valid (w_rx_data_bit_valid),
-        .i_m_w_rx_data_bit (w_rx_data_bit),
-        .i_m_w_rx_data_bit_idx (w_rx_data_bit_idx),
-        .i_m_w_rx_crc_delim (w_rx_crc_delim),
-        .i_m_w_rx_crc_ok (w_rx_crc_ok),
-        .i_m_w_rx_stuff_ok (w_rx_stuff_ok),
-        .i_m_w_can_tx (w_can_tx),
-        .i_m_w_can_tx_nxt (w_can_tx_nxt),
-        .i_m_w_frame_active (w_frame_active),
-        .i_m_w_bus_idle (w_bus_idle),
-        .i_m_w_tx_sof_sample (w_tx_sof_sample),
-        .i_m_w_sof_sample_can (w_sof_sample_can),
-        .i_m_w_tx_result_valid (w_tx_result_valid),
-        .i_m_w_tx_result_success (w_tx_result_success),
-        .i_m_w_tx_result_cancel (w_tx_result_cancel),
-        .i_m_w_tx_result_err (w_tx_result_err),
-        .i_m_w_tx_result_arb_lost (w_tx_result_arb_lost),
-        .i_m_w_tx_result_timestamp (w_tx_result_timestamp),
-        .i_m_w_tx_result_trigger_valid (w_tx_result_trigger_valid),
-        .i_m_w_tx_result_trigger_buf (w_tx_result_trigger_buf),
-        .i_m_w_tx_result_trigger_started (w_tx_result_trigger_started),
-        .i_m_w_tx_result_trigger_expired (w_tx_result_trigger_expired),
-        .i_m_w_tt_ref_result_valid (w_tt_ref_result_valid),
-        .i_m_w_tt_ref_result_success (w_tt_ref_result_success),
-        .i_m_w_tt_ref_result_cancel (w_tt_ref_result_cancel),
-        .i_m_w_tt_ref_result_err (w_tt_ref_result_err),
-        .i_m_w_tt_ref_result_arb_lost (w_tt_ref_result_arb_lost),
-        .i_m_w_evt_rx_err (w_evt_rx_err),
-        .i_m_w_evt_rx_dom_after_flag (w_evt_rx_dom_after_flag),
-        .i_m_w_evt_tx_err_count (w_evt_tx_err_count),
-        .i_m_w_evt_tx_bit_err_flag (w_evt_tx_bit_err_flag),
-        .i_m_w_evt_rx_bit_err_flag (w_evt_rx_bit_err_flag),
-        .i_m_w_evt_tx_dom_seq8 (w_evt_tx_dom_seq8),
-        .i_m_w_evt_rx_dom_seq8 (w_evt_rx_dom_seq8),
-        .i_m_w_evt_tx_success (w_evt_tx_success),
-        .i_m_w_evt_rx_success (w_evt_rx_success),
-        .i_m_w_evt_idle11 (w_evt_idle11),
-        .i_m_w_err_start (w_err_start),
-        .i_m_w_err_phase_data (w_err_phase_data),
-        .i_m_w_err_code (w_err_code),
-        .i_m_w_sts_act (w_sts_act),
-        .i_m_w_sts_init_ack (w_sts_init_ack),
-        .i_m_w_sts_rfdf (w_sts_rfdf),
-        .i_m_w_sts_rbrs (w_sts_rbrs),
-        .i_m_w_sts_resi (w_sts_resi),
-        .i_m_w_sts_pxe (w_sts_pxe),
-        .i_m_w_sts_dom_stk (w_sts_dom_stk),
-        .i_m_w_evt_dom_to (w_evt_dom_to),
-        .i_m_w_cfg_check (w_cfg_check),
-        .i_m_w_bus_integrating (w_bus_integrating),
-        .i_m_w_hard_sync_en (w_hard_sync_en),
-        .i_m_w_hs_edl (w_hs_edl),
-        .i_m_w_tx_dom (w_tx_dom),
-        .i_m_w_no_resync (w_no_resync),
-        .i_m_w_rate_data_candidate (w_rate_data_candidate),
-        .i_m_w_rate_nom_candidate (w_rate_nom_candidate),
-        .i_m_w_rate_err_nom (w_rate_err_nom),
-        .i_m_w_prev_sample_rec (w_prev_sample_rec),
-        .i_m_w_tdc_frame_active (w_tdc_frame_active),
-        .i_m_w_tdc_measure_start (w_tdc_measure_start),
-        .i_m_w_evt_err_arb (w_evt_err_arb),
-        .i_m_w_evt_err_dat (w_evt_err_dat),
-        .i_m_w_tec (w_tec),
-        .i_m_w_rec (w_rec),
-        .i_m_w_err_warning (w_err_warning),
-        .i_m_w_err_passive (w_err_passive),
-        .i_m_w_bus_off (w_bus_off),
-        .i_m_w_eml_cfg_fix_event (w_eml_cfg_fix_event),
-        .i_m_w_lec (w_lec),
-        .i_m_w_dlec (w_dlec),
-        .i_m_w_evt_err_wrn (w_evt_err_wrn),
-        .i_m_w_evt_err_psv (w_evt_err_psv),
-        .i_m_w_evt_bus_off (w_evt_bus_off),
+        .i_x_rx_sync (w_rx_sync),
+        .i_x_cfg_can_69_61 (w_cfg_can[69:61]),
+        .i_x_cfg_can_92_84 (w_cfg_can[92:84]),
+        .i_x_cfg_can_76_70 (w_cfg_can[76:70]),
+        .i_x_cfg_can_83_77 (w_cfg_can[83:77]),
+        .i_x_cfg_can_60_54 (w_cfg_can[60:54]),
+        .i_x_cfg_can_53_47 (w_cfg_can[53:47]),
+        .i_x_cfg_can_16_12 (w_cfg_can[16:12]),
+        .i_x_cfg_can_38_31 (w_cfg_can[38:31]),
+        .i_x_cfg_can_23_17 (w_cfg_can[23:17]),
+        .i_x_cfg_can_30_24 (w_cfg_can[30:24]),
+        .i_x_cfg_can_2 (w_cfg_can[2]),
+        .i_x_cfg_can_107_100 (w_cfg_can[107:100]),
+        .i_x_cfg_can_99_93 (w_cfg_can[99:93]),
+        .i_x_ready_can (w_ready_can),
+        .i_x_init_eff_can (w_init_eff_can),
+        .i_x_cfg_can_3 (w_cfg_can[3]),
+        .i_x_cfg_can_0 (w_cfg_can[0]),
+        .i_x_cfg_can_7 (w_cfg_can[7]),
+        .i_x_cfg_can_9 (w_cfg_can[9]),
+        .i_x_cfg_can_6 (w_cfg_can[6]),
+        .i_x_pwr_silent (w_pwr_silent),
+        .i_x_cfg_can_10 (w_cfg_can[10]),
+        .i_x_cfg_can_5 (w_cfg_can[5]),
+        .i_x_cfg_can_4 (w_cfg_can[4]),
+        .i_x_cfg_can_1 (w_cfg_can[1]),
+        .i_x_tdc_ena_eff (w_tdc_ena_eff),
+        .i_x_cfg_can_8 (w_cfg_can[8]),
+        .i_x_cfg_can_46_39 (w_cfg_can[46:39]),
+        .i_x_bsp_tx_permit (w_bsp_tx_permit),
+        .i_x_rx_full_can (w_rx_full_can),
+        .i_x_tx_timestamp (w_tx_timestamp),
+        .i_x_rx_timestamp (w_rx_timestamp),
+        .i_x_tx_result_ready_can (w_tx_result_ready_can),
+        .i_x_tt_ref_result_ready_can (w_tt_ref_result_ready_can),
+        .i_x_tx_frame_valid_can (w_tx_frame_valid_can),
+        .i_x_tx_frame_can (w_tx_frame_can),
+        .i_x_tx_trigger_tag_valid_can (w_tx_trigger_tag_valid_can),
+        .i_x_tx_trigger_buf_can (w_tx_trigger_buf_can),
+        .i_x_tx_trigger_window_seq_can (w_tx_trigger_window_seq_can),
+        .i_x_tx_window_seq_can (w_tx_window_seq_can),
+        .i_x_tt_ref_frame_valid_can (w_tt_ref_frame_valid_can),
+        .i_x_tt_ref_frame_can (w_tt_ref_frame_can),
+        .i_x_cfg_can_116_109 (w_cfg_can[116:109]),
+        .i_m_sample (w_sample),
+        .i_m_sample_val (w_sample_val),
+        .i_m_tx_point (w_tx_point),
+        .i_m_sync_edge (w_sync_edge),
+        .i_m_data_phase (w_data_phase),
+        .i_m_timing_cfg_valid (w_timing_cfg_valid),
+        .i_m_cfg_fix_event (w_cfg_fix_event),
+        .i_m_tdc_active (w_tdc_active),
+        .i_m_tdc_bit_err (w_tdc_bit_err),
+        .i_m_tdc_timeout (w_tdc_timeout),
+        .i_m_tdcv (w_tdcv),
+        .i_m_tx_frame_ready_can (w_tx_frame_ready_can),
+        .i_m_tt_ref_frame_ready_can (w_tt_ref_frame_ready_can),
+        .i_m_rx_frame_valid_can (w_rx_frame_valid_can),
+        .i_m_rx_frame_can (w_rx_frame_can),
+        .i_m_rx_sof_sample (w_rx_sof_sample),
+        .i_m_rx_frame_start (w_rx_frame_start),
+        .i_m_rx_frame_abort (w_rx_frame_abort),
+        .i_m_rx_id_bit_valid (w_rx_id_bit_valid),
+        .i_m_rx_id_bit (w_rx_id_bit),
+        .i_m_rx_id_bit_idx (w_rx_id_bit_idx),
+        .i_m_rx_ide_valid (w_rx_ide_valid),
+        .i_m_rx_ide (w_rx_ide),
+        .i_m_rx_rtr_valid (w_rx_rtr_valid),
+        .i_m_rx_rtr (w_rx_rtr),
+        .i_m_rx_fdf_valid (w_rx_fdf_valid),
+        .i_m_rx_fdf (w_rx_fdf),
+        .i_m_rx_dlc_bit_valid (w_rx_dlc_bit_valid),
+        .i_m_rx_dlc_bit (w_rx_dlc_bit),
+        .i_m_rx_dlc_bit_idx (w_rx_dlc_bit_idx),
+        .i_m_rx_data_bit_valid (w_rx_data_bit_valid),
+        .i_m_rx_data_bit (w_rx_data_bit),
+        .i_m_rx_data_bit_idx (w_rx_data_bit_idx),
+        .i_m_rx_crc_delim (w_rx_crc_delim),
+        .i_m_rx_crc_ok (w_rx_crc_ok),
+        .i_m_rx_stuff_ok (w_rx_stuff_ok),
+        .i_m_can_tx (w_can_tx),
+        .i_m_can_tx_nxt (w_can_tx_nxt),
+        .i_m_frame_active (w_frame_active),
+        .i_m_bus_idle (w_bus_idle),
+        .i_m_tx_sof_sample (w_tx_sof_sample),
+        .i_m_sof_sample_can (w_sof_sample_can),
+        .i_m_tx_result_valid (w_tx_result_valid),
+        .i_m_tx_result_success (w_tx_result_success),
+        .i_m_tx_result_cancel (w_tx_result_cancel),
+        .i_m_tx_result_err (w_tx_result_err),
+        .i_m_tx_result_arb_lost (w_tx_result_arb_lost),
+        .i_m_tx_result_timestamp (w_tx_result_timestamp),
+        .i_m_tx_result_trigger_valid (w_tx_result_trigger_valid),
+        .i_m_tx_result_trigger_buf (w_tx_result_trigger_buf),
+        .i_m_tx_result_trigger_started (w_tx_result_trigger_started),
+        .i_m_tx_result_trigger_expired (w_tx_result_trigger_expired),
+        .i_m_tt_ref_result_valid (w_tt_ref_result_valid),
+        .i_m_tt_ref_result_success (w_tt_ref_result_success),
+        .i_m_tt_ref_result_cancel (w_tt_ref_result_cancel),
+        .i_m_tt_ref_result_err (w_tt_ref_result_err),
+        .i_m_tt_ref_result_arb_lost (w_tt_ref_result_arb_lost),
+        .i_m_evt_rx_err (w_evt_rx_err),
+        .i_m_evt_rx_dom_after_flag (w_evt_rx_dom_after_flag),
+        .i_m_evt_tx_err_count (w_evt_tx_err_count),
+        .i_m_evt_tx_bit_err_flag (w_evt_tx_bit_err_flag),
+        .i_m_evt_rx_bit_err_flag (w_evt_rx_bit_err_flag),
+        .i_m_evt_tx_dom_seq8 (w_evt_tx_dom_seq8),
+        .i_m_evt_rx_dom_seq8 (w_evt_rx_dom_seq8),
+        .i_m_evt_tx_success (w_evt_tx_success),
+        .i_m_evt_rx_success (w_evt_rx_success),
+        .i_m_evt_idle11 (w_evt_idle11),
+        .i_m_err_start (w_err_start),
+        .i_m_err_phase_data (w_err_phase_data),
+        .i_m_err_code (w_err_code),
+        .i_m_sts_act (w_sts_act),
+        .i_m_sts_init_ack (w_sts_init_ack),
+        .i_m_sts_rfdf (w_sts_rfdf),
+        .i_m_sts_rbrs (w_sts_rbrs),
+        .i_m_sts_resi (w_sts_resi),
+        .i_m_sts_pxe (w_sts_pxe),
+        .i_m_sts_dom_stk (w_sts_dom_stk),
+        .i_m_evt_dom_to (w_evt_dom_to),
+        .i_m_cfg_check (w_cfg_check),
+        .i_m_bus_integrating (w_bus_integrating),
+        .i_m_hard_sync_en (w_hard_sync_en),
+        .i_m_hs_edl (w_hs_edl),
+        .i_m_tx_dom (w_tx_dom),
+        .i_m_no_resync (w_no_resync),
+        .i_m_rate_data_candidate (w_rate_data_candidate),
+        .i_m_rate_nom_candidate (w_rate_nom_candidate),
+        .i_m_rate_err_nom (w_rate_err_nom),
+        .i_m_prev_sample_rec (w_prev_sample_rec),
+        .i_m_tdc_frame_active (w_tdc_frame_active),
+        .i_m_tdc_measure_start (w_tdc_measure_start),
+        .i_m_evt_err_arb (w_evt_err_arb),
+        .i_m_evt_err_dat (w_evt_err_dat),
+        .i_m_tec (w_tec),
+        .i_m_rec (w_rec),
+        .i_m_err_warning (w_err_warning),
+        .i_m_err_passive (w_err_passive),
+        .i_m_bus_off (w_bus_off),
+        .i_m_eml_cfg_fix_event (w_eml_cfg_fix_event),
+        .i_m_lec (w_lec),
+        .i_m_dlec (w_dlec),
+        .i_m_evt_err_wrn (w_evt_err_wrn),
+        .i_m_evt_err_psv (w_evt_err_psv),
+        .i_m_evt_bus_off (w_evt_bus_off),
         .o_dcls_event_can    (w_dcls_event_can)
       );
     end else begin : gen_no_dcls
+      // Without SM-15 there is no lockstep fault.
       assign w_dcls_event_can = 1'b0;
     end
   endgenerate
@@ -1896,7 +1992,11 @@ module m_canfd_top #(
     .o_cfd_irq_rx1_lst        (w_cfd_irq_rx1_lst),
     .o_cfd_rxb_nd0_set        (w_cfd_rxb_nd0_set),
     .o_cfd_rxb_nd1_set        (w_cfd_rxb_nd1_set),
-    .o_cfd_hpm_sts_hp_vld_set (w_cfd_hpm_sts_hp_vld_set),
+    .o_cfd_hpm_sts_hp_vld_hw_we    (w_cfd_hpm_sts_hp_vld_hw_we),
+    .o_cfd_hpm_sts_hp_vld_hw_wdata (w_cfd_hpm_sts_hp_vld_hw_wdata),
+    .o_rxb_nd_srst_clr_bus    (w_rxb_nd_srst_clr_bus),
+    .i_srst_busy_bus          (w_soft_rst_busy_bus),
+    .o_rx_drain_ovr_bus       (w_rx_drain_ovr_bus),
     .o_cfd_hpm_sts_hp_fifo    (w_cfd_hpm_sts_hp_fifo),
     .o_cfd_hpm_sts_hp_idx     (w_cfd_hpm_sts_hp_idx),
     .o_cfd_hpm_sts_hp_fidx    (w_cfd_hpm_sts_hp_fidx),
@@ -1914,10 +2014,12 @@ module m_canfd_top #(
     .i_rx_ram_err             (w_rx_err),
     .i_cfd_rxb_nd0_newd       (w_cfd_rxb_nd0_newd),
     .i_cfd_rxb_nd1_newd       (w_cfd_rxb_nd1_newd),
-    .o_rxb_nd0_hw_we          (w_rxb_nd0_hw_we),
-    .o_rxb_nd0_hw_wdata       (w_rxb_nd0_hw_wdata),
-    .o_rxb_nd1_hw_we          (w_rxb_nd1_hw_we),
-    .o_rxb_nd1_hw_wdata       (w_rxb_nd1_hw_wdata)
+    // BUG-209: the per-bit set (o_cfd_rxb_nd*_set) and the soft-reset clear drive the CSR; the
+    // full-word load is not used
+    .o_rxb_nd0_hw_we          (w_unused_rxb_nd0_hw_we),
+    .o_rxb_nd0_hw_wdata       (w_unused_rxb_nd0_hw_wdata),
+    .o_rxb_nd1_hw_we          (w_unused_rxb_nd1_hw_we),
+    .o_rxb_nd1_hw_wdata       (w_unused_rxb_nd1_hw_wdata)
   );
 
   // Services Tx-buffer requests, fetches valid elements from Message RAM, submits frame record
@@ -1983,7 +2085,7 @@ module m_canfd_top #(
     .i_tt_window_seq_valid_bus   (w_tt_window_seq_valid_bus),
     .i_txc_chk_en_bus (w_txc_chk_en_bus),
     .o_txc_par_event_bus (w_txc_par_event_bus),
-    .i_tt_mode_act_bus           (PARA_CANFD_TT_EN[0] & (|w_cfd_tt_cfg_tt_mode)),
+    .i_tt_mode_act_bus           (PARA_CANFD_TT_EN[0] & w_cfd_tt_cfg_tt_mode[1]),
     .i_cfd_txe_ack_ack_go        (w_cfd_txe_ack_ack_go),
     .i_cfd_txe_ack_ack_idx       (w_cfd_txe_ack_ack_idx),
     .i_tx_ram_ack                (w_tx_ack),
@@ -2000,18 +2102,25 @@ module m_canfd_top #(
     .o_tx_ram_we                 (w_tx_ram_we),
     .o_tx_ram_addr               (w_tx_ram_addr),
     .o_tx_ram_wdata              (w_tx_ram_wdata),
+    .o_tx_req_pend_bus           (w_txh_req_pend_bus),
     .o_req_hw_we                 (w_req_hw_we),
     .o_req_hw_wdata              (w_req_hw_wdata),
     .o_cancel_hw_we              (w_cancel_hw_we),
     .o_cancel_hw_wdata           (w_cancel_hw_wdata),
     .o_confirm_hw_we             (w_confirm_hw_we),
     .o_confirm_hw_wdata          (w_confirm_hw_wdata),
-    .o_done_hw_we                (w_done_hw_we),
-    .o_done_hw_wdata             (w_done_hw_wdata),
-    .o_cdone_hw_we               (w_cdone_hw_we),
-    .o_cdone_hw_wdata            (w_cdone_hw_wdata),
-    .o_fail_hw_we                (w_fail_hw_we),
-    .o_fail_hw_wdata             (w_fail_hw_wdata),
+    // BUG-209/219: the per-bit sets and the soft-reset clear drive the CSR; the full-word loads
+    // are not used
+    .o_done_hw_we                (w_unused_done_hw_we),
+    .o_done_hw_wdata             (w_unused_done_hw_wdata),
+    .o_cdone_hw_we               (w_unused_cdone_hw_we),
+    .o_cdone_hw_wdata            (w_unused_cdone_hw_wdata),
+    .o_fail_hw_we                (w_unused_fail_hw_we),
+    .o_fail_hw_wdata             (w_unused_fail_hw_wdata),
+    .o_done_hw_set               (w_done_hw_set),
+    .o_cdone_hw_set              (w_cdone_hw_set),
+    .o_fail_hw_set               (w_fail_hw_set),
+    .o_txb_sts_hw_clr            (w_txb_sts_hw_clr),
     .o_cfd_txb_dreq_data_req     (w_cfd_txb_dreq_data_req),
     .o_cfd_txf_sts_full          (w_cfd_txf_sts_full),
     .o_cfd_txf_sts_pidx          (w_cfd_txf_sts_pidx),
@@ -2038,8 +2147,9 @@ module m_canfd_top #(
   m_canfd_mram #(
     .PARA_CANFD_MRAM_AW (PARA_CANFD_MRAM_AW),
     .PARA_CANFD_TT_EN (PARA_CANFD_TT_EN),
-    .PARA_CANFD_SAF_WDT_EN (PARA_CANFD_SAF_WDT_EN),
-    .PARA_CANFD_SAF_RAM_EN (PARA_CANFD_SAF_RAM_EN),
+    // BUG-218: derived build bits (section 8)
+    .PARA_CANFD_SAF_WDT_EN ({31'd0, LPARA_CANFD_SAF_BUILD[1]}),
+    .PARA_CANFD_SAF_RAM_EN ({31'd0, LPARA_CANFD_SAF_BUILD[0]}),
     .PARA_CANFD_SAF_E2E_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[7]})
   ) u_mram (
     .i_clk_bus          (i_clk_bus),
@@ -2051,8 +2161,8 @@ module m_canfd_top #(
     .o_rx_ack           (w_rx_ack),
     .o_rx_rdata         (w_rx_rdata),
     .o_rx_err           (w_rx_err),
-    .o_rx_err_cor       (),
-    .o_rx_err_unc       (),
+    .o_rx_err_cor       (w_unused_rx_err_cor),
+    .o_rx_err_unc       (w_unused_rx_err_unc),
     .i_tx_req           (w_tx_ram_req),
     .i_tx_we            (w_tx_ram_we),
     .i_tx_addr          (w_tx_ram_addr),
@@ -2060,8 +2170,8 @@ module m_canfd_top #(
     .o_tx_ack           (w_tx_ack),
     .o_tx_rdata         (w_tx_rdata),
     .o_tx_err           (w_tx_err),
-    .o_tx_err_cor       (),
-    .o_tx_err_unc       (),
+    .o_tx_err_cor       (w_unused_tx_err_cor),
+    .o_tx_err_unc       (w_unused_tx_err_unc),
     .i_tt_req           (w_tt_ram_req_bus),
     .i_tt_we            (1'b0),
     .i_tt_addr          (w_tt_ram_addr_bus),
@@ -2081,12 +2191,13 @@ module m_canfd_top #(
     .i_mram_err_cor     (i_mram_err_cor),
     .i_mram_err_unc     (i_mram_err_unc),
     .i_wdt_en           (w_cfd_mram_wdt_wdt_en),
+    .i_wdt_auto_en      (PARA_CANFD_SAF_AUTO_MASK[1] & ~w_cfd_saf_ctrl_auto_off),
     .i_wdt_limit        (w_cfd_mram_wdt_limit),
     .o_ram_flt_event    (w_ram_flt_event),
     .o_ram_wdt_event    (w_ram_wdt_event),
     .o_ecc_cor_event    (w_ecc_cor_event),
     .o_ecc_unc_event    (w_ecc_unc_event),
-    .o_tx_fetch_timeout (),
+    .o_tx_fetch_timeout (w_unused_tx_fetch_timeout),
     .o_e2e_event_bus    (w_mram_e2e_event_bus),
     .o_fault_addr       (w_fault_addr)
   );
@@ -2100,7 +2211,7 @@ module m_canfd_top #(
   ) u_ts (
     .i_clk_can       (i_clk_can),
     .i_rst_n_can     (w_rst_n_can),
-    .i_ts_enable     (PARA_CANFD_TS_EN[0]),
+    .i_ts_en         (PARA_CANFD_TS_EN[0]),
     .i_ts_pres       (w_cfg_can[265:262]),
     .i_ts_sel        (w_cfg_can[267:266]),
     .i_ts_ext        (i_ts_ext),
@@ -2112,7 +2223,7 @@ module m_canfd_top #(
     .o_ts_wrap_event (w_ts_wrap_event),
     .i_clk_bus       (i_clk_bus),
     .i_rst_n_bus     (w_rst_n_bus),
-    .i_soft_reset    (w_soft_rst_pulse_bus),
+    .i_soft_rst      (w_soft_rst_pulse_bus),
     .i_tout_on       (w_cfd_tout_cfg_tout_on),
     .i_tout_sel      (w_cfd_tout_cfg_tout_sel),
     .i_tout_period   (w_cfd_tout_cfg_tout_per),
@@ -2124,38 +2235,68 @@ module m_canfd_top #(
   );
 
   // Generates four held DMA service requests for Rx FIFO 0, Rx FIFO 1, Tx FIFO space and the T
-  m_canfd_dma #(
-    .PARA_CANFD_DMA_HS (PARA_CANFD_DMA_HS),
-    .PARA_CANFD_SAF_DMA_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[10]}),
-    .PARA_CANFD_SAF_SAN_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[13]})
-  ) u_dma (
-    .i_clk_bus       (i_clk_bus),
-    .i_rst_n_bus     (w_rst_n_bus),
-    .i_soft_reset    (w_soft_rst_pulse_bus),
-    .i_enable        ({w_cfd_dma_cfg_txe_dma, w_cfd_dma_cfg_tx_dma, w_cfd_dma_cfg_rx1_dma, w_cfd_dma_cfg_rx0_dma}),
-    // service condition of each channel (REQ-IF-008): a message in the Rx FIFO or the Tx event FIFO, a free Tx buffer (TBD-073)
-    .i_level         ({(w_cfd_txe_sts_fill != '0), (w_cfd_txf_sts_free != '0), (w_cfd_rxf1_sts_fill != '0), (w_cfd_rxf0_sts_fill != '0)}),
-    .i_burst         ({w_cfd_dma_cfg_txe_burst, 1'b0, w_cfd_dma_cfg_rx1_burst, w_cfd_dma_cfg_rx0_burst}),
-    .i_rx0_fill      (w_cfd_rxf0_sts_fill),
-    .i_rx1_fill      (w_cfd_rxf1_sts_fill),
-    .i_txe_fill      (w_cfd_txe_sts_fill),
-    .i_rx0_watermark (w_cfd_rxf0_cfg_wm),
-    .i_rx1_watermark (w_cfd_rxf1_cfg_wm),
-    .i_txe_watermark (w_cfd_txe_cfg_wm),
-    .i_flush_timeout (w_cfd_dma_cfg_dma_to),
-    .i_dma_lim       (w_cfd_mram_wdt_dma_lim),
-    .i_rx0_gidx      (w_cfd_rxf0_sts_gidx),
-    .i_rx1_gidx      (w_cfd_rxf1_sts_gidx),
-    .i_txf_pidx      (w_cfd_txf_sts_pidx),
-    .i_txe_gidx      (w_cfd_txe_sts_gidx),
-    .i_txf_free      (w_cfd_txf_sts_free),
-    .i_ack           ({i_dma_ack_txe, i_dma_ack_tx, i_dma_ack_rx1, i_dma_ack_rx0}),
-    .o_req           ({o_dma_req_txe, o_dma_req_tx, o_dma_req_rx1, o_dma_req_rx0}),
-    .o_flush         (w_flush),
-    .o_req_status    (w_req_status),
-    .o_dma_wdt_event (w_dma_wdt_event),
-    .o_dma_san_event (w_dma_san_event)
-  );
+  // BUG-405/412: with PARA_CANFD_DMA_EN = 0 the DMA requests are absent and tied low (REQ-
+  // PARAM-001)
+  generate
+    if (PARA_CANFD_DMA_EN == 32'd1) begin : gen_dma
+      m_canfd_dma #(
+        .PARA_CANFD_DMA_HS (PARA_CANFD_DMA_HS),
+        .PARA_CANFD_SAF_DMA_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[10]}),
+        .PARA_CANFD_SAF_SAN_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[13]})
+      ) u_dma (
+        .i_clk_bus       (i_clk_bus),
+        .i_rst_n_bus     (w_rst_n_bus),
+        .i_soft_rst      (w_soft_rst_pulse_bus),
+        .i_en            ({w_cfd_dma_cfg_txe_dma, w_cfd_dma_cfg_tx_dma, w_cfd_dma_cfg_rx1_dma, w_cfd_dma_cfg_rx0_dma}),
+        // service condition of each channel (REQ-IF-008): a message in the Rx FIFO or the Tx event
+        // FIFO, a free Tx buffer (TBD-073)
+        .i_level         ({(w_cfd_txe_sts_fill != '0), (w_cfd_txf_sts_free != '0), (w_cfd_rxf1_sts_fill != '0), (w_cfd_rxf0_sts_fill != '0)}),
+        .i_burst         ({w_cfd_dma_cfg_txe_burst, 1'b0, w_cfd_dma_cfg_rx1_burst, w_cfd_dma_cfg_rx0_burst}),
+        .i_rx0_fill      (w_cfd_rxf0_sts_fill),
+        .i_rx1_fill      (w_cfd_rxf1_sts_fill),
+        .i_txe_fill      (w_cfd_txe_sts_fill),
+        .i_rx0_watermark (w_cfd_rxf0_cfg_wm),
+        .i_rx1_watermark (w_cfd_rxf1_cfg_wm),
+        .i_txe_watermark (w_cfd_txe_cfg_wm),
+        .i_flush_timeout (w_cfd_dma_cfg_dma_to),
+        .i_dma_lim       (w_cfd_mram_wdt_dma_lim),
+        .i_rx0_gidx      (w_cfd_rxf0_sts_gidx),
+        .i_rx1_gidx      (w_cfd_rxf1_sts_gidx),
+        .i_txf_pidx      (w_cfd_txf_sts_pidx),
+        .i_txe_gidx      (w_cfd_txe_sts_gidx),
+        .i_txf_free      (w_cfd_txf_sts_free),
+        .i_ack           ({i_dma_ack_txe, i_dma_ack_tx, i_dma_ack_rx1, i_dma_ack_rx0}),
+        .o_req           ({o_dma_req_txe, o_dma_req_tx, o_dma_req_rx1, o_dma_req_rx0}),
+        .o_flush         (w_flush),
+        .o_req_sts       (w_req_sts),
+        .o_dma_wdt_event (w_dma_wdt_event),
+        .o_dma_san_event (w_dma_san_event)
+      );
+    end else begin : gen_no_dma
+      logic w_unused_dma;
+
+      // Without DMA the handshake inputs and the DMA configuration have no reader.
+      assign w_unused_dma = ^{i_dma_ack_rx0,
+        i_dma_ack_rx1,
+        i_dma_ack_tx,
+        i_dma_ack_txe,
+        w_cfd_dma_cfg_dma_to,
+        w_cfd_dma_cfg_txe_burst,
+        w_cfd_dma_cfg_rx1_burst,
+        w_cfd_dma_cfg_rx0_burst,
+        w_cfd_dma_cfg_txe_dma,
+        w_cfd_dma_cfg_tx_dma,
+        w_cfd_dma_cfg_rx1_dma,
+        w_cfd_dma_cfg_rx0_dma};
+
+      // Outputs of the absent DMA request logic.
+      assign {o_dma_req_txe, o_dma_req_tx, o_dma_req_rx1, o_dma_req_rx0} = 4'd0;
+      assign w_flush = '0;
+      assign w_req_sts = '0;
+      assign w_dma_wdt_event = '0;
+      assign w_dma_san_event = '0;
+    end
+  endgenerate
 
   // Converts event pulses and software-injection edges into CSR hardware-set strobes and route
   m_canfd_irq #(
@@ -2191,7 +2332,9 @@ module m_canfd_top #(
     .o_tdc_irq_sts           (w_tdc_irq_sts),
     .o_irq_0                 (o_irq_0),
     .o_irq_1                 (o_irq_1),
-    .i_event_local_bus       ({w_cfd_irq_hpm, 1'b0, w_saf_irq_event_bus, 4'd0, w_wake_bus, w_tout_event, 1'b0, w_ram_fault_cause, 5'd0, w_evt_txe_lost, w_evt_txe_full, w_evt_txe_watermark, w_evt_txe_new, 1'b0, w_evt_tx_can, w_evt_tx_done, 1'b0, w_cfd_irq_rx1_lst, w_cfd_irq_rx1_ful, w_cfd_irq_rx1_wm, w_cfd_irq_rx1_new, w_cfd_irq_rx0_lst, w_cfd_irq_rx0_ful, w_cfd_irq_rx0_wm, w_cfd_irq_rx0_new})
+    // BUG-415: saf_oth (29) for the faults other than ram_unc / ram_cor, saf_unc (28) and saf_cor
+    // (27) from them
+    .i_event_local_bus       ({w_cfd_irq_hpm, 1'b0, (|w_fault_set_bus[13:2]), w_fault_set_bus[1], w_fault_set_bus[0], 2'd0, w_wake_bus, w_tout_event, 1'b0, w_ram_fault_cause, 5'd0, w_evt_txe_lost, w_evt_txe_full, w_evt_txe_watermark, w_evt_txe_new, 1'b0, w_evt_tx_can, w_evt_tx_done, 1'b0, w_cfd_irq_rx1_lst, w_cfd_irq_rx1_ful, w_cfd_irq_rx1_wm, w_cfd_irq_rx1_new, w_cfd_irq_rx0_lst, w_cfd_irq_rx0_ful, w_cfd_irq_rx0_wm, w_cfd_irq_rx0_new})
   );
 
   // cfd_pn_cfg.pn_on is a run-time field (not write-protected): the sleep sequence S15 sets it with
@@ -2254,109 +2397,210 @@ module m_canfd_top #(
     .o_pn_wake_idx       (w_pn_wake_idx)
   );
 
-  // TTCAN product-profile time base, trigger-cache loader, schedule sequencer, application wat
-  m_canfd_tt #(
-    .PARA_CANFD_DATA_MAX (PARA_CANFD_DATA_MAX),
-    .PARA_CANFD_TXBUF_MAX (PARA_CANFD_TXBUF_MAX),
-    .PARA_CANFD_RXBUF_MAX (PARA_CANFD_RXBUF_MAX),
-    .PARA_CANFD_TRIG_NUM (PARA_CANFD_TRIG_NUM),
-    .PARA_CANFD_SAF_TRG_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[9]}),
-    .PARA_CANFD_SAF_SAN_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[13]}),
-    .PARA_CANFD_TT_EN (PARA_CANFD_TT_EN),
-    .PARA_CANFD_TT_L2_EN (PARA_CANFD_TT_L2_EN),
-    .PARA_CANFD_TT_EXTSYNC_EN (PARA_CANFD_TT_EXTSYNC_EN),
+  // cfd_ttirq_raw.swe (quasi-static level, cleared by software) to CLK-CAN: re-arms the TT stop-
+  // watch (BUG-309)
+  m_canfd_sync_bit #(
     .PARA_CANFD_CELL_TYPE (PARA_CANFD_CELL_TYPE)
-  ) u_tt (
-    .i_clk_can                    (i_clk_can),
-    .i_rst_n_can                  (w_rst_n_can),
-    .i_cdc_ready_can              (w_ready_can),
-    .i_init                       (w_init_eff_can),
-    .i_tt_en                      (PARA_CANFD_TT_EN[0]),
-    .i_tt_mode                    (w_cfg_can[146:145]),
-    .i_tm_en                      (w_cfg_can[147]),
-    .i_tm_prio                    (w_cfg_can[150:148]),
-    .i_ref_xtd                    (w_cfg_can[151]),
-    .i_ref_id                     (w_cfg_can[180:152]),
-    .i_numcfg                     (w_cfg_can[196:181]),
-    .i_denom                      (w_cfg_can[210:197]),
-    .i_ldsdl                      (w_cfg_can[213:211]),
-    .i_tt_ecs_cmd_can             (w_cmd_can[2]),
-    .i_tt_sgt_cmd_can             (w_tt_sgt_cmd_can),
-    .i_gt_pre                     (w_tt_gpre_can),
-    .i_tx_en_window               (w_cfg_can[221:214]),
-    .i_ref_dlc                    (w_cfg_can[225:222]),
-    .i_matrix_cycles_last         (w_cfg_can[273:268]),
-    .i_expected_tx_triggers       (w_cfg_can[233:226]),
-    .i_appwd_lim                  (w_cfg_can[241:234]),
-    .i_appwd_kick                 (w_cmd_can[1]),
-    .i_tmark                      (w_cfg_can[259:244]),
-    .i_tmark_src                  (w_cfg_can[243:242]),
-    .i_swatch_src                 (w_cfg_can[261:260]),
-    .i_gap_nig                    (w_cmd_can[3]),
-    .i_gap_epe                    (w_cfg_can[297]),
-    .i_gap_fgp                    (w_cmd_can[4]),
-    .i_gap_tmg                    (w_cfg_can[298]),
-    .i_trg_chk_en_can             (w_trg_chk_en_can),
-    .o_trg_par_event_can          (w_trg_par_event_can),
-    .o_san_event_can              (w_tt_san_event_can),
-    .i_refo                       (w_cfg_can[305:299]),
-    .i_bus_idle_can               (w_bus_idle),
-    .i_trig_start                 (w_cfg_can[289:274]),
-    .i_trig_num                   (w_cfg_can[296:290]),
-    .o_tt_ram_req_can             (w_tt_ram_req_can),
-    .i_tt_ram_req_ready_can       (w_tt_ram_req_ready_can),
-    .o_tt_ram_addr_can            (w_tt_ram_addr_can),
-    .i_tt_ram_rsp_valid_can       (w_tt_ram_rsp_valid_can),
-    .o_tt_ram_rsp_ready_can       (w_tt_ram_rsp_ready_can),
-    .i_tt_ram_rdata_can           (w_tt_ram_rdata_can),
-    .i_tt_ram_err_can             (w_tt_ram_err_can),
-    .i_tt_ram_err_unc_can         (w_tt_ram_err_unc_can),
-    .i_rx_frame_valid_can         (w_rx_frame_valid_can),
-    .i_rx_frame_can               (w_rx_frame_can),
-    .i_rx_new_data_can            ((PARA_CANFD_RXBUF_MAX == 32'd0) ? LPARA_CANFD_RXB_TT_W'(0) : w_rxb_set_can[LPARA_CANFD_RXB_TT_W-1:0]),
-    .i_sof_sample_can             (w_sof_sample_can),
-    .i_tt_evt_trig                (i_tt_evt_trig),
-    .i_tt_swatch_trig             (i_tt_swatch_trig),
-    .i_tx_permit_power_can        (w_tx_permit),
-    .i_tx_trigger_ready_can       (w_tt_trigger_ready_can),
-    .o_tx_permit_can              (w_tt_tx_permit_can),
-    .o_tx_trigger_valid_can       (w_tx_trigger_valid_can),
-    .o_tx_trigger_buf_can         (w_tt_tx_trigger_buf_can),
-    .o_tx_trigger_merged_can      (w_tx_trigger_merged_can),
-    .o_tx_trigger_window_seq_can  (w_tt_tx_trigger_window_seq_can),
-    .o_tx_window_seq_can          (w_tx_window_seq_can),
-    .o_tt_ref_frame_valid_can     (w_tt_ref_frame_valid_can),
-    .o_tt_ref_frame_can           (w_tt_ref_frame_can),
-    .i_tt_ref_frame_ready_can     (w_tt_ref_frame_ready_can),
-    .i_tt_ref_result_valid_can    (w_tt_ref_result_valid),
-    .o_tt_ref_result_ready_can    (w_tt_ref_result_ready_can),
-    .i_tt_ref_result_success_can  (w_tt_ref_result_success),
-    .i_tt_ref_result_cancel_can   (w_tt_ref_result_cancel),
-    .i_tt_ref_result_err_can      (w_tt_ref_result_err),
-    .i_tt_ref_result_arb_lost_can (w_tt_ref_result_arb_lost),
-    .o_tt_irq_event_can           (w_tt_irq_event_can),
-    .o_tt_fail_can                (w_tt_fail_can),
-    .o_tt_err_level_can           (w_tt_err_level_can),
-    .o_tt_cycle_count_can         (w_tt_cycle_count_can),
-    .o_tt_sync_state_can          (w_tt_sync_state_can),
-    .o_tt_cycle_time_can          (w_tt_cycle_time_can),
-    .o_tt_local_time_can          (w_tt_local_time_can),
-    .o_tt_global_time_can         (w_tt_global_time_can),
-    .o_tt_qgtp_can                (w_tt_qgtp_can),
-    .o_tt_qcs_can                 (w_tt_qcs_can),
-    .o_tt_ecs_clear_can           (w_tt_ecs_clear_can),
-    .o_tt_sgt_clear_can           (w_tt_sgt_clear_can),
-    .o_tt_stopwatch_can           (w_tt_stopwatch_can),
-    .o_ttb_miss_set_can           (w_ttb_miss_set_can),
-    .o_ttr_miss_set_can           (w_ttr_miss_set_can),
-    .o_evt_ram_flt_can            (w_evt_ram_flt_can),
-    .o_tt_time_mark_can           (o_tt_time_mark),
-    .o_tt_sync_mark_can           (o_tt_sync_mark),
-    .o_tt_cmd_done_can            (w_tt_cmd_done_can),
-    .o_tt_active_can              (w_tt_active_can),
-    .o_tt_in_gap_can              (w_tt_in_gap_can),
-    .o_tt_master_st_can           (w_tt_master_st_can)
+  ) u_canfd_sync_bit_ttswe (
+    .i_clk_dst   (i_clk_can),
+    .i_rst_n_dst (w_rst_n_can),
+    .i_data      (w_cfd_ttirq_raw_swe),
+    .o_data      (w_tt_swe_raw_can)
   );
+
+  // TT S3 level (kept until INIT) to CLK-BUS: sets cfd_ctrl.init through the hardware INIT set
+  // path (BUG-315)
+  m_canfd_sync_bit #(
+    .PARA_CANFD_CELL_TYPE (PARA_CANFD_CELL_TYPE)
+  ) u_canfd_sync_bit_tts3 (
+    .i_clk_dst   (i_clk_bus),
+    .i_rst_n_dst (w_rst_n_bus),
+    .i_data      (w_tt_s3_can),
+    .o_data      (w_tt_s3_bus)
+  );
+
+  // TTCAN product-profile time base, trigger-cache loader, schedule sequencer, application wat
+  // BUG-412: with PARA_CANFD_TT_EN = 0 the TTCAN logic is absent; outputs tied low, the Tx start
+  // is permitted (REQ-PARAM-001)
+  generate
+    if (PARA_CANFD_TT_EN == 32'd1) begin : gen_tt
+      m_canfd_tt #(
+        .PARA_CANFD_DATA_MAX (PARA_CANFD_DATA_MAX),
+        .PARA_CANFD_TXBUF_MAX (PARA_CANFD_TXBUF_MAX),
+        .PARA_CANFD_RXBUF_MAX (PARA_CANFD_RXBUF_MAX),
+        .PARA_CANFD_TRIG_NUM (PARA_CANFD_TRIG_NUM),
+        .PARA_CANFD_SAF_TRG_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[9]}),
+        .PARA_CANFD_SAF_SAN_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[13]}),
+        .PARA_CANFD_TT_EN (PARA_CANFD_TT_EN),
+        .PARA_CANFD_TT_L2_EN (PARA_CANFD_TT_L2_EN),
+        .PARA_CANFD_TT_EXTSYNC_EN (PARA_CANFD_TT_EXTSYNC_EN),
+        .PARA_CANFD_CELL_TYPE (PARA_CANFD_CELL_TYPE)
+      ) u_tt (
+        .i_clk_can                    (i_clk_can),
+        .i_rst_n_can                  (w_rst_n_can),
+        .i_cdc_ready_can              (w_ready_can),
+        .i_init                       (w_init_eff_can),
+        .i_tt_en                      (PARA_CANFD_TT_EN[0]),
+        .i_tt_mode                    (w_cfg_can[146:145]),
+        .i_tm_en                      (w_cfg_can[147]),
+        .i_tm_prio                    (w_cfg_can[150:148]),
+        .i_ref_xtd                    (w_cfg_can[151]),
+        .i_ref_id                     (w_cfg_can[180:152]),
+        .i_numcfg                     (w_cfg_can[196:181]),
+        .i_denom                      (w_cfg_can[210:197]),
+        .i_ldsdl                      (w_cfg_can[213:211]),
+        .i_tt_ecs_cmd_can             (w_tt_ecs_cmd_can),
+        .i_numcfg_ecs_can             (w_tt_numcfg_ecs_can),
+        .i_tt_sgt_cmd_can             (w_tt_sgt_cmd_can),
+        .i_gt_pre                     (w_tt_gpre_can),
+        .i_tx_en_window               (w_cfg_can[221:214]),
+        .i_ref_dlc                    (w_cfg_can[225:222]),
+        .i_matrix_cycles_last         (w_cfg_can[273:268]),
+        .i_expected_tx_triggers       (w_cfg_can[233:226]),
+        .i_appwd_lim                  (w_cfg_can[241:234]),
+        .i_appwd_kick                 (w_cmd_can[1]),
+        .i_tmark                      (w_cfg_can[259:244]),
+        .i_tmark_src                  (w_cfg_can[243:242]),
+        .i_swatch_src                 (w_cfg_can[261:260]),
+        .i_gap_nig                    (w_cmd_can[3]),
+        .i_gap_epe                    (w_cfg_can[297]),
+        .i_gap_fgp                    (w_cmd_can[4]),
+        .i_gap_tmg                    (w_cfg_can[298]),
+        .i_trg_chk_en_can             (w_trg_chk_en_can),
+        .o_trg_par_event_can          (w_trg_par_event_can),
+        .o_san_event_can              (w_tt_san_event_can),
+        .i_refo                       (w_cfg_can[305:299]),
+        .i_bus_idle_can               (w_bus_idle),
+        .i_trig_start                 (w_cfg_can[289:274]),
+        .i_trig_num                   (w_cfg_can[296:290]),
+        .o_tt_ram_req_can             (w_tt_ram_req_can),
+        .i_tt_ram_req_ready_can       (w_tt_ram_req_ready_can),
+        .o_tt_ram_addr_can            (w_tt_ram_addr_can),
+        .i_tt_ram_rsp_valid_can       (w_tt_ram_rsp_valid_can),
+        .o_tt_ram_rsp_ready_can       (w_tt_ram_rsp_ready_can),
+        .i_tt_ram_rdata_can           (w_tt_ram_rdata_can),
+        .i_tt_ram_err_can             (w_tt_ram_err_can),
+        .i_tt_ram_err_unc_can         (w_tt_ram_err_unc_can),
+        .i_rx_frame_valid_can         (w_rx_frame_valid_can),
+        .i_rx_frame_can               (w_rx_frame_can),
+        .i_rx_new_data_can            ((PARA_CANFD_RXBUF_MAX == 32'd0) ? LPARA_CANFD_RXB_TT_W'(0) : w_rxb_set_can[LPARA_CANFD_RXB_TT_W-1:0]),
+        .i_sof_sample_can             (w_sof_sample_can),
+        .i_tt_evt_trig                (i_tt_evt_trig),
+        .i_tt_swatch_trig             (i_tt_swatch_trig),
+        .i_swe_raw_can                (w_tt_swe_raw_can),
+        .i_bus_off_can                (w_bus_off),
+        .i_tx_permit_power_can        (w_tx_permit),
+        .i_tx_trigger_ready_can       (w_tt_trigger_ready_can),
+        .o_tx_permit_can              (w_tt_tx_permit_can),
+        .o_tx_trigger_valid_can       (w_tx_trigger_valid_can),
+        .o_tx_trigger_buf_can         (w_tt_tx_trigger_buf_can),
+        .o_tx_trigger_merged_can      (w_tx_trigger_merged_can),
+        .o_tx_trigger_window_seq_can  (w_tt_tx_trigger_window_seq_can),
+        .o_tx_window_seq_can          (w_tx_window_seq_can),
+        .o_tt_ref_frame_valid_can     (w_tt_ref_frame_valid_can),
+        .o_tt_ref_frame_can           (w_tt_ref_frame_can),
+        .i_tt_ref_frame_ready_can     (w_tt_ref_frame_ready_can),
+        .i_tt_ref_result_valid_can    (w_tt_ref_result_valid),
+        .o_tt_ref_result_ready_can    (w_tt_ref_result_ready_can),
+        .i_tt_ref_result_success_can  (w_tt_ref_result_success),
+        .i_tt_ref_result_cancel_can   (w_tt_ref_result_cancel),
+        .i_tt_ref_result_err_can      (w_tt_ref_result_err),
+        .i_tt_ref_result_arb_lost_can (w_tt_ref_result_arb_lost),
+        .o_tt_irq_event_can           (w_tt_irq_event_can),
+        .o_tt_fail_can                (w_tt_fail_can),
+        .o_tt_s3_can                  (w_tt_s3_can),
+        .o_tt_err_level_can           (w_tt_err_level_can),
+        .o_tt_cycle_count_can         (w_tt_cycle_count_can),
+        .o_tt_sync_state_can          (w_tt_sync_state_can),
+        .o_tt_cycle_time_can          (w_tt_cycle_time_can),
+        .o_tt_local_time_can          (w_tt_local_time_can),
+        .o_tt_global_time_can         (w_tt_global_time_can),
+        .o_tt_qgtp_can                (w_tt_qgtp_can),
+        .o_tt_qcs_can                 (w_tt_qcs_can),
+        .o_tt_ecs_clear_can           (w_tt_ecs_clear_can),
+        .o_tt_sgt_clear_can           (w_tt_sgt_clear_can),
+        .o_tt_stopwatch_can           (w_tt_stopwatch_can),
+        .o_ttb_miss_set_can           (w_ttb_miss_set_can),
+        .o_ttr_miss_set_can           (w_ttr_miss_set_can),
+        .o_evt_ram_flt_can            (w_evt_ram_flt_can),
+        .o_tt_time_mark_can           (o_tt_time_mark),
+        .o_tt_sync_mark_can           (o_tt_sync_mark),
+        .o_tt_cmd_done_can            (w_tt_cmd_done_can),
+        .o_tt_active_can              (w_tt_active_can),
+        .o_tt_in_gap_can              (w_tt_in_gap_can),
+        .o_tt_master_st_can           (w_tt_master_st_can)
+      );
+    end else begin : gen_no_tt
+      logic w_unused_tt;
+
+      // Without TTCAN its triggers, commands, configuration and handshakes have no reader.
+      assign w_unused_tt = ^{i_tt_evt_trig,
+        i_tt_swatch_trig,
+        w_cfg_can[305:268],
+        w_cfg_can[261:145],
+        w_cmd_can[4:3],
+        w_cmd_can[1],
+        w_rxb_set_can,
+        w_sof_sample_can,
+        w_trg_chk_en_can,
+        w_tt_sgt_cmd_can,
+        w_tt_gpre_can,
+        w_tt_ecs_cmd_can,
+        w_tt_numcfg_ecs_can,
+        w_tt_swe_raw_can,
+        w_tt_ram_req_ready_can,
+        w_tt_ram_rsp_valid_can,
+        w_tt_ram_rdata_can,
+        w_tt_ram_err_can,
+        w_tt_ram_err_unc_can,
+        w_tt_trigger_ready_can,
+        w_tt_ref_frame_ready_can,
+        w_tt_ref_result_valid,
+        w_tt_ref_result_success,
+        w_tt_ref_result_cancel,
+        w_tt_ref_result_err,
+        w_tt_ref_result_arb_lost};
+
+      // Outputs of the absent time-triggered controller; Tx is always permitted.
+      assign w_trg_par_event_can = '0;
+      assign w_tt_san_event_can = '0;
+      assign w_tt_ram_req_can = '0;
+      assign w_tt_ram_addr_can = '0;
+      assign w_tt_ram_rsp_ready_can = '0;
+      assign w_tt_tx_permit_can = 1'b1;
+      assign w_tx_trigger_valid_can = '0;
+      assign w_tt_tx_trigger_buf_can = '0;
+      assign w_tx_trigger_merged_can = '0;
+      assign w_tt_tx_trigger_window_seq_can = '0;
+      assign w_tx_window_seq_can = '0;
+      assign w_tt_ref_frame_valid_can = '0;
+      assign w_tt_ref_frame_can = '0;
+      assign w_tt_ref_result_ready_can = '0;
+      assign w_tt_irq_event_can = '0;
+      assign w_tt_fail_can = '0;
+      assign w_tt_s3_can = '0;
+      assign w_tt_err_level_can = '0;
+      assign w_tt_cycle_count_can = '0;
+      assign w_tt_sync_state_can = '0;
+      assign w_tt_cycle_time_can = '0;
+      assign w_tt_local_time_can = '0;
+      assign w_tt_global_time_can = '0;
+      assign w_tt_qgtp_can = '0;
+      assign w_tt_qcs_can = '0;
+      assign w_tt_ecs_clear_can = '0;
+      assign w_tt_sgt_clear_can = '0;
+      assign w_tt_stopwatch_can = '0;
+      assign w_ttb_miss_set_can = '0;
+      assign w_ttr_miss_set_can = '0;
+      assign w_evt_ram_flt_can = '0;
+      assign o_tt_time_mark = '0;
+      assign o_tt_sync_mark = '0;
+      assign w_tt_cmd_done_can = '0;
+      assign w_tt_active_can = '0;
+      assign w_tt_in_gap_can = '0;
+      assign w_tt_master_st_can = '0;
+    end
+  endgenerate
 
   // Controls normal, sleep-pending, sleep, wake-pending and restart states; gates transmission
   m_canfd_pwr #(
@@ -2377,6 +2621,7 @@ module m_canfd_top #(
     .i_sleep_req        (w_cmd_can[0]),
     .i_wake_bus_en      (w_cfg_can[118]),
     .i_pn_active        (w_pn_active),
+    .i_pn_on            (w_pn_on_can & (PARA_CANFD_PN_EN == 32'd1)),  // BUG-402/409
     .i_wake_bus_event   (w_wake_bus_event),
     .i_wake_trcv_event  (w_wake_trcv_event),
     .i_wake_frame_event (w_pn_wake_frame),
@@ -2453,13 +2698,13 @@ module m_canfd_top #(
     .i_fault_event_can_bus (w_fault_event_can_bus),
     .o_saf_build_mask_bus  (w_saf_build_mask_bus),
     .o_saf_auto_mask_bus   (w_saf_auto_mask_bus),
-    .o_saf_run_mask_bus    (),
+    .o_saf_run_mask_bus    (w_unused_saf_run_mask_bus),
     .o_saf_lock_en         (w_saf_lock_en),
     .o_saf_key_valid       (w_saf_key_valid),
     .o_fault_set_bus       (w_fault_set_bus),
     .o_fault_event_can     (w_fault_event_can),
-    .o_saf_irq_event_bus   (w_saf_irq_event_bus),
-    .o_saf_err_bus         (o_saf_err),
+    .o_saf_irq_event_bus   (w_unused_saf_irq_event_bus),
+    .o_saf_err_bus         (w_saf_err_bus),
     .o_init_set_bus        (w_init_set_bus),
     .o_init_set_can        (w_init_set_can),
     .i_init_bo_event_bus   (w_event_bus[18]),
@@ -2468,12 +2713,37 @@ module m_canfd_top #(
     .i_init_stp_en_bus     (w_cfd_ctrl_init_stp_en)
   );
 
+  // BUG-401: the INIT load of a bus-off or clock-stop event is a one-clock pulse, and a software
+  // write of cfd_ctrl in the
+  // same clock wins (rwi). Keep the request until INIT reads 1, so the load is repeated in the
+  // next clocks.
+  always_ff @(posedge i_clk_bus, negedge w_rst_n_bus) begin : p_ff_init_req
+    if (!w_rst_n_bus)
+      reg_init_req_bus <= 1'b0;
+    else
+      reg_init_req_bus <= w_init_set_bus | (reg_init_req_bus & ~w_cfd_ctrl_init);
+  end
+
+  // BUG-419: the safety error pin leaves the IP from a flop (REQ-RTL-002)
+  always_ff @(posedge i_clk_bus, negedge w_rst_n_bus) begin : p_ff_saf_err
+    if (!w_rst_n_bus)
+      reg_saf_err_bus <= 1'b0;
+    else
+      reg_saf_err_bus <= w_saf_err_bus;
+  end
+
+  // Safety error output, registered in the BUS domain.
+  assign o_saf_err = reg_saf_err_bus;
+
   // SM-03: parity of the configuration vector that the register block sends to the CAN domain
-  assign w_cfg_bus_vec = {w_cfd_tt_cfg_refo, w_cfd_tt_gap_tmg, w_cfd_tt_gap_epe, w_cfd_trig_cfg_num, w_cfd_trig_cfg_start, w_cfd_tt_cfg_ccm, w_cfd_ts_cfg_ts_sel, w_cfd_ts_cfg_ts_pres, w_cfd_tt_clk_sws, w_cfd_tt_tmark_tmark, w_cfd_tt_tmark_tm_src, w_cfd_tt_wd_appwd_lim, w_cfd_tt_mtx_ett, w_cfd_tt_mtx_rdlc, w_cfd_tt_mtx_tew, w_cfd_tt_turd_ldsdl, w_cfd_tt_turd_denom, w_cfd_tt_turn_numcfg, w_cfd_tt_ref_ref_id, w_cfd_tt_ref_ref_xtd, w_cfd_tt_cfg_tm_prio, w_cfd_tt_cfg_tm_en, w_cfd_tt_cfg_tt_mode, w_cfd_wake_wup_len, w_cfd_wake_trcv_dly, w_cfd_wake_trcv_auto, w_cfd_wake_trcv_on, w_cfd_wake_wake_bus, w_cfd_pn_cfg_pn_on, w_cfd_bo_cfg_bo_cnt, w_cfd_ctrl_bus_sel, w_cfd_tdc_tdco, w_cfd_tdc_tdcf, w_cfd_nbt_nprop, w_cfd_nbt_nphs2, w_cfd_nbt_nphs1, w_cfd_nbt_nbrp, w_cfd_nbt2_nsjw, w_cfd_nbt2_dsjw, w_cfd_dom_cfg_dom_lim, w_cfd_dbt_dprop, w_cfd_dbt_dphs2, w_cfd_dbt_dphs1, w_cfd_dbt_dbrp, w_cfd_ctrl_tdc_ena, w_cfd_ctrl_rest, w_cfd_ctrl_pxd, w_cfd_ctrl_ovl_en, w_cfd_ctrl_niso, w_cfd_ctrl_mon, w_cfd_ctrl_lbk_int, w_cfd_ctrl_lbk_ext, w_cfd_ctrl_fdoe, w_cfd_ctrl_efbi, w_cfd_ctrl_dar, w_cfd_ctrl_brse};
+  // BUG-414: the protected registers that only the BUS domain uses are covered too (order of
+  // tools/make_regpar_map.py)
+  assign w_cfg_bus_vec = {w_cfd_saf_rct_r_san_err, w_cfd_saf_rct_r_dup_cmp, w_cfd_saf_rct_r_dma_wdt, w_cfd_saf_rct_r_trg_par, w_cfd_saf_rct_r_txc_par, w_cfd_saf_rct_r_lk_viol, w_cfd_saf_rct_r_e2e_err, w_cfd_saf_rct_r_st_cmp, w_cfd_saf_rct_r_cnt_cmp, w_cfd_saf_rct_r_clk_err, w_cfd_saf_rct_r_reg_par, w_cfd_saf_rct_r_ram_wdt, w_cfd_saf_rct_r_ram_unc, w_cfd_saf_rct_r_ram_cor, w_cfd_saf_clk2_tol, w_cfd_saf_clk2_exp_cnt, w_cfd_saf_clk_win_len, w_cfd_saf_ctrl_san_chk_en, w_cfd_saf_ctrl_auto_off, w_cfd_saf_ctrl_dup_chk_en, w_cfd_saf_ctrl_dma_chk_en, w_cfd_saf_ctrl_trg_chk_en, w_cfd_saf_ctrl_txc_chk_en, w_cfd_saf_ctrl_fsm_chk_en, w_cfd_saf_ctrl_ram_chk_en, w_cfd_saf_ctrl_e2e_chk_en, w_cfd_saf_ctrl_cnt_chk_en, w_cfd_saf_ctrl_clk_chk_en, w_cfd_saf_ctrl_par_chk_en, w_cfd_saf_ctrl_lock_en, w_cfd_ttb_per_per, w_cfd_mram_wdt_dma_lim, w_cfd_mram_wdt_wdt_en, w_cfd_mram_wdt_limit, w_cfd_txe_cfg_mm16, w_cfd_txe_cfg_wm, w_cfd_txe_cfg_num, w_cfd_txe_cfg_start, w_cfd_txb_cfg_qmode, w_cfd_txb_cfg_fifo_num, w_cfd_txb_cfg_ded_num, w_cfd_txb_cfg_start, w_cfd_esz_txb_dsz, w_cfd_esz_rxb_dsz, w_cfd_esz_rxf1_dsz, w_cfd_esz_rxf0_dsz, w_cfd_rxb_cfg_num, w_cfd_rxb_cfg_start, w_cfd_rxf1_cfg_ovw, w_cfd_rxf1_cfg_wm, w_cfd_rxf1_cfg_num, w_cfd_rxf1_cfg_start, w_cfd_rxf0_cfg_ovw, w_cfd_rxf0_cfg_wm, w_cfd_rxf0_cfg_num, w_cfd_rxf0_cfg_start, w_cfd_ef_cfg_ef_num, w_cfd_ef_cfg_ef_start, w_cfd_sf_cfg_sf_num, w_cfd_sf_cfg_sf_start, w_cfd_xidam_xidam, w_cfd_gfc_rrfe, w_cfd_gfc_rrfs, w_cfd_gfc_anfe, w_cfd_gfc_anfs,
+                         w_cfd_tt_cfg_refo, w_cfd_tt_gap_tmg, w_cfd_tt_gap_epe, w_cfd_trig_cfg_num, w_cfd_trig_cfg_start, w_cfd_tt_cfg_ccm, w_cfd_ts_cfg_ts_sel, w_cfd_ts_cfg_ts_pres, w_cfd_tt_clk_sws, w_cfd_tt_tmark_tmark, w_cfd_tt_tmark_tm_src, w_cfd_tt_wd_appwd_lim, w_cfd_tt_mtx_ett, w_cfd_tt_mtx_rdlc, w_cfd_tt_mtx_tew, w_cfd_tt_turd_ldsdl, w_cfd_tt_turd_denom, w_cfd_tt_turn_numcfg, w_cfd_tt_ref_ref_id, w_cfd_tt_ref_ref_xtd, w_cfd_tt_cfg_tm_prio, w_cfd_tt_cfg_tm_en, w_cfd_tt_cfg_tt_mode, w_cfd_wake_wup_len, w_cfd_wake_trcv_dly, w_cfd_wake_trcv_auto, w_cfd_wake_trcv_on, w_cfd_wake_wake_bus, w_cfd_pn_cfg_pn_on, w_cfd_bo_cfg_bo_cnt, w_cfd_ctrl_bus_sel, w_cfd_tdc_tdco, w_cfd_tdc_tdcf, w_cfd_nbt_nprop, w_cfd_nbt_nphs2, w_cfd_nbt_nphs1, w_cfd_nbt_nbrp, w_cfd_nbt2_nsjw, w_cfd_nbt2_dsjw, w_cfd_dom_cfg_dom_lim, w_cfd_dbt_dprop, w_cfd_dbt_dphs2, w_cfd_dbt_dphs1, w_cfd_dbt_dbrp, w_cfd_ctrl_tdc_ena, w_cfd_ctrl_rest, w_cfd_ctrl_pxd, w_cfd_ctrl_ovl_en, w_cfd_ctrl_niso, w_cfd_ctrl_mon, w_cfd_ctrl_lbk_int, w_cfd_ctrl_lbk_ext, w_cfd_ctrl_fdoe, w_cfd_ctrl_efbi, w_cfd_ctrl_dar, w_cfd_ctrl_brse};
   generate
     if (LPARA_CANFD_SAF_BUILD[2]) begin : gen_regpar
       m_canfd_regpar #(
-        .PARA_CANFD_CFG_W (LPARA_CANFD_CFG_W)
+        .PARA_CANFD_CFG_W (LPARA_CANFD_REGPAR_W)
       ) u_regpar (
         .i_clk_bus       (i_clk_bus),
         .i_rst_n_bus     (w_rst_n_bus),
@@ -2484,6 +2754,10 @@ module m_canfd_top #(
         .o_par_event_bus (w_reg_par_event)
       );
     end else begin : gen_no_regpar
+      logic w_unused_regpar;
+
+      // Without SM-03 the parity vector has no reader.
+      assign w_unused_regpar = ^{w_cfg_bus_vec};
       assign w_reg_par_event = 1'b0;
     end
   endgenerate
@@ -2506,11 +2780,16 @@ module m_canfd_top #(
         .o_clk_err_event_bus (w_clk_err_event)
       );
     end else begin : gen_no_clkmon
+      logic w_unused_clkmon;
+
+      // Without SM-05 its enable has no reader.
+      assign w_unused_clkmon = ^{w_clk_chk_en_bus};
       assign w_clk_err_event = 1'b0;
     end
   endgenerate
 
-  // SM-16 (c): number of APB write transfers against the number of write strobes at the register block
+  // SM-16 (c): number of APB write transfers against the number of write strobes at the register
+  // block
   generate
     if (LPARA_CANFD_SAF_BUILD[13]) begin : gen_apbchk
       m_canfd_apbchk u_apbchk (
@@ -2529,6 +2808,10 @@ module m_canfd_top #(
         .o_san_event_bus (w_apb_san_event)
       );
     end else begin : gen_no_apbchk
+      logic w_unused_apbchk;
+
+      // Without SM-16 the blocked-write flag has no reader.
+      assign w_unused_apbchk = ^{w_wr_blocked_apb};
       assign w_apb_san_event = 1'b0;
     end
   endgenerate
@@ -2536,8 +2819,15 @@ module m_canfd_top #(
   // Effective run-time enable of the Tx key cache parity check in the BUS domain (SM-12)
   assign w_txc_chk_en_bus = LPARA_CANFD_SAF_BUILD[8] & (w_cfd_saf_ctrl_txc_chk_en | (PARA_CANFD_SAF_AUTO_MASK[8] & ~w_cfd_saf_ctrl_auto_off));
 
-  // Effective run-time enable of the trigger cache parity check in the CAN domain (SM-13): software bit or automatic enable
-  assign w_trg_chk_en_can = LPARA_CANFD_SAF_BUILD[9] & (w_cmd_can[5 + 9] | (PARA_CANFD_SAF_AUTO_MASK[9] & ~w_cmd_can[18]));
+  // Effective run-time enable of the trigger cache parity check in the CAN domain (SM-13):
+  // software bit or automatic enable
+  assign w_trg_chk_en_can = LPARA_CANFD_SAF_BUILD[9] & (w_cmd_can[14] | (PARA_CANFD_SAF_AUTO_MASK[9] & ~w_cmd_can[18]));
+
+  // Bits without a reader by design: reserved words of the fixed Rx frame layout, the bundle copy
+  // of
+  // pn_on (the run-time bit has its own crossing) and the Tx-free DMA channel, which has no flush.
+  assign w_unused_layout = ^{w_rx_frame_bus[127:96], w_rx_frame_bus[63:54], w_rx_frame_bus[47:32],
+                             w_cfg_can[117], w_flush[2], w_cmd_can[2]};
 
   // Merges accumulated TTCAN miss-set masks into the sticky BUS-domain CSR fields
   m_canfd_tt_miss u_tt_miss (
@@ -2546,7 +2836,7 @@ module m_canfd_top #(
     .i_apb_psel               (i_apb_psel),
     .i_apb_penable            (i_apb_penable),
     .i_miss_valid_bus         (w_tt_miss_valid_bus),
-    .i_ttb_miss_set_bus       (w_ttb_miss_set_bus),
+    .i_ttb_miss_set_bus       (32'(w_ttb_miss_set_bus)),
     .i_ttb_miss_local_set_bus (w_txh_ttb_miss_set_bus),
     .i_ttr_miss_set_bus       (w_ttr_miss_set_bus),
     .o_miss_ready_bus         (w_miss_ready_bus),
@@ -2561,8 +2851,10 @@ module m_canfd_top #(
     .o_cfd_ttr_miss1_we       (w_cfd_ttr_miss1_we)
   );
 
-  // IP version constant of cfd_version (DEC-183): m_vlsit_tie puts one library tie cell per bit (tie-high for 1,
-  // tie-low for 0) in the synthesis branch, so the constant is a physical cell that an ECO can change
+  // IP version constant of cfd_version (DEC-183): m_vlsit_tie puts one library tie cell per bit
+  // (tie-high for 1,
+  // tie-low for 0) in the synthesis branch, so the constant is a physical cell that an ECO can
+  // change
   logic [LPARA_CANFD_VER_W-1:0] w_ver_tie;
   m_vlsit_tie #(
     .PARA_TIE_WIDTH (LPARA_CANFD_VER_W),
@@ -2620,7 +2912,7 @@ module m_canfd_top #(
     .i_cfd_feat0_dma_en             (PARA_CANFD_DMA_EN[0]),
     .i_cfd_feat0_tout_en            (PARA_CANFD_TOUT_EN[0]),
     .i_cfd_feat0_ts_ext_en          (PARA_CANFD_TS_EXT_EN[0]),
-    .i_cfd_feat0_ts_w32             ((PARA_CANFD_TS_W == 32'd32)),
+    .i_cfd_feat0_ts_w32             ((PARA_CANFD_TS_W == LPARA_CANFD_TS_W_MAX)),
     .i_cfd_feat0_ts_en              (PARA_CANFD_TS_EN[0]),
     .i_cfd_feat0_trtx_en            (PARA_CANFD_TRTX_EN[0]),
     .i_cfd_feat0_txevt_en           (PARA_CANFD_TXEVT_EN[0]),
@@ -2671,7 +2963,9 @@ module m_canfd_top #(
     .o_cfd_tdc_tdcf                 (w_cfd_tdc_tdcf),
     .o_cfd_tdc_tdco                 (w_cfd_tdc_tdco),
     .i_cfd_sts_dom_stk              (w_sts_bus[7]),
-    .i_cfd_sts_cfg_fix              (w_sts_bus[124]),
+    // BUG-410: sf_num above 128 or ef_num above 64 is used as the limit (m_canfd_rxh) and reported
+    // here
+    .i_cfd_sts_cfg_fix              (w_sts_bus[124] | (w_cfd_sf_cfg_sf_num > 8'(LPARA_CANFD_SF_MAX)) | (w_cfd_ef_cfg_ef_num > 7'(LPARA_CANFD_EF_MAX))),
     .i_cfd_sts_red_act              (w_sts_bus[125]),
     .i_cfd_sts_wake_pend            (w_sts_bus[19]),
     .i_cfd_sts_pxe                  (w_sts_bus[8]),
@@ -2983,22 +3277,22 @@ module m_canfd_top #(
     .i_hw_we_cfd_rxf1_ack_ack_go    (w_cfd_rxf1_ack_clear),
     .o_cfd_rxf1_ack_ack_idx         (w_cfd_rxf1_ack_ack_idx),
     .o_cfd_rxb_nd0_newd             (w_cfd_rxb_nd0_newd),
-    .i_hw_wdata_cfd_rxb_nd0_newd    (w_rxb_nd0_hw_wdata),
-    .i_hw_we_cfd_rxb_nd0_newd       (w_rxb_nd0_hw_we),
+    .i_hw_set_cfd_rxb_nd0_newd      (w_cfd_rxb_nd0_set),
+    .i_hw_clr_cfd_rxb_nd0_newd      (w_rxb_nd_srst_clr_bus),
     .o_cfd_rxb_nd1_newd             (w_cfd_rxb_nd1_newd),
-    .i_hw_wdata_cfd_rxb_nd1_newd    (w_rxb_nd1_hw_wdata),
-    .i_hw_we_cfd_rxb_nd1_newd       (w_rxb_nd1_hw_we),
-    .o_cfd_hpm_sts_hp_vld           (),
-    .i_hw_wdata_cfd_hpm_sts_hp_vld  (1'b1),
-    .i_hw_we_cfd_hpm_sts_hp_vld     (w_cfd_hpm_sts_hp_vld_set),
+    .i_hw_set_cfd_rxb_nd1_newd      (w_cfd_rxb_nd1_set),
+    .i_hw_clr_cfd_rxb_nd1_newd      (w_rxb_nd_srst_clr_bus),
+    .o_cfd_hpm_sts_hp_vld           (w_unused_cfd_hpm_sts_hp_vld),
+    .i_hw_wdata_cfd_hpm_sts_hp_vld  (w_cfd_hpm_sts_hp_vld_hw_wdata),
+    .i_hw_we_cfd_hpm_sts_hp_vld     (w_cfd_hpm_sts_hp_vld_hw_we),
     .i_cfd_hpm_sts_hp_idx           (w_cfd_hpm_sts_hp_idx),
     .i_cfd_hpm_sts_hp_fifo          (w_cfd_hpm_sts_hp_fifo),
     .i_cfd_hpm_sts_hp_fidx          (w_cfd_hpm_sts_hp_fidx),
     .i_cfd_rx_sts_flt_peak          (w_cfd_rx_sts_flt_peak),
     .i_cfd_rx_sts_flt_busy          (w_cfd_rx_sts_flt_busy),
-    .o_cfd_rx_sts_ovr               (),
+    .o_cfd_rx_sts_ovr               (w_unused_cfd_rx_sts_ovr),
     .i_hw_wdata_cfd_rx_sts_ovr      (1'b1),
-    .i_hw_we_cfd_rx_sts_ovr         (w_rx_overflow_bus),
+    .i_hw_we_cfd_rx_sts_ovr         (w_rx_overflow_bus | w_rx_drain_ovr_bus),
     .o_cfd_txb_req_req              (w_cfd_txb_req_req),
     .i_hw_wdata_cfd_txb_req_req     (w_req_hw_wdata),
     .i_hw_we_cfd_txb_req_req        (w_req_hw_we),
@@ -3006,11 +3300,11 @@ module m_canfd_top #(
     .i_hw_wdata_cfd_txb_cancel_creq (w_cancel_hw_wdata),
     .i_hw_we_cfd_txb_cancel_creq    (w_cancel_hw_we),
     .o_cfd_txb_done_done            (w_cfd_txb_done_done),
-    .i_hw_wdata_cfd_txb_done_done   (w_done_hw_wdata),
-    .i_hw_we_cfd_txb_done_done      (w_done_hw_we),
+    .i_hw_set_cfd_txb_done_done     (w_done_hw_set),
+    .i_hw_clr_cfd_txb_done_done     (w_txb_sts_hw_clr),
     .o_cfd_txb_cdone_cdn            (w_cfd_txb_cdone_cdn),
-    .i_hw_wdata_cfd_txb_cdone_cdn   (w_cdone_hw_wdata),
-    .i_hw_we_cfd_txb_cdone_cdn      (w_cdone_hw_we),
+    .i_hw_set_cfd_txb_cdone_cdn     (w_cdone_hw_set),
+    .i_hw_clr_cfd_txb_cdone_cdn     (w_txb_sts_hw_clr),
     .o_cfd_txb_ie_done_ie           (w_cfd_txb_ie_done_ie),
     .o_cfd_txb_cie_canc_ie          (w_cfd_txb_cie_canc_ie),
     .o_cfd_txb_trtx_conf            (w_cfd_txb_trtx_conf),
@@ -3050,28 +3344,28 @@ module m_canfd_top #(
     .i_cfd_dma_sts_txe_fl           (w_flush[3]),
     .i_cfd_dma_sts_rx1_fl           (w_flush[1]),
     .i_cfd_dma_sts_rx0_fl           (w_flush[0]),
-    .i_cfd_dma_sts_txe_req          (w_req_status[3]),
-    .i_cfd_dma_sts_tx_req           (w_req_status[2]),
-    .i_cfd_dma_sts_rx1_req          (w_req_status[1]),
-    .i_cfd_dma_sts_rx0_req          (w_req_status[0]),
+    .i_cfd_dma_sts_txe_req          (w_req_sts[3]),
+    .i_cfd_dma_sts_tx_req           (w_req_sts[2]),
+    .i_cfd_dma_sts_rx1_req          (w_req_sts[1]),
+    .i_cfd_dma_sts_rx0_req          (w_req_sts[0]),
     .o_cfd_txb_fail_fail            (w_cfd_txb_fail_fail),
-    .i_hw_wdata_cfd_txb_fail_fail   (w_fail_hw_wdata),
-    .i_hw_we_cfd_txb_fail_fail      (w_fail_hw_we),
+    .i_hw_set_cfd_txb_fail_fail     (w_fail_hw_set),
+    .i_hw_clr_cfd_txb_fail_fail     (w_txb_sts_hw_clr),
     .o_cfd_txp_cfg_exp_en           (w_cfd_txp_cfg_exp_en),
     .o_cfd_txp_cfg_prio_mode        (w_cfd_txp_cfg_prio_mode),
     .o_cfd_pn_cfg_pn_on             (w_cfd_pn_cfg_pn_on),
     .o_cfd_dom_cfg_dom_lim          (w_cfd_dom_cfg_dom_lim),
-    .o_cfd_wksrc_slp_blk            (),
+    .o_cfd_wksrc_slp_blk            (w_unused_cfd_wksrc_slp_blk),
     .i_hw_wdata_cfd_wksrc_slp_blk   (w_sts_bus[127]),
     .i_hw_we_cfd_wksrc_slp_blk      (w_wksrc_we_bus[3]),
     .i_cfd_wksrc_wuf_idx            (w_sts_bus[46:43]),
-    .o_cfd_wksrc_src_wuf            (),
+    .o_cfd_wksrc_src_wuf            (w_unused_cfd_wksrc_src_wuf),
     .i_hw_wdata_cfd_wksrc_src_wuf   (w_sts_bus[128]),
     .i_hw_we_cfd_wksrc_src_wuf      (w_wksrc_we_bus[2]),
-    .o_cfd_wksrc_src_trcv           (),
+    .o_cfd_wksrc_src_trcv           (w_unused_cfd_wksrc_src_trcv),
     .i_hw_wdata_cfd_wksrc_src_trcv  (w_sts_bus[129]),
     .i_hw_we_cfd_wksrc_src_trcv     (w_wksrc_we_bus[1]),
-    .o_cfd_wksrc_src_bus            (),
+    .o_cfd_wksrc_src_bus            (w_unused_cfd_wksrc_src_bus),
     .i_hw_wdata_cfd_wksrc_src_bus   (w_sts_bus[130]),
     .i_hw_we_cfd_wksrc_src_bus      (w_wksrc_we_bus[0]),
     .o_cfd_pnf_id_pnf_on            (w_cfd_pnf_id_pnf_on),
@@ -3350,7 +3644,7 @@ module m_canfd_top #(
     .o_cfd_ctrl_init_stp_en         (w_cfd_ctrl_init_stp_en),
     .o_cfd_ctrl_init_bo_en          (w_cfd_ctrl_init_bo_en),
     .i_hw_wdata_cfd_ctrl_init       (1'b1),
-    .i_hw_we_cfd_ctrl_init          (w_init_set_bus),
+    .i_hw_we_cfd_ctrl_init          (w_init_set_bus | reg_init_req_bus | w_tt_s3_bus),
     .o_cfd_pn_cfg_pnf_upd           (w_cfd_pn_cfg_pnf_upd),
     .i_hw_wdata_cfd_pn_cfg_pnf_upd  (1'b0),
     .i_hw_we_cfd_pn_cfg_pnf_upd     (w_pnf_done_bus)
@@ -3358,7 +3652,8 @@ module m_canfd_top #(
 
   // Merges the timing correction flag of the bit-timing leaf and the bus-off recovery correcti
   m_canfd_cfgfix u_cfgfix (
-    .i_btl_cfg_fix (w_cfg_fix_event),
+    // BUG-117: held while the timing tuple is invalid
+    .i_btl_cfg_fix (w_cfg_fix_event | ~w_timing_cfg_valid),
     .i_eml_cfg_fix (w_eml_cfg_fix_event),
     .o_cfg_fix     (w_cfg_fix)
   );
@@ -3375,7 +3670,8 @@ module m_canfd_top #(
     .o_wake_trcv_event (w_wake_trcv_event)
   );
 
-  // Transmit permission of the power module (CAN domain) as a level for the BUS-domain transmit handler:
+  // Transmit permission of the power module (CAN domain) as a level for the BUS-domain transmit
+  // handler:
   // admission only. The authoritative start gate stays in the CAN domain (w_bsp_tx_permit), so the
   // synchronization delay cannot start a frame outside its window (RV-010, DEC-171)
   // The permission is a decode of the power state and INIT: it is registered in the CAN domain
@@ -3397,25 +3693,35 @@ module m_canfd_top #(
     .o_data      (w_tx_permit_bus)
   );
 
-  // BUS clock stop acknowledge (REQ-PWR-008, DEC-171): the synchronized CAN-domain stop condition and the
-  // drained BUS domain: Tx handler idle (no request, fetch, result or event write), Rx handler idle, Rx frame
-  // FIFO empty, no message RAM request outstanding, no soft reset running and no APB access in progress.
+  // BUS clock stop acknowledge (REQ-PWR-008, DEC-171): the synchronized CAN-domain stop condition
+  // and the
+  // drained BUS domain: Tx handler idle (no request, fetch, result or event write), Rx handler
+  // idle, Rx frame
+  // FIFO empty, no message RAM request outstanding, no soft reset running and no APB access in
+  // progress.
   // The level is registered in the BUS domain and keeps its value while i_clk_bus is stopped.
   assign w_bus_quiet = w_idle_bus & w_rxh_idle_bus & w_rx_fifo_empty_bus & ~o_mram_req &
                        ~w_soft_rst_busy_bus & ~i_apb_psel;
+
+  // Registered acknowledge level.
   always_ff @(posedge i_clk_bus, negedge w_rst_n_bus) begin : p_ff_clk_stop_ack_bus
     if (!w_rst_n_bus)
       reg_clk_stop_ack_bus <= 1'b0;
     else
       reg_clk_stop_ack_bus <= w_clk_stop_ack_cdc & w_bus_quiet;
   end
+
+  // Clock stop acknowledge output.
   assign o_clk_stop_ack = reg_clk_stop_ack_bus;
 
-  // The external wake request is the retained CAN-domain level of the power module, so it works with the
-  // BUS clock stopped (REQ-PWR-002, DEC-171); w_wake_bus is its BUS-domain copy for the interrupt and the CSR
+  // The external wake request is the retained CAN-domain level of the power module, so it works
+  // with the
+  // BUS clock stopped (REQ-PWR-002, DEC-171); w_wake_bus is its BUS-domain copy for the interrupt
+  // and the CSR
   assign o_wake_req = w_wake_req;
 
-  // Interrupt cause ram_flt (REQ-MSG-001, DEC-063): the shared interface and both handlers, whose early
+  // Interrupt cause ram_flt (REQ-MSG-001, DEC-063): the shared interface and both handlers, whose
+  // early
   // rejection of an out-of-range element never reaches the interface (DEC-171)
   assign w_ram_fault_cause = w_ram_flt_event | w_cfd_rx_ram_flt_event | w_evt_ram_flt;
 
@@ -3431,5 +3737,156 @@ module m_canfd_top #(
     .i_txh_fault_addr   (w_tx_fault_addr),
     .o_fault_addr       (w_faddr_fault_addr)
   );
+
+  // BUG-215/406/408/411/413/418: illegal parameter values and combinations of HDS section 8 stop
+  // the elaboration
+  // (REQ-PARAM-002); m_canfd_txh, m_canfd_rxh and m_canfd_mram check their own parameters.
+  generate
+    if ((PARA_CANFD_NISO_EN == 32'd1) && (PARA_CANFD_FD_EN == 32'd0)) begin : gen_err_niso
+      $error("REQ-PARAM-002: PARA_CANFD_NISO_EN needs PARA_CANFD_FD_EN");
+    end
+    if (PARA_CANFD_TDC_EN != PARA_CANFD_FD_EN) begin : gen_err_tdc
+      $error("REQ-PARAM-002: PARA_CANFD_TDC_EN must equal PARA_CANFD_FD_EN");
+    end
+    if ((PARA_CANFD_TS_EXT_EN == 32'd1) && (PARA_CANFD_TS_EN == 32'd0)) begin : gen_err_ts_ext
+      $error("REQ-PARAM-002: PARA_CANFD_TS_EXT_EN needs PARA_CANFD_TS_EN");
+    end
+    if ((PARA_CANFD_TT_L2_EN == 32'd1) && (PARA_CANFD_TT_EN == 32'd0)) begin : gen_err_tt_l2
+      $error("REQ-PARAM-002: PARA_CANFD_TT_L2_EN needs PARA_CANFD_TT_EN");
+    end
+    if ((PARA_CANFD_TT_EXTSYNC_EN == 32'd1) && (PARA_CANFD_TT_L2_EN == 32'd0)) begin : gen_err_extsync
+      $error("REQ-PARAM-002: PARA_CANFD_TT_EXTSYNC_EN needs PARA_CANFD_TT_L2_EN");
+    end
+    // TS_W = 64 is illegal (D7)
+    if ((PARA_CANFD_TS_W != LPARA_CANFD_TS_W_MIN) && (PARA_CANFD_TS_W != LPARA_CANFD_TS_W_MAX)) begin : gen_err_ts_w
+      $error("REQ-PARAM-002: PARA_CANFD_TS_W must be 16 or 32");
+    end
+    if ((PARA_CANFD_PN_NUM < 32'd1) || (PARA_CANFD_PN_NUM > LPARA_CANFD_PN_NUM_MAX)) begin : gen_err_pn_num
+      $error("REQ-PARAM-002: PARA_CANFD_PN_NUM must be 1 to 8");
+    end
+    if ((PARA_CANFD_TT_EN == 32'd1) && ((PARA_CANFD_TRIG_NUM < 32'd1) || (PARA_CANFD_TRIG_NUM > LPARA_CANFD_TRIG_NUM_MAX))) begin : gen_err_trig_num
+      $error("REQ-PARAM-002: PARA_CANFD_TRIG_NUM must be 1 to 64 with TT");
+    end
+    if (PARA_CANFD_DMA_HS > 32'd1) begin : gen_err_dma_hs
+      $error("REQ-PARAM-002: PARA_CANFD_DMA_HS must be 0 or 1");
+    end
+    if ((PARA_CANFD_DATA_MAX > LPARA_CANFD_CC_DATA_MAX) && (PARA_CANFD_FD_EN == 32'd0)) begin : gen_err_data_fd
+      $error("REQ-PARAM-002: PARA_CANFD_DATA_MAX above 8 needs PARA_CANFD_FD_EN");
+    end
+    if (PARA_CANFD_SAF_LEVEL > LPARA_CANFD_SAF_LEVEL_MAX) begin : gen_err_saf_level
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_LEVEL must be 0 to 2");
+    end
+    if ((PARA_CANFD_SAF_TRG_EN == 32'd1) && (PARA_CANFD_TT_EN == 32'd0)) begin : gen_err_saf_trg
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_TRG_EN needs PARA_CANFD_TT_EN");
+    end
+    if ((PARA_CANFD_SAF_DMA_EN == 32'd1) && (PARA_CANFD_DMA_EN == 32'd0)) begin : gen_err_saf_dma
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_DMA_EN needs PARA_CANFD_DMA_EN");
+    end
+    if ((PARA_CANFD_SAF_AUTO_MASK > LPARA_CANFD_SAF_MASK_MAX) ||
+        ((PARA_CANFD_SAF_AUTO_MASK[13:0] & ~LPARA_CANFD_SAF_BUILD[13:0]) != 14'd0)) begin : gen_err_auto_mask
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_AUTO_MASK has a bit of a mechanism that is not built");
+    end
+    if ((PARA_CANFD_RXHOLD_DEPTH < LPARA_CANFD_RXHOLD_MIN) ||
+        ((PARA_CANFD_RXHOLD_DEPTH & (PARA_CANFD_RXHOLD_DEPTH - 32'd1)) != 32'd0)) begin : gen_err_rxhold
+      $error("REQ-PARAM-002: PARA_CANFD_RXHOLD_DEPTH must be a power of two of at least 2");
+    end
+    // Any option parameter (and the cell selection) other than 0 or 1
+    if (PARA_CANFD_FD_EN > 32'd1) begin : gen_err_fd_en
+      $error("REQ-PARAM-002: PARA_CANFD_FD_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_NISO_EN > 32'd1) begin : gen_err_niso_en
+      $error("REQ-PARAM-002: PARA_CANFD_NISO_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_RTR_EN > 32'd1) begin : gen_err_rtr_en
+      $error("REQ-PARAM-002: PARA_CANFD_RTR_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_TDC_EN > 32'd1) begin : gen_err_tdc_en
+      $error("REQ-PARAM-002: PARA_CANFD_TDC_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_TXEVT_EN > 32'd1) begin : gen_err_txevt_en
+      $error("REQ-PARAM-002: PARA_CANFD_TXEVT_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_TRTX_EN > 32'd1) begin : gen_err_trtx_en
+      $error("REQ-PARAM-002: PARA_CANFD_TRTX_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_TS_EN > 32'd1) begin : gen_err_ts_en
+      $error("REQ-PARAM-002: PARA_CANFD_TS_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_TS_EXT_EN > 32'd1) begin : gen_err_ts_ext_en
+      $error("REQ-PARAM-002: PARA_CANFD_TS_EXT_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_TOUT_EN > 32'd1) begin : gen_err_tout_en
+      $error("REQ-PARAM-002: PARA_CANFD_TOUT_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_DMA_EN > 32'd1) begin : gen_err_dma_en
+      $error("REQ-PARAM-002: PARA_CANFD_DMA_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_PN_EN > 32'd1) begin : gen_err_pn_en
+      $error("REQ-PARAM-002: PARA_CANFD_PN_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_TT_EN > 32'd1) begin : gen_err_tt_en
+      $error("REQ-PARAM-002: PARA_CANFD_TT_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_TT_L2_EN > 32'd1) begin : gen_err_tt_l2_en
+      $error("REQ-PARAM-002: PARA_CANFD_TT_L2_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_TT_EXTSYNC_EN > 32'd1) begin : gen_err_tt_extsync_en
+      $error("REQ-PARAM-002: PARA_CANFD_TT_EXTSYNC_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_RED_EN > 32'd1) begin : gen_err_red_en
+      $error("REQ-PARAM-002: PARA_CANFD_RED_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_IRQ_INJ_EN > 32'd1) begin : gen_err_irq_inj_en
+      $error("REQ-PARAM-002: PARA_CANFD_IRQ_INJ_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_SAF_RAM_EN > 32'd1) begin : gen_err_saf_ram_en
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_RAM_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_SAF_WDT_EN > 32'd1) begin : gen_err_saf_wdt_en
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_WDT_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_SAF_REG_EN > 32'd1) begin : gen_err_saf_reg_en
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_REG_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_SAF_LOCK_EN > 32'd1) begin : gen_err_saf_lock_en
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_LOCK_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_SAF_CLK_EN > 32'd1) begin : gen_err_saf_clk_en
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_CLK_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_SAF_CNT_EN > 32'd1) begin : gen_err_saf_cnt_en
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_CNT_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_SAF_FSM_EN > 32'd1) begin : gen_err_saf_fsm_en
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_FSM_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_SAF_E2E_EN > 32'd1) begin : gen_err_saf_e2e_en
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_E2E_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_SAF_TXC_EN > 32'd1) begin : gen_err_saf_txc_en
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_TXC_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_SAF_TRG_EN > 32'd1) begin : gen_err_saf_trg_en
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_TRG_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_SAF_DMA_EN > 32'd1) begin : gen_err_saf_dma_en
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_DMA_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_SAF_INJ_EN > 32'd1) begin : gen_err_saf_inj_en
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_INJ_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_SAF_DUP_EN > 32'd1) begin : gen_err_saf_dup_en
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_DUP_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_SAF_DUP_HELD_EN > 32'd1) begin : gen_err_saf_dup_held_en
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_DUP_HELD_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_SAF_SAN_EN > 32'd1) begin : gen_err_saf_san_en
+      $error("REQ-PARAM-002: PARA_CANFD_SAF_SAN_EN must be 0 or 1");
+    end
+    if (PARA_CANFD_CELL_TYPE > 32'd1) begin : gen_err_cell_type
+      $error("REQ-PARAM-002: PARA_CANFD_CELL_TYPE must be 0 or 1");
+    end
+  endgenerate
 
 endmodule

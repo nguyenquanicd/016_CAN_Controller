@@ -1,0 +1,8 @@
+Testcase:              `tb_sys_boff` extended with `efbi` = 1 and a 1-tq dominant glitch during recovery, plus a case with the bus traffic offset by half a bit at the start of recover
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_bsp.sv:546, m_canfd_bsp.sv:773
+RESULT: READY BUG-102 (Fix RTL)

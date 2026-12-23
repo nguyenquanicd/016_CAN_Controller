@@ -1,0 +1,8 @@
+Testcase:              directed test with a dominant injection in intermission bit 1 (and bit 2) then measure recessive bits between the overload delimiter and the next SOF (expect 3)
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       m_canfd_bsp.sv:1580, m_canfd_bsp.sv:1650, m_canfd_bsp.sv:611
+RESULT: READY BUG-105 (Fix RTL)

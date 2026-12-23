@@ -1,0 +1,6 @@
+### similar /SVA-0\d\d/ (rc=0)
+RESULT: 0 hits in 143 files
+
+### similar /assert\s+property/ (rc=0)
+RESULT: 0 hits in 143 files
+

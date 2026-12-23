@@ -1,0 +1,37 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-409_before_1",
+      "test": "pwr_b4_stopack_tx",
+      "config": "unit default",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-409_before_2",
+      "test": "pwr_b4_stopack_pn",
+      "config": "unit default",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "regression_pwr_b4_stopack_tx_20261222T185916_560919Z",
+      "test": "pwr_b4_stopack_tx",
+      "config": "unit default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "regression_pwr_b4_stopack_pn_20261222T185930_240639Z",
+      "test": "pwr_b4_stopack_pn",
+      "config": "unit default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

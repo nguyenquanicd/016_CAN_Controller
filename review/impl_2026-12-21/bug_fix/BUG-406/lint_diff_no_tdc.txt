@@ -1,0 +1,1 @@
+BUG-406 no_tdc: no after config (illegal since BUG-411)

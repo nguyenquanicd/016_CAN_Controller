@@ -1,0 +1,8 @@
+Testcase:              Directed test with base id `0x123` and `header0[17:0]=0x3FFFF` against extended `0x123<<18 / 0`.
+Seed:                  1 (directed)
+Reproduction:          To be recorded by the fix in the run ledger (WSL Ubuntu-24.04, Verilator 5.020)
+Classification:        RTL defect
+Engineer Confirmation: Fix RTL
+Status:                Open
+Root-cause refs:       rtl/m_canfd_txh.sv:530
+RESULT: READY BUG-211 (Fix RTL)
