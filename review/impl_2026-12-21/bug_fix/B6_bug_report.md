@@ -4,9 +4,9 @@
 |---|---|
 | Document | `review/impl_2026-12-21/bug_fix/B6_bug_report.md` |
 | IP | 016_CAN_Controller |
-| Version | 0.3 |
+| Version | 0.4 |
 | Date | 2026-12-24 |
-| Status | 12 of 19 closed |
+| Status | 15 of 19 closed |
 | Author | Claude (review), decisions by Nguyen Quan |
 
 ## 1. Index
@@ -17,10 +17,10 @@
 | BUG-602 | The assertions of the group (SVA-007, 015, 021, 026, 027, 028) do not exist | High | Testbench defect | Fix RTL | Fix RTL | Closed |
 | BUG-603 | No directed testbench carries TEST-040, TEST-050, TEST-064 and TEST-061; TEC/REC | High | Testbench defect | Fix RTL | Fix RTL | Closed |
 | BUG-604 | Frame-engine error counting in sleep is documented but not tested | Low | Testbench defect | Fix RTL | Fix RTL | Closed |
-| BUG-605 | Verification evidence for the MSG requirements is largely missing | High | Testbench defect | Fix RTL | Fix RTL | Fixed - awaiting commit |
+| BUG-605 | Verification evidence for the MSG requirements is largely missing | High | Testbench defect | Fix RTL | Fix RTL | Closed |
 | BUG-606 | CFG-MIN and the parameter extremes are not covered by simulation (REQ-VER-002) | High | Testbench defect | Fix RTL | Fix RTL | Closed |
 | BUG-607 | No test selects the safety level presets | High | Testbench defect | Fix RTL | Fix RTL | Closed |
-| BUG-608 | Verification evidence for the TT requirements is thin | Medium | Testbench defect | Fix RTL | Fix RTL | Fixed - awaiting commit |
+| BUG-608 | Verification evidence for the TT requirements is thin | Medium | Testbench defect | Fix RTL | Fix RTL | Closed |
 | BUG-609 | The RTL rule check fails on the current RTL (REQ-RTL-001) | High | Tool or flow issue | Fix RTL | Fix RTL | Fixed except the listed rows - committed on fix/impl-2026-12-21 |
 | BUG-610 | RTL rule check fails with 266 errors and no waiver | High | Tool or flow issue | Fix RTL | Fix RTL | Fixed except the listed rows - committed on fix/impl-2026-12-21 |
 | BUG-611 | Lint, rule-check, CDC and RDC evidence is older than the RTL | High | Tool or flow issue | Fix RTL | Fix RTL | Open (CDC and RDC run missing) |
@@ -31,11 +31,11 @@
 | BUG-616 | Encoding of cfd_tt_clk.sws: the RTL does not follow the CSR description | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
 | BUG-617 | spec/regs_canfd.json lags the generated register block: cfd_ctrl.init_stp_en, init_bo_en, cfd_pn_cfg.pnf_upd missing, cfd_ctrl.init rw instead of rwi | Low | Specification defect | Update document | Pending | Open |
 | BUG-619 | FIFO get index stays on a buffer that left the FIFO without success, so a re-request overtakes older requests | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
-| BUG-620 | NumAct is limited to 17 bits: the level-2 drift compensation is rejected with gte for a fast slave with a large NumCfg | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - awaiting commit |
+| BUG-620 | NumAct is limited to 17 bits: the level-2 drift compensation is rejected with gte for a fast slave with a large NumCfg | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
 
 ## 2. Summary
 
-**Status on 2026-12-25: 12 of 19 bugs Closed; not closed: BUG-605, BUG-608 and BUG-620 (fixed, awaiting commit), BUG-609, BUG-610, BUG-611, BUG-617. Fix commit c0261b7, merged into main by b1ea66d.** The paragraphs below are the earlier history.
+**Status on 2026-12-25: 15 of 19 bugs Closed; not closed: BUG-609, BUG-610, BUG-611, BUG-617. Fix commit c0261b7, merged into main by b1ea66d; BUG-605, BUG-608 and BUG-620: commit 8952a7c on branch test/bug-605-608, not merged yet.** The paragraphs below are the earlier history.
 
 Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). BUG-612 (new, RTL): Fixed - awaiting commit. BUG-613 and BUG-614 (new, RTL, found by the coverage closure COV-A on 2026-12-23): Fixed - awaiting commit. BUG-619 (new, RTL, found by the B6-X model compare tb_b6x_txh on 2026-12-23): Fixed - awaiting commit. BUG-615 and BUG-616 (new, found by the coverage closure COV-B on 2026-12-23): BUG-615 Update document (the RTL follows HDS DEC-159; the CSR description is corrected in the B4 workbook regeneration), BUG-616 Fix RTL (3 case labels), Fixed - awaiting commit; both decided under the standing directives of 2026-12-22 and the session goal of 2026-12-23. BUG-617 (new, found by the coverage closure COV-C on 2026-12-23, register description only, no RTL change): Open, for the B4 workbook regeneration. BUG-606 and BUG-607: Fixed - awaiting commit (2026-12-24). BUG-605 and BUG-608: partly done. Regression of 2026-12-24 on the integrated RTL: 208 of 208 unit tests and 65 of 65 system builds pass. The other rows: see the index. Decisions recorded by Nguyen Quan on 2026-12-22 ("fix all RTL bugs; update the HDS so that RTL and HDS agree").
 
@@ -148,8 +148,8 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Partly done (2026-12-23). Transmit and receive handler evidence added: `b6x_txh_cmp` (TEST-044), `b6x_txh_retry` (TEST-045), `b6x_txh_budget` (TEST-046), `b6x_rxh_cmp` (TEST-042, TEST-014, TEST-019), `b6x_rxh_budget` (TEST-043) against the extended `can_tx_model.py` / `can_rx_model.py` (vectors generated at run time); all PASS (`logs/b6x_reg.txt` of the session). Fault detection: mutants of the transmit key, the Rx generator, lost arbitration and the CDC overrun are caught (session `data/b6x_build/m_*`). Found BUG-619 (fixed). Completed 2026-12-25: requirement-to-test table REQ-MSG-001 to 022 in DV spec 7.2.10; HDS traceability of REQ-MSG-007 and REQ-MSG-018 corrected; new assertions SVA-003 (memory port), SVA-018 (Tx requests, trigger-transmit confirmation, Tx event section, clear cause) and REQ-MSG-021 (unused bundle bits) in `verification/sva/canfd_sva_bind.sv`. On the RTL: 10 unit runs of the transmit handler and the memory interface and 12 system tests PASS without an assertion failure; every new assertion is caught by a mutant (9 mutants). SVA-019 is not written; the budget is measured by `b6x_txh_budget` instead. The work found BUG-619. Commit pending. |
-| Status | Fixed - awaiting commit |
+| Resolution | Partly done (2026-12-23). Transmit and receive handler evidence added: `b6x_txh_cmp` (TEST-044), `b6x_txh_retry` (TEST-045), `b6x_txh_budget` (TEST-046), `b6x_rxh_cmp` (TEST-042, TEST-014, TEST-019), `b6x_rxh_budget` (TEST-043) against the extended `can_tx_model.py` / `can_rx_model.py` (vectors generated at run time); all PASS (`logs/b6x_reg.txt` of the session). Fault detection: mutants of the transmit key, the Rx generator, lost arbitration and the CDC overrun are caught (session `data/b6x_build/m_*`). Found BUG-619 (fixed). Completed 2026-12-25: requirement-to-test table REQ-MSG-001 to 022 in DV spec 7.2.10; HDS traceability of REQ-MSG-007 and REQ-MSG-018 corrected; new assertions SVA-003 (memory port), SVA-018 (Tx requests, trigger-transmit confirmation, Tx event section, clear cause) and REQ-MSG-021 (unused bundle bits) in `verification/sva/canfd_sva_bind.sv`. On the RTL: 10 unit runs of the transmit handler and the memory interface and 12 system tests PASS without an assertion failure; every new assertion is caught by a mutant (9 mutants). SVA-019 is not written; the budget is measured by `b6x_txh_budget` instead. The work found BUG-619. Commit 8952a7c on branch test/bug-605-608, not merged yet. Fail-before / pass-after pair: the test `b6x_txh_retry` added for this bug, ledger `BUG-619/runs.json` (`BUG-619_before_1` FAIL, `BUG-619_after_1` PASS). |
+| Status | Closed |
 
 ### BUG-606 CFG-MIN and the parameter extremes are not covered by simulation (REQ-VER-002)
 
@@ -214,8 +214,8 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Unit tests b6x_tt_seq, b6x_tt_ntu, b6x_tt_ntu_l2 and b6x_tt_drift added. Completed 2026-12-25: level-2 system test `tb_sys_ttl2` (SYS-C-43, a master and two slaves at +2000 and -2000 ppm; drift compensation, SDL limit, `gte`, Disc bit, preset, wrap), 58 checks PASS with NumCfg 96000 and 131040; it is in `system_tests.txt`. The Confirm items of PB-42 to PB-47 and PB-50 to PB-52 are tested by the `tt_b3_*` and B2/B3 tests of the closed bugs. The work found BUG-620. Every TT row TEST-051 to TEST-057 and TEST-072 to TEST-081 is mapped to its tests in DV spec 7.2.11; the missing checks were added to `tb_bsp_ttref_b3`, `tb_covb_cdc`, `tb_covb_tt` and `tb_tt_miss_b3` (all PASS; seven RTL mutants are caught). Commit pending. |
-| Status | Fixed - awaiting commit |
+| Resolution | Unit tests b6x_tt_seq, b6x_tt_ntu, b6x_tt_ntu_l2 and b6x_tt_drift added. Completed 2026-12-25: level-2 system test `tb_sys_ttl2` (SYS-C-43, a master and two slaves at +2000 and -2000 ppm; drift compensation, SDL limit, `gte`, Disc bit, preset, wrap), 58 checks PASS with NumCfg 96000 and 131040; it is in `system_tests.txt`. The Confirm items of PB-42 to PB-47 and PB-50 to PB-52 are tested by the `tt_b3_*` and B2/B3 tests of the closed bugs. The work found BUG-620. Every TT row TEST-051 to TEST-057 and TEST-072 to TEST-081 is mapped to its tests in DV spec 7.2.11; the missing checks were added to `tb_bsp_ttref_b3`, `tb_covb_cdc`, `tb_covb_tt` and `tb_tt_miss_b3` (all PASS; seven RTL mutants are caught). Commit 8952a7c on branch test/bug-605-608, not merged yet. Fail-before / pass-after pair: the test `tb_sys_ttl2` added for this bug, ledger `BUG-620/runs.json` (`BUG-620_before_sys` FAIL, `BUG-620_after_sys` PASS). |
+| Status | Closed |
 
 ### BUG-609 The RTL rule check fails on the current RTL (REQ-RTL-001)
 
@@ -456,8 +456,8 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-24 |
-| Resolution | `rtl/m_canfd_tt.sv`: widths only, and one more divider step (34 CAN clocks). HDS 10.13.8 updated. Decision basis: session goal "auto fix bugs with less RTL changes"; not approved individually. Commit pending. |
-| Status | Fixed - awaiting commit |
+| Resolution | `rtl/m_canfd_tt.sv`: widths only, and one more divider step (34 CAN clocks). HDS 10.13.8 updated. Decision basis: session goal "auto fix bugs with less RTL changes"; not approved individually. Commit 8952a7c on branch test/bug-605-608, not merged yet. Ledger `BUG-620/runs.json` (runs check PASS): `BUG-620_before_1` FAIL, `BUG-620_after_1` PASS. Unit regression of the commit: 216 of 216 PASS (215 in WSL; `param_elab` on Windows, because WSL has no yosys-slang). |
+| Status | Closed |
 
 ## 4. Closing rules
 
