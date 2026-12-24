@@ -114,6 +114,13 @@
     $display("BUSMON-SB NOTE: declared %0d: TT reference messages ref_id %h (priority bits free), DLC %0d, %0d basic cycles: %s",
              sb_decl.size() - 1, ref_id, rdlc, ncycles, why);
   endfunction
+  // level 2 (BUG-608): as sb_declare_tt_ref, but byte 1 = {NTU_Res[7:5], 0000, Disc} and bytes 2, 3 = Master_Ref_Mark are free
+  function automatic void sb_declare_tt_ref_l2(input logic [10:0] ref_id, input logic [3:0] rdlc, input int ncycles,
+                                               input string why);
+    sb_decl.push_back('{kind: 3, id: ref_id, dlc: rdlc, arg: ncycles, t0: $realtime, t1: 1.0e18, why: why, hits: 0});
+    $display("BUSMON-SB NOTE: declared %0d: level-2 TT reference messages ref_id %h (priority bits free), DLC %0d, %0d basic cycles: %s",
+             sb_decl.size() - 1, ref_id, rdlc, ncycles, why);
+  endfunction
   function automatic int sb_declare_corrupt(input logic [10:0] id, input int max_bits, input string why);
     sb_decl.push_back('{kind: 2, id: id, dlc: 4'd0, arg: max_bits, t0: $realtime, t1: 1.0e18, why: why, hits: 0});
     $display("BUSMON-SB NOTE: declared %0d at %0.1f ns: frame %h corrupted on purpose (1 to %0d data bits): %s",
@@ -175,13 +182,14 @@
     why_not = "";
     for (int i = 0; i < sb_decl.size(); i++) begin
       if (t_sof < sb_decl[i].t0 || t_sof > sb_decl[i].t1) continue;
-      if (sb_decl[i].kind == 1) begin
+      if (sb_decl[i].kind == 1 || sb_decl[i].kind == 3) begin
         int nb;
         bit ok;
         if (xtd || fdf || id29[17:0] != 18'd0 || id29[28:21] != sb_decl[i].id[10:3]) continue;
         nb = rtr ? 0 : dlc_bytes(dlc, 1'b0);
         ok = !rtr && dlc == sb_decl[i].dlc && nb >= 1 && data[6] == 1'b0 && int'(data[5:0]) < sb_decl[i].arg;
-        for (int k = 1; k < nb; k++) if (data[8 * k +: 8] != 8'h00) ok = 0;
+        for (int k = (sb_decl[i].kind == 3) ? 4 : 1; k < nb; k++) if (data[8 * k +: 8] != 8'h00) ok = 0;
+        if (sb_decl[i].kind == 3 && (nb < 4 || data[12:9] != 4'd0)) ok = 0;
         if (ok) return i;
         why_not = $sformatf("TT reference identifier but content breaks declaration %0d (rtr %b dlc %0d byte0 %h)", i, rtr, dlc, data[7:0]);
       end else begin

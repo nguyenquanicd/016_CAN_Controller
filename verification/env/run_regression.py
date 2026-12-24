@@ -549,6 +549,8 @@ TESTS += [
      'B6-X TT (TEST-054): network time unit generator, level 2 (BUG-608)'),
     ('b6x_tt_drift', 'tb_b6x_tt', filelist('') + [t('tb_b6x_tt.sv')], ['CASE=3', 'L2=1'], [], check_pass(r'TB PASS'),
      'B6-X TT (TEST-054): level 2 drift compensation -5000 to +5000 ppm, limit SDL (BUG-608)'),
+    ('b6x_tt_drift_max', 'tb_b6x_tt', filelist('') + [t('tb_b6x_tt.sv')], ['CASE=3', 'L2=1', 'NUMCFG3=65504', 'DENOM3=8190'], [],
+     check_pass(r'TB PASS'), 'B6-X TT (TEST-054): level 2 drift compensation with NumCfg 131040, NumAct above 17 bits (BUG-620)'),
 ]
 # --- impl-2026-12-21 B6-X end ---
 # --- impl-2026-12-21 B6-Y begin ---

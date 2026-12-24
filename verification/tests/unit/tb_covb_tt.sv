@@ -80,13 +80,17 @@ module tb_covb_tt #(
   logic [31:0] lat_addr;
   int ram_reads = 0;
   int ram_err_addr = -1;
+  int ram_unc_addr = -1;            // uncorrectable ECC error on this word
+  logic ram_unc = 0;
   always @(posedge clk) begin
     ram_rsp_valid <= 1'b0;
     ram_err <= 1'b0;
+    ram_unc <= 1'b0;
     if (lat_cnt > 0) lat_cnt <= lat_cnt - 1;
     else if (lat_cnt == 0) begin
       ram_rsp_valid <= 1'b1; ram_rdata <= mem[lat_addr[5:0]]; lat_cnt <= -1;
       ram_err <= (int'(lat_addr) == ram_err_addr);
+      ram_unc <= (int'(lat_addr) == ram_unc_addr);
     end else if (rst_n && ram_req) begin
       lat_addr <= ram_addr; lat_cnt <= RAM_LAT; ram_reads <= ram_reads + 1;
     end
@@ -145,7 +149,7 @@ module tb_covb_tt #(
     .i_trig_start(16'd0), .i_trig_num(trig_num), .o_tt_ram_req_can(ram_req),
     .i_tt_ram_req_ready_can(lat_cnt == -1), .o_tt_ram_addr_can(ram_addr), .i_tt_ram_rsp_valid_can(ram_rsp_valid),
     .o_tt_ram_rsp_ready_can(ram_rsp_ready), .i_tt_ram_rdata_can(ram_rdata), .i_tt_ram_err_can(ram_err),
-    .i_tt_ram_err_unc_can(1'b0),
+    .i_tt_ram_err_unc_can(ram_unc),
     .i_rx_frame_valid_can(rx_valid), .i_rx_frame_can(rx_frame), .i_rx_new_data_can('0),
     .i_sof_sample_can(sof_tb | sof_bsp),
     .i_tt_evt_trig(1'b0), .i_tt_swatch_trig(swatch_pin), .i_swe_raw_can(swe_raw), .i_bus_off_can(1'b0),
@@ -452,12 +456,13 @@ module tb_covb_tt #(
           if (ttr_miss[1] === 1'b1) c1++;
         end
         chk(c0 == 1 && c1 == 1, $sformatf("schedule from the reloaded cache: Rx triggers activated %0d / %0d times", c0, c1));
-        // RAM error on word 1 of the load (DEC-097)
+        // RAM error on word 1 of the load (DEC-097); TEST-073: also on word 0, and an uncorrectable ECC error on each
+        for (int v = 0; v < 4; v++) begin
         enter_init();
-        ram_err_addr = 1;
+        if (v < 2) ram_err_addr = 1 - v; else ram_unc_addr = 3 - v;
         clr_ev();
         leave_init();
-        ram_err_addr = -1;
+        ram_err_addr = -1; ram_unc_addr = -1;
         chk(n_ramflt == 1, $sformatf("RAM error during the cache load: %0d RAM fault events", n_ramflt));
         chk(ev[E_CFE] == 0 && tt_fail == 1'b0, $sformatf("no cfe and no tt_fail: cfe %0d tt_fail %b", ev[E_CFE], tt_fail));
         rx_ref(6'd0, 1'b0, 1'b0, 16'h0, s1);
@@ -469,6 +474,7 @@ module tb_covb_tt #(
           if (ttr_miss[1:0] !== 2'b00) c0++;
         end
         chk(c0 == 0, $sformatf("no partial schedule after the RAM error: %0d Rx trigger activations", c0));
+        end
       end
       // ---------------------------------------------------------------- level 2 global time (10.13.8)
       4: begin
@@ -714,6 +720,29 @@ module tb_covb_tt #(
         wait_ctime(16'd75, 100);
         chk(ev[E_WTR] == 1 && tt_fail == 1'b1 && elev == 2'd3,
             $sformatf("no reference by the Watch_Trigger_Gap: wtr %0d tt_fail %b level %0d", ev[E_WTR], tt_fail, elev));
+        // TEST-055: the strict mode (tt_mode 2) ignores Next_is_Gap in a slave and does not send it as master (REQ-TT-014)
+        enter_init(); clr_ev();
+        tt_mode = 2;
+        leave_init();
+        rx_ref(6'd0, 1'b0, 1'b0, 16'h0, s1);
+        ntu(20);
+        rx_ref(6'd0, 1'b1, 1'b0, 16'h0, s1);
+        wait_ctime(16'd65, 100);
+        chk(in_gap == 1'b0 && ev[E_GAP] == 0 && ev[E_WTR] == 1,
+            $sformatf("strict mode slave, Next_is_Gap = 1: in_gap %b gap %0d wtr %0d, expected 0 0 1", in_gap, ev[E_GAP], ev[E_WTR]));
+        enter_init(); clr_ev();
+        tm_en = 1; rdlc = 4'd1;
+        mem[0] = trig(T_REF, 6'd0, 7'd0, 16'd40); mem[1] = trig(T_WATCH, 6'd0, 7'd0, 16'd60); trig_num = 2;
+        leave_init();
+        c0 = n_sent;
+        wait_sent(c0 + 2, 200); wait_result();
+        @(negedge clk) gap_nig = 1;
+        repeat (4) @(negedge clk);
+        gap_nig = 0;
+        wait_sent(c0 + 4, 200); wait_result();
+        chk(sent[c0 + 2][135] == 1'b0 && sent[c0 + 3][135] == 1'b0 && ev[E_GAP] == 0 && in_gap == 1'b0,
+            $sformatf("strict mode master, nig written: Next_is_Gap %b %b, %0d gap events, expected 0 0 0", sent[c0 + 2][135],
+                      sent[c0 + 3][135], ev[E_GAP]));
       end
       // ---------------------------------------------------------------- application watchdog (REQ-TT-008)
       11: begin

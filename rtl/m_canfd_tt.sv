@@ -94,7 +94,7 @@ module m_canfd_tt #(
   localparam logic [31:0] LPARA_REF_DLC_MAX = 32'd8,
   localparam logic [31:0] LPARA_REF_DLC_L2_MIN = 32'd4,
   localparam logic [31:0] LPARA_SDL_EXP_BASE = 32'd5,
-  localparam logic [31:0] LPARA_DRIFT_DIV_CYCLES = 32'd33,
+  localparam logic [31:0] LPARA_DRIFT_DIV_CYCLES = 32'd34,
   localparam logic [31:0] LPARA_TIME_SRC_GLOBAL = 32'd2,
   localparam logic [31:0] LPARA_SWATCH_SRC_CYCLE = 32'd2,
   localparam logic [31:0] LPARA_SWATCH_SRC_GLOBAL = 32'd3,
@@ -245,7 +245,7 @@ module m_canfd_tt #(
   logic reg_cache_rsp_drop;
   logic reg_cache_valid;
   logic reg_init_d;
-  logic [16:0] reg_num_act;
+  logic [17:0] reg_num_act;         // NumCfg + SDL (up to 131071 + 4096) needs 18 bits (BUG-620)
   logic [17:0] reg_ntu_acc;
   logic [2:0] reg_micro_cnt;
   logic [15:0] reg_local_time;
@@ -263,10 +263,10 @@ module m_canfd_tt #(
   logic [15:0] reg_prev_master_mark;
   logic reg_ref_history_valid;
   logic reg_drift_busy;
-  logic [32:0] reg_drift_dividend;
+  logic [33:0] reg_drift_dividend;
   logic [15:0] reg_drift_divisor;
   logic [15:0] reg_drift_remainder;
-  logic [31:0] reg_drift_quotient;
+  logic [32:0] reg_drift_quotient;
   logic [5:0] reg_drift_count;
   logic [5:0] reg_cycle_count;
   logic [7:0] reg_tx_count_matrix;
@@ -345,14 +345,14 @@ module m_canfd_tt #(
   logic [15:0] w_ref_master_mark;
   logic [15:0] w_drift_d_local;
   logic [15:0] w_drift_d_master;
-  logic [32:0] w_drift_product;
+  logic [33:0] w_drift_product;
   logic [16:0] w_div_remainder_shift;
   logic [15:0] w_div_remainder_nxt;
-  logic [32:0] w_div_quotient_nxt;
+  logic [33:0] w_div_quotient_nxt;
   logic w_div_subtract;
-  logic [16:0] w_drift_candidate;
-  logic [16:0] w_drift_delta;
-  logic [16:0] w_drift_sdl;
+  logic [17:0] w_drift_candidate;
+  logic [17:0] w_drift_delta;
+  logic [17:0] w_drift_sdl;
   logic w_rx_ref_match;
   logic w_swatch_edge;
   logic [15:0] w_tmark_value;
@@ -471,7 +471,7 @@ module m_canfd_tt #(
   assign w_matrix_cfg_valid = (w_matrix_len != 7'd0) &
                                ((w_matrix_len & (w_matrix_len - 7'd1)) == 7'd0);
   // Generate fractional microticks and the eight-microtick NTU pulse.
-  assign w_micro_tick = (reg_num_act != 17'd0) & (w_acc_sum >= {2'b00, reg_num_act});
+  assign w_micro_tick = (reg_num_act != 18'd0) & (w_acc_sum >= {1'b0, reg_num_act});
   assign w_ntu_tick = w_micro_tick & (&reg_micro_cnt);
   // TT runs only in a build with TT, with the TT feature enabled and in a time-triggered mode (2 or
   // 3); mode 1 is configuration only and behaves as event-driven CAN (D-318-1)
@@ -570,21 +570,21 @@ module m_canfd_tt #(
   assign w_ref_master_mark = i_rx_frame_can[LPARA_REF_MARK_LSB +: LPARA_REF_MARK_W];
   assign w_drift_d_local = reg_sync_mark - reg_prev_ref_mark;
   assign w_drift_d_master = w_ref_master_mark - reg_prev_master_mark;
-  assign w_drift_product = 33'(reg_num_act) * 33'(w_drift_d_local);
+  assign w_drift_product = 34'(reg_num_act) * 34'(w_drift_d_local);
   // Compute one restoring-division step for the level-2 NumAct compensation.
-  assign w_div_remainder_shift = {reg_drift_remainder, reg_drift_dividend[32]};
+  assign w_div_remainder_shift = {reg_drift_remainder, reg_drift_dividend[33]};
   assign w_div_subtract = (w_div_remainder_shift >= {1'b0, reg_drift_divisor});
   assign w_div_remainder_nxt = 16'(w_div_subtract ?
                                     (w_div_remainder_shift - {1'b0, reg_drift_divisor}) :
                                     w_div_remainder_shift);
   // Shift the quotient and expose the candidate NumAct and its SDL distance.
-  assign w_div_quotient_nxt = {reg_drift_quotient[31:0], w_div_subtract};
+  assign w_div_quotient_nxt = {reg_drift_quotient[32:0], w_div_subtract};
   // Finish the quotient selection and compute its absolute distance from NumCfg.
-  assign w_drift_candidate = w_div_quotient_nxt[16:0];
-  assign w_drift_delta = (w_drift_candidate >= reg_num_cfg) ?
-                         (w_drift_candidate - reg_num_cfg) : (reg_num_cfg - w_drift_candidate);
+  assign w_drift_candidate = w_div_quotient_nxt[17:0];
+  assign w_drift_delta = (w_drift_candidate >= {1'b0, reg_num_cfg}) ?
+                         (w_drift_candidate - {1'b0, reg_num_cfg}) : ({1'b0, reg_num_cfg} - w_drift_candidate);
   // Convert the programmable ldsdl field to its SDL threshold.
-  assign w_drift_sdl = 17'd1 << (4'(i_ldsdl) + 4'(LPARA_SDL_EXP_BASE));
+  assign w_drift_sdl = 18'd1 << (4'(i_ldsdl) + 4'(LPARA_SDL_EXP_BASE));
   // Convert reference marks to local modulo-16-bit elapsed values.
   assign w_offset_target = w_ref_master_mark - reg_sync_mark;
   assign w_offset_err = w_offset_target - reg_global_offset;
@@ -873,7 +873,7 @@ module m_canfd_tt #(
         // Invalidate descriptors retained from an earlier INIT session.
         if (!reg_init_d)
           reg_tx_window_seq <= reg_tx_window_seq + 32'd1;
-        reg_num_act <= w_num_cfg;
+        reg_num_act <= {1'b0, w_num_cfg};
         reg_ntu_acc <= '0;
         reg_micro_cnt <= '0;
         reg_local_time <= '0;
@@ -938,13 +938,13 @@ module m_canfd_tt #(
 
         // Run one restoring-division step per CAN clock for the level-2 NumAct update.
         if (reg_drift_busy) begin
-          reg_drift_dividend <= {reg_drift_dividend[31:0], 1'b0};
+          reg_drift_dividend <= {reg_drift_dividend[32:0], 1'b0};
           reg_drift_remainder <= w_div_remainder_nxt;
-          reg_drift_quotient <= 32'(w_div_quotient_nxt);
+          reg_drift_quotient <= 33'(w_div_quotient_nxt);
           if (reg_drift_count == 6'd1) begin
             reg_drift_busy <= 1'b0;
             reg_drift_count <= '0;
-            if ((w_div_quotient_nxt[32:17] == 16'd0) &&
+            if ((w_div_quotient_nxt[33:18] == 16'd0) &&
                 ((w_drift_delta < w_drift_sdl) ||
                  (w_drift_delta == w_drift_sdl))) begin
               reg_num_act <= w_drift_candidate;
@@ -966,7 +966,7 @@ module m_canfd_tt #(
         if ((PARA_CANFD_TT_EXTSYNC_EN == 32'd1) && w_ecs_rise) begin
           if (reg_master_st == 2'd1) begin
             reg_num_cfg <= {1'b1, i_numcfg_ecs_can};
-            reg_num_act <= {1'b1, i_numcfg_ecs_can};
+            reg_num_act <= {2'b01, i_numcfg_ecs_can};
             reg_ntu_acc <= '0;
           end
           reg_ecs_clear <= 1'b1;
@@ -986,9 +986,9 @@ module m_canfd_tt #(
         end
 
         // Generate eight microticks per NTU; legal ratios allow multiple clocks per tick.
-        if (w_tt_run && i_cdc_ready_can && (i_denom != 14'd0) && (reg_num_act != 17'd0)) begin
+        if (w_tt_run && i_cdc_ready_can && (i_denom != 14'd0) && (reg_num_act != 18'd0)) begin
           if (w_micro_tick) begin
-            reg_ntu_acc <= 18'(w_acc_sum - {2'b00, reg_num_act});
+            reg_ntu_acc <= 18'(w_acc_sum - {1'b0, reg_num_act});
             if (&reg_micro_cnt) begin
               reg_micro_cnt <= '0;
               reg_local_time <= reg_local_time + 16'd1;

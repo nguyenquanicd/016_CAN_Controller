@@ -511,7 +511,7 @@ Stated rationale: "The RAM is the testbench model, so the check does not read th
 
 **Simulation.**
 
-- Timeout `VLSIT_SIM_TIMEOUT_S` (1800) (:44-46).
+- Timeouts: simulation `VLSIT_SIM_TIMEOUT_S` (1800), build `VLSIT_BUILD_TIMEOUT_S` (1200); raise both on a loaded machine.
 - Run arguments from `VLSIT_RUN_ARGS`, plus the coverage file when `VLSIT_COV` is `1` or `line` (:91-93).
 
 **Pass rule** (:110-117). All of these must hold:
@@ -1290,8 +1290,65 @@ The earlier monitor runs `…T114135_812542Z` (clkdev fail=987) and `…T121807_
 | b6x_tt_ntu | tb_b6x_tt | CASE=2 | B6-X TT (TEST-054): network time unit generator, level 1 (BUG-608) |
 | b6x_tt_ntu_l2 | tb_b6x_tt | CASE=2, L2=1 | B6-X TT (TEST-054): network time unit generator, level 2 (BUG-608) |
 | b6x_tt_drift | tb_b6x_tt | CASE=3, L2=1 | B6-X TT (TEST-054): level 2 drift compensation -5000 to +5000 ppm, limit SDL (BUG-608) |
+| b6x_tt_drift_max | tb_b6x_tt | CASE=3, L2=1, NUMCFG3=65504, DENOM3=8190 | The same drifts with NumCfg 131040: a fast slave needs NumAct above 131071 (BUG-620) |
 
 All tests of this table pass on 2026-12-24 (part of the 208 unit tests of section 9.1).
+
+System test of level 2 (BUG-608): `tb_sys_ttl2` (SYS-C-43, TEST-054; REQ-TT-005, 012, 013, 017), build `-DTT_EN_N=1 -DTT_L2_EN_N=1 -DTT_EXTSYNC_EN_N=1`. A time master with an exact clock, a slave at +2000 ppm inside SDL (compensated) and a slave at -2000 ppm above SDL (not compensated, the control of the measurement). SYS-C-43A checks the drift inside a basic cycle, the global time difference, `qcs`, `qgtp`, `gte`, the reference period, mark and count. SYS-C-43B sets the global time with `sgt` and checks the single reference message with Disc, `dis`, the direct alignment, `gtw` and the compensation after it. A second build with `-DNTU_NUMCFG=65504 -DNTU_DENOM=8190 -DNTU_LDSDL=4` (NumCfg 131040, SDL 512) repeats it where NumAct of the fast slave is above 131071 (BUG-620); it fails on the RTL before that fix.
+
+#### 7.2.10 Requirement-to-test table of the message requirements (BUG-605)
+
+Each row names the tests that check the requirement. All unit tests are rows of `run_regression.py`, the `tb_sys_*` tests are in `system_tests.txt`, and the `a_*` names are assertions of `verification/sva/canfd_sva_bind.sv`, active in a build with `--assert`.
+
+| Requirement | HDS test / assertion | Evidence |
+|---|---|---|
+| REQ-MSG-001 | TEST-018, TEST-125; SVA-003 | cova_mram_tt / _nott / _saf / _saf_aw8 (random RAM latency, one word at a time, range rejection); cova_rxh_full S6, cova_txh_ramerr and cova_txh_aw8 (element span beyond the RAM: no write, no index change); tb_sys_rv; a_sva_003_* |
+| REQ-MSG-002 | TEST-018 | cova_rxh_full / _min / _mid S1 and b6x_rxh_cmp (every Rx element word); cova_txh_sizes / _d8 / _d48 (Tx element sizes 8 to 64 bytes) |
+| REQ-MSG-003 | TEST-014 | covb_flt (4000 random cases); b6x_rxh_cmp (lists and actions against can_rx_model.py); tb_sys_flt, tb_sys_b4_cfg |
+| REQ-MSG-004 | TEST-015 | b6x_rxh_cmp; cova_rxh_full S4; tb_sys_fifo; b6y_cfg_min, b6y_cfg_ext |
+| REQ-MSG-005 | TEST-015 | b6x_rxh_cmp; cova_rxh_full S5 (buffers 0 to 63, nd0 / nd1); b2_rxh_209 |
+| REQ-MSG-006 | TEST-016; SVA-005 | b6x_txh_cmp; cova_txh_fifo / _p1 / _p2, cova_txh_buf1; tb_sys_txr; a_sva_005_lowest_key |
+| REQ-MSG-007 | TEST-017, TEST-044, TEST-071; SVA-018 | cova_txh_cancel (cancel in every handler state, late cancel with success, error and lost arbitration); b6x_txh_cmp; b2_txh_207, b2_txh_208; a_sva_018_clear_cause |
+| REQ-MSG-008 | TEST-017 | cova_txh_evt / _evt_w2 / _evt_off (event words, mm16, watermark, full, lost); cova_txh_cancel (event type 10) |
+| REQ-MSG-009 | TEST-033 | cova_txh_trtx / _trtx_off; b6x_txh_cmp; a_sva_018_fetch_confirmed |
+| REQ-MSG-010 | TEST-019; SVA-017 | b6x_rxh_cmp (element complete before the put index); cova_rxh_full S7; b2_rxh_204; a_sva_017_*. The read of a Tx element before its frame: cova_txh_sizes |
+| REQ-MSG-011 | TEST-042 | b6x_rxh_cmp; covb_flt |
+| REQ-MSG-012 | TEST-042; SVA-017 | b6x_rxh_cmp (overwrite FIFOs, generation); b2_rxh_204; a_sva_017_commit_gen_even |
+| REQ-MSG-013 | TEST-042, TEST-043 | b6x_rxh_budget (third frame dropped whole, ovr once); b6x_rxh_cmp and cova_rxh_full S5 (hpm, cfd_hpm_sts) |
+| REQ-MSG-014 | TEST-043 | b6x_rxh_budget (wait states 0 to 7, flt_peak) |
+| REQ-MSG-015 | TEST-044; SVA-018 | b6x_txh_cmp; a_sva_018_fetch_requested, a_sva_018_fetch_confirmed |
+| REQ-MSG-016 | TEST-046 | b6x_txh_budget (wait states 0 to 7); cova_txh_retry (same frame offered again after a lost arbitration). SVA-019 is not written: the budget is measured by the test, not by an assertion |
+| REQ-MSG-017 | TEST-044 | b6x_txh_cmp; cova_txh_evt, cova_txh_ramerr (event FIFO full) |
+| REQ-MSG-018 | TEST-045, TEST-071 | b6x_txh_retry; cova_txh_retry; tb_sys_txr |
+| REQ-MSG-019 | TEST-044 | b6x_txh_cmp; cova_txh_trtx (an unconfirmed buffer does not block another one) |
+| REQ-MSG-020 | TEST-030 | b6y_param_sweep (elaboration of the limits); b2_txh_206; b6y_cfg_min, b6y_cfg_ext. "The state shall not exist" is a synthesis question and is not simulated |
+| REQ-MSG-021 | TEST-069 | a_txw23_zero, a_rxw3_zero, a_rxw1_bus_fields_zero; payload packing and zero fill: cova_txh_sizes, b2_txh_216, cova_rxh_full S1, b6x_rxh_cmp |
+| REQ-MSG-022 | TEST-070 | cova_mram_tt / _nott / _saf / _saf_aw8 (grant order against a round-robin model, owner-only acknowledge, idle clock); b2_mram_210 |
+
+#### 7.2.11 TEST rows of the time-triggered mode and their tests (BUG-608)
+
+| TEST | Tests |
+|---|---|
+| TEST-051 | b6x_tt_seq (random lists against can_tt_model); tt_b3_cfgerr |
+| TEST-052 | tb_sys_ttw (arbitrating and merged windows, lost arbitration without a retry); cova_txh cases of the trigger windows (error and retry in a merged window, expiry); tt_b3_window; bsp_ttref_b3 (busy bus) |
+| TEST-053 | tb_sys_tt (start-up, slaves), tb_sys_ttb (backup takes over); covb_tt_backup, covb_tt_gap_slave (wtr, tt_fail); tt_b3_iwt |
+| TEST-054 | b6x_tt_ntu, b6x_tt_ntu_l2, b6x_tt_drift, b6x_tt_drift_max; covb_tt_gtw; tt_b3_halfstep, tt_b3_sgt_keep; tt_extsync; tb_sys_ttl2 |
+| TEST-055 | tb_sys_ttg (event pin), tb_sys_ttn (nig, fgp), tb_sys_ttm (time mark); covb_tt_gap_master (Tx_Ref_Trigger_Gap); covb_tt_gap_slave (strict mode ignores Next_is_Gap) |
+| TEST-056 | covb_tt_mtx_slave, covb_tt_mtx_master (txo, txu); covb_tt_appwd; covb_tt_trig, tt_b3_cfgerr (cfe); tt_b3_gte_lvl and the bus-off case of tb_tt_b3; tt_b3_events; tb_sys_rvinj (injection); the enable, raw and clear bits as registers in tb_covc_csr |
+| TEST-057 | tb_sys_tt (periodic message by cycle code), tb_sys_ttr (Rx triggers, miss flags); covb_tt_codes |
+| TEST-065 | Withdrawn with REQ-TT-018 |
+| TEST-072 | bsp_ttref_b3 D1, D2 (success and lost arbitration: one TT result, no ordinary result), C1 (cancel) |
+| TEST-073 | covb_tt_cache (RAM error and uncorrectable error on word 0 and on word 1: one RAM fault, no schedule, no cfe); covb_cdc (a corrected read crosses as good data without an error). A corrected read is not visible to m_canfd_tt |
+| TEST-074 | covb_tt_mtx_master (a reference that is cancelled, fails or loses gives one txu); bsp_ttref_b3 C1 to C3 (dropped at a foreign SOF, not sent late) |
+| TEST-075 | covb_cdc (preset captured at the command edge, changed while the command is held) |
+| TEST-076 | tt_miss_b3 C4, C5 (W1C in the clock of a new miss; distinct CDC and local masks) |
+| TEST-077 | covb_cdc (order, stalled BUS side, refusal when full); covb_tt_trig (refused descriptor sets cfd_ttb_miss) |
+| TEST-078 | bsp_ttref_b3 F1, F2 (window ends during the frame: started 1, expired 1, one start); cova_txh trigger window cases (started trigger: no miss, no retry) |
+| TEST-079 | cova_txh trigger window cases (pending trigger expired before the use: miss of that buffer, nothing sent) |
+| TEST-080 | bsp_ttref_b3 E1, E2 (window ends before the SOF: started 0, expired 1, not sent in a later window) |
+| TEST-081 | cova_txh trigger window cases (started merged trigger, retry expired: no miss, no retry) |
+
+The checks D1, D2, E1, E2, F1, F2, C4, C5, the FIFO and read checks of covb_cdc, the word 0 and uncorrectable loads and the strict-mode checks were added on 2026-12-25. Seven faults in copies of the RTL (one each) are reported by them.
 
 ### 7.4 Tx handler pipeline, tools and models
 
@@ -1673,7 +1730,7 @@ Data files: 273. Not built in any run: m_vlsit_csr_sync.sv
   - "Verification backlog / Not run": SVA-005, 008, 009, 025.
   - "Measured in TEST-127 (simulation checks, not a formal assertion)": SVA-030.
   - "Verification / No failure": the rest.
-- **SVA in code: none.**
+- **SVA in code (update 2026-12-25):** SVA-001 to 009, 012, 013, 015 to 018 and 020 to 030 are in `verification/sva/canfd_sva_bind.sv`; SVA-010, 011 and 014 are in the bound checker that their HDS rows name; SVA-019 is not written. The two points below are the state before BUG-420.
   - `grep 'assert property'` over rtl/ and verification/ gives 0 hits.
   - The IDs SVA-015 and SVA-030 appear only as comments in tb_sys_mode.sv:9 and tb_sys_rvstop.sv:8.
   - HDS 15.5.5 (HDS:3957): assertions in the bus model "Not as SVA"; "X check: Not done" (HDS:3958).

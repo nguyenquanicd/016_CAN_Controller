@@ -10,6 +10,13 @@
 `ifndef TT_EN_N
 `define TT_EN_N 0
 `endif
+// BUG-608: -DTT_L2_EN_N=1 adds the global time and drift compensation (level 2), -DTT_EXTSYNC_EN_N=1 the ecs/sgt commands
+`ifndef TT_L2_EN_N
+`define TT_L2_EN_N 0
+`endif
+`ifndef TT_EXTSYNC_EN_N
+`define TT_EXTSYNC_EN_N 0
+`endif
 // -DSAF_LOCK_N=1 builds the configuration lock of the safety block (PARA_CANFD_SAF_LOCK_EN)
 `ifndef SAF_LOCK_N
 `define SAF_LOCK_N 0
@@ -149,7 +156,7 @@ module can_node #(
   logic        mram_err_cor = 1'b0, mram_err_unc = 1'b0;   // the error inputs of the message RAM, driven by a test
   logic        can_rx_b = 1'b1;     // the receive pin of the redundant bus pair B, recessive unless a test drives it
 
-  m_canfd_top #(.PARA_CANFD_TXH_PIPE_STAGES(TXH_PIPE_STAGES), .PARA_CANFD_IRQ_INJ_EN(`IRQ_INJ_N), .PARA_CANFD_TT_EN(`TT_EN_N), .PARA_CANFD_TS_W(`TS_W_N), .PARA_CANFD_TS_EXT_EN(`TS_EXT_N),
+  m_canfd_top #(.PARA_CANFD_TXH_PIPE_STAGES(TXH_PIPE_STAGES), .PARA_CANFD_IRQ_INJ_EN(`IRQ_INJ_N), .PARA_CANFD_TT_EN(`TT_EN_N), .PARA_CANFD_TT_L2_EN(`TT_L2_EN_N), .PARA_CANFD_TT_EXTSYNC_EN(`TT_EXTSYNC_EN_N), .PARA_CANFD_TS_W(`TS_W_N), .PARA_CANFD_TS_EXT_EN(`TS_EXT_N),
                   .PARA_CANFD_SAF_LOCK_EN(`SAF_LOCK_N | ((`SAF_MASK_N >> 3) & 1)),
                   .PARA_CANFD_SAF_RAM_EN((`SAF_MASK_N >> 0) & 1), .PARA_CANFD_SAF_WDT_EN((`SAF_MASK_N >> 1) & 1),
                   .PARA_CANFD_SAF_REG_EN((`SAF_MASK_N >> 2) & 1), .PARA_CANFD_SAF_CLK_EN((`SAF_MASK_N >> 4) & 1),

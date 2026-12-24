@@ -45,6 +45,9 @@ def main():
     simulation_timeout = int(os.environ.get('VLSIT_SIM_TIMEOUT_S','1800'))
     if simulation_timeout <= 0:
         raise SystemExit('VLSIT_SIM_TIMEOUT_S must be positive')
+    build_timeout = int(os.environ.get('VLSIT_BUILD_TIMEOUT_S','1200'))
+    if build_timeout <= 0:
+        raise SystemExit('VLSIT_BUILD_TIMEOUT_S must be positive')
     receipt_sources = [IP/'rtl'/line.strip() for line in (IP/'rtl/filelist.f').read_text().splitlines()
                        if line.strip() and not line.strip().startswith(('//', '#', '+', '-'))]
     receipt_sources += list((IP/'verification/env/system').glob('*.sv*'))
@@ -62,7 +65,7 @@ def main():
                'environment':{k:environment[k] for k in ('PATH','SHELL','MAKESHELL','VERILATOR_ROOT') if k in environment},
                'test_sha256':hashlib.sha256(test.read_bytes()).hexdigest(),
                'filelist_sha256':hashlib.sha256((IP/'rtl/filelist.f').read_bytes()).hexdigest(),
-               'simulation_timeout_s':simulation_timeout,'build_timeout_s':1200,'status':'building'}
+               'simulation_timeout_s':simulation_timeout,'build_timeout_s':build_timeout,'status':'building'}
     def save():
         receipt['elapsed_s'] = round(time.monotonic()-started,3)
         receipt['resource_usage'] = {'disk_free_before':free_before,'disk_free_after':shutil.disk_usage(IP).free,
@@ -73,7 +76,7 @@ def main():
     build_started = time.monotonic()
     try:
         with (out / 'build.log').open('w', encoding='utf-8') as log:
-            build = subprocess.run(cmd, cwd=IP / 'rtl', env=environment, stdout=log, stderr=subprocess.STDOUT,timeout=1200)
+            build = subprocess.run(cmd, cwd=IP / 'rtl', env=environment, stdout=log, stderr=subprocess.STDOUT,timeout=build_timeout)
     except subprocess.TimeoutExpired:
         receipt['status']='build_timeout'
         save()

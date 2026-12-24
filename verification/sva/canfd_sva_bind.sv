@@ -22,7 +22,8 @@
  *                m_canfd_btl (SVA-012, 013), m_canfd_rxh (SVA-017), m_canfd_txh (SVA-005), m_canfd_dma (SVA-008,
  *                025), m_canfd_tt (SVA-023, 024); BUG-602: m_canfd_eml (SVA-007), m_canfd_bsp (SVA-021),
  *                m_canfd_top (SVA-015, 026 on the pins o_can_tx / o_can_tx_b, with the state registers of u_bsp and
- *                u_pwr), m_canfd_pwr (SVA-027, 028).
+ *                u_pwr), m_canfd_pwr (SVA-027, 028); BUG-605: m_canfd_mram (SVA-003), m_canfd_txh (SVA-018 and the Tx
+ *                words of REQ-MSG-021), m_canfd_bsp (Rx words of REQ-MSG-021).
  *                Internal (non-port) signals the BUG-602 checkers depend on: m_canfd_top w_rst_n_can, w_tx_point,
  *                w_init_eff_can, w_ready_can, w_bus_off, w_cfg_can[6] (mon), w_cfg_can[10] (rest), w_pwr_silent,
  *                w_frame_active, u_bsp.reg_fsm_bsp_current_state, u_pwr.reg_fsm_pwr_current_state; m_canfd_bsp
@@ -1132,4 +1133,123 @@ bind m_canfd_pwr canfd_sva_pwr u_sva_pwr (
   .ev_bus(i_wake_bus_event), .ev_trcv(i_wake_trcv_event), .ev_frame(i_wake_frame_event),
   .clk_stop_req(i_clk_stop_req), .init(i_init), .frame_active(i_frame_active), .tx_pending(i_tx_pending),
   .tx_req_pending(i_tx_req_pending), .wake_bus_en(i_wake_bus_en), .pn_on(i_pn_on), .clkc_stop_ack(o_clkc_stop_ack)
+);
+
+// ---------------------------------------------------------------------------------------------------------------------
+// SVA-003 (BUG-605, REQ-MSG-001, REQ-MSG-022, REQ-IF-002): external message RAM port. The range checks of the row are
+// covered by a_sva_017_precheck_* and by the unit tests cova_mram_*, cova_txh_ramerr and cova_rxh_*.
+module canfd_sva_mram_port #(parameter int AW = 14) (
+  input logic          clk, rst_n, wdt_en,
+  input logic          req, we, ack,
+  input logic [AW-1:0] addr,
+  input logic [31:0]   wdata,
+  input logic [3:0]    be
+);
+  // the access watchdog may end a request without an acknowledge, so the hold rule applies while it is off
+  a_sva_003_hold_until_ack: assert property (@(posedge clk) disable iff (!rst_n)
+      (req && !ack && !wdt_en) |=> (req && $stable({we, addr, be}) && (!we || $stable(wdata))))
+    else $error("SVA-003: message RAM request changed before its acknowledge");
+  a_sva_003_idle_after_ack: assert property (@(posedge clk) disable iff (!rst_n) (req && ack) |=> !req)
+    else $error("SVA-003: no idle clock after an acknowledged message RAM access");
+  int unsigned cnt_003_acc = 0, cnt_003_wait = 0;
+  always_ff @(posedge clk) if (rst_n) begin
+    if (req && ack) cnt_003_acc <= cnt_003_acc + 1;
+    if (req && !ack && !wdt_en) cnt_003_wait <= cnt_003_wait + 1;
+  end
+  final $display("SVA-COV %m 003_accesses=%0d 003_wait_clocks=%0d", cnt_003_acc, cnt_003_wait);
+endmodule
+bind m_canfd_mram canfd_sva_mram_port #(.AW(PARA_CANFD_MRAM_AW)) u_sva_mram_port (
+  .clk(i_clk_bus), .rst_n(i_rst_n_bus), .wdt_en(i_wdt_en), .req(o_mram_req), .we(o_mram_we), .ack(i_mram_ack),
+  .addr(o_mram_addr), .wdata(o_mram_wdata), .be(o_mram_be)
+);
+
+// ---------------------------------------------------------------------------------------------------------------------
+// SVA-018 (BUG-605, REQ-MSG-015) and the Tx words of REQ-MSG-021 (TEST-069)
+module canfd_sva_txh_req #(parameter int N = 32, parameter int IW = 5, parameter int FW = 640) (
+  input logic          clk, rst_n,
+  input logic [3:0]    state,
+  input logic [IW-1:0] active_idx,
+  input logic [31:0]   req_csr, creq, conf, per, clr_pend,
+  input logic          srst_clear,
+  input logic          ram_req, ram_we,
+  input logic [31:0]   ram_addr,
+  input logic [15:0]   txe_start,
+  input logic [5:0]    txe_num,
+  input logic [31:0]   hdr1 [N-1:0],
+  input logic          evt_flt,
+  input logic          frame_valid,
+  input logic [FW-1:0] frame
+);
+  localparam logic [3:0] ST_IDLE = 4'd0, ST_FETCH_REQ = 4'd5, ST_SEND = 4'd7;
+  logic [3:0]  state_q;
+  logic [31:0] req_q, creq_q, conf_q, per_q, pend_q;
+  logic [31:0] conf_seen;   // the hardware clears the confirm bit when it takes it; a retry of the same request needs no new one
+  logic [IW-1:0] idx_q;
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      state_q <= ST_IDLE; req_q <= '0; creq_q <= '0; conf_q <= '0; per_q <= '0; pend_q <= '0; idx_q <= '0;
+      conf_seen <= '0;
+    end else begin
+      state_q <= state; req_q <= req_csr; creq_q <= creq; conf_q <= conf; per_q <= per; pend_q <= clr_pend; idx_q <= active_idx;
+      conf_seen <= (conf_seen | conf) & (req_csr | per);
+    end
+  end
+  // the only writes of the Tx handler go to the Tx event section (at most 3 words per element), never to a Tx buffer
+  a_sva_018_write_in_txe: assert property (@(posedge clk) disable iff (!rst_n)
+      (ram_req && ram_we) |-> ((ram_addr >= 32'(txe_start)) && (ram_addr < (32'(txe_start) + 32'd3 * 32'(txe_num)))))
+    else $error("SVA-018: Tx handler writes address %h outside the Tx event section", ram_addr);
+  // a frame without data goes from IDLE to SEND without a data fetch
+  wire fetch_start = ((state == ST_FETCH_REQ) || (state == ST_SEND)) && (state_q == ST_IDLE);
+  a_sva_018_fetch_requested: assert property (@(posedge clk) disable iff (!rst_n)
+      fetch_start |-> (req_q[5'(active_idx)] || per_q[5'(active_idx)]))
+    else $error("SVA-018: buffer %0d fetched without a request", active_idx);
+  a_sva_018_fetch_confirmed: assert property (@(posedge clk) disable iff (!rst_n)
+      (fetch_start && hdr1[active_idx][22]) |-> (conf_q[5'(active_idx)] || conf_seen[5'(active_idx)]))
+    else $error("SVA-018: trigger-transmit buffer %0d fetched without the data confirmation", active_idx);
+  // a request clear starts only for the active buffer (result, or cancellation), a cancelled buffer, a range fault
+  // or the software reset
+  wire [31:0] clr_rise = clr_pend & ~pend_q;
+  wire [31:0] idx_bit  = (state_q != ST_IDLE) ? (32'd1 << idx_q) : 32'd0;
+  a_sva_018_clear_cause: assert property (@(posedge clk) disable iff (!rst_n)
+      (clr_rise != 32'd0) |-> (srst_clear || evt_flt || ((clr_rise & ~(idx_bit | creq_q)) == 32'd0)))
+    else $error("SVA-018: request clear %h without a result, a cancellation or a fault", clr_rise);
+  // REQ-MSG-021: words 2 and 3 of a Tx frame record are zero
+  a_txw23_zero: assert property (@(posedge clk) disable iff (!rst_n) frame_valid |-> (frame[127:64] == 64'd0))
+    else $error("REQ-MSG-021: words 2-3 of the Tx frame record are %h", frame[127:64]);
+  int unsigned cnt_018_fetch = 0, cnt_018_trtx = 0, cnt_018_clr = 0, cnt_018_wr = 0, cnt_021_tx = 0;
+  always_ff @(posedge clk) if (rst_n) begin
+    if (fetch_start) cnt_018_fetch <= cnt_018_fetch + 1;
+    if (fetch_start && hdr1[active_idx][22]) cnt_018_trtx <= cnt_018_trtx + 1;
+    if (clr_rise != 32'd0) cnt_018_clr <= cnt_018_clr + 1;
+    if (ram_req && ram_we) cnt_018_wr <= cnt_018_wr + 1;
+    if (frame_valid) cnt_021_tx <= cnt_021_tx + 1;
+  end
+  final $display("SVA-COV %m 018_fetches=%0d 018_trtx=%0d 018_clears=%0d 018_event_write_clocks=%0d 021_tx_valid_clocks=%0d",
+                 cnt_018_fetch, cnt_018_trtx, cnt_018_clr, cnt_018_wr, cnt_021_tx);
+endmodule
+bind m_canfd_txh canfd_sva_txh_req #(.N(PARA_CANFD_TXBUF_MAX), .IW(LPARA_TXBUF_IDX_W), .FW(LPARA_FRAME_W)) u_sva_txh_req (
+  .clk(i_clk_bus), .rst_n(i_rst_n_bus), .state(reg_state), .active_idx(reg_active_idx), .req_csr(i_cfd_txb_req_req),
+  .creq(i_cfd_txb_cancel_creq), .conf(i_cfd_txb_trtx_conf), .per(i_cfd_ttb_per_per), .clr_pend(reg_req_clear_pending),
+  .srst_clear(reg_srst_clear), .ram_req(o_tx_ram_req), .ram_we(o_tx_ram_we), .ram_addr(o_tx_ram_addr),
+  .txe_start(i_cfd_txe_cfg_start), .txe_num(i_cfd_txe_cfg_num), .hdr1(reg_header1), .evt_flt(o_evt_ram_flt),
+  .frame_valid(o_tx_frame_valid_bus), .frame(o_tx_frame_bus)
+);
+
+// REQ-MSG-021 (TEST-069), Rx direction: word 3 and the BUS-only fields of word 1 (ANMF, filter index, generation) are
+// zero in the record that the frame engine gives to the CDC; the Rx handler inserts them before the message RAM store.
+module canfd_sva_rx_bundle #(parameter int FW = 640) (
+  input logic clk, rst_n, valid,
+  input logic [FW-1:0] frame
+);
+  a_rxw3_zero: assert property (@(posedge clk) disable iff (!rst_n) valid |-> (frame[127:96] == 32'd0))
+    else $error("REQ-MSG-021: word 3 of the Rx frame record is %h", frame[127:96]);
+  a_rxw1_bus_fields_zero: assert property (@(posedge clk) disable iff (!rst_n)
+      valid |-> ((frame[63:54] == 10'd0) && (frame[47:32] == 16'd0)))
+    else $error("REQ-MSG-021: BUS-only fields of word 1 of the Rx frame record are %h", frame[63:32]);
+  int unsigned cnt_021_rx = 0;
+  always_ff @(posedge clk) if (rst_n && valid) cnt_021_rx <= cnt_021_rx + 1;
+  final $display("SVA-COV %m 021_rx_frames=%0d", cnt_021_rx);
+endmodule
+bind m_canfd_bsp canfd_sva_rx_bundle #(.FW(LPARA_CANFD_FRAME_W)) u_sva_rx_bundle (
+  .clk(i_clk_can), .rst_n(i_rst_n_can), .valid(o_rx_frame_valid_can), .frame(o_rx_frame_can)
 );

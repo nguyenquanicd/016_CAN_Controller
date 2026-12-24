@@ -1,0 +1,53 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "BUG-620_before_1",
+      "test": "b6x_tt_drift_max",
+      "config": "L2_NUMCFG65504",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-620_after_1",
+      "test": "b6x_tt_drift_max",
+      "config": "L2_NUMCFG65504",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-620_after_nb1",
+      "test": "b6x_tt_drift",
+      "config": "L2_NUMCFG0",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-620_before_sys",
+      "test": "tb_sys_ttl2",
+      "config": "L2_NUMCFG65504_LDSDL4",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "BUG-620_after_sys",
+      "test": "tb_sys_ttl2",
+      "config": "L2_NUMCFG65504_LDSDL4",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "BUG-620_after_sys2",
+      "test": "tb_sys_ttl2",
+      "config": "L2_NUMCFG30464",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

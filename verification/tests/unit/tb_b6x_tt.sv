@@ -24,7 +24,11 @@
 module tb_b6x_tt #(
   parameter int CASE    = 1,
   parameter int L2      = 0,
-  parameter int RAM_LAT = 2
+  parameter int RAM_LAT = 2,
+  // CASE 3: numcfg / denom of the NTU ratio (16 clocks per NTU). NUMCFG3 = 65504 with DENOM3 = 8190 is NumCfg 131040,
+  // where a fast slave needs NumAct above 131071 (BUG-620)
+  parameter int NUMCFG3 = 0,
+  parameter int DENOM3  = 4096
 );
   localparam int W = 32 * (4 + 64 / 4);
   localparam int NTU = 8;
@@ -453,7 +457,7 @@ module tb_b6x_tt #(
         mem[0] = trig(T_RX, 6'd0, 7'd0, 16'd200); trig_num = 1;
         // NTU = 16 clocks: the generator gives at most one micro tick per clock (HDS 10.13.2: NumCfg >= 8 x DenomCfg), so a
         // slave that must speed up needs NumAct above 8 x DenomCfg; NumCfg = 8 x DenomCfg leaves no room.
-        denom = 14'h1000;
+        numcfg = 16'(NUMCFG3); denom = 14'(DENOM3);
         P = 400;                                               // basic cycle of the master in master NTU
         for (int r = 0; r < 7; r++) begin
           ldsdl = (ppm[r] > 8000 || ppm[r] < -8000) ? 3'd3 : 3'd5;   // SDL 256 (3906 ppm) for the last, 1024 (15625 ppm) else
