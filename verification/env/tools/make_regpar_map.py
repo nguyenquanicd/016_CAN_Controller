@@ -53,9 +53,19 @@ for p, w in rows:
     by_reg[(off, n)] |= ((1 << w) - 1) << lo
     lo += w
 order = sorted(by_reg)
-lines = ['// Register offsets and bundle masks for the register parity SM-03 (TBD-060).',
-         '// Written by tools/make_regpar_map.py from the configuration bundle table; do not edit by hand.',
-         '// Width of the checked vector: %d bits (LPARA_CANFD_REGPAR_W of m_canfd_top).' % total,
+# No `timescale: the file is included inside the module m_canfd_regpar, where IEEE 1800-2017 22.7 does not allow it.
+lines = ['/*',
+         ' * Project      : CAN FD Controller',
+         ' * Author       : Nguyen Hung Quan (user)',
+         ' * AI Flow      : VLSIT RTL Generator AI Automation Flow',
+         ' * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model',
+         ' * Date         : 2026-12-25',
+         ' * Description  : Register offsets and bundle masks for the register parity SM-03.',
+         ' *                Written by verification/env/tools/make_regpar_map.py from the configuration',
+         ' *                bundle table; do not edit by hand. Included inside m_canfd_regpar.',
+         ' *                Width of the checked vector: %d bits (LPARA_CANFD_REGPAR_W of m_canfd_top).' % total,
+         ' * Decision     : TBD-060',
+         ' */',
          "localparam logic [31:0] LPARA_REGPAR_NUM = 32'd%d;" % len(order),
          'localparam logic [15:0] LPARA_REGPAR_OFF [%d] = \'{' % len(order)]
 lines.append(',\n'.join("  16'h%04X" % off for off, n in order) + "\n};")

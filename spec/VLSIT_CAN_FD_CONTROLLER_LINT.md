@@ -309,13 +309,15 @@ The last two groups can be fixed in `000_Common` itself. That changes all IPs an
 
 ### 10.4 RTL rule check
 
-`vlsit_rtl_check.py` on all files of `rtl` and `rtl/csr`: 65 ERROR and 8 WARN remain, in three groups.
+`vlsit_rtl_check.py` on all files of `rtl` and `rtl/csr`, run again on 2026-12-25: 67 ERROR and 8 WARN remain. The earlier count of 65 ERROR covered the `.sv` files only; the include file `m_canfd_regpar_map.svh` adds the two rows HIE-01 and SEC-8.1 (its six FIL-01 rows are fixed). The engineer (Nguyen Quan) accepted the remaining rows on 2026-12-25 (BUG-609, BUG-610).
 
 | Rule | Where | Count | Why it is not fixed |
 |---|---|---|---|
 | P14 | `m_canfd_top` 47, `m_canfd_txh` 4, `m_canfd_rxh` 3, `m_canfd_mram` 1 | 55 | `$error` in a generate block is an IEEE 1800 elaboration task. It stops the build for an illegal parameter value (REQ-PARAM-002). The checker takes it for a simulation task. Placing it under `ifndef VLSIT_SYNTHESIS` would silence the checker but also remove the check from synthesis. |
 | NAM-TBL | `m_vlsit_csr_canfd` | 10 | Data ports whose register or field name contains `clk` (for example `cfd_tt_clk`, `clk_err`). They are not clocks. The names come from the register map; a new name would change the software interface. |
 | PAR-03 | `m_vlsit_csr_canfd` | 8 | The numbers are copy indexes of a repeated register in the read decode (`32'd2` with element `[2]`). A named constant would only repeat the number. |
+| HIE-01 | `m_canfd_regpar_map.svh` | 1 | Generated include file with constants only; it holds no module by design. |
+| SEC-8.1 | `m_canfd_regpar_map.svh` | 1 | The file is included inside the module `m_canfd_regpar`. IEEE 1800-2017 22.7 does not allow `` `timescale `` inside a design element. |
 
 ## Appendix A — RTL rule check (not lint)
 

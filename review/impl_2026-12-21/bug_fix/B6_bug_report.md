@@ -4,9 +4,9 @@
 |---|---|
 | Document | `review/impl_2026-12-21/bug_fix/B6_bug_report.md` |
 | IP | 016_CAN_Controller |
-| Version | 0.4 |
+| Version | 0.5 |
 | Date | 2026-12-24 |
-| Status | 15 of 19 closed |
+| Status | 18 of 19 closed |
 | Author | Claude (review), decisions by Nguyen Quan |
 
 ## 1. Index
@@ -21,21 +21,21 @@
 | BUG-606 | CFG-MIN and the parameter extremes are not covered by simulation (REQ-VER-002) | High | Testbench defect | Fix RTL | Fix RTL | Closed |
 | BUG-607 | No test selects the safety level presets | High | Testbench defect | Fix RTL | Fix RTL | Closed |
 | BUG-608 | Verification evidence for the TT requirements is thin | Medium | Testbench defect | Fix RTL | Fix RTL | Closed |
-| BUG-609 | The RTL rule check fails on the current RTL (REQ-RTL-001) | High | Tool or flow issue | Fix RTL | Fix RTL | Fixed except the listed rows - committed on fix/impl-2026-12-21 |
-| BUG-610 | RTL rule check fails with 266 errors and no waiver | High | Tool or flow issue | Fix RTL | Fix RTL | Fixed except the listed rows - committed on fix/impl-2026-12-21 |
+| BUG-609 | The RTL rule check fails on the current RTL (REQ-RTL-001) | High | Tool or flow issue | Fix RTL | Fix RTL | Closed |
+| BUG-610 | RTL rule check fails with 266 errors and no waiver | High | Tool or flow issue | Fix RTL | Fix RTL | Closed |
 | BUG-611 | Lint, rule-check, CDC and RDC evidence is older than the RTL | High | Tool or flow issue | Fix RTL | Fix RTL | Open (CDC and RDC run missing) |
 | BUG-612 | Bit1/bit0 error codes of LEC/DLEC are swapped against M_CAN | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
 | BUG-613 | A range fault at the Tx selection does not raise tx_can | Low | RTL defect | Fix RTL | Fix RTL | Closed |
 | BUG-614 | A merged TT window whose frame succeeded sets ttb_miss | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
 | BUG-615 | Encoding of cfd_tt_tmark.tm_src: the CSR description and the RTL (and DEC-159) disagree | Medium | Specification ambiguity | Update document | Update document | Closed |
 | BUG-616 | Encoding of cfd_tt_clk.sws: the RTL does not follow the CSR description | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
-| BUG-617 | spec/regs_canfd.json lags the generated register block: cfd_ctrl.init_stp_en, init_bo_en, cfd_pn_cfg.pnf_upd missing, cfd_ctrl.init rw instead of rwi | Low | Specification defect | Update document | Pending | Open |
+| BUG-617 | spec/regs_canfd.json lags the generated register block: cfd_ctrl.init_stp_en, init_bo_en, cfd_pn_cfg.pnf_upd missing, cfd_ctrl.init rw instead of rwi | Low | Specification defect | Update document | Update document | Closed |
 | BUG-619 | FIFO get index stays on a buffer that left the FIFO without success, so a re-request overtakes older requests | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
 | BUG-620 | NumAct is limited to 17 bits: the level-2 drift compensation is rejected with gte for a fast slave with a large NumCfg | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
 
 ## 2. Summary
 
-**Status on 2026-12-25: 15 of 19 bugs Closed; not closed: BUG-609, BUG-610, BUG-611, BUG-617. Fix commit c0261b7, merged into main by b1ea66d; BUG-605, BUG-608 and BUG-620: commit 8952a7c on branch test/bug-605-608, not merged yet.** The paragraphs below are the earlier history.
+**Status on 2026-12-25: 18 of 19 bugs Closed; not closed: BUG-611 (needs a CDC/RDC tool). Fix commit c0261b7, merged into main by b1ea66d; BUG-605, BUG-608 and BUG-620: commit 8952a7c on branch test/bug-605-608, not merged yet.** The paragraphs below are the earlier history.
 
 Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). BUG-612 (new, RTL): Fixed - awaiting commit. BUG-613 and BUG-614 (new, RTL, found by the coverage closure COV-A on 2026-12-23): Fixed - awaiting commit. BUG-619 (new, RTL, found by the B6-X model compare tb_b6x_txh on 2026-12-23): Fixed - awaiting commit. BUG-615 and BUG-616 (new, found by the coverage closure COV-B on 2026-12-23): BUG-615 Update document (the RTL follows HDS DEC-159; the CSR description is corrected in the B4 workbook regeneration), BUG-616 Fix RTL (3 case labels), Fixed - awaiting commit; both decided under the standing directives of 2026-12-22 and the session goal of 2026-12-23. BUG-617 (new, found by the coverage closure COV-C on 2026-12-23, register description only, no RTL change): Open, for the B4 workbook regeneration. BUG-606 and BUG-607: Fixed - awaiting commit (2026-12-24). BUG-605 and BUG-608: partly done. Regression of 2026-12-24 on the integrated RTL: 208 of 208 unit tests and 65 of 65 system builds pass. The other rows: see the index. Decisions recorded by Nguyen Quan on 2026-12-22 ("fix all RTL bugs; update the HDS so that RTL and HDS agree").
 
@@ -236,8 +236,8 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | The RTL was changed, no waiver was written (designer's order 2026-12-23). The rows that remain are not fixed, for the reasons in `spec/VLSIT_CAN_FD_CONTROLLER_LINT.md` section 10.4: the elaboration-time `$error` of REQ-PARAM-002, register names that contain `clk`, and copy indexes in the generated read decode. The check therefore still ends with FAIL. Equivalence of the changed modules: see the cleanup record of the session. Commit pending. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
-| Status | Fixed except the listed rows - committed on fix/impl-2026-12-21 |
+| Resolution | The RTL was changed, no waiver was written (designer's order 2026-12-23). The rows that remain are not fixed, for the reasons in `spec/VLSIT_CAN_FD_CONTROLLER_LINT.md` section 10.4: the elaboration-time `$error` of REQ-PARAM-002, register names that contain `clk`, and copy indexes in the generated read decode. The check therefore still ends with FAIL. Equivalence of the changed modules: see the cleanup record of the session. Commit pending. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. Correction 2026-12-25: the count of 65 ERROR covered the `.sv` files only; `m_canfd_regpar_map.svh` had 8 more. Its six header rows (FIL-01) are fixed in the generator `make_regpar_map.py` (comment only); HIE-01 and SEC-8.1 stay, see section 10.4. Now 67 ERROR and 8 WARN. Accepted by the engineer (Nguyen Quan) on 2026-12-25: the remaining 67 ERROR and 8 WARN rows stay, with the reasons of section 10.4. Closed on this decision; there is no fail-before / pass-after test pair because the bug is a rule-check finding. |
+| Status | Closed |
 
 ### BUG-610 RTL rule check fails with 266 errors and no waiver
 
@@ -258,8 +258,8 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Same change as BUG-609. The RTL was changed, no waiver was written (designer's order 2026-12-23). The rows that remain are not fixed, for the reasons in `spec/VLSIT_CAN_FD_CONTROLLER_LINT.md` section 10.4: the elaboration-time `$error` of REQ-PARAM-002, register names that contain `clk`, and copy indexes in the generated read decode. The check therefore still ends with FAIL. Equivalence of the changed modules: see the cleanup record of the session. Commit pending. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
-| Status | Fixed except the listed rows - committed on fix/impl-2026-12-21 |
+| Resolution | Same change as BUG-609. The RTL was changed, no waiver was written (designer's order 2026-12-23). The rows that remain are not fixed, for the reasons in `spec/VLSIT_CAN_FD_CONTROLLER_LINT.md` section 10.4: the elaboration-time `$error` of REQ-PARAM-002, register names that contain `clk`, and copy indexes in the generated read decode. The check therefore still ends with FAIL. Equivalence of the changed modules: see the cleanup record of the session. Commit pending. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. Correction 2026-12-25: the count of 65 ERROR covered the `.sv` files only; `m_canfd_regpar_map.svh` had 8 more. Its six header rows (FIL-01) are fixed in the generator `make_regpar_map.py` (comment only); HIE-01 and SEC-8.1 stay, see section 10.4. Now 67 ERROR and 8 WARN. Accepted by the engineer (Nguyen Quan) on 2026-12-25: the remaining 67 ERROR and 8 WARN rows stay, with the reasons of section 10.4. Closed on this decision; there is no fail-before / pass-after test pair because the bug is a rule-check finding. |
+| Status | Closed |
 
 ### BUG-611 Lint, rule-check, CDC and RDC evidence is older than the RTL
 
@@ -409,11 +409,11 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Evidence | `output/covC_json_compare.txt`, `output/covC_regs_canfd_vs_rtl.txt` (session folder); `covc_csr_n1` / `covc_csr_n8` PASS with `spec/csr/debug.json`. 2026-12-24: `gen_csr_table.py --compare spec/regs_canfd.json spec/csr/debug.json` prints 0 differences on commit c0261b7; the engineer decision is still Pending. |
 | Classification | Specification defect (register description file out of date; no RTL change) |
 | Proposed action | Update document: in the B4 workbook regeneration export `spec/regs_canfd.json` from the same workbook, then `gen_csr_table.py --compare spec/regs_canfd.json spec/csr/debug.json` must print 0 differences. Not edited here (B4 owns the workbook and the JSON). |
-| Engineer Confirmation | Pending |
-| Engineer | - |
-| Date | 2026-12-23 |
-| Resolution | - |
-| Status | Open |
+| Engineer Confirmation | Update document |
+| Engineer | Nguyen Quan |
+| Date | 2026-12-25 |
+| Resolution | Document update only, no RTL change: `spec/regs_canfd.json` was brought in line with the workbook in commit c0261b7. `gen_csr_table.py --compare spec/regs_canfd.json spec/csr/debug.json` prints 0 differences (run again on 2026-12-25). |
+| Status | Closed |
 
 ### BUG-619 FIFO get index stays on a buffer that left the FIFO without success, so a re-request overtakes older requests
 
@@ -456,7 +456,7 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-24 |
-| Resolution | `rtl/m_canfd_tt.sv`: widths only, and one more divider step (34 CAN clocks). HDS 10.13.8 updated. Decision basis: session goal "auto fix bugs with less RTL changes"; not approved individually. Commit 8952a7c on branch test/bug-605-608, not merged yet. Ledger `BUG-620/runs.json` (runs check PASS): `BUG-620_before_1` FAIL, `BUG-620_after_1` PASS. Unit regression of the commit: 216 of 216 PASS (215 in WSL; `param_elab` on Windows, because WSL has no yosys-slang). |
+| Resolution | `rtl/m_canfd_tt.sv`: widths only, and one more divider step (34 CAN clocks). HDS 10.13.8 updated. Decision basis: session goal "auto fix bugs with less RTL changes"; the engineer agreed to keep the fix on 2026-12-25. Commit 8952a7c on branch test/bug-605-608, not merged yet. Ledger `BUG-620/runs.json` (runs check PASS): `BUG-620_before_1` FAIL, `BUG-620_after_1` PASS. Unit regression of the commit: 216 of 216 PASS (215 in WSL; `param_elab` on Windows, because WSL has no yosys-slang). |
 | Status | Closed |
 
 ## 4. Closing rules

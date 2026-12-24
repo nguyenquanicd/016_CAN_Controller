@@ -1,6 +1,15 @@
-// Register offsets and bundle masks for the register parity SM-03 (TBD-060).
-// Written by tools/make_regpar_map.py from the configuration bundle table; do not edit by hand.
-// Width of the checked vector: 682 bits (LPARA_CANFD_REGPAR_W of m_canfd_top).
+/*
+ * Project      : CAN FD Controller
+ * Author       : Nguyen Hung Quan (user)
+ * AI Flow      : VLSIT RTL Generator AI Automation Flow
+ * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
+ * Date         : 2026-12-25
+ * Description  : Register offsets and bundle masks for the register parity SM-03.
+ *                Written by verification/env/tools/make_regpar_map.py from the configuration
+ *                bundle table; do not edit by hand. Included inside m_canfd_regpar.
+ *                Width of the checked vector: 682 bits (LPARA_CANFD_REGPAR_W of m_canfd_top).
+ * Decision     : TBD-060
+ */
 localparam logic [31:0] LPARA_REGPAR_NUM = 32'd36;
 localparam logic [15:0] LPARA_REGPAR_OFF [36] = '{
   16'h000C,
