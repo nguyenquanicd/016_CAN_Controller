@@ -30,7 +30,7 @@ module tb_btl_b1 #(parameter int NBRP = 0, parameter int NSJW = 0);
     .i_cfd_nbt_nbrp(9'(NBRP)), .i_cfd_nbt_nprop(nprop), .i_cfd_nbt_nphs1(nphs1), .i_cfd_nbt_nphs2(nphs2),
     .i_cfd_nbt2_nsjw(7'(NSJW)), .i_cfd_nbt2_dsjw(7'd0),
     .i_cfd_dbt_dbrp(5'(NBRP)), .i_cfd_dbt_dprop(8'd1), .i_cfd_dbt_dphs1(7'd3), .i_cfd_dbt_dphs2(7'd3),
-    .i_cfd_ctrl_efbi(1'b0), .i_cfg_check(cfg_check),
+    .i_cfd_ctrl_efbi(1'b0), .i_cfd_ctrl_fdoe(1'b1), .i_cfg_check(cfg_check),
     .i_bus_integrating(1'b0), .i_hard_sync_en(1'b0), .i_hs_edl(1'b0), .i_tx_dom(1'b0), .i_no_resync(1'b0),
     .i_rate_data_candidate(1'b0), .i_rate_nom_candidate(1'b0), .i_rate_err_nom(1'b0), .i_prev_sample_rec(1'b0),
     .o_sample(sample), .o_sample_val(sample_val), .o_tx_point(tx_point), .o_sync_edge(sync_edge),

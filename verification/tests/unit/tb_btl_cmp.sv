@@ -23,7 +23,7 @@ module tb_btl_cmp #(parameter int FD = 1);
     .i_clk_can(clk), .i_rst_n_can(rst_n), .i_rx_sync(rx),
     .i_cfd_nbt_nbrp(nbrp), .i_cfd_nbt_nprop(nprop), .i_cfd_nbt_nphs1(nphs1), .i_cfd_nbt_nphs2(nphs2),
     .i_cfd_nbt2_nsjw(nsjw), .i_cfd_nbt2_dsjw(dsjw), .i_cfd_dbt_dbrp(dbrp), .i_cfd_dbt_dprop(dprop),
-    .i_cfd_dbt_dphs1(dphs1), .i_cfd_dbt_dphs2(dphs2), .i_cfd_ctrl_efbi(efbi), .i_cfg_check(cfg_check),
+    .i_cfd_dbt_dphs1(dphs1), .i_cfd_dbt_dphs2(dphs2), .i_cfd_ctrl_efbi(efbi), .i_cfd_ctrl_fdoe(1'b1), .i_cfg_check(cfg_check),
     .i_bus_integrating(integ), .i_hard_sync_en(hse), .i_hs_edl(hs_edl), .i_tx_dom(tx_dom), .i_no_resync(no_resync),
     .i_rate_data_candidate(dcand), .i_rate_nom_candidate(ncand), .i_rate_err_nom(err_nom), .i_prev_sample_rec(psr),
     .o_sample(sample), .o_sample_val(sample_val), .o_tx_point(tx_point), .o_sync_edge(sync_edge),

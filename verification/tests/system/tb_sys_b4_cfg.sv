@@ -24,7 +24,8 @@
 //          INIT = 0: INIT shall still be set (REQ-ERR-003; HDS: "the hardware repeats the load while init_ack stays 0").
 //   B4-117 (BUG-117, phase B): an invalid timing tuple (dbrp different from nbrp) written in INIT shall keep
 //          cfd_sts.cfg_fix at 1 while the tuple stays invalid (HDS 10.6.1 "cfg_fix remains set"), and 0 again after the
-//          valid tuple is restored.
+//          valid tuple is restored. BUG-625: the check takes place when INIT is cleared; a clamped value (nprop code 500)
+//          also keeps cfg_fix at 1 after INIT is cleared, with init_ack = 0, until a legal value is written.
 //   B4-219 (BUG-219 of batch B2, phase B): N0: a software write-1-to-clear of cfd_txb_done bit 0 whose register write
 //          is in the clock of the hardware set of bit 1 (frame of buffer 1 sent) shall clear bit 0 and keep bit 1.
 // Not checked: the reactions other than the flags, the timing of the INIT set, o_irq pins.
@@ -225,22 +226,47 @@ module tb_sys_b4_cfg;
     begin
       logic [31:0] dbt0;
       rd(2, 16'h18, dbt0);
-      set_ctrl(2, OPTS | 32'h3);
+      set_ctrl(2, (OPTS | 32'h40) | 32'h3);
       n_apb_write(2, 16'h18, {dbt0[31:5], dbt0[4:0] + 5'd1});
       #20000;
       rd(2, R_STS, v);
-      chk(v[13] === 1'b1, $sformatf("BUG-117: cfd_sts %h: cfg_fix 0 20 us after an invalid tuple (dbrp != nbrp) in INIT", v));
-      set_ctrl(2, OPTS);
+      // The CAN domain checks the new value when INIT is cleared (HDS 10.6.1, BUG-625): with INIT = 1 the flag still
+      // belongs to the last checked, legal tuple.
+      chk(v[13] === 1'b0, $sformatf("BUG-625: cfd_sts %h: cfg_fix 1 before the new tuple was checked", v));
+      set_ctrl(2, (OPTS | 32'h40));
       #20000;
       rd(2, R_STS, v);
       chk(v[13] === 1'b1, $sformatf("BUG-117: cfd_sts %h: cfg_fix 0 after the INIT clear with the tuple still invalid", v));
-      set_ctrl(2, OPTS | 32'h3);
+      set_ctrl(2, (OPTS | 32'h40) | 32'h3);
       n_apb_write(2, 16'h18, dbt0);
-      set_ctrl(2, OPTS | 32'h1);
-      set_ctrl(2, OPTS);
+      set_ctrl(2, (OPTS | 32'h40) | 32'h1);
+      set_ctrl(2, (OPTS | 32'h40));
       #40000;
       rd(2, R_STS, v);
       chk(v[13] === 1'b0, $sformatf("BUG-117: cfd_sts %h: cfg_fix still 1 after the valid tuple was restored", v));
+      // BUG-625: a clamped value (nprop code 500, limit 383) keeps cfg_fix at 1 after INIT is cleared; the node runs
+      // with the clamped value, so init_ack falls
+      begin
+        logic [31:0] nbt0;
+        rd(2, n2.A_NBT, nbt0);
+        set_ctrl(2, OPTS | 32'h3);
+        n_apb_write(2, n2.A_NBT, {nbt0[31:18], 9'd500, nbt0[8:0]});
+        set_ctrl(2, OPTS);
+        #400000;
+        rd(2, R_STS, v);
+        chk(v[13] === 1'b1, $sformatf("BUG-625: cfd_sts %h: cfg_fix 0 after the INIT clear with a clamped nprop", v));
+        chk(v[2] === 1'b0, $sformatf("BUG-625: cfd_sts %h: init_ack 1 with a clamped, legal tuple", v));
+        set_ctrl(2, OPTS | 32'h3);
+        #20000;
+        rd(2, R_STS, v);
+        chk(v[13] === 1'b1, $sformatf("BUG-625: cfd_sts %h: cfg_fix 0 with INIT set again and the value unchanged", v));
+        n_apb_write(2, n2.A_NBT, nbt0);
+        set_ctrl(2, OPTS | 32'h1);
+        set_ctrl(2, OPTS);
+        #40000;
+        rd(2, R_STS, v);
+        chk(v[13] === 1'b0, $sformatf("BUG-625: cfd_sts %h: cfg_fix still 1 after the legal value was restored", v));
+      end
     end
     clear_all();
     case_end();

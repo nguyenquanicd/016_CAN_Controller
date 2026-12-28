@@ -1,0 +1,21 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "tb_sys_b4_cfg_20261226T215455_306539Z",
+      "test": "tb_sys_b4_cfg",
+      "config": "SAF_MASK_N=1",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "tb_sys_b4_cfg_20261227T005655_862902Z",
+      "test": "tb_sys_b4_cfg",
+      "config": "SAF_MASK_N=1",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

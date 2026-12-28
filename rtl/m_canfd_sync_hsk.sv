@@ -104,7 +104,8 @@ module m_canfd_sync_hsk #(
   end
 
   // Expose registered handshake state and destination data.
-  assign o_ready_src = i_rst_n_src & i_cdc_ready_src & ~reg_req_tgl & ~w_ack_sync;
+  // BUG-611: the reset is not used as data; i_cdc_ready_src is low during the reset
+  assign o_ready_src = i_cdc_ready_src & ~reg_req_tgl & ~w_ack_sync;
   assign o_valid_dst = reg_valid_dst;
   assign o_data_dst = reg_data_dst;
 

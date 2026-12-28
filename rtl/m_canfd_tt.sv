@@ -758,6 +758,16 @@ module m_canfd_tt #(
     w_irq_base[LPARA_EVT_CSM] = ~i_init & (reg_sync_state != reg_sync_state_prev);
   end
 
+  // Trigger cache and its parity: storage without a reset, so it has its own block; in the block of
+  // the sequencer the reset would be a write enable (BUG-611). reg_cache_valid covers the content.
+  always_ff @(posedge i_clk_can) begin : p_ff_trigger_cache
+    if (!i_init && reg_cache_wait_rsp && i_tt_ram_rsp_valid_can &&
+        !(i_tt_ram_err_can || i_tt_ram_err_unc_can)) begin
+      reg_trigger_cache[reg_load_idx] <= i_tt_ram_rdata_can;
+      reg_trigger_par[reg_load_idx] <= ^i_tt_ram_rdata_can;
+    end
+  end
+
   // Advance the NTU fractional accumulator and keep all TT state in one sequential owner.
   always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_tt_ctrl
     if (!i_rst_n_can) begin
@@ -1029,10 +1039,6 @@ module m_canfd_tt #(
           reg_cache_wait_rsp <= 1'b1;
         if (reg_cache_wait_rsp && i_tt_ram_rsp_valid_can) begin
           reg_cache_wait_rsp <= 1'b0;
-          if (!(i_tt_ram_err_can || i_tt_ram_err_unc_can)) begin
-            reg_trigger_cache[reg_load_idx] <= i_tt_ram_rdata_can;
-            reg_trigger_par[reg_load_idx] <= ^i_tt_ram_rdata_can;
-          end
           casez ({(i_tt_ram_err_can | i_tt_ram_err_unc_can), w_ld_err, w_ld_end_ok})
             3'b1??: begin
               reg_cache_loading <= 1'b0;

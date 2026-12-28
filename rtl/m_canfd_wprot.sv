@@ -74,6 +74,7 @@ module m_canfd_wprot #(
   // Write-protection controls
   input  wire         i_init,
   input  wire         i_cce,
+  input  wire         i_init_seen_bus,  // the CAN domain has taken the rising-INIT copy
   input  wire         i_lock_en,
   input  wire         i_key_valid,
   input  wire         i_init_hold_bus,
@@ -192,8 +193,9 @@ module m_canfd_wprot #(
   // and the write strobe in the setup phase, so the filter must act there (DEC-138)
   assign w_apb_wr_access = i_apb_psel & i_apb_pwrite;
 
-  // Open the protected configuration window only when INIT and CCE are both high.
-  assign w_config_window_open = i_init & i_cce;
+  // Open the protected configuration window only when INIT and CCE are both high and the CAN
+  // domain has copied the configuration at the rising INIT flag (BUG-611, CDC-024).
+  assign w_config_window_open = i_init & i_cce & i_init_seen_bus;
 
   // The safety lock blocks protected writes until the valid key is presented.
   // A write to cfd_saf_ctrl that carries the key in its data opens the lock for that write; the

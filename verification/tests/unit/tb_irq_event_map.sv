@@ -9,10 +9,12 @@ module tb_irq_event_map;
   logic [31:0] hw_data, hw_we, sts;
   logic [15:0] tt_hw_data, tt_hw_we, tt_sts;
   logic tdc_hw_data, tdc_hw_we, tdc_sts, irq0, irq1;
+  logic [2:0] fc = '0;
+  logic txp = 0, srst = 0;
   int errors = 0;
 
   m_canfd_irq dut (
-    .i_clk_bus(clk), .i_rst_n_bus(rst_n), .i_srst_req_bus(1'b0),
+    .i_clk_bus(clk), .i_rst_n_bus(rst_n), .i_srst_req_bus(srst), .i_fc_level_bus(fc), .i_tx_req_pend_bus(txp),
     .i_event_bus(ev_bus), .i_event_local_bus(ev_loc), .i_irq_inj(inj),
     .i_tt_event_bus(tt_ev), .i_tt_irq_inj(tt_inj), .i_tt_irq_raw(tt_raw), .i_tt_irq_en(tt_en),
     .i_tdc_timeout_event_bus(1'b0), .i_tdc_irq_inj(1'b0), .i_tdc_irq_raw(1'b0), .i_tdc_irq_en(1'b0),
@@ -49,6 +51,24 @@ module tb_irq_event_map;
     // crossed CAN event err_wrn (bit 16)
     ev_bus = 32'h0001_0000;
     expect_we("crossed event", 32'h0001_0000);
+    ev_bus = '0;
+    // BUG-629: each fault confinement state gives its event in the clock after it is left, for one clock; no event at the entry
+    for (int i = 0; i < 3; i++) begin
+      @(negedge clk) fc[i] = 1; expect_we("state entered", 32'd0);
+      @(negedge clk) fc[i] = 0; expect_we("state left", 32'h0001_0000 << i);
+      @(negedge clk) expect_we("one clock only", 32'd0);
+    end
+    // BUG-628: tx_emp (bit 11) when the last request ends
+    @(negedge clk) txp = 1; expect_we("request pending", 32'd0);
+    @(negedge clk) txp = 0; expect_we("tx_emp", 32'h0000_0800);
+    @(negedge clk) expect_we("tx_emp one clock", 32'd0);
+    // requests cleared by a software reset give no tx_emp; the next request does
+    @(negedge clk) txp = 1;
+    @(negedge clk) srst = 1; expect_we("software reset", 32'h00A0_FFFF);
+    @(negedge clk) srst = 0;
+    @(negedge clk) txp = 0; expect_we("no tx_emp from the reset", 32'd0);
+    @(negedge clk) txp = 1;
+    @(negedge clk) txp = 0; expect_we("tx_emp after the reset", 32'h0000_0800);
     $display("%s: %0d errors", errors == 0 ? "TB PASS" : "TB FAIL", errors);
     $finish;
   end

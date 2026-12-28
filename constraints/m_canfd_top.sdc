@@ -33,6 +33,8 @@ set_false_path -from [get_ports {i_rst_n_can i_rst_n_bus}]
 # EXC-001 to EXC-003 every path between the two clocks: first stages of the synchronizers, handshake bundles,
 # Gray pointers and data of the asynchronous FIFOs, the configuration snapshot and the status snapshot. Setup bound of
 # one period of the faster clock; no hold check between the asynchronous clocks.
+# -datapath_only is not known to every STA tool: check the manual, or write an equivalent bound without the clock
+# latency and uncertainty of the two unrelated clocks (HDS 17.1.3, DEC-184).
 set_max_delay -datapath_only 10.000 -from [get_clocks CLK_CAN] -to [get_clocks CLK_BUS]
 set_max_delay -datapath_only 10.000 -from [get_clocks CLK_BUS] -to [get_clocks CLK_CAN]
 set_false_path -hold -from [get_clocks CLK_CAN] -to [get_clocks CLK_BUS]

@@ -19,7 +19,7 @@ module tb_wprot_b4;
   wire [31:0] cur = {11'd0, 1'b1, 1'b1, 17'd0, cce, init};
   m_canfd_wprot dut (.i_clk_bus(clk), .i_rst_n_bus(rst_n), .i_apb_psel(psel), .i_apb_penable(penable),
     .i_apb_pwrite(pwrite), .i_apb_paddr(paddr), .i_apb_pwdata(pwdata), .i_apb_pstrb(4'hF), .i_apb_pprot(3'd0),
-    .i_cfg_word_ctrl_current(cur), .i_init(init), .i_cce(cce), .i_lock_en(lock_en), .i_key_valid(1'b0),
+    .i_cfg_word_ctrl_current(cur), .i_init(init), .i_cce(cce), .i_init_seen_bus(1'b1), .i_lock_en(lock_en), .i_key_valid(1'b0),
     .i_init_hold_bus(1'b0), .o_apb_pwdata(o_wdata), .o_apb_pwrite(o_write));
 
   task automatic write_ctrl(input logic [31:0] d, input logic [1:0] exp_2019, input logic exp_b13, input string what);

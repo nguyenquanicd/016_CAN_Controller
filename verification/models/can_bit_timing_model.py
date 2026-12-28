@@ -233,7 +233,8 @@ class BtlCycle:
         if kind in ('hard', 'restart1', 'restart2'):
             n_t, n_div = (0, 1) if act.brp > 1 else (1, 0)
             n_len1, n_len2, synced = act.tseg1, act.tseg2, True
-            out['tx_point'] = int(kind == 'restart2')
+            # also the hard synchronization from FDF to res in PHASE_SEG2 starts a bit that is sent (BUG-627)
+            out['tx_point'] = int(kind == 'restart2' or (kind == 'hard' and not hse and pos == SEG2))
         elif tick:
             n_div = 0
             if self.t == len1u:

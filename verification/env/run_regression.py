@@ -170,6 +170,15 @@ TESTS = [
      check_pass(r'TB PASS'), 'BSP: ISO 11898-1 review probes (RRS, CRC error flag, FDF arbitration, bit error, suspend)'),
     ('bsp_rand', 'tb_bsp_rand', filelist('filelist_bsp.f') + [t('tb_bsp_rand.sv')], [], ['+VECTORS=' + RANDVEC],
      check_pass(r'TB PASS: \d+ cases'), 'BSP: combined constrained-random campaign of 924 cases (rx with one corrupted bit, tx against ACK patterns and forced bits, stress)'),
+    ('bsp_arb_sweep', 'tb_bsp_arb_sweep', [os.path.join(HERE, 'system', 'can_iso_pkg.sv')] + filelist('filelist_bsp.f') +
+     [t('tb_bsp_arb_sweep.sv')], [], ['+SEED=1'], check_pass(r'TB PASS: \d+ cases, matrix complete'),
+     'BSP: arbitration sweep, every ordered pair of the six frame types at every arbitration bit'),
+    ('bsp_arb_sweep_cc', 'tb_bsp_arb_sweep', [os.path.join(HERE, 'system', 'can_iso_pkg.sv')] + filelist('filelist_bsp.f') +
+     [t('tb_bsp_arb_sweep.sv')], ['FD_EN=0'], ['+SEED=2'], check_pass(r'TB PASS: \d+ cases, matrix complete'),
+     'BSP: arbitration sweep of a build without FD frames'),
+    ('bsp_arb_sweep_nr', 'tb_bsp_arb_sweep', [os.path.join(HERE, 'system', 'can_iso_pkg.sv')] + filelist('filelist_bsp.f') +
+     [t('tb_bsp_arb_sweep.sv')], ['RTR_EN=0'], ['+SEED=3'], check_pass(r'TB PASS: \d+ cases, matrix complete'),
+     'BSP: arbitration sweep of a build without remote frames'),
     ('bsp_frame_tx', 'tb_bsp_frame_cosim', filelist('filelist_bsp.f') + [t('tb_bsp_frame_cosim.sv')], ['MODE=0'],
      ['+VECTORS=' + VEC], check_pass(r'PASS MODE=0: \d+ frames'), 'BSP transmit wire bits against the frame model'),
     ('bsp_frame_rx', 'tb_bsp_frame_cosim', filelist('filelist_bsp.f') + [t('tb_bsp_frame_cosim.sv')], ['MODE=1'],
@@ -624,6 +633,14 @@ def main():
         last = (pe.stdout.strip().splitlines() or ['no output'])[-1]
         results.append(('param_elab', pe.returncode == 0 and 'RESULT: 0 findings' in pe.stdout,
                         'yosys-slang elaboration of 35 parameter configurations, never-loaded registers: ' + last))
+    # Structural CDC and RDC gate (BUG-611): every crossing has a known synchronizer, every flop has the reset of its own
+    # domain. Needs yosys with the slang plugin like param_elab; the result file keeps the RTL commit and hashes.
+    if not wanted or 'cdc_struct' in wanted:
+        cs = subprocess.run([sys.executable, os.path.join(HERE, 'tools', 'cdc_struct_check.py'), '--out',
+                             os.path.join(os.path.dirname(BUILD), 'cdc_struct')], cwd=RTL, capture_output=True, text=True)
+        last = (cs.stdout.strip().splitlines() or ['no output'])[-1]
+        results.append(('cdc_struct', cs.returncode == 0 and 'RESULT: 0 findings' in cs.stdout,
+                        'structural CDC/RDC check of 3 builds: ' + last))
     for name, top, src, gp, pa, chk, desc in TESTS:
         if wanted and name not in wanted:
             continue

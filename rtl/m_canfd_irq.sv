@@ -26,6 +26,9 @@ module m_canfd_irq #(
   localparam logic [31:0] LPARA_CANFD_EVENT_W = PARA_CANFD_EVENT_W,
   localparam logic [31:0] LPARA_INJ_ON = (PARA_CANFD_IRQ_INJ_EN == 32'd1) ? 32'd1 : 32'd0,
   localparam logic [31:0] LPARA_SRST_RAW_MASK = 32'h00A0_FFFF,
+  localparam logic [31:0] LPARA_TX_EMP_BIT = 32'd11,
+  localparam logic [31:0] LPARA_FC_EVENT_LSB = 32'd16,
+  localparam logic [31:0] LPARA_FC_EVENT_W = 32'd3,
   localparam logic [31:0] LPARA_TT_ERR_GROUP_W = 32'd10,
   localparam logic [31:0] LPARA_TT_ERR_SUMMARY_BIT = 32'd26,
   localparam logic [31:0] LPARA_TT_MARK_SUMMARY_BIT = 32'd25
@@ -48,6 +51,11 @@ module m_canfd_irq #(
   input  wire                              i_tdc_irq_raw,
   input  wire                              i_tdc_irq_en,
   input  wire                              i_tdc_irq_line,
+
+  // Levels whose falling edge is an interrupt cause: {bus-off, error passive, error warning} of the
+  // status snapshot, and a Tx request pending
+  input  wire  [LPARA_FC_EVENT_W-1:0]      i_fc_level_bus,
+  input  wire                              i_tx_req_pend_bus,
 
   // CSR raw and enable fields
   input  wire  [PARA_CANFD_EVENT_W-1:0]    i_irq_raw,
@@ -73,6 +81,10 @@ module m_canfd_irq #(
 );
 
   logic [PARA_CANFD_EVENT_W-1:0] reg_irq_inj_d;
+  logic [LPARA_FC_EVENT_W-1:0] reg_fc_level_d;
+  logic reg_tx_req_pend_d;
+  logic reg_srst_hold;
+  logic [PARA_CANFD_EVENT_W-1:0] w_level_event;
   logic [PARA_CANFD_EVENT_W-1:0] w_srst_clr;
   logic [PARA_CANFD_EVENT_W-1:0] w_irq_inj_edge;
   logic [PARA_CANFD_EVENT_W-1:0] w_irq0_causes;
@@ -107,7 +119,7 @@ module m_canfd_irq #(
                                i_tt_irq_en[PARA_CANFD_TT_EVENT_W-1:LPARA_TT_ERR_GROUP_W]);
   // Combine crossed CAN events, BUS events, injection edges and TTCAN summaries for the main bank.
   assign w_irq_event_effective = i_event_bus | i_event_local_bus | w_irq_inj_edge |
-                                 w_tt_summary_event;
+                                 w_tt_summary_event | w_level_event;
   // Load a raw flag when its event occurs or when the software reset clears it.
   assign o_irq_raw_hw_we = w_irq_event_effective | w_srst_clr;
   assign o_irq_sts = i_irq_raw & i_irq_en;
@@ -144,6 +156,30 @@ module m_canfd_irq #(
     w_tt_summary_event = '0;
     w_tt_summary_event[LPARA_TT_ERR_SUMMARY_BIT] = w_tt_err_summary;
     w_tt_summary_event[LPARA_TT_MARK_SUMMARY_BIT] = w_tt_mark_summary;
+  end
+
+  // The node left the warning, passive or bus-off state (BUG-629), or the last pending Tx request
+  // ended (BUG-628). The entry events come from the CAN domain; the bus-off entry event also
+  // requests INIT, so the exit is detected here and does not use that path. Requests removed by a
+  // software reset give no event.
+  always_comb begin : p_com_level_event
+    w_level_event = '0;
+    w_level_event[LPARA_FC_EVENT_LSB+:LPARA_FC_EVENT_W] = reg_fc_level_d & ~i_fc_level_bus;
+    w_level_event[LPARA_TX_EMP_BIT] = reg_tx_req_pend_d & ~i_tx_req_pend_bus & ~reg_srst_hold;
+  end
+
+  // Keep the levels of the last clock; the hold flag covers the requests that a software reset
+  // clears.
+  always_ff @(posedge i_clk_bus, negedge i_rst_n_bus) begin : p_ff_level_edge
+    if (!i_rst_n_bus) begin
+      reg_fc_level_d <= '0;
+      reg_tx_req_pend_d <= 1'b0;
+      reg_srst_hold <= 1'b0;
+    end else begin
+      reg_fc_level_d <= i_fc_level_bus;
+      reg_tx_req_pend_d <= i_tx_req_pend_bus;
+      reg_srst_hold <= i_srst_req_bus | (reg_srst_hold & i_tx_req_pend_bus);
+    end
   end
 
   // Retain the injection level to avoid repeatedly injecting a held software bit.

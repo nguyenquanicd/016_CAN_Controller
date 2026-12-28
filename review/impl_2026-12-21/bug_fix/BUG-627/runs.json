@@ -1,0 +1,21 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "tb_sys_canbug_20261227T004048_381192Z",
+      "test": "tb_sys_canbug",
+      "config": "default",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "tb_sys_canbug_20261227T004043_872780Z",
+      "test": "tb_sys_canbug",
+      "config": "default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

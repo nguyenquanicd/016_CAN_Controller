@@ -191,8 +191,11 @@ module tb_sys_e2e;
       begin
         do @(posedge n1.dut.i_clk_bus); while (!(n1.dut.u_mram.w_gnt_valid && n1.dut.u_mram.w_gnt_we && n1.dut.u_mram.reg_mram_state == 2'd0));
         vcd_on("E5");
+        $assertoff;                                    // the fault breaks SVA-003 on purpose
         do @(posedge n1.dut.i_clk_bus); while (!(n1.dut.u_mram.o_mram_req && n1.dut.u_mram.o_mram_we));
         #3 n1.dut.u_mram.reg_active_wdata[3] = ~n1.dut.u_mram.reg_active_wdata[3];
+        do @(posedge n1.dut.i_clk_bus); while (n1.dut.u_mram.o_mram_req);
+        @(posedge n1.dut.i_clk_bus) $asserton;
         #300 vcd_off();
       end
     join_none
@@ -209,8 +212,11 @@ module tb_sys_e2e;
       begin
         do @(posedge n1.dut.i_clk_bus); while (!(n1.dut.u_mram.w_gnt_valid && n1.dut.u_mram.w_gnt_we && n1.dut.u_mram.reg_mram_state == 2'd0));
         vcd_on("E6");
+        $assertoff;                                    // the fault breaks SVA-003 on purpose
         do @(posedge n1.dut.i_clk_bus); while (!(n1.dut.u_mram.o_mram_req && n1.dut.u_mram.o_mram_we));
         #3 n1.dut.u_mram.reg_active_addr[2] = ~n1.dut.u_mram.reg_active_addr[2];
+        do @(posedge n1.dut.i_clk_bus); while (n1.dut.u_mram.o_mram_req);
+        @(posedge n1.dut.i_clk_bus) $asserton;
         #300 vcd_off();
       end
     join_none

@@ -168,9 +168,14 @@ module tb_sys_san;
       k = 0;
       while (n2.o_dma_req_rx0 !== 1'b1 && k < 1200) begin #1000; k++; end
       chk(n2.o_dma_req_rx0 === 1'b1, "phase D: the request of N2 rises for the next stored frame");
+      $assertoff;                                              // the fault breaks SVA-008 on purpose
+      repeat (2) @(posedge n2.dut.i_clk_bus);                  // the attempts already started have ended
+      #3;
       force n2.dut.gen_dma.u_dma.gen_dma_ch[0].reg_dma_req = 1'b0;
       #200;
       release n2.dut.gen_dma.u_dma.gen_dma_ch[0].reg_dma_req;
+      repeat (2) @(posedge n2.dut.i_clk_bus);
+      $asserton;
       #5000;
       dma_auto = 1'b1;
     end

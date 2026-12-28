@@ -12,6 +12,9 @@ tb_sys_fdrep
 tb_sys_fifo
 tb_sys_flt
 tb_sys_initx
+tb_sys_initgate
+tb_sys_canbug
+tb_sys_arbmx
 tb_sys_integ
 tb_sys_irq
 tb_sys_lbkfd

@@ -52,6 +52,7 @@ module m_canfd_btl #(
   input  wire  [6:0] i_cfd_dbt_dphs1,
   input  wire  [6:0] i_cfd_dbt_dphs2,
   input  wire        i_cfd_ctrl_efbi,
+  input  wire        i_cfd_ctrl_fdoe,
   input  wire        i_cfg_check,
 
   // Frame-state controls for synchronization and rate switching
@@ -74,7 +75,8 @@ module m_canfd_btl #(
 
   // Timing-configuration result to the power controller and status logic
   output logic       o_timing_cfg_valid,
-  output logic       o_cfg_fix_event
+  output logic       o_cfg_fix_event,
+  output logic       o_cfg_fix_hold
 );
 
   // Segment encodings identify the current position inside one CAN bit time.
@@ -111,6 +113,7 @@ module m_canfd_btl #(
   logic [9:0] w_nom_total;
   logic [9:0] w_data_total;
   logic w_scalar_fix;
+  logic w_data_used;           // the data-phase timing is part of the check
   logic w_nom_valid;
   logic w_data_valid;
   logic w_cfg_tuple_valid;
@@ -149,6 +152,8 @@ module m_canfd_btl #(
   logic reg_tx_point;
   logic reg_timing_cfg_valid;
   logic reg_cfg_fix_event;
+  logic reg_cfg_fix_hold;
+  logic reg_cfg_check_d;
 
   // Expose registered timing state to the frame engine.
   // The output aliases keep the sequential state naming separate from the module interface.
@@ -160,6 +165,7 @@ module m_canfd_btl #(
   assign o_tx_point = reg_tx_point;
   assign o_timing_cfg_valid = reg_timing_cfg_valid;
   assign o_cfg_fix_event = reg_cfg_fix_event;
+  assign o_cfg_fix_hold = reg_cfg_fix_hold;
 
   // Clamp scalar fields to the documented limits, then validate complete timing tuples.
   always_comb begin : p_com_btl_config
@@ -235,15 +241,18 @@ module m_canfd_btl #(
                    ({2'b00, w_dphs2_eff} >= {2'b00, w_dsjw_eff}) &
                    ({2'b00, w_dsjw_eff} <= {2'b00, w_dphs1_eff}) &
                    (w_data_total <= w_nom_total);
-    w_cfg_tuple_valid = w_nom_valid &
-                        ((PARA_CANFD_FD_EN == 32'd0) | w_data_valid);
+    w_cfg_tuple_valid = w_nom_valid & (~w_data_used | w_data_valid);
   end
 
-  // Report that a scalar field was clamped; the data-phase fields count only in an FD build.
+  // The data-phase timing is used only by a node that takes part in FD frames. It does not depend
+  // on brse: a receiver follows the BRS bit of the other node (BUG-630).
+  assign w_data_used = (PARA_CANFD_FD_EN == 32'd1) & i_cfd_ctrl_fdoe;
+
+  // Report that a scalar field was clamped; the data-phase fields count only when they are used.
   assign w_scalar_fix = (i_cfd_nbt_nbrp > 9'(LPARA_NBRP_CODE_MAX)) |
                         (i_cfd_nbt_nprop > 9'(LPARA_NPROP_CODE_MAX)) |
                         (i_cfd_nbt_nphs2 == 7'd0) |
-                        ((PARA_CANFD_FD_EN == 32'd1) &
+                        (w_data_used &
                          ((i_cfd_dbt_dprop > 8'(LPARA_DPROP_MAX)) | (i_cfd_dbt_dphs2 == 7'd0)));
 
   // Select one active phase and decode the time segment containing the current quantum.
@@ -346,14 +355,21 @@ module m_canfd_btl #(
       reg_rx_prev <= i_rx_sync;
   end
 
-  // Load the checked timing tuple and report a clamped or rejected one in INIT.
+  // Load the checked timing tuple and report a clamped or rejected one in INIT. The held flag takes
+  // the result when INIT is cleared, the edge at which the CAN domain copies the configuration, and
+  // keeps it until the next one (BUG-625). It stays 0 after a reset until then (BUG-631).
   always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_btl_config
     if (!i_rst_n_can) begin
       reg_timing_cfg_valid <= 1'b0;
       reg_cfg_fix_event <= 1'b0;
+      reg_cfg_fix_hold <= 1'b0;
+      reg_cfg_check_d <= 1'b0;
     end else begin
+      reg_cfg_check_d <= i_cfg_check;
       if (i_cfg_check)
         reg_timing_cfg_valid <= w_cfg_tuple_valid;
+      if (reg_cfg_check_d && !i_cfg_check)
+        reg_cfg_fix_hold <= w_scalar_fix | ~w_cfg_tuple_valid;
       reg_cfg_fix_event <= i_cfg_check & (w_scalar_fix | ~w_cfg_tuple_valid);
     end
   end
@@ -459,14 +475,14 @@ module m_canfd_btl #(
 
   // Mark the start of each cell. DEC-174: a restart in PHASE_SEG2 ends the previous bit early and
   // the edge clock is the first SYNC_SEG clock of the next bit, so that bit gets its transmit point
-  // (REQ-BTL-006); a hard synchronization gives none.
+  // (REQ-BTL-006). This includes the hard synchronization from FDF to res: the transmitter must
+  // send its res bit (BUG-627). A hard synchronization outside a frame gives none.
   always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_btl_tx_point
     if (!i_rst_n_can)
       reg_tx_point <= 1'b0;
     else
       reg_tx_point <= ~i_cfg_check &
-                      (w_cell_wrap | (w_sync_restart & ~i_hard_sync_en & ~i_hs_edl &
-                                      (w_seg == ENUM_SEG_2)));
+                      (w_cell_wrap | (w_sync_restart & ~i_hard_sync_en & (w_seg == ENUM_SEG_2)));
   end
 
   // Run length of dominant nominal quanta for the edge filter, saturated at its maximum.

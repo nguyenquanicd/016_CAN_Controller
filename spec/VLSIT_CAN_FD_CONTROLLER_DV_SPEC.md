@@ -1294,6 +1294,18 @@ The earlier monitor runs `…T114135_812542Z` (clkdev fail=987) and `…T121807_
 
 All tests of this table pass on 2026-12-24 (part of the 208 unit tests of section 9.1).
 
+Arbitration review of 2026-12-25 (BUG-621 to BUG-624): `bsp_arb_sweep`, `bsp_arb_sweep_cc`, `bsp_arb_sweep_nr` (TEST-136; 6 x 6 frame types, 33 arbitration positions, loss and win) and the system test `tb_sys_arbmx` (SYS-C-45, TEST-137). Old RTL: 2835 of 9408 cases failed; without FD frames 1005 of 4160, without remote frames 1292 of 6272. Fixed RTL: 0 failed in the three builds, every matrix point hit. 66 rounds of three nodes. Old RTL: failed with 44 error frames on the bus (run `tb_sys_arbmx_20261225T170310_814132Z`). Fixed RTL: 4528 checks, 0 errors, 198 frames, no error frame (run `tb_sys_arbmx_20261225T182842_477130Z`).
+
+External bug list of 2026-12-27 (BUG-625 to BUG-631): the system test `tb_sys_canbug` (SYS-C-46, TEST-138). Old RTL: 11 of 39 checks fail (run `tb_sys_canbug_20261227T004048_381192Z`). Fixed RTL: 39 checks, 0 errors (run `tb_sys_canbug_20261227T004043_872780Z`). The unit test `irq_event_map` checks the exit events and `tx_emp`; `tb_sys_b4_cfg` case B4-117 checks `cfg_fix` for a clamped `nprop`. Full regression on this RTL (Verilator 5.054, SVA on), state of 2026-12-28: still running. 200 of 212 unit tests and 48 of 70 system runs have passed; no test has failed. Five system runs (`tb_sys_saf_c`, `tb_sys_tsx`, `tb_sys_tsx16`, `tb_sys_safev`, `tb_sys_clkm`) stopped on a tool or build timeout before the simulation started and are run again; the other runs have no result yet.
+
+CDC and RDC evidence (BUG-611): the system test `tb_sys_initgate` (SYS-C-44, TEST-134) and the structural check `cdc_struct` (TEST-135, `verification/env/tools/cdc_struct_check.py`, needs yosys with the slang plugin).
+
+Test change of 2026-12-26: `tb_sys_e2e` flips a bit of the data (E5) and of the address (E6) of a Message RAM access that waits for its acknowledge. This breaks SVA-003 (request held stable until the acknowledge) on purpose. The test now calls `$assertoff` before each of these two faults and `$asserton` when the request has ended. `$assertoff` suspends all assertions, so no assertion is checked in these two short windows; the test still requires the `e2e_err` flag. Result: PASS, 113 checks.
+
+`tb_sys_san` has the same change in phase D: the forced fall of the DMA request breaks SVA-008 on purpose. The test still requires `san_err` in the phases D and E. Result: PASS, 10 checks.
+
+Full regression of 2026-12-26 (BUG-611 and BUG-621 to BUG-624 in the RTL, SVA on): 212 of 212 unit tests and 68 of 69 system runs pass. `tb_sys_b4_cfg` fails in one of 25 checks (`cfg_fix` with INIT = 1, BUG-625, open).
+
 System test of level 2 (BUG-608): `tb_sys_ttl2` (SYS-C-43, TEST-054; REQ-TT-005, 012, 013, 017), build `-DTT_EN_N=1 -DTT_L2_EN_N=1 -DTT_EXTSYNC_EN_N=1`. A time master with an exact clock, a slave at +2000 ppm inside SDL (compensated) and a slave at -2000 ppm above SDL (not compensated, the control of the measurement). SYS-C-43A checks the drift inside a basic cycle, the global time difference, `qcs`, `qgtp`, `gte`, the reference period, mark and count. SYS-C-43B sets the global time with `sgt` and checks the single reference message with Disc, `dis`, the direct alignment, `gtw` and the compensation after it. A second build with `-DNTU_NUMCFG=65504 -DNTU_DENOM=8190 -DNTU_LDSDL=4` (NumCfg 131040, SDL 512) repeats it where NumAct of the fast slave is above 131071 (BUG-620); it fails on the RTL before that fix.
 
 #### 7.2.10 Requirement-to-test table of the message requirements (BUG-605)

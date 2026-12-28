@@ -1,0 +1,37 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "arb_sweep_old_9408_2835",
+      "test": "bsp_arb_sweep",
+      "config": "default",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "bsp_arb_sweep_regression_20261226",
+      "test": "bsp_arb_sweep",
+      "config": "default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
+      "run_id": "tb_sys_arbmx_20261225T170310_814132Z",
+      "test": "tb_sys_arbmx",
+      "config": "default",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "tb_sys_arbmx_20261225T182842_477130Z",
+      "test": "tb_sys_arbmx",
+      "config": "default",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

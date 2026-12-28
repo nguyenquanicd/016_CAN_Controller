@@ -318,7 +318,6 @@ module m_canfd_bsp #(
   logic reg_frame_brs;
   logic reg_frame_niso;
   logic reg_rx_esi;
-  logic reg_rx_res;
   logic reg_tx_buf_valid;
   logic reg_tx_owner_tt;
   logic reg_tx_trigger_valid;
@@ -391,7 +390,7 @@ module m_canfd_bsp #(
   logic w_tx_own_bit;
   logic w_bo_recover;
   logic w_rest_exc;
-  logic reg_rest_pxe;
+  logic reg_sts_pxe;
   logic reg_tx_fail_pending;
   logic w_tx_fail_result;
   logic w_tx_inflight;
@@ -440,6 +439,7 @@ module m_canfd_bsp #(
   logic w_res_good;
   logic w_res_trig_expired;
   logic w_store_own;
+  logic w_rx_clear;
   logic w_lbk_store;
   logic w_psv_ack_set;
   logic w_psv_ack_flag;
@@ -597,7 +597,8 @@ module m_canfd_bsp #(
                                     7'(LPARA_CRC15_BITS);
   // Next receive CRC shift value, and the format bit that selects the extended identifier
   assign w_crc_rx_shift_nxt = {reg_rx_crc_shift[19:0], w_rx_bit};
-  assign w_frame_xtd = reg_tx_role ? reg_tx_xtd : w_rx_bit;
+  // A transmitter that loses the arbitration in the IDE bit goes on with the format of the winner
+  assign w_frame_xtd = (reg_tx_role & ~w_arb_loss) ? reg_tx_xtd : w_rx_bit;
 
   // Qualify handshakes, frame starts and the bus sample source.
   // While the TDC checks the echo at the secondary sample point (ESI to CRC of a sent FD frame),
@@ -866,7 +867,7 @@ module m_canfd_bsp #(
     // BRS and ESI of the last stored frame (BUG-113)
     o_sts_rbrs = reg_rx_frame_brs;
     o_sts_resi = reg_rx_frame_esi;
-    o_sts_pxe = (reg_rx_frame_fd & reg_rx_res & ~i_cfd_ctrl_pxd) | reg_rest_pxe;
+    o_sts_pxe = reg_sts_pxe;
     o_sts_dom_stk = reg_dom_stk;
     // TDC runs only in the transmitter: a receiver does not drive the bus, it has no echo to check
     o_tdc_frame_active = reg_tx_role & reg_frame_fd & reg_frame_brs & ~reg_frame_niso &
@@ -1429,6 +1430,8 @@ module m_canfd_bsp #(
   // A dominant bit in the ACK slot, and the end of an own frame that a loopback mode stores.
   assign w_ack_dom = (reg_fsm_bsp_current_state == ENUM_ST_ACK) & i_sample & ~w_rx_wire_bit;
   assign w_store_own = w_rx_store_end & reg_tx_role;
+  // The receive fields start empty at the SOF of every frame, received or own
+  assign w_rx_clear = w_rx_sof_start | w_tx_start;
 
   // Hold the accepted Tx frame, its owner and its trigger tag until the next accept.
   always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_tx_buf
@@ -1552,9 +1555,10 @@ module m_canfd_bsp #(
         4'b0001: reg_frame_fd <= reg_tx_fd;
         default: reg_frame_fd <= reg_frame_fd;
       endcase
-      // brse controls only the BRS bit the node sends; a receiver keeps the received bit (BUG-121)
+      // brse controls only the BRS bit the node sends; a receiver keeps the received bit (BUG-121).
+      // A lost arbitration drops the BRS value of the own frame: the winner may be a Classic frame
       casez ({(w_frame_step & (reg_fsm_bsp_current_state == ENUM_ST_BRS)), w_tx_join,
-              w_rx_sof_start, w_tx_start})
+              (w_rx_sof_start | w_arb_loss), w_tx_start})
         4'b1???: reg_frame_brs <= reg_tx_role ? reg_tx_brs : w_rx_bit;
         4'b01??: reg_frame_brs <= reg_tx_brs;
         4'b001?: reg_frame_brs <= 1'b0;
@@ -1581,7 +1585,8 @@ module m_canfd_bsp #(
   end
 
   // Parse the received identifier, flags and DLC. In a loopback mode the own frame replaces them at
-  // its end, so that the Rx path stores the transmitted values.
+  // its end, so that the Rx path stores the transmitted values. The start of an own frame clears
+  // the fields too: the node can lose the arbitration and store the frame of the winner.
   always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_rx_header
     if (!i_rst_n_can) begin
       reg_rx_id <= 29'd0;
@@ -1589,10 +1594,9 @@ module m_canfd_bsp #(
       reg_rx_xtd <= 1'b0;
       reg_rx_rtr <= 1'b0;
       reg_rx_esi <= 1'b0;
-      reg_rx_res <= 1'b0;
     end else begin
       casez ({w_store_own, (w_frame_step & (reg_fsm_bsp_current_state == ENUM_ST_ID_A)),
-              (w_frame_step & (reg_fsm_bsp_current_state == ENUM_ST_ID_B)), w_rx_sof_start})
+              (w_frame_step & (reg_fsm_bsp_current_state == ENUM_ST_ID_B)), w_rx_clear})
         4'b1???: reg_rx_id <= reg_tx_id;
         4'b01??: reg_rx_id <= {reg_rx_id[27:18], w_rx_bit, reg_rx_id[17:0]};
         4'b001?: reg_rx_id <= {reg_rx_id[28:18], reg_rx_id[16:0], w_rx_bit};
@@ -1600,7 +1604,7 @@ module m_canfd_bsp #(
         default: reg_rx_id <= reg_rx_id;
       endcase
       casez ({w_store_own, (w_frame_step & (reg_fsm_bsp_current_state == ENUM_ST_DLC)),
-              w_rx_sof_start})
+              w_rx_clear})
         3'b1??:  reg_rx_dlc <= reg_tx_dlc;
         3'b01?:  reg_rx_dlc <= w_rx_dlc_nxt;
         3'b001:  reg_rx_dlc <= 4'd0;
@@ -1608,21 +1612,17 @@ module m_canfd_bsp #(
       endcase
       if (w_frame_step && (reg_fsm_bsp_current_state == ENUM_ST_IDE))
         reg_rx_xtd <= w_rx_bit;
-      else if (w_rx_sof_start)
+      else if (w_rx_clear)
         reg_rx_xtd <= 1'b0;
       if (w_frame_step && ((reg_fsm_bsp_current_state == ENUM_ST_RTR1) ||
                            (reg_fsm_bsp_current_state == ENUM_ST_RTR2)))
         reg_rx_rtr <= w_rx_bit;
-      else if (w_rx_sof_start)
+      else if (w_rx_clear)
         reg_rx_rtr <= 1'b0;
       if (w_frame_step && (reg_fsm_bsp_current_state == ENUM_ST_ESI))
         reg_rx_esi <= w_rx_bit;
-      else if (w_rx_sof_start)
+      else if (w_rx_clear)
         reg_rx_esi <= 1'b0;
-      if (w_frame_step && (reg_fsm_bsp_current_state == ENUM_ST_RES))
-        reg_rx_res <= w_rx_bit;
-      else if (w_rx_sof_start)
-        reg_rx_res <= 1'b0;
     end
   end
 
@@ -1633,7 +1633,7 @@ module m_canfd_bsp #(
       reg_rx_payload <= '0;
     end else begin
       casez ({w_store_own, (w_frame_step & (reg_fsm_bsp_current_state == ENUM_ST_DATA)),
-              w_rx_sof_start})
+              w_rx_clear})
         3'b1??: reg_rx_payload <= reg_tx_payload;
         3'b01?: begin
           for (int byte_idx = 0; byte_idx < PARA_CANFD_DATA_MAX; byte_idx++) begin
@@ -1953,13 +1953,14 @@ module m_canfd_bsp #(
                           (((reg_fsm_bsp_current_state == ENUM_ST_INTEG) | w_bo_recover) &
                            i_sync_edge);
 
-  // Track integration-idle history and the pre-start synchronizer clear. Status pxe also shows a
-  // restricted-operation protocol exception until the next frame.
+  // Track integration-idle history and the pre-start synchronizer clear. Status pxe shows a
+  // protocol exception (recessive res bit, or an error in restricted operation) until the next
+  // frame; it comes from the event itself, not from the format of an earlier frame (BUG-626).
   always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_bus_observe
     if (!i_rst_n_can) begin
       reg_idle_count <= 4'd0;
       reg_bo_recover_d <= 1'b0;
-      reg_rest_pxe <= 1'b0;
+      reg_sts_pxe <= 1'b0;
       reg_rx_start_seen <= 1'b0;
     end else begin
       if (w_idle_restart || (i_sample && !w_rx_wire_bit))
@@ -1967,10 +1968,10 @@ module m_canfd_bsp #(
       else if (i_sample && (reg_idle_count < 4'(LPARA_IDLE_BITS)))
         reg_idle_count <= $bits(reg_idle_count)'(reg_idle_count + 4'd1);
       reg_bo_recover_d <= w_bo_recover;
-      if (w_rest_exc)
-        reg_rest_pxe <= 1'b1;
+      if (w_rest_exc || w_pxe_event)
+        reg_sts_pxe <= 1'b1;
       else if (w_rx_sof_start || w_tx_start)
-        reg_rest_pxe <= 1'b0;
+        reg_sts_pxe <= 1'b0;
       if ((reg_fsm_bsp_current_state == ENUM_ST_IDLE) && !i_rx_sync)
         reg_rx_start_seen <= 1'b1;
       else if (i_rx_sync)
@@ -2317,7 +2318,9 @@ module m_canfd_bsp #(
     .i_stuf_clear     (w_tx_start | (w_rx_sof_pre & ~reg_rx_start_seen) | w_frame_gap),
     .i_tx_seed_sof    (w_tx_join),
     .i_dyn_stuf_en    (w_dyn_stuf_en | w_rx_sof_start),
-    .i_iso_fd         ((reg_frame_fd & ~reg_frame_niso) |
+    // The format of the frame is known only at its FDF bit: up to there the stuff bits are counted
+    // for every frame, because a Classic transmitter can lose the arbitration to an FD frame
+    .i_iso_fd         ((reg_frame_fd & ~reg_frame_niso) | w_arb_bit |
                        (~reg_tx_role & reg_rx_store_en) | w_rx_sof_start),
     .i_tx_fixed_slot  (w_fixed_slot),
     .i_rx_fixed_slot  (w_fixed_slot),

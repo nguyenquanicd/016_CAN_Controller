@@ -122,6 +122,7 @@ module m_canfd_cdc #(
   input  wire                            i_init_bus,
   input  wire  [PARA_CANFD_CFG_W-1:0]    i_cfg_bus,
   output logic                           o_init_can,
+  output logic                           o_init_seen_bus,  // rising-INIT copy is done (CDC-024)
   output logic [PARA_CANFD_CFG_W-1:0]    o_cfg_can,
 
   // Rx bundle words 0-2 are header, frame flags/DLC and SOF timestamp; word 3 is zero.
@@ -374,6 +375,18 @@ module m_canfd_cdc #(
   // count is not loaded yet
   assign o_init_can = w_init_can_sync | reg_init_can_d | (reg_init_hold_cnt != 2'd0);
   assign o_cfg_can = reg_cfg_can;
+
+  // BUG-611: reg_init_can_d rises in the clock that takes the copy of the rising INIT flag. Its
+  // level goes back to the BUS domain, where it opens the write window of the protected registers,
+  // so the bundle cannot change while it is copied (CDC-024)
+  m_canfd_sync_bit #(
+    .PARA_CANFD_CELL_TYPE (PARA_CANFD_CELL_TYPE)
+  ) u_canfd_sync_bit_initseen (
+    .i_clk_dst   (i_clk_bus),
+    .i_rst_n_dst (i_rst_n_bus),
+    .i_data      (reg_init_can_d),
+    .o_data      (o_init_seen_bus)
+  );
 
   // Enqueue each completed CAN frame once and preserve the shared FIFO's overflow indication.
   assign w_rx_frame_wr_en = i_rx_frame_valid_can & i_cdc_ready_can;

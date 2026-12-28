@@ -188,6 +188,15 @@ module m_canfd_dma #(
           reg_dma_req <= 1'b0;
           reg_wait_ack_low <= 1'b0;
           reg_wait_service <= 1'b0;
+          // BUG-611: without a reset value the reset would be a write enable of the snapshots
+          reg_snap_rx0_gidx[g_dma] <= '0;
+          reg_snap_rx1_gidx[g_dma] <= '0;
+          reg_snap_txf_pidx[g_dma] <= '0;
+          reg_snap_txe_gidx[g_dma] <= '0;
+          reg_snap_rx0_fill[g_dma] <= '0;
+          reg_snap_rx1_fill[g_dma] <= '0;
+          reg_snap_txe_fill[g_dma] <= '0;
+          reg_snap_txf_free[g_dma] <= '0;
         end else if (i_soft_rst) begin
           reg_dma_req <= 1'b0;
           reg_wait_ack_low <= 1'b0;

@@ -25,7 +25,7 @@ module tb_covb_wprot;
     .i_apb_paddr(paddr), .i_apb_pwdata(pwdata), .i_apb_pstrb(4'hF), .i_apb_pprot(3'd0),
     .i_cfg_word_ctrl_current(32'd0), .i_cfg_word_wake_current(32'd0), .i_cfg_word_tt_wd_current(cur_wd),
     .i_cfg_word_ttclk_current(cur_clk), .i_cfg_word_tt_gap_current(cur_gap), .i_cfg_word_saf_ctrl_current(32'd0),
-    .i_init(init), .i_cce(cce), .i_lock_en(lock_en), .i_key_valid(key_valid), .i_init_hold_bus(1'b0),
+    .i_init(init), .i_cce(cce), .i_init_seen_bus(1'b1), .i_lock_en(lock_en), .i_key_valid(key_valid), .i_init_hold_bus(1'b0),
     .o_apb_pwrite(o_write), .o_apb_pwdata(o_wdata), .o_lock_violation(viol), .o_wr_blocked(blocked));
   always @(negedge clk) if (viol) n_viol++;
 

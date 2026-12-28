@@ -283,6 +283,13 @@
       1: n1.apb_write(a, d);
       default: n2.apb_write(a, d);
     endcase
+    // FD-02: software waits for init_ack before it writes a protected register (BUG-611)
+    if (a == 16'h0010 && d[1:0] == 2'b11)
+      case (n)
+        0: n0.poll_sts(2, 1'b1, 400);
+        1: n1.poll_sts(2, 1'b1, 400);
+        default: n2.poll_sts(2, 1'b1, 400);
+      endcase
   endtask
   task automatic n_apb_read(input int n, input logic [15:0] a, output logic [31:0] d);
     case (n)

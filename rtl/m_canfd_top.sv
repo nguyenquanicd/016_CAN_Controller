@@ -476,6 +476,7 @@ module m_canfd_top #(
   logic w_data_phase;
   logic w_timing_cfg_valid;
   logic w_cfg_fix_event;
+  logic w_cfg_fix_hold;
   logic w_tdc_active;
   logic w_tdc_bit_err;
   logic w_tdc_timeout;
@@ -589,6 +590,8 @@ module m_canfd_top #(
   logic w_dma_san_event;
   logic w_apb_san_event;
   logic w_wr_blocked_apb;
+  logic w_init_seen_bus;             // rising-INIT copy taken by the CAN domain (BUG-611)
+  logic w_init_ack_bus;
   logic w_txc_par_event_bus;
   logic w_txc_chk_en_bus;
   logic w_trg_chk_en_can;
@@ -1261,6 +1264,7 @@ module m_canfd_top #(
     .i_cfg_word_saf_ctrl_current ({w_cfd_saf_ctrl_unlock_key, 3'd0, w_cfd_saf_ctrl_san_chk_en, w_cfd_saf_ctrl_auto_off, w_cfd_saf_ctrl_dup_chk_en, w_cfd_saf_ctrl_dma_chk_en, w_cfd_saf_ctrl_trg_chk_en, w_cfd_saf_ctrl_txc_chk_en, w_cfd_saf_ctrl_fsm_chk_en, w_cfd_saf_ctrl_ram_chk_en, w_cfd_saf_ctrl_e2e_chk_en, w_cfd_saf_ctrl_cnt_chk_en, w_cfd_saf_ctrl_clk_chk_en, w_cfd_saf_ctrl_par_chk_en, w_cfd_saf_ctrl_lock_en}),
     .i_init                      (w_cfd_ctrl_init),
     .i_cce                       (w_cfd_ctrl_cce),
+    .i_init_seen_bus             (w_init_seen_bus),
     .i_lock_en                   (w_saf_lock_en),
     .i_key_valid                 (w_saf_key_valid),
     .o_apb_psel                  (w_apb_psel),
@@ -1274,6 +1278,10 @@ module m_canfd_top #(
     .o_wr_blocked                (w_wr_blocked_apb),
     .i_init_hold_bus             (i_clk_stop_req)
   );
+
+  // BUG-611: with INIT = 1 the acknowledge is shown only when the write window can open, so
+  // software that polls cfd_sts.init_ack never sees the older 1 of the bus integration
+  assign w_init_ack_bus = w_sts_bus[12] & (w_init_seen_bus | ~w_cfd_ctrl_init);
 
   // CAN/BUS clock-domain crossing hub
   m_canfd_cdc #(
@@ -1298,6 +1306,7 @@ module m_canfd_top #(
     .i_init_bus                    (w_cfd_ctrl_init),
     .i_cfg_bus                     ({w_cfd_tt_cfg_refo, w_cfd_tt_gap_tmg, w_cfd_tt_gap_epe, w_cfd_trig_cfg_num, w_cfd_trig_cfg_start, w_cfd_tt_cfg_ccm, w_cfd_ts_cfg_ts_sel, w_cfd_ts_cfg_ts_pres, w_cfd_tt_clk_sws, w_cfd_tt_tmark_tmark, w_cfd_tt_tmark_tm_src, w_cfd_tt_wd_appwd_lim, w_cfd_tt_mtx_ett, w_cfd_tt_mtx_rdlc, w_cfd_tt_mtx_tew, w_cfd_tt_turd_ldsdl, w_cfd_tt_turd_denom, w_cfd_tt_turn_numcfg, w_cfd_tt_ref_ref_id, w_cfd_tt_ref_ref_xtd, w_cfd_tt_cfg_tm_prio, w_cfd_tt_cfg_tm_en, w_cfd_tt_cfg_tt_mode, w_cfd_wake_wup_len, w_cfd_wake_trcv_dly, w_cfd_wake_trcv_auto, w_cfd_wake_trcv_on, w_cfd_wake_wake_bus, w_cfd_pn_cfg_pn_on, w_cfd_bo_cfg_bo_cnt, w_cfd_ctrl_bus_sel, w_cfd_tdc_tdco, w_cfd_tdc_tdcf, w_cfd_nbt_nprop, w_cfd_nbt_nphs2, w_cfd_nbt_nphs1, w_cfd_nbt_nbrp, w_cfd_nbt2_nsjw, w_cfd_nbt2_dsjw, w_cfd_dom_cfg_dom_lim, w_cfd_dbt_dprop, w_cfd_dbt_dphs2, w_cfd_dbt_dphs1, w_cfd_dbt_dbrp, w_cfd_ctrl_tdc_ena, w_cfd_ctrl_rest, w_cfd_ctrl_pxd, w_cfd_ctrl_ovl_en, w_cfd_ctrl_niso, w_cfd_ctrl_mon, w_cfd_ctrl_lbk_int, w_cfd_ctrl_lbk_ext, w_cfd_ctrl_fdoe, w_cfd_ctrl_efbi, w_cfd_ctrl_dar, w_cfd_ctrl_brse}),
     .o_init_can                    (w_init_can),
+    .o_init_seen_bus               (w_init_seen_bus),
     .o_cfg_can                     (w_cfg_can),
     .i_rx_frame_valid_can          (w_rx_frame_valid_can),
     .i_rx_frame_can                (w_rx_frame_can),
@@ -1455,6 +1464,7 @@ module m_canfd_top #(
     .i_cfd_dbt_dphs1       (w_cfg_can[23:17]),
     .i_cfd_dbt_dphs2       (w_cfg_can[30:24]),
     .i_cfd_ctrl_efbi       (w_cfg_can[2]),
+    .i_cfd_ctrl_fdoe       (w_cfg_can[3]),
     .i_cfg_check           (w_cfg_check),
     .i_bus_integrating     (w_bus_integrating),
     .i_hard_sync_en        (w_hard_sync_en),
@@ -1471,7 +1481,8 @@ module m_canfd_top #(
     .o_sync_edge           (w_sync_edge),
     .o_data_phase          (w_data_phase),
     .o_timing_cfg_valid    (w_timing_cfg_valid),
-    .o_cfg_fix_event       (w_cfg_fix_event)
+    .o_cfg_fix_event       (w_cfg_fix_event),
+    .o_cfg_fix_hold        (w_cfg_fix_hold)
   );
 
   // Measures the CAN-FD transmitter loop delay, delays eligible Tx-bit points to the secondary
@@ -1773,11 +1784,11 @@ module m_canfd_top #(
         .i_x_cfg_can_23_17 (w_cfg_can[23:17]),
         .i_x_cfg_can_30_24 (w_cfg_can[30:24]),
         .i_x_cfg_can_2 (w_cfg_can[2]),
+        .i_x_cfg_can_3 (w_cfg_can[3]),
         .i_x_cfg_can_107_100 (w_cfg_can[107:100]),
         .i_x_cfg_can_99_93 (w_cfg_can[99:93]),
         .i_x_ready_can (w_ready_can),
         .i_x_init_eff_can (w_init_eff_can),
-        .i_x_cfg_can_3 (w_cfg_can[3]),
         .i_x_cfg_can_0 (w_cfg_can[0]),
         .i_x_cfg_can_7 (w_cfg_can[7]),
         .i_x_cfg_can_9 (w_cfg_can[9]),
@@ -1812,6 +1823,7 @@ module m_canfd_top #(
         .i_m_data_phase (w_data_phase),
         .i_m_timing_cfg_valid (w_timing_cfg_valid),
         .i_m_cfg_fix_event (w_cfg_fix_event),
+        .i_m_cfg_fix_hold (w_cfg_fix_hold),
         .i_m_tdc_active (w_tdc_active),
         .i_m_tdc_bit_err (w_tdc_bit_err),
         .i_m_tdc_timeout (w_tdc_timeout),
@@ -2306,6 +2318,10 @@ module m_canfd_top #(
     .i_rst_n_bus             (w_rst_n_bus),
     .i_srst_req_bus          (w_soft_rst_pulse_bus),
     .i_event_bus             (w_event_bus),
+    // Falling edges: {bo, ep, ew} of the status snapshot and the pending Tx requests (BUG-628,
+    // BUG-629)
+    .i_fc_level_bus          (w_sts_bus[17:15]),
+    .i_tx_req_pend_bus       (w_txh_req_pend_bus),
     .i_irq_inj               ({w_cfd_irq_inj_hpm, w_cfd_irq_inj_dom_to, w_cfd_irq_inj_saf_oth, w_cfd_irq_inj_saf_unc, w_cfd_irq_inj_saf_cor, w_cfd_irq_inj_tt_err, w_cfd_irq_inj_tt_mark, w_cfd_irq_inj_wake, w_cfd_irq_inj_tout, w_cfd_irq_inj_ts_wrap, w_cfd_irq_inj_ram_flt, w_cfd_irq_inj_per_dat, w_cfd_irq_inj_per_arb, w_cfd_irq_inj_bus_off, w_cfd_irq_inj_err_psv, w_cfd_irq_inj_err_wrn, w_cfd_irq_inj_txe_lst, w_cfd_irq_inj_txe_ful, w_cfd_irq_inj_txe_wm, w_cfd_irq_inj_txe_new, w_cfd_irq_inj_tx_emp, w_cfd_irq_inj_tx_can, w_cfd_irq_inj_tx_done, w_cfd_irq_inj_rxb_new, w_cfd_irq_inj_rx1_lst, w_cfd_irq_inj_rx1_ful, w_cfd_irq_inj_rx1_wm, w_cfd_irq_inj_rx1_new, w_cfd_irq_inj_rx0_lst, w_cfd_irq_inj_rx0_ful, w_cfd_irq_inj_rx0_wm, w_cfd_irq_inj_rx0_new}),
     .i_tt_event_bus          (w_tt_irq_event_bus),
     .i_tt_irq_inj            ({w_cfd_ttirq_inj_sbc, w_cfd_ttirq_inj_ssm, w_cfd_ttirq_inj_csm, w_cfd_ttirq_inj_gap, w_cfd_ttirq_inj_tmi, w_cfd_ttirq_inj_swe, w_cfd_ttirq_inj_gtw, w_cfd_ttirq_inj_dis, w_cfd_ttirq_inj_gte, w_cfd_ttirq_inj_txu, w_cfd_ttirq_inj_txo, w_cfd_ttirq_inj_cel, w_cfd_ttirq_inj_iwt, w_cfd_ttirq_inj_wtr, w_cfd_ttirq_inj_apw, w_cfd_ttirq_inj_cfe}),
@@ -2334,7 +2350,7 @@ module m_canfd_top #(
     .o_irq_1                 (o_irq_1),
     // BUG-415: saf_oth (29) for the faults other than ram_unc / ram_cor, saf_unc (28) and saf_cor
     // (27) from them
-    .i_event_local_bus       ({w_cfd_irq_hpm, 1'b0, (|w_fault_set_bus[13:2]), w_fault_set_bus[1], w_fault_set_bus[0], 2'd0, w_wake_bus, w_tout_event, 1'b0, w_ram_fault_cause, 5'd0, w_evt_txe_lost, w_evt_txe_full, w_evt_txe_watermark, w_evt_txe_new, 1'b0, w_evt_tx_can, w_evt_tx_done, 1'b0, w_cfd_irq_rx1_lst, w_cfd_irq_rx1_ful, w_cfd_irq_rx1_wm, w_cfd_irq_rx1_new, w_cfd_irq_rx0_lst, w_cfd_irq_rx0_ful, w_cfd_irq_rx0_wm, w_cfd_irq_rx0_new})
+    .i_event_local_bus       ({w_cfd_irq_hpm, 1'b0, (|w_fault_set_bus[13:2]), w_fault_set_bus[1], w_fault_set_bus[0], 2'd0, w_wake_bus, w_tout_event, 1'b0, w_ram_fault_cause, 5'd0, w_evt_txe_lost, w_evt_txe_full, w_evt_txe_watermark, w_evt_txe_new, 1'b0, w_evt_tx_can, w_evt_tx_done, (|{w_cfd_rxb_nd1_set, w_cfd_rxb_nd0_set}), w_cfd_irq_rx1_lst, w_cfd_irq_rx1_ful, w_cfd_irq_rx1_wm, w_cfd_irq_rx1_new, w_cfd_irq_rx0_lst, w_cfd_irq_rx0_ful, w_cfd_irq_rx0_wm, w_cfd_irq_rx0_new})
   );
 
   // cfd_pn_cfg.pn_on is a run-time field (not write-protected): the sleep sequence S15 sets it with
@@ -2976,7 +2992,7 @@ module m_canfd_top #(
     .i_cfd_sts_bo                   (w_sts_bus[17]),
     .i_cfd_sts_ew                   (w_sts_bus[15]),
     .i_cfd_sts_ep                   (w_sts_bus[16]),
-    .i_cfd_sts_init_ack             (w_sts_bus[12]),
+    .i_cfd_sts_init_ack             (w_init_ack_bus),
     .i_cfd_sts_act                  (w_sts_bus[14:13]),
     .i_cfd_ecnt_rp                  (w_sts_bus[36]),
     .i_cfd_ecnt_tec                 (w_sts_bus[28:20]),
@@ -3652,8 +3668,8 @@ module m_canfd_top #(
 
   // Merges the timing correction flag of the bit-timing leaf and the bus-off recovery correcti
   m_canfd_cfgfix u_cfgfix (
-    // BUG-117: held while the timing tuple is invalid
-    .i_btl_cfg_fix (w_cfg_fix_event | ~w_timing_cfg_valid),
+    // Held from the clearing of INIT for an invalid tuple (BUG-117) or a clamped value (BUG-625)
+    .i_btl_cfg_fix (w_cfg_fix_hold),
     .i_eml_cfg_fix (w_eml_cfg_fix_event),
     .o_cfg_fix     (w_cfg_fix)
   );

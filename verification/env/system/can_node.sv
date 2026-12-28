@@ -299,6 +299,7 @@ module can_node #(
     apb_read(A_VER, r);
     poll_sts(2, 1'b1, 400);                                  // init_ack
     apb_write(A_CTRL, opts | 32'h3);                         // init = 1, cce = 1
+    poll_sts(2, 1'b1, 400);                                  // FD-02: the window opens after init_ack (BUG-611)
     // nbt: nbrp [8:0] = 0, nprop [17:9] = 38, nphs1 [24:18] = 29, nphs2 [31:25] = 9
     apb_write(A_NBT, (32'd9 << 25) | (32'd29 << 18) | (32'd38 << 9) | 32'd0);
     // dsjw: code 3 (4 tq) at 2 Mbit/s; code 1 (2 tq) at 5 Mbit/s, where it must not exceed dphs2 (2 tq); nsjw = 9

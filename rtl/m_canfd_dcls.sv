@@ -52,7 +52,7 @@ module m_canfd_dcls #(
   localparam logic [31:0] LPARA_DCLS_WIDE_IN_W = 32'd2 * LPARA_CANFD_FRAME_W,
   localparam logic [31:0] LPARA_DCLS_WIDE_OUT_W = 32'd1 * LPARA_CANFD_FRAME_W,
   localparam logic [31:0] LPARA_DCLS_IN_W = 261,
-  localparam logic [31:0] LPARA_DCLS_OUT_W = 176
+  localparam logic [31:0] LPARA_DCLS_OUT_W = 177
 ) (
   // CAN clock and reset
   input  wire                            i_clk_can,
@@ -71,11 +71,11 @@ module m_canfd_dcls #(
   input  wire  [6:0]                     i_x_cfg_can_23_17,
   input  wire  [6:0]                     i_x_cfg_can_30_24,
   input  wire                            i_x_cfg_can_2,
+  input  wire                            i_x_cfg_can_3,
   input  wire  [7:0]                     i_x_cfg_can_107_100,
   input  wire  [6:0]                     i_x_cfg_can_99_93,
   input  wire                            i_x_ready_can,
   input  wire                            i_x_init_eff_can,
-  input  wire                            i_x_cfg_can_3,
   input  wire                            i_x_cfg_can_0,
   input  wire                            i_x_cfg_can_7,
   input  wire                            i_x_cfg_can_9,
@@ -112,6 +112,7 @@ module m_canfd_dcls #(
   input  wire                            i_m_data_phase,
   input  wire                            i_m_timing_cfg_valid,
   input  wire                            i_m_cfg_fix_event,
+  input  wire                            i_m_cfg_fix_hold,
   input  wire                            i_m_tdc_active,
   input  wire                            i_m_tdc_bit_err,
   input  wire                            i_m_tdc_timeout,
@@ -238,11 +239,11 @@ module m_canfd_dcls #(
   logic [6:0] w_d_cfg_can_23_17;
   logic [6:0] w_d_cfg_can_30_24;
   logic w_d_cfg_can_2;
+  logic w_d_cfg_can_3;
   logic [7:0] w_d_cfg_can_107_100;
   logic [6:0] w_d_cfg_can_99_93;
   logic w_d_ready_can;
   logic w_d_init_eff_can;
-  logic w_d_cfg_can_3;
   logic w_d_cfg_can_0;
   logic w_d_cfg_can_7;
   logic w_d_cfg_can_9;
@@ -278,6 +279,7 @@ module m_canfd_dcls #(
   logic w_s_can_tx_nxt;
   logic w_s_cfg_check;
   logic w_s_cfg_fix_event;
+  logic w_s_cfg_fix_hold;
   logic w_s_data_phase;
   logic [2:0] w_s_dlec;
   logic w_s_eml_cfg_fix_event;
@@ -408,8 +410,8 @@ module m_canfd_dcls #(
   // Narrow inputs of the core through one delay line.
   assign w_in_vec = {i_x_rx_sync, i_x_cfg_can_69_61, i_x_cfg_can_92_84, i_x_cfg_can_76_70,
     i_x_cfg_can_83_77, i_x_cfg_can_60_54, i_x_cfg_can_53_47, i_x_cfg_can_16_12, i_x_cfg_can_38_31,
-    i_x_cfg_can_23_17, i_x_cfg_can_30_24, i_x_cfg_can_2, i_x_cfg_can_107_100, i_x_cfg_can_99_93,
-    i_x_ready_can, i_x_init_eff_can, i_x_cfg_can_3, i_x_cfg_can_0, i_x_cfg_can_7, i_x_cfg_can_9,
+    i_x_cfg_can_23_17, i_x_cfg_can_30_24, i_x_cfg_can_2, i_x_cfg_can_3, i_x_cfg_can_107_100,
+    i_x_cfg_can_99_93, i_x_ready_can, i_x_init_eff_can, i_x_cfg_can_0, i_x_cfg_can_7, i_x_cfg_can_9,
     i_x_cfg_can_6, i_x_pwr_silent, i_x_cfg_can_10, i_x_cfg_can_5, i_x_cfg_can_4, i_x_cfg_can_1,
     i_x_tdc_ena_eff, i_x_cfg_can_8, i_x_cfg_can_46_39, i_x_bsp_tx_permit, i_x_rx_full_can,
     i_x_tx_timestamp, i_x_rx_timestamp, i_x_tx_result_ready_can, i_x_tt_ref_result_ready_can,
@@ -428,8 +430,8 @@ module m_canfd_dcls #(
   // Delayed inputs of the shadow core.
   assign {w_d_rx_sync, w_d_cfg_can_69_61, w_d_cfg_can_92_84, w_d_cfg_can_76_70, w_d_cfg_can_83_77,
     w_d_cfg_can_60_54, w_d_cfg_can_53_47, w_d_cfg_can_16_12, w_d_cfg_can_38_31, w_d_cfg_can_23_17,
-    w_d_cfg_can_30_24, w_d_cfg_can_2, w_d_cfg_can_107_100, w_d_cfg_can_99_93, w_d_ready_can,
-    w_d_init_eff_can, w_d_cfg_can_3, w_d_cfg_can_0, w_d_cfg_can_7, w_d_cfg_can_9, w_d_cfg_can_6,
+    w_d_cfg_can_30_24, w_d_cfg_can_2, w_d_cfg_can_3, w_d_cfg_can_107_100, w_d_cfg_can_99_93,
+    w_d_ready_can, w_d_init_eff_can, w_d_cfg_can_0, w_d_cfg_can_7, w_d_cfg_can_9, w_d_cfg_can_6,
     w_d_pwr_silent, w_d_cfg_can_10, w_d_cfg_can_5, w_d_cfg_can_4, w_d_cfg_can_1, w_d_tdc_ena_eff,
     w_d_cfg_can_8, w_d_cfg_can_46_39, w_d_bsp_tx_permit, w_d_rx_full_can, w_d_tx_timestamp,
     w_d_rx_timestamp, w_d_tx_result_ready_can, w_d_tt_ref_result_ready_can, w_d_tx_frame_valid_can,
@@ -466,27 +468,28 @@ module m_canfd_dcls #(
 
   // Outputs of the main core through the same delay.
   assign w_out_vec = {i_m_sample, i_m_sample_val, i_m_tx_point, i_m_sync_edge, i_m_data_phase,
-    i_m_timing_cfg_valid, i_m_cfg_fix_event, i_m_tdc_active, i_m_tdc_bit_err, i_m_tdc_timeout,
-    i_m_tdcv, i_m_tx_frame_ready_can, i_m_tt_ref_frame_ready_can, i_m_rx_frame_valid_can,
-    i_m_rx_sof_sample, i_m_rx_frame_start, i_m_rx_frame_abort, i_m_rx_id_bit_valid, i_m_rx_id_bit,
-    i_m_rx_id_bit_idx, i_m_rx_ide_valid, i_m_rx_ide, i_m_rx_rtr_valid, i_m_rx_rtr, i_m_rx_fdf_valid,
-    i_m_rx_fdf, i_m_rx_dlc_bit_valid, i_m_rx_dlc_bit, i_m_rx_dlc_bit_idx, i_m_rx_data_bit_valid,
-    i_m_rx_data_bit, i_m_rx_data_bit_idx, i_m_rx_crc_delim, i_m_rx_crc_ok, i_m_rx_stuff_ok,
-    i_m_can_tx, i_m_can_tx_nxt, i_m_frame_active, i_m_bus_idle, i_m_tx_sof_sample,
-    i_m_sof_sample_can, i_m_tx_result_valid, i_m_tx_result_success, i_m_tx_result_cancel,
-    i_m_tx_result_err, i_m_tx_result_arb_lost, i_m_tx_result_timestamp, i_m_tx_result_trigger_valid,
-    i_m_tx_result_trigger_buf, i_m_tx_result_trigger_started, i_m_tx_result_trigger_expired,
-    i_m_tt_ref_result_valid, i_m_tt_ref_result_success, i_m_tt_ref_result_cancel,
-    i_m_tt_ref_result_err, i_m_tt_ref_result_arb_lost, i_m_evt_rx_err, i_m_evt_rx_dom_after_flag,
-    i_m_evt_tx_err_count, i_m_evt_tx_bit_err_flag, i_m_evt_rx_bit_err_flag, i_m_evt_tx_dom_seq8,
-    i_m_evt_rx_dom_seq8, i_m_evt_tx_success, i_m_evt_rx_success, i_m_evt_idle11, i_m_err_start,
-    i_m_err_phase_data, i_m_err_code, i_m_sts_act, i_m_sts_init_ack, i_m_sts_rfdf, i_m_sts_rbrs,
-    i_m_sts_resi, i_m_sts_pxe, i_m_sts_dom_stk, i_m_evt_dom_to, i_m_cfg_check, i_m_bus_integrating,
-    i_m_hard_sync_en, i_m_hs_edl, i_m_tx_dom, i_m_no_resync, i_m_rate_data_candidate,
-    i_m_rate_nom_candidate, i_m_rate_err_nom, i_m_prev_sample_rec, i_m_tdc_frame_active,
-    i_m_tdc_measure_start, i_m_evt_err_arb, i_m_evt_err_dat, i_m_tec, i_m_rec, i_m_err_warning,
-    i_m_err_passive, i_m_bus_off, i_m_eml_cfg_fix_event, i_m_lec, i_m_dlec, i_m_evt_err_wrn,
-    i_m_evt_err_psv, i_m_evt_bus_off};
+    i_m_timing_cfg_valid, i_m_cfg_fix_event, i_m_cfg_fix_hold, i_m_tdc_active, i_m_tdc_bit_err,
+    i_m_tdc_timeout, i_m_tdcv, i_m_tx_frame_ready_can, i_m_tt_ref_frame_ready_can,
+    i_m_rx_frame_valid_can, i_m_rx_sof_sample, i_m_rx_frame_start, i_m_rx_frame_abort,
+    i_m_rx_id_bit_valid, i_m_rx_id_bit, i_m_rx_id_bit_idx, i_m_rx_ide_valid, i_m_rx_ide,
+    i_m_rx_rtr_valid, i_m_rx_rtr, i_m_rx_fdf_valid, i_m_rx_fdf, i_m_rx_dlc_bit_valid,
+    i_m_rx_dlc_bit, i_m_rx_dlc_bit_idx, i_m_rx_data_bit_valid, i_m_rx_data_bit, i_m_rx_data_bit_idx,
+    i_m_rx_crc_delim, i_m_rx_crc_ok, i_m_rx_stuff_ok, i_m_can_tx, i_m_can_tx_nxt, i_m_frame_active,
+    i_m_bus_idle, i_m_tx_sof_sample, i_m_sof_sample_can, i_m_tx_result_valid, i_m_tx_result_success,
+    i_m_tx_result_cancel, i_m_tx_result_err, i_m_tx_result_arb_lost, i_m_tx_result_timestamp,
+    i_m_tx_result_trigger_valid, i_m_tx_result_trigger_buf, i_m_tx_result_trigger_started,
+    i_m_tx_result_trigger_expired, i_m_tt_ref_result_valid, i_m_tt_ref_result_success,
+    i_m_tt_ref_result_cancel, i_m_tt_ref_result_err, i_m_tt_ref_result_arb_lost, i_m_evt_rx_err,
+    i_m_evt_rx_dom_after_flag, i_m_evt_tx_err_count, i_m_evt_tx_bit_err_flag,
+    i_m_evt_rx_bit_err_flag, i_m_evt_tx_dom_seq8, i_m_evt_rx_dom_seq8, i_m_evt_tx_success,
+    i_m_evt_rx_success, i_m_evt_idle11, i_m_err_start, i_m_err_phase_data, i_m_err_code,
+    i_m_sts_act, i_m_sts_init_ack, i_m_sts_rfdf, i_m_sts_rbrs, i_m_sts_resi, i_m_sts_pxe,
+    i_m_sts_dom_stk, i_m_evt_dom_to, i_m_cfg_check, i_m_bus_integrating, i_m_hard_sync_en,
+    i_m_hs_edl, i_m_tx_dom, i_m_no_resync, i_m_rate_data_candidate, i_m_rate_nom_candidate,
+    i_m_rate_err_nom, i_m_prev_sample_rec, i_m_tdc_frame_active, i_m_tdc_measure_start,
+    i_m_evt_err_arb, i_m_evt_err_dat, i_m_tec, i_m_rec, i_m_err_warning, i_m_err_passive,
+    i_m_bus_off, i_m_eml_cfg_fix_event, i_m_lec, i_m_dlec, i_m_evt_err_wrn, i_m_evt_err_psv,
+    i_m_evt_bus_off};
   m_canfd_dcls_dly #(
     .PARA_CANFD_DCLS_W   (LPARA_DCLS_OUT_W),
     .PARA_CANFD_DCLS_DLY (PARA_CANFD_DCLS_DLY)
@@ -498,27 +501,28 @@ module m_canfd_dcls #(
   );
   // Outputs of the shadow core in the order of the main core.
   assign w_sh_vec = {w_s_sample, w_s_sample_val, w_s_tx_point, w_s_sync_edge, w_s_data_phase,
-    w_s_timing_cfg_valid, w_s_cfg_fix_event, w_s_tdc_active, w_s_tdc_bit_err, w_s_tdc_timeout,
-    w_s_tdcv, w_s_tx_frame_ready_can, w_s_tt_ref_frame_ready_can, w_s_rx_frame_valid_can,
-    w_s_rx_sof_sample, w_s_rx_frame_start, w_s_rx_frame_abort, w_s_rx_id_bit_valid, w_s_rx_id_bit,
-    w_s_rx_id_bit_idx, w_s_rx_ide_valid, w_s_rx_ide, w_s_rx_rtr_valid, w_s_rx_rtr, w_s_rx_fdf_valid,
-    w_s_rx_fdf, w_s_rx_dlc_bit_valid, w_s_rx_dlc_bit, w_s_rx_dlc_bit_idx, w_s_rx_data_bit_valid,
-    w_s_rx_data_bit, w_s_rx_data_bit_idx, w_s_rx_crc_delim, w_s_rx_crc_ok, w_s_rx_stuff_ok,
-    w_s_can_tx, w_s_can_tx_nxt, w_s_frame_active, w_s_bus_idle, w_s_tx_sof_sample,
-    w_s_sof_sample_can, w_s_tx_result_valid, w_s_tx_result_success, w_s_tx_result_cancel,
-    w_s_tx_result_err, w_s_tx_result_arb_lost, w_s_tx_result_timestamp, w_s_tx_result_trigger_valid,
-    w_s_tx_result_trigger_buf, w_s_tx_result_trigger_started, w_s_tx_result_trigger_expired,
-    w_s_tt_ref_result_valid, w_s_tt_ref_result_success, w_s_tt_ref_result_cancel,
-    w_s_tt_ref_result_err, w_s_tt_ref_result_arb_lost, w_s_evt_rx_err, w_s_evt_rx_dom_after_flag,
-    w_s_evt_tx_err_count, w_s_evt_tx_bit_err_flag, w_s_evt_rx_bit_err_flag, w_s_evt_tx_dom_seq8,
-    w_s_evt_rx_dom_seq8, w_s_evt_tx_success, w_s_evt_rx_success, w_s_evt_idle11, w_s_err_start,
-    w_s_err_phase_data, w_s_err_code, w_s_sts_act, w_s_sts_init_ack, w_s_sts_rfdf, w_s_sts_rbrs,
-    w_s_sts_resi, w_s_sts_pxe, w_s_sts_dom_stk, w_s_evt_dom_to, w_s_cfg_check, w_s_bus_integrating,
-    w_s_hard_sync_en, w_s_hs_edl, w_s_tx_dom, w_s_no_resync, w_s_rate_data_candidate,
-    w_s_rate_nom_candidate, w_s_rate_err_nom, w_s_prev_sample_rec, w_s_tdc_frame_active,
-    w_s_tdc_measure_start, w_s_evt_err_arb, w_s_evt_err_dat, w_s_tec, w_s_rec, w_s_err_warning,
-    w_s_err_passive, w_s_bus_off, w_s_eml_cfg_fix_event, w_s_lec, w_s_dlec, w_s_evt_err_wrn,
-    w_s_evt_err_psv, w_s_evt_bus_off};
+    w_s_timing_cfg_valid, w_s_cfg_fix_event, w_s_cfg_fix_hold, w_s_tdc_active, w_s_tdc_bit_err,
+    w_s_tdc_timeout, w_s_tdcv, w_s_tx_frame_ready_can, w_s_tt_ref_frame_ready_can,
+    w_s_rx_frame_valid_can, w_s_rx_sof_sample, w_s_rx_frame_start, w_s_rx_frame_abort,
+    w_s_rx_id_bit_valid, w_s_rx_id_bit, w_s_rx_id_bit_idx, w_s_rx_ide_valid, w_s_rx_ide,
+    w_s_rx_rtr_valid, w_s_rx_rtr, w_s_rx_fdf_valid, w_s_rx_fdf, w_s_rx_dlc_bit_valid,
+    w_s_rx_dlc_bit, w_s_rx_dlc_bit_idx, w_s_rx_data_bit_valid, w_s_rx_data_bit, w_s_rx_data_bit_idx,
+    w_s_rx_crc_delim, w_s_rx_crc_ok, w_s_rx_stuff_ok, w_s_can_tx, w_s_can_tx_nxt, w_s_frame_active,
+    w_s_bus_idle, w_s_tx_sof_sample, w_s_sof_sample_can, w_s_tx_result_valid, w_s_tx_result_success,
+    w_s_tx_result_cancel, w_s_tx_result_err, w_s_tx_result_arb_lost, w_s_tx_result_timestamp,
+    w_s_tx_result_trigger_valid, w_s_tx_result_trigger_buf, w_s_tx_result_trigger_started,
+    w_s_tx_result_trigger_expired, w_s_tt_ref_result_valid, w_s_tt_ref_result_success,
+    w_s_tt_ref_result_cancel, w_s_tt_ref_result_err, w_s_tt_ref_result_arb_lost, w_s_evt_rx_err,
+    w_s_evt_rx_dom_after_flag, w_s_evt_tx_err_count, w_s_evt_tx_bit_err_flag,
+    w_s_evt_rx_bit_err_flag, w_s_evt_tx_dom_seq8, w_s_evt_rx_dom_seq8, w_s_evt_tx_success,
+    w_s_evt_rx_success, w_s_evt_idle11, w_s_err_start, w_s_err_phase_data, w_s_err_code,
+    w_s_sts_act, w_s_sts_init_ack, w_s_sts_rfdf, w_s_sts_rbrs, w_s_sts_resi, w_s_sts_pxe,
+    w_s_sts_dom_stk, w_s_evt_dom_to, w_s_cfg_check, w_s_bus_integrating, w_s_hard_sync_en,
+    w_s_hs_edl, w_s_tx_dom, w_s_no_resync, w_s_rate_data_candidate, w_s_rate_nom_candidate,
+    w_s_rate_err_nom, w_s_prev_sample_rec, w_s_tdc_frame_active, w_s_tdc_measure_start,
+    w_s_evt_err_arb, w_s_evt_err_dat, w_s_tec, w_s_rec, w_s_err_warning, w_s_err_passive,
+    w_s_bus_off, w_s_eml_cfg_fix_event, w_s_lec, w_s_dlec, w_s_evt_err_wrn, w_s_evt_err_psv,
+    w_s_evt_bus_off};
 
   // Wide outputs: compared with the delayed bundle in every clock, or (HELD) with the held bundle
   // when the valid of the shadow is 1.
@@ -560,6 +564,7 @@ module m_canfd_dcls #(
     .i_cfd_dbt_dphs1 (w_d_cfg_can_23_17),
     .i_cfd_dbt_dphs2 (w_d_cfg_can_30_24),
     .i_cfd_ctrl_efbi (w_d_cfg_can_2),
+    .i_cfd_ctrl_fdoe (w_d_cfg_can_3),
     .i_cfg_check (w_s_cfg_check),
     .i_bus_integrating (w_s_bus_integrating),
     .i_hard_sync_en (w_s_hard_sync_en),
@@ -576,7 +581,8 @@ module m_canfd_dcls #(
     .o_sync_edge (w_s_sync_edge),
     .o_data_phase (w_s_data_phase),
     .o_timing_cfg_valid (w_s_timing_cfg_valid),
-    .o_cfg_fix_event (w_s_cfg_fix_event)
+    .o_cfg_fix_event (w_s_cfg_fix_event),
+    .o_cfg_fix_hold (w_s_cfg_fix_hold)
   );
 
   m_canfd_tdc u_shadow_tdc (
