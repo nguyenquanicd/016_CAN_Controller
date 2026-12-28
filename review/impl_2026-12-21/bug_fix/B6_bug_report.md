@@ -4,9 +4,9 @@
 |---|---|
 | Document | `review/impl_2026-12-21/bug_fix/B6_bug_report.md` |
 | IP | 016_CAN_Controller |
-| Version | 0.8 |
+| Version | 0.9 |
 | Date | 2026-12-28 |
-| Status | 18 of 30 closed |
+| Status | 30 of 30 closed |
 | Author | Claude (review), decisions by Nguyen Quan |
 
 ## 1. Index
@@ -23,7 +23,7 @@
 | BUG-608 | Verification evidence for the TT requirements is thin | Medium | Testbench defect | Fix RTL | Fix RTL | Closed |
 | BUG-609 | The RTL rule check fails on the current RTL (REQ-RTL-001) | High | Tool or flow issue | Fix RTL | Fix RTL | Closed |
 | BUG-610 | RTL rule check fails with 266 errors and no waiver | High | Tool or flow issue | Fix RTL | Fix RTL | Closed |
-| BUG-611 | Lint, rule-check, CDC and RDC evidence is older than the RTL | High | Tool or flow issue | Fix RTL | Fix RTL | Fixed - full regression running |
+| BUG-611 | Lint, rule-check, CDC and RDC evidence is older than the RTL | High | Tool or flow issue | Fix RTL | Fix RTL | Closed |
 | BUG-612 | Bit1/bit0 error codes of LEC/DLEC are swapped against M_CAN | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
 | BUG-613 | A range fault at the Tx selection does not raise tx_can | Low | RTL defect | Fix RTL | Fix RTL | Closed |
 | BUG-614 | A merged TT window whose frame succeeded sets ttb_miss | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
@@ -32,21 +32,23 @@
 | BUG-617 | spec/regs_canfd.json lags the generated register block: cfd_ctrl.init_stp_en, init_bo_en, cfd_pn_cfg.pnf_upd missing, cfd_ctrl.init rw instead of rwi | Low | Specification defect | Update document | Update document | Closed |
 | BUG-619 | FIFO get index stays on a buffer that left the FIFO without success, so a re-request overtakes older requests | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
 | BUG-620 | NumAct is limited to 17 bits: the level-2 drift compensation is rejected with gte for a fast slave with a large NumCfg | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
-| BUG-621 | A transmitter that loses the arbitration in the IDE bit continues with its own frame format | High | RTL defect | Fix RTL | Fix RTL | Fixed - full regression running |
-| BUG-622 | A Classic transmitter that loses the arbitration to an FD frame reports a false stuff-count error | High | RTL defect | Fix RTL | Fix RTL | Fixed - full regression running |
-| BUG-623 | A Classic frame received after a lost arbitration is stored with BRS = 1 | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - full regression running |
-| BUG-624 | A frame received after a lost arbitration is stored with old identifier, ESI and data bits | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - full regression running |
-| BUG-625 | cfg_fix does not show a value that software writes in the current INIT phase | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - full regression running |
-| BUG-626 | cfd_sts.pxe depends on the format of the last stored frame | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - full regression running |
-| BUG-627 | The transmitter loses its res bit when the edge from FDF to res comes early | High | RTL defect | Fix RTL | Fix RTL | Fixed - full regression running |
-| BUG-628 | The interrupt causes tx_emp and rxb_new are never set | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - full regression running |
-| BUG-629 | No event when the node leaves bus-off, error passive or error warning | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - full regression running |
-| BUG-630 | A Classic-only node must program a legal data timing | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - full regression running |
-| BUG-631 | cfg_fix reads 1 after a hardware reset | Low | RTL defect | Fix RTL | Fix RTL | Fixed - full regression running |
+| BUG-621 | A transmitter that loses the arbitration in the IDE bit continues with its own frame format | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-622 | A Classic transmitter that loses the arbitration to an FD frame reports a false stuff-count error | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-623 | A Classic frame received after a lost arbitration is stored with BRS = 1 | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-624 | A frame received after a lost arbitration is stored with old identifier, ESI and data bits | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-625 | cfg_fix does not show a value that software writes in the current INIT phase | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-626 | cfd_sts.pxe depends on the format of the last stored frame | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-627 | The transmitter loses its res bit when the edge from FDF to res comes early | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-628 | The interrupt causes tx_emp and rxb_new are never set | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-629 | No event when the node leaves bus-off, error passive or error warning | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-630 | A Classic-only node must program a legal data timing | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-631 | cfg_fix reads 1 after a hardware reset | Low | RTL defect | Fix RTL | Fix RTL | Closed |
 
 ## 2. Summary
 
-**External bug list `CAN_bug_report.xlsx`, 2026-12-27.** The list was found on a derived RTL. Its items that exist here are BUG-625 to BUG-631; they are fixed on the engineer's order "fix all bugs". CAN_16 and CAN_17 are BUG-105 and BUG-101, fixed earlier. Full regression on this RTL (Verilator 5.054, SVA on), state of 2026-12-28: still running. 200 of 212 unit tests and 48 of 70 system runs have passed; no test has failed. Five system runs (`tb_sys_saf_c`, `tb_sys_tsx`, `tb_sys_tsx16`, `tb_sys_safev`, `tb_sys_clkm`) stopped on a tool or build timeout before the simulation started and are run again; the other runs have no result yet.
+**Status on 2026-12-28: 30 of 30 bugs Closed.** BUG-611 and BUG-621 to BUG-631: commit e40890c on `main`.
+
+**External bug list `CAN_bug_report.xlsx`, 2026-12-27.** The list was found on a derived RTL. Its items that exist here are BUG-625 to BUG-631; they are fixed on the engineer's order "fix all bugs". CAN_16 and CAN_17 are BUG-105 and BUG-101, fixed earlier. Full regression on this RTL (Verilator 5.054, SVA on), finished on 2026-12-28: 212 of 212 unit tests and 70 of 70 system runs pass. Eight system runs had stopped on a tool or build timeout before the simulation started; they pass in the second run. On Windows with Yosys and slang, on the same commit: `param_elab` and `cdc_struct` have 0 findings. CAN_02 (a valid FD frame is rejected) is not reproduced and its cause is not known; it is not analysed further, by the decision of the engineer on 2026-12-28.
 
 **Arbitration review of 2026-12-25: BUG-621 to BUG-624 (new, RTL) are fixed and confirmed by the engineer on 2026-12-27.**
 
@@ -297,8 +299,8 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | CDC and RDC were analysed on the current RTL with a structural check on the Yosys netlist, now part of the regression. RTL changes: the write window of the protected registers opens only after the CAN domain has taken its copy (`o_init_seen_bus`, CDC-024: `m_canfd_cdc`, `m_canfd_wprot`, `m_canfd_top`), and no reset is used as data any more (`m_canfd_sync_hsk`, `m_canfd_dma`, `m_canfd_tt`). HDS and SDC text updated. No new lint warning. **Limit:** the check covers structure only (no glitch, reconvergence or protocol analysis). No Spyglass, Questa CDC or VC CDC is available here; run one of them before sign-off. Commit pending. |
-| Status | Fixed - full regression running |
+| Resolution | CDC and RDC were analysed on the current RTL with a structural check on the Yosys netlist, now part of the regression. RTL changes: the write window of the protected registers opens only after the CAN domain has taken its copy (`o_init_seen_bus`, CDC-024: `m_canfd_cdc`, `m_canfd_wprot`, `m_canfd_top`), and no reset is used as data any more (`m_canfd_sync_hsk`, `m_canfd_dma`, `m_canfd_tt`). HDS and SDC text updated. No new lint warning. **Limit:** the check covers structure only (no glitch, reconvergence or protocol analysis). No Spyglass, Questa CDC or VC CDC is available here; run one of them before sign-off. Commit e40890c on `main` (2026-12-28). Full regression: 212 of 212 unit tests and 70 of 70 system runs pass. |
+| Status | Closed |
 
 ### BUG-612 Bit1/bit0 error codes of LEC/DLEC are swapped against M_CAN
 
@@ -495,8 +497,8 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-27 |
-| Resolution | `rtl/m_canfd_bsp.sv` changed as proposed. Verilator lint of `m_canfd_top` before and after: 17/17 warnings (default), 17/17 (TT_EN = 1), 20/20 (FD_EN = 0), no new warning. |
-| Status | Fixed - full regression running |
+| Resolution | `rtl/m_canfd_bsp.sv` changed as proposed. Verilator lint of `m_canfd_top` before and after: 17/17 warnings (default), 17/17 (TT_EN = 1), 20/20 (FD_EN = 0), no new warning. Commit e40890c on `main` (2026-12-28). Full regression: 212 of 212 unit tests and 70 of 70 system runs pass. |
+| Status | Closed |
 
 ### BUG-622 A Classic transmitter that loses the arbitration to an FD frame reports a false stuff-count error
 
@@ -517,8 +519,8 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-27 |
-| Resolution | `rtl/m_canfd_bsp.sv` changed as proposed. Verilator lint of `m_canfd_top` before and after: 17/17 warnings (default), 17/17 (TT_EN = 1), 20/20 (FD_EN = 0), no new warning. |
-| Status | Fixed - full regression running |
+| Resolution | `rtl/m_canfd_bsp.sv` changed as proposed. Verilator lint of `m_canfd_top` before and after: 17/17 warnings (default), 17/17 (TT_EN = 1), 20/20 (FD_EN = 0), no new warning. Commit e40890c on `main` (2026-12-28). Full regression: 212 of 212 unit tests and 70 of 70 system runs pass. |
+| Status | Closed |
 
 ### BUG-623 A Classic frame received after a lost arbitration is stored with BRS = 1
 
@@ -539,8 +541,8 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-27 |
-| Resolution | `rtl/m_canfd_bsp.sv` changed as proposed. Verilator lint of `m_canfd_top` before and after: 17/17 warnings (default), 17/17 (TT_EN = 1), 20/20 (FD_EN = 0), no new warning. |
-| Status | Fixed - full regression running |
+| Resolution | `rtl/m_canfd_bsp.sv` changed as proposed. Verilator lint of `m_canfd_top` before and after: 17/17 warnings (default), 17/17 (TT_EN = 1), 20/20 (FD_EN = 0), no new warning. Commit e40890c on `main` (2026-12-28). Full regression: 212 of 212 unit tests and 70 of 70 system runs pass. |
+| Status | Closed |
 
 ### BUG-624 A frame received after a lost arbitration is stored with old identifier, ESI and data bits
 
@@ -561,8 +563,8 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-27 |
-| Resolution | `rtl/m_canfd_bsp.sv` changed as proposed. Verilator lint of `m_canfd_top` before and after: 17/17 warnings (default), 17/17 (TT_EN = 1), 20/20 (FD_EN = 0), no new warning. |
-| Status | Fixed - full regression running |
+| Resolution | `rtl/m_canfd_bsp.sv` changed as proposed. Verilator lint of `m_canfd_top` before and after: 17/17 warnings (default), 17/17 (TT_EN = 1), 20/20 (FD_EN = 0), no new warning. Commit e40890c on `main` (2026-12-28). Full regression: 212 of 212 unit tests and 70 of 70 system runs pass. |
+| Status | Closed |
 
 ### BUG-625 cfg_fix does not show a value that software writes in the current INIT phase
 
@@ -583,8 +585,8 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-27 |
-| Resolution | `rtl/m_canfd_btl.sv`: new output `o_cfg_fix_hold`, which takes the result when INIT is cleared; `rtl/m_canfd_top.sv` drives `cfd_sts.cfg_fix` from it; `rtl/m_canfd_dcls.sv` generated again (one more compared bit). HDS REQ-ERR-005 and 10.6.1, test case B4-117 extended. Runs: `tb_sys_b4_cfg_20261226T215455_306539Z` FAIL on the old RTL, `tb_sys_b4_cfg_20261227T005655_862902Z` PASS (29 checks). Same defect as CAN_07 of the external list. Lint unchanged in three configurations. |
-| Status | Fixed - full regression running |
+| Resolution | `rtl/m_canfd_btl.sv`: new output `o_cfg_fix_hold`, which takes the result when INIT is cleared; `rtl/m_canfd_top.sv` drives `cfd_sts.cfg_fix` from it; `rtl/m_canfd_dcls.sv` generated again (one more compared bit). HDS REQ-ERR-005 and 10.6.1, test case B4-117 extended. Runs: `tb_sys_b4_cfg_20261226T215455_306539Z` FAIL on the old RTL, `tb_sys_b4_cfg_20261227T005655_862902Z` PASS (29 checks). Same defect as CAN_07 of the external list. Lint unchanged in three configurations. Commit e40890c on `main` (2026-12-28). Full regression: 212 of 212 unit tests and 70 of 70 system runs pass. |
+| Status | Closed |
 
 ### BUG-626 cfd_sts.pxe depends on the format of the last stored frame
 
@@ -605,8 +607,8 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-27 |
-| Resolution | `rtl/m_canfd_bsp.sv`: `reg_sts_pxe` replaces `reg_rest_pxe` and `reg_rx_res`. Lint of `m_canfd_top` unchanged in three configurations. |
-| Status | Fixed - full regression running |
+| Resolution | `rtl/m_canfd_bsp.sv`: `reg_sts_pxe` replaces `reg_rest_pxe` and `reg_rx_res`. Lint of `m_canfd_top` unchanged in three configurations. Commit e40890c on `main` (2026-12-28). Full regression: 212 of 212 unit tests and 70 of 70 system runs pass. |
+| Status | Closed |
 
 ### BUG-627 The transmitter loses its res bit when the edge from FDF to res comes early
 
@@ -627,8 +629,8 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-27 |
-| Resolution | `rtl/m_canfd_btl.sv`: term `~i_hs_edl` removed; bit timing model and HDS 10.6.4 changed the same way. Lint of `m_canfd_top` unchanged in three configurations. |
-| Status | Fixed - full regression running |
+| Resolution | `rtl/m_canfd_btl.sv`: term `~i_hs_edl` removed; bit timing model and HDS 10.6.4 changed the same way. Lint of `m_canfd_top` unchanged in three configurations. Commit e40890c on `main` (2026-12-28). Full regression: 212 of 212 unit tests and 70 of 70 system runs pass. |
+| Status | Closed |
 
 ### BUG-628 The interrupt causes tx_emp and rxb_new are never set
 
@@ -649,8 +651,8 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-27 |
-| Resolution | `rtl/m_canfd_irq.sv` (edge detect), `rtl/m_canfd_top.sv` (connections). Lint of `m_canfd_top` unchanged in three configurations. |
-| Status | Fixed - full regression running |
+| Resolution | `rtl/m_canfd_irq.sv` (edge detect), `rtl/m_canfd_top.sv` (connections). Lint of `m_canfd_top` unchanged in three configurations. Commit e40890c on `main` (2026-12-28). Full regression: 212 of 212 unit tests and 70 of 70 system runs pass. |
+| Status | Closed |
 
 ### BUG-629 No event when the node leaves bus-off, error passive or error warning
 
@@ -671,8 +673,8 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-27 |
-| Resolution | `rtl/m_canfd_irq.sv` and its connection. INIT stays 0 at the exit (checked). Lint of `m_canfd_top` unchanged in three configurations. |
-| Status | Fixed - full regression running |
+| Resolution | `rtl/m_canfd_irq.sv` and its connection. INIT stays 0 at the exit (checked). Lint of `m_canfd_top` unchanged in three configurations. Commit e40890c on `main` (2026-12-28). Full regression: 212 of 212 unit tests and 70 of 70 system runs pass. |
+| Status | Closed |
 
 ### BUG-630 A Classic-only node must program a legal data timing
 
@@ -693,8 +695,8 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-27 |
-| Resolution | `rtl/m_canfd_btl.sv` (input `i_cfd_ctrl_fdoe`), `m_canfd_top.sv`, `m_canfd_dcls.sv` generated again; HDS REQ-ERR-005, 10.6.1. Lint of `m_canfd_top` unchanged in three configurations. |
-| Status | Fixed - full regression running |
+| Resolution | `rtl/m_canfd_btl.sv` (input `i_cfd_ctrl_fdoe`), `m_canfd_top.sv`, `m_canfd_dcls.sv` generated again; HDS REQ-ERR-005, 10.6.1. Lint of `m_canfd_top` unchanged in three configurations. Commit e40890c on `main` (2026-12-28). Full regression: 212 of 212 unit tests and 70 of 70 system runs pass. |
+| Status | Closed |
 
 ### BUG-631 cfg_fix reads 1 after a hardware reset
 
@@ -715,8 +717,8 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-27 |
-| Resolution | `rtl/m_canfd_btl.sv`, `rtl/m_canfd_top.sv`; HDS REQ-ERR-005, 10.6.1. Lint of `m_canfd_top` unchanged in three configurations. |
-| Status | Fixed - full regression running |
+| Resolution | `rtl/m_canfd_btl.sv`, `rtl/m_canfd_top.sv`; HDS REQ-ERR-005, 10.6.1. Lint of `m_canfd_top` unchanged in three configurations. Commit e40890c on `main` (2026-12-28). Full regression: 212 of 212 unit tests and 70 of 70 system runs pass. |
+| Status | Closed |
 
 ## 4. Closing rules
 

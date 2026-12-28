@@ -4,7 +4,7 @@
 
 Controller for Controller Area Network (CAN) communications, including verification and model collateral.
 
-**Status (2026-12-28):** 34 SystemVerilog files in `rtl/`, 57 unit and 74 system test files in `verification/tests/`. The top level is simulated with several nodes. The full regression of the current RTL is still running; see the status in the English section below.
+**Status (2026-12-28):** 34 SystemVerilog files in `rtl/`, 57 unit and 74 system test files in `verification/tests/`. The top level is simulated with several nodes. The full regression of the current RTL passes; see the status in the English section below.
 
 ## Standard directory structure
 
@@ -40,7 +40,7 @@ Controller for Controller Area Network (CAN) communications, including verificat
 
 Controller for Controller Area Network (CAN) communications, including verification and model collateral.
 
-**Trạng thái (2026-12-28):** 34 file SystemVerilog trong `rtl/`, 57 file test đơn vị và 74 file test hệ thống trong `verification/tests/`. Top đã được mô phỏng với nhiều node. Hồi quy đầy đủ của RTL hiện tại vẫn đang chạy; xem trạng thái ở phần Tiếng Việt bên dưới.
+**Trạng thái (2026-12-28):** 34 file SystemVerilog trong `rtl/`, 57 file test đơn vị và 74 file test hệ thống trong `verification/tests/`. Top đã được mô phỏng với nhiều node. Hồi quy đầy đủ của RTL hiện tại đã đạt; xem trạng thái ở phần Tiếng Việt bên dưới.
 
 ## Cấu trúc thư mục chuẩn
 
@@ -87,8 +87,8 @@ This folder contains the CAN FD Controller hardware design specification and its
 
 **Status (2026-12-28):**
 
-- **RTL:** the fixes of BUG-611 and BUG-621 to BUG-631 are in. They cover frames received after a lost arbitration, `cfd_sts.cfg_fix` and `pxe`, the res bit after an early edge, the interrupt causes `tx_emp`, `rxb_new`, `bus_off`, `err_psv` and `err_wrn`, and the data timing check with `fdoe = 0`. The bug report is [`B6_bug_report.md`](review/impl_2026-12-21/bug_fix/B6_bug_report.md).
-- **Regression:** Full regression on this RTL (Verilator 5.054, SVA on), state of 2026-12-28: still running. 200 of 212 unit tests and 48 of 70 system runs have passed; no test has failed. Five system runs (`tb_sys_saf_c`, `tb_sys_tsx`, `tb_sys_tsx16`, `tb_sys_safev`, `tb_sys_clkm`) stopped on a tool or build timeout before the simulation started and are run again; the other runs have no result yet.
+- **RTL:** the fixes of BUG-611 and BUG-621 to BUG-631 are in, and all 30 bugs of the report are closed. They cover frames received after a lost arbitration, `cfd_sts.cfg_fix` and `pxe`, the res bit after an early edge, the interrupt causes `tx_emp`, `rxb_new`, `bus_off`, `err_psv` and `err_wrn`, and the data timing check with `fdoe = 0`. The bug report is [`B6_bug_report.md`](review/impl_2026-12-21/bug_fix/B6_bug_report.md).
+- **Regression:** Full regression on this RTL (Verilator 5.054, SVA on), finished on 2026-12-28: 212 of 212 unit tests and 70 of 70 system runs pass. Eight system runs had stopped on a tool or build timeout before the simulation started; they pass in the second run. On Windows with Yosys and slang, on the same commit: `param_elab` and `cdc_struct` have 0 findings.
 - **Test of BUG-626 to BUG-631:** `tb_sys_canbug` fails 11 of 39 checks on the RTL before the fixes and passes 39 of 39 after them.
 - **Coverage:** measured on 2026-12-24, before these fixes; see section 9.1 of the DV specification. Functional coverage is not implemented.
 - **Lint:** `m_canfd_top` has 0 errors; the warnings did not change with these fixes.
@@ -119,8 +119,8 @@ Thư mục này chứa đặc tả thiết kế phần cứng CAN FD và các t�
 
 **Trạng thái (2026-12-28):**
 
-- **RTL:** đã có bản sửa của BUG-611 và BUG-621 đến BUG-631. Chúng gồm khung nhận được sau khi thua phân xử, `cfd_sts.cfg_fix` và `pxe`, bit res sau một cạnh đến sớm, các nguyên nhân ngắt `tx_emp`, `rxb_new`, `bus_off`, `err_psv` và `err_wrn`, và việc kiểm tra data timing khi `fdoe = 0`. Báo cáo bug: [`B6_bug_report.md`](review/impl_2026-12-21/bug_fix/B6_bug_report.md).
-- **Hồi quy:** hồi quy đầy đủ trên RTL này (Verilator 5.054, bật SVA) vẫn đang chạy tại ngày 2026-12-28. 200 trên 212 test đơn vị và 48 trên 70 lượt chạy hệ thống đã đạt; chưa có test nào sai. Năm lượt chạy hệ thống (`tb_sys_saf_c`, `tb_sys_tsx`, `tb_sys_tsx16`, `tb_sys_safev`, `tb_sys_clkm`) dừng vì quá thời gian chờ của công cụ hoặc của bước build, trước khi mô phỏng bắt đầu, và sẽ được chạy lại; các lượt còn lại chưa có kết quả.
+- **RTL:** đã có bản sửa của BUG-611 và BUG-621 đến BUG-631, và cả 30 bug của báo cáo đã đóng. Chúng gồm khung nhận được sau khi thua phân xử, `cfd_sts.cfg_fix` và `pxe`, bit res sau một cạnh đến sớm, các nguyên nhân ngắt `tx_emp`, `rxb_new`, `bus_off`, `err_psv` và `err_wrn`, và việc kiểm tra data timing khi `fdoe = 0`. Báo cáo bug: [`B6_bug_report.md`](review/impl_2026-12-21/bug_fix/B6_bug_report.md).
+- **Hồi quy:** hồi quy đầy đủ trên RTL này (Verilator 5.054, bật SVA) xong ngày 2026-12-28: 212 trên 212 test đơn vị và 70 trên 70 lượt chạy hệ thống đạt. Tám lượt chạy hệ thống đã dừng vì quá thời gian chờ của công cụ hoặc của bước build, trước khi mô phỏng bắt đầu; chúng đạt ở lượt chạy lại. Trên Windows với Yosys và slang, cùng commit: `param_elab` và `cdc_struct` có 0 lỗi.
 - **Test của BUG-626 đến BUG-631:** `tb_sys_canbug` sai 11 trên 39 kiểm tra với RTL trước khi sửa và đạt 39 trên 39 sau khi sửa.
 - **Coverage:** đo ngày 2026-12-24, trước các bản sửa này; xem mục 9.1 của DV spec. Chưa có functional coverage.
 - **Lint:** `m_canfd_top` có 0 lỗi; các cảnh báo không đổi sau các bản sửa này.
