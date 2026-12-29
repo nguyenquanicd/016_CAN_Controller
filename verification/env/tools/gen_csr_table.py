@@ -21,6 +21,8 @@ The access rules (JSON type -> behaviour checked by the testbench):
   w1c : a written 1 of a selected lane clears the bit, the hardware load sets the value and wins over the write;
   w1cs: a written 1 of a selected lane clears the bit, i_hw_clr_ clears every bit of the field, i_hw_set_ sets single
         bits and wins over both (B4 generator extension, spec/csr/CSR_Generation_7230ab2_w1cs.patch);
+  w1s : a written 1 of a selected lane sets the bit, a written 0 changes nothing; the hardware load of the other bits
+        in the same clock is kept (generator extension of 2026-12-28, the same patch);
   ro  : read value from the input port i_<reg>_<field>; without a port the bit reads as its reset value.
 A JSON field whose expected port is missing, or a port that matches no field, is printed as a WARNING line and
 listed in the include file; the testbench then fails (the description and the block do not agree).
@@ -117,7 +119,7 @@ def main():
             grp, n, stride = 0, 1, 4
         for k in range(n):
             e = {'name': r['name'] + ('[%d]' % k if grp else ''), 'off': base + k * stride, 'grp': grp, 'idx': k,
-                 'rw': 0, 'rwi': 0, 'w1c': 0, 'w1cs': 0, 'ro': 0, 'konst': 0, 'rst': 0, 'roin': [], 'hw': [], 'hs': [], 'out': [],
+                 'rw': 0, 'rwi': 0, 'w1c': 0, 'w1cs': 0, 'w1s': 0, 'ro': 0, 'konst': 0, 'rst': 0, 'roin': [], 'hw': [], 'hs': [], 'out': [],
                  'rofields': []}
             for f in r['fields']:
                 hi, lo = bits(f['bits'])
@@ -137,7 +139,7 @@ def main():
                     else:
                         e['konst'] |= mask
                     continue
-                if typ not in ('rw', 'rwi', 'w1c', 'w1cs'):
+                if typ not in ('rw', 'rwi', 'w1c', 'w1cs', 'w1s'):
                     warn.append('%s.%s: access type %s not handled' % (r['name'], f['name'], typ))
                     continue
                 e[typ] |= mask
@@ -155,7 +157,7 @@ def main():
                         used.update((hs, hc))
                     else:
                         warn.append('%s.%s (w1cs): hardware ports %s/%s missing' % (r['name'], f['name'], hs, hc))
-                elif typ in ('rwi', 'w1c'):
+                elif typ in ('rwi', 'w1c', 'w1s'):
                     if we in ports and wd in ports:
                         e['hw'].append((hi, lo, we, wd, sel))
                         used.update((we, wd))
@@ -214,6 +216,7 @@ def main():
     table('csr_rwi', 'rwi', hx)
     table('csr_w1c', 'w1c', hx)
     table('csr_w1cs', 'w1cs', hx)
+    table('csr_w1s', 'w1s', hx)
     table('csr_ro', 'ro', hx)
     table('csr_konst', 'konst', hx)
     table('csr_rst', 'rst', hx)

@@ -7,14 +7,14 @@ Do not edit these files by hand (rule R-073). Change the workbook and run `vlsit
 | Generator | APB-CSR-Generator `CSR_Generation.py` (repository `C:\HQuan\102_MyGithub\APB-CSR-Generator`) |
 | Generator commit | 7230ab2 (version 3.5) with the local patch `spec/csr/CSR_Generation_7230ab2_w1cs.patch` (2026-12-22, B4: new access type `w1cs`, see below). This commit reproduces the block of 2026-11-11 from the same workbook; later commits (3.6, 3.7) change the APB error and strobe logic and were not used |
 | Workbook | `spec/CAN_FD_Controller_CSR.xlsx` |
-| Workbook SHA-256 | 4d7223115fd89b6fe1771fbb1719239aad8a3ec8c43cb828d47c61b35519f381 (2026-12-23, BUG-615 text: see below); 532387fe64bf589b5e9a4350e8a86afa9141afcae5211936291661806c6eaf65 (2026-12-22, bug fixes of batch B4: see below); 92aaba036f681de5014d778dbf80162d19047302275dbf30fd0ff73fd8da8c06 (2026-12-09, DEC-183: the version register `cfd_version` at offset 0x0 with `ver_major` [31:16] and `ver_minor` [15:0], first row of the register table; `cfd_feat0` moved to 0x008); 7b9544dc1ac4196bf547cdf6301673241ca4f67d941212b0c119dc4845dd09c6 (2026-12-06, DEC-181: text of `dar` and `retry_max` only; a regeneration gives the same RTL apart from the date line, so `rtl/csr` was not replaced; d7041486... at the generation of 2026-12-05) |
+| Workbook SHA-256 | 6f1916ff8c157b5a2a887d69b98f27d550c358fe7aa33bc503dfc1a39bd4023c (2026-12-28, access `w1s` of BUG-632: see below); 4d7223115fd89b6fe1771fbb1719239aad8a3ec8c43cb828d47c61b35519f381 (2026-12-23, BUG-615 text: see below); 532387fe64bf589b5e9a4350e8a86afa9141afcae5211936291661806c6eaf65 (2026-12-22, bug fixes of batch B4: see below); 92aaba036f681de5014d778dbf80162d19047302275dbf30fd0ff73fd8da8c06 (2026-12-09, DEC-183: the version register `cfd_version` at offset 0x0 with `ver_major` [31:16] and `ver_minor` [15:0], first row of the register table; `cfd_feat0` moved to 0x008); 7b9544dc1ac4196bf547cdf6301673241ca4f67d941212b0c119dc4845dd09c6 (2026-12-06, DEC-181: text of `dar` and `retry_max` only; a regeneration gives the same RTL apart from the date line, so `rtl/csr` was not replaced; d7041486... at the generation of 2026-12-05) |
 | Sheet | CSR |
 | Module | m_vlsit_csr_canfd |
 | Synchronizer module | m_vlsit_csr_sync (the generator calls it m_csr_sync; renamed for the m_vlsit_ prefix) |
 | Generator version | 3.5 |
 | PARA_ASYNCHRONOUS default | 0 (register clock = i_clk_apb) |
 | Registers | 106 |
-| Generated | 2026-12-22 (bug fixes B4, see below); 2026-12-09 (DEC-183: `cfd_ver.ip_ver` [15:0] at 0x008 replaced by `cfd_version` at 0x000 with `ver_major` [31:16] and `ver_minor` [15:0]; `cfd_feat0` 0x000 to 0x008); 2026-12-05 (DEC-180: fields `cfd_pn_cfg.pn_err_ign`, `cfd_tt_cfg.eecs`, `cfd_tt_cfg.l2_sel` removed) |
+| Generated | 2026-12-28 (BUG-632, see below); 2026-12-22 (bug fixes B4, see below); 2026-12-09 (DEC-183: `cfd_ver.ip_ver` [15:0] at 0x008 replaced by `cfd_version` at 0x000 with `ver_major` [31:16] and `ver_minor` [15:0]; `cfd_feat0` 0x000 to 0x008); 2026-12-05 (DEC-180: fields `cfd_pn_cfg.pn_err_ign`, `cfd_tt_cfg.eecs`, `cfd_tt_cfg.l2_sel` removed) |
 | Ports | 770 (2026-12-22: unchanged count, the `i_hw_wdata_`/`i_hw_we_` pairs of the five w1cs fields became `i_hw_set_`/`i_hw_clr_`; checked against the workbook; 769 before DEC-183, 772 before DEC-180) |
 
 Post-processing, the same as in the delivery of 2026-11-11 (DEC-162):
@@ -54,8 +54,13 @@ Regeneration of 2026-12-22 (bug fixes of batch B4, impl review 2026-12-21; engin
   - Parameterized registers use a per-copy read array `w_<reg>_rd` with the generate blocks `gen_built` and `gen_absent` in place of an index that can be out of range.
   - A comment is written before each statement group, and `LPARA_BYTE_W` and `LPARA_DATA_W` replace the literals 8 and 32.
   - Check: sequential equivalence with the block of 2026-12-22 is proven (yosys) for the default, `PARA_ASYNCHRONOUS = 1` and the partial-network counts 1 and 8.
+- 2026-12-28 (BUG-632, external bug list of 2026-12-28):
+  - `cfd_txb_req.req`, `cfd_txb_cancel.creq` and `cfd_txb_trtx.conf` use the new access `w1s`: a written 1 sets the bit, a written 0 changes nothing, the hardware update of the other bits in the same clock is kept. Before (`rwi`) a write replaced the whole word.
+  - The generator patch adds the type `w1s` with the same ports as `rwi` (`i_hw_wdata_`, `i_hw_we_`); it is not supported for parameterized registers.
+  - Descriptions of `cfd_ctrl.init`, `cfd_ctrl.sleep_req`, `cfd_sts.init_ack` and `cfd_sts.cfg_fix` follow BUG-634 to BUG-637.
+  - Compared with the block of 2026-12-23 the output changes only the date line and the next-value lines of the three fields. `m_vlsit_csr_sync.sv` is unchanged; `debug.json` was replaced.
 
 | File | SHA-256 |
 |---|---|
-| m_vlsit_csr_canfd.sv | 5afd3ce38c4c9d99d78879e49f6ac15647853242e289be76787a5ab2e09ddba3 (2026-12-23, lint cleanup; 6246a480... on 2026-12-22; b8fdcbe0... on 2026-12-09; 3cf2d278... before DEC-183) |
+| m_vlsit_csr_canfd.sv | 41b802ae06dfea7180788e6be723cf9e3b09fa9d1dad025f49daab2b3d0ebb4c (2026-12-28, `w1s`), 5afd3ce38c4c9d99d78879e49f6ac15647853242e289be76787a5ab2e09ddba3 (2026-12-23, lint cleanup; 6246a480... on 2026-12-22; b8fdcbe0... on 2026-12-09; 3cf2d278... before DEC-183) |
 | m_vlsit_csr_sync.sv | 665d204d8c1f35f2a72453309dc75230106d670a86b6a879114758c18d040a02 |

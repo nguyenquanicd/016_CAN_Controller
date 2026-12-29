@@ -5,7 +5,7 @@
  VERSION = "3.5"
  RSVD_KEY = 'reserved'
 -VALID_BIT_TYPES = {'rw', 'ro', 'rwi', 'w1c', 'w0c', 'w2c', 'r2c', 'wo'}
-+VALID_BIT_TYPES = {'rw', 'ro', 'rwi', 'w1c', 'w0c', 'w2c', 'r2c', 'wo', 'w1cs'}
++VALID_BIT_TYPES = {'rw', 'ro', 'rwi', 'w1c', 'w0c', 'w2c', 'r2c', 'wo', 'w1cs', 'w1s'}
  FLOW_NAME = "VLSIT RTL Generator AI Automation Flow"
  FLOW_PAGE = "https://github.com/nguyenquanicd/APB-CSR-Generator"
  SYNC_MODULE = "m_csr_sync"
@@ -14,11 +14,18 @@
          self.port_list = []
          self.logic_list = []
 -        self.has_we = any(b.type in {'rw', 'wo', 'rwi', 'w1c', 'w0c', 'w2c'} for b in self.bit)
-+        self.has_we = any(b.type in {'rw', 'wo', 'rwi', 'w1c', 'w0c', 'w2c', 'w1cs'} for b in self.bit)
++        self.has_we = any(b.type in {'rw', 'wo', 'rwi', 'w1c', 'w0c', 'w2c', 'w1cs', 'w1s'} for b in self.bit)
          self.has_rd = any(b.type == 'r2c' for b in self.bit)
          self.lcparam = f"  localparam logic [31:0] LPARA_{self.name.upper()}_OFFSET = 32'h{self.offset[2:]},\n"
          self.we_rtl = ''
-@@ -424,6 +424,13 @@ class register:
+@@ -418,12 +418,19 @@ class register:
+                     self.port_list.append(port(f"i_hw_clr_{n}_{b.name}", "input", 1))
+                 self.logic_list.append(port(f"reg_{n}_{b.name}", "logic", b.width))
+                 self.logic_list.append(port(f"w_{n}_{b.name}_nxt", "logic", b.width))
+-            elif b.type in {'rwi', 'w1c', 'w0c', 'w2c', 'r2c'}:
++            elif b.type in {'rwi', 'w1c', 'w0c', 'w2c', 'r2c', 'w1s'}:
+                 self.port_list.append(port(f"o_{n}_{b.name}", "output", b.width))
+                 self.port_list.append(port(f"i_hw_wdata_{n}_{b.name}", "input", b.width))
                  self.port_list.append(port(f"i_hw_we_{n}_{b.name}", "input", 1))
                  self.logic_list.append(port(f"reg_{n}_{b.name}", "logic", b.width))
                  self.logic_list.append(port(f"w_{n}_{b.name}_nxt", "logic", b.width))
@@ -32,7 +39,20 @@
          self.logic_list.append(port(f"w_{n}_value", "logic", 32, "[LPARA_DATA_W-1:0]"))
  
      def gen_rtl(self):
-@@ -514,6 +521,13 @@ class bit:
+@@ -508,12 +515,26 @@ class bit:
+   assign {nxt} = {sw_we} ? ((reg_wdata{self.field} & {mask})
+                             | ((i_hw_we_{r}_{self.name} ? i_hw_wdata_{r}_{self.name} : {cur}) & ~{mask}))
+                           : (i_hw_we_{r}_{self.name} ? i_hw_wdata_{r}_{self.name} : {cur});
++'''
++        elif self.type == 'w1s':
++            self.rtl += f'''
++  // {r}_{self.name} next value (w1s): a written 1 sets the bit, a 0 changes nothing; a hardware
++  // update of the other bits in the same clock is kept (VLSIT local extension, 2026-12-28).
++  assign {nxt} = (i_hw_we_{r}_{self.name} ? i_hw_wdata_{r}_{self.name} : {cur})
++                          | ({sw_we} ? (reg_wdata{self.field} & {mask}) : '0);
+ '''
+         elif self.type == 'w1c':
+             self.rtl += f'''
    // {r}_{self.name} next value (w1c): hardware update wins; selected written 1 bits clear.
    assign {nxt} = (i_hw_we_{r}_{self.name}) ? i_hw_wdata_{r}_{self.name}
                            : ({sw_we} ? ({cur} & ~(reg_wdata{self.field} & {mask})) : {cur});
@@ -46,16 +66,25 @@
  '''
          elif self.type == 'w0c':
              self.rtl += f'''
-@@ -555,7 +569,7 @@ class parameterized_register:
+@@ -555,7 +576,7 @@ class parameterized_register:
          self.base_parameter = f"LPARA_{self.name.upper()}_BASE_OFFSET"
          self.stride_parameter = f"LPARA_{self.name.upper()}_OFFSET_STRIDE"
          self.max_parameter = f"LPARA_{self.name.upper()}_MAX_COUNT"
 -        self.has_we = any(b.type in {'rw', 'wo', 'rwi', 'w1c', 'w0c', 'w2c'} for b in self.bit)
-+        self.has_we = any(b.type in {'rw', 'wo', 'rwi', 'w1c', 'w0c', 'w2c', 'w1cs'} for b in self.bit)
++        self.has_we = any(b.type in {'rw', 'wo', 'rwi', 'w1c', 'w0c', 'w2c', 'w1cs', 'w1s'} for b in self.bit)
          self.has_rd = any(b.type == 'r2c' for b in self.bit)
          self.port_list = []
          self.logic_list = []
-@@ -730,7 +744,7 @@ class apb_protocol:
+@@ -587,7 +608,7 @@ class parameterized_register:
+                 if b.type == 'wo':
+                     self.port_list.append(port(f"i_hw_clr_{n}_{b.name}", "input", self.count_default,
+                                                f"[{self.count_parameter}-1:0]"))
+-                elif b.type in {'rwi', 'w1c', 'w0c', 'w2c', 'r2c'}:
++                elif b.type in {'rwi', 'w1c', 'w0c', 'w2c', 'r2c', 'w1s'}:
+                     self.port_list.append(port(f"i_hw_wdata_{n}_{b.name}", "input", b.width * self.count_default, width_text))
+                     self.port_list.append(port(f"i_hw_we_{n}_{b.name}", "input", self.count_default, f"[{self.count_parameter}-1:0]"))
+                 self.logic_list.append(port(f"reg_{n}_{b.name}", "logic", b.width * self.count_default, width_text))
+@@ -730,7 +751,7 @@ class apb_protocol:
          L.append(port("reg_slverr", "logic", 1))
          L.append(port("w_rd_en", "logic", 1))
          L.append(port("w_wr_en", "logic", 1))
@@ -64,7 +93,7 @@
          L.append(port("w_rdata_nxt", "logic", self.data_wd, "[LPARA_DATA_W-1:0]"))
          L.append(port("reg_rdata", "logic", self.data_wd, "[LPARA_DATA_W-1:0]"))
          L.append(port("w_clk_reg", "logic", 1))
-@@ -744,6 +758,8 @@ class apb_protocol:
+@@ -744,6 +765,8 @@ class apb_protocol:
    // while i_slverr_en is 1.
    assign w_apb_setup    = i_apb_psel & ~i_apb_penable;
    assign w_apb_prot_ok  = i_protect_en ? ~i_apb_pprot[1] : 1'b1;
@@ -73,7 +102,7 @@
    assign w_apb_slverr   = i_slverr_en ? (~w_apb_prot_ok
                                           | (|i_apb_paddr[1:0])
                                           | (~&i_apb_pstrb[LPARA_STRB_W-1:0] & i_apb_pwrite)) : 1'b0;
-@@ -778,7 +794,7 @@ class apb_protocol:
+@@ -778,7 +801,7 @@ class apb_protocol:
    end
    generate
      for (genvar gen_lane = 0; gen_lane < LPARA_STRB_W; gen_lane++) begin : gen_apb_wmask
@@ -82,7 +111,7 @@
      end
    endgenerate
  
-@@ -826,6 +842,17 @@ class apb_protocol:
+@@ -826,6 +849,17 @@ class apb_protocol:
          .o_q         (w_rd_ack_bus)
        );
  
@@ -100,7 +129,7 @@
        // APB read request is set on a read and cleared by its synchronized acknowledge.
        assign w_rd_req_nxt  = w_rd_ack_bus ? 1'b0 : (w_apb_rd ? 1'b1 : reg_rd_req);
        assign w_rd_ack_fall = reg_rd_ack_bus_dly & ~w_rd_ack_bus;
-@@ -925,7 +952,6 @@ class apb_protocol:
+@@ -925,7 +959,6 @@ class apb_protocol:
        end
        assign w_rd_en = reg_rd_capture;
        assign w_wr_en = reg_wr_capture;
@@ -108,7 +137,7 @@
  
        // PREADY pulses after an operation or a SETUP-phase error.
        assign w_pready_nxt = w_wr_en | w_rd_en | (w_apb_slverr & w_apb_setup);
-@@ -950,19 +976,31 @@ class apb_protocol:
+@@ -950,19 +983,31 @@ class apb_protocol:
  
      def prdata_rtl(self, reg_list):
          items = ""
@@ -145,7 +174,7 @@
    // Read data mux returns zero for addresses that do not map to a register.
    always_comb begin : p_com_rdata
      w_rdata_nxt = '0;
-@@ -974,8 +1012,6 @@ class apb_protocol:
+@@ -974,8 +1019,6 @@ class apb_protocol:
    // Read response storage follows the selected clock architecture.
    generate
      if (PARA_ASYNCHRONOUS == 32'd1) begin : g_async_rdata
@@ -154,7 +183,7 @@
        // Snapshot read data in the register clock domain.
        always_ff @(posedge i_clk_reg, negedge i_rst_n_reg) begin : p_ff_rdata
          if (!i_rst_n_reg)
-@@ -983,15 +1019,6 @@ class apb_protocol:
+@@ -983,15 +1026,6 @@ class apb_protocol:
          else if (w_rd_en)
            reg_rdata <= w_rdata_nxt;
        end
@@ -170,7 +199,7 @@
      end else begin : g_sync_rdata
        // Synchronous read data is captured in the APB/register clock domain.
        always_ff @(posedge i_clk_apb, negedge i_rst_n_apb) begin : p_ff_rdata
-@@ -1145,7 +1172,8 @@ class sfr:
+@@ -1145,7 +1179,8 @@ class sfr:
  '''
          localparam_offset = ("  localparam logic [31:0] LPARA_ADDR_W = " + f"32'd{self.addr_wd},\n"
                               "  localparam logic [31:0] LPARA_DATA_W = " + f"32'd{self.data_wd},\n"
@@ -180,7 +209,7 @@
          if self.protocol_name == 'APB4':
              localparam_offset += "  localparam logic [31:0] LPARA_SYNC_STAGES = 32'd2,\n"
          reg_rtl = ''
-@@ -1340,6 +1368,43 @@ def read_workbook(path, sheet_name):
+@@ -1340,6 +1375,43 @@ def read_workbook(path, sheet_name):
      return cfg, raw_regs
  
  
@@ -224,7 +253,7 @@
  def main():
      parser = argparse.ArgumentParser(description="APB-CSR-Generator: APB4, AXI4-Lite, or AHB-Lite CSR RTL from Excel")
      parser.add_argument("workbook")
-@@ -1588,7 +1653,7 @@ def main():
+@@ -1588,7 +1660,7 @@ def main():
      rtl_path = out + "/RTL"
      os.makedirs(rtl_path, exist_ok=True)
      with open(rtl_path + '/' + s.module_name + '.sv', 'w') as f:

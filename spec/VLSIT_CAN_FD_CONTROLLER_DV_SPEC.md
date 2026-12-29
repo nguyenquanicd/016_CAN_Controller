@@ -1298,6 +1298,23 @@ Arbitration review of 2026-12-25 (BUG-621 to BUG-624): `bsp_arb_sweep`, `bsp_arb
 
 External bug list of 2026-12-27 (BUG-625 to BUG-631): the system test `tb_sys_canbug` (SYS-C-46, TEST-138). Old RTL: 11 of 39 checks fail (run `tb_sys_canbug_20261227T004048_381192Z`). Fixed RTL: 39 checks, 0 errors (run `tb_sys_canbug_20261227T004043_872780Z`). The unit test `irq_event_map` checks the exit events and `tx_emp`; `tb_sys_b4_cfg` case B4-117 checks `cfg_fix` for a clamped `nprop`. Full regression on this RTL (Verilator 5.054, SVA on), finished on 2026-12-28: 212 of 212 unit tests and 70 of 70 system runs pass. Eight system runs had stopped on a tool or build timeout before the simulation started; they pass in the second run. On Windows with Yosys and slang, on the same commit: `param_elab` and `cdc_struct` have 0 findings.
 
+External bug list of 2026-12-28 (BUG-632 to BUG-637) and BUG-638: the system test `tb_sys_ctlbug` (SYS-C-47, TEST-139). Its expected values come from the requirement and the register description, not from the RTL. `+ONLY=<cases>` runs selected cases; without it all cases run.
+
+| Case | Content | Bug | RTL before the fix | Fixed RTL |
+|---|---|---|---|---|
+| Q | Written zeros of `cfd_txb_req`, `cfd_txb_cancel`, `cfd_txb_trtx` | BUG-632 | 14 of 18 checks fail; SVA-031 | 18 checks pass |
+| R | All raw flags after the soft reset; soft reset during a frame | BUG-633 | 2 of 7 checks fail | 7 checks pass |
+| W | Wake-up by a frame and by software | BUG-634 | 3 checks fail; SVA-034 stops the run | 12 checks pass |
+| I | INIT in every field of a frame, three frame formats, as receiver and transmitter | BUG-635 | 56 of 186 checks fail (first format); SVA-032 | 456 + 457 + 963 checks pass |
+| J | INIT in the wait after a CRC error, in a destroyed frame and on a stuck bus | BUG-635 | 2 of 11 checks fail; SVA-032 | 11 checks pass |
+| T | Rejected timing tuple and `cfd_ctrl.init` | BUG-636 | 1 of 3 checks fails; SVA-033 | 3 checks pass |
+| D | Illegal data tuple with `brse` = 0 and 1 | BUG-637 | INIT is not left with `brse` = 0 | 5 checks pass |
+| O | Overload frames in a row and the bit in which their flags start | BUG-638 | 1 of 4 checks fails; SVA-020 | 4 checks pass |
+
+Strength of these checks: 15 faults were put into the RTL one at a time; the test or an assertion detects all 15. A Tx request that is lost for three clocks is detected only by SVA-031. Fourteen faults were run on the RTL with BUG-632 to BUG-637 fixed; the lost soft-reset status escaped there, so case R was extended, and this fault is detected on the final RTL. The old-RTL results of the cases Q, W, I, T and D were also taken before the fix of BUG-638 and before the last changes of the test.
+
+Review of these fixes (2026-12-29): BUG-639 is checked in case W of `tb_sys_ctlbug` (`wake_ack` directly before `sleep_req`, and `wake_ack` in sleep). BUG-640 is checked in case X9 of `tb_sys_cfgx` in the build `b6y_cfg_min` (an element with RTR = 1 is received as a data frame with its data). SVA-032 now covers the error flag and the overload flag too. Not covered by a test: a software INIT between the SOF edge and its sample point, where a receiver may drop the frame; a requested overload frame with PHASE_SEG2 of two CAN clocks.
+
 CDC and RDC evidence (BUG-611): the system test `tb_sys_initgate` (SYS-C-44, TEST-134) and the structural check `cdc_struct` (TEST-135, `verification/env/tools/cdc_struct_check.py`, needs yosys with the slang plugin).
 
 Test change of 2026-12-26: `tb_sys_e2e` flips a bit of the data (E5) and of the address (E6) of a Message RAM access that waits for its acknowledge. This breaks SVA-003 (request held stable until the acknowledge) on purpose. The test now calls `$assertoff` before each of these two faults and `$asserton` when the request has ended. `$assertoff` suspends all assertions, so no assertion is checked in these two short windows; the test still requires the `e2e_err` flag. Result: PASS, 113 checks.
@@ -1738,11 +1755,11 @@ Data files: 273. Not built in any run: m_vlsit_csr_sync.sv
   - None is implemented: the rtl/ and verification/ trees contain no `covergroup` and no `cover property`.
 - **HDS 15.5.5 (HDS:3959):** "Functional coverage … Not done as listed; line and toggle coverage of the RTL is measured separately (run_sys_coverage.py)". HDS:3961: "The coverage goals above are not part of the pass rule."
 - **The only coverage-style counters in a test** are the join counters of tb_sys_bfm (:99-105, check :226), reported in TEST-128 (HDS:3732).
-- **SVA list:** SVA-001..SVA-030 (HDS:3761-3796). States as written:
+- **SVA list:** SVA-001..SVA-035 (the notes below cover SVA-001..SVA-030, HDS:3761-3796). States as written:
   - "Verification backlog / Not run": SVA-005, 008, 009, 025.
   - "Measured in TEST-127 (simulation checks, not a formal assertion)": SVA-030.
   - "Verification / No failure": the rest.
-- **SVA in code (update 2026-12-25):** SVA-001 to 009, 012, 013, 015 to 018 and 020 to 030 are in `verification/sva/canfd_sva_bind.sv`; SVA-010, 011 and 014 are in the bound checker that their HDS rows name; SVA-019 is not written. The two points below are the state before BUG-420.
+- **SVA in code (update 2026-12-25):** SVA-001 to 009, 012, 013, 015 to 018 and 020 to 030 are in `verification/sva/canfd_sva_bind.sv`; SVA-010, 011 and 014 are in the bound checker that their HDS rows name; SVA-019 is not written. Update 2026-12-29: SVA-031 to 035 are added in the same file, and SVA-020 now requires the overload request before the first transmit point of the intermission (BUG-638). The two points below are the state before BUG-420.
   - `grep 'assert property'` over rtl/ and verification/ gives 0 hits.
   - The IDs SVA-015 and SVA-030 appear only as comments in tb_sys_mode.sv:9 and tb_sys_rvstop.sv:8.
   - HDS 15.5.5 (HDS:3957): assertions in the bus model "Not as SVA"; "X check: Not done" (HDS:3958).

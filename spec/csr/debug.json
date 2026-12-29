@@ -909,7 +909,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Sleep request. Software asks the controller to finish the frame, set init and put the transceiver in standby; hardware clears it when the controller wakes up.
 
-Usage: software sets it to enter sleep; hardware clears it after the wake-up is acknowledged in cfd_wake.
+Usage: software sets it to enter sleep; hardware clears it after the wake-up is acknowledged in cfd_wake. Software that clears it wakes the controller up: o_wake_req and wake_pend are set and the wake-up is acknowledged as for the other sources, and no source flag of cfd_wksrc is set.
 
 Values:
 0x0 no sleep request;
@@ -1128,9 +1128,9 @@ Limits: none."
                 "Bit Type": "rwi",
                 "Bit Field": "[0]",
                 "Reset Value": "0x1",
-                "Description": "Initialization. Stops the protocol engine so that the configuration can be changed; it is also set by the hardware on bus-off, on a clock stop and on a safety stop.
+                "Description": "Initialization. Stops the protocol engine so that the configuration can be changed; it is also set by the hardware on bus-off, on a clock stop, on a safety stop and when the bit timing is rejected (cfg_fix).
 
-Usage: software clears it after the configuration to start the bus integration; software sets it to stop; bus-off and safety errors set it and software clears it again.
+Usage: software clears it after the configuration to start the bus integration; software sets it to stop, and a frame that is on the bus is completed first (init_ack); bus-off and safety errors set it and software clears it again.
 
 Values:
 0x0 the controller takes part in the bus communication (reset value is 1);
@@ -1410,7 +1410,7 @@ Limits: none."
                 "Bit Type": "ro",
                 "Bit Field": "[13]",
                 "Reset Value": "0x0",
-                "Description": "Configuration correction or rejection. Indicates that a scalar timing value was clamped or an invalid cross-field timing tuple prevented INIT from clearing, or that a filter list size above its limit (sf_num above 128, ef_num above 64) is used as the limit. The flag stays 1 while the timing tuple is invalid.
+                "Description": "Configuration correction or rejection. Indicates that a scalar timing value was clamped or an invalid cross-field timing tuple prevented INIT from clearing, or that a filter list size above its limit (sf_num above 128, ef_num above 64) is used as the limit. The flag stays 1 while the timing tuple is invalid. With brse = 0 an invalid data-phase tuple sets this flag but does not keep the controller in INIT.
 
 Usage: software reads this flag after attempting to leave INIT, then corrects timing registers.
 
@@ -1420,7 +1420,7 @@ Values:
 
 Unit: none.
 
-Limits: An invalid cross-field tuple is never silently repaired; the controller remains in INIT until software corrects it."
+Limits: An invalid cross-field tuple is never silently repaired; the controller remains in INIT, and init reads 1 again, until software corrects it and clears init."
             },
             {
                 "Bit Name": "red_act",
@@ -1597,7 +1597,7 @@ Limits: none."
                 "Bit Type": "ro",
                 "Bit Field": "[2]",
                 "Reset Value": "0x1",
-                "Description": "Initialization acknowledge. Shows that the protocol engine in the CAN domain has seen init and stopped.
+                "Description": "Initialization acknowledge. Shows that the protocol engine in the CAN domain has seen init and stopped. After init is set by software the frame on the bus is completed first; an init set by the hardware stops at once.
 
 Usage: software waits for it after it sets init and before it changes the configuration.
 
@@ -5659,7 +5659,7 @@ Limits: none."
                 "Bit Type": "rwi",
                 "Bit Field": "[0]",
                 "Reset Value": "0x0",
-                "Description": "Software reset command. The message handling side (Rx and Tx handlers, FIFOs, flags, DMA, timestamp and timeout counters) returns to its reset state; the protocol engine, the error counters and the bus pins are not changed and a frame on the bus is not disturbed.
+                "Description": "Software reset command. The message handling side (Rx and Tx handlers, FIFOs, flags, DMA and timeout counter) returns to its reset state; the timestamp counter keeps running; the protocol engine, the error counters and the bus pins are not changed and a frame on the bus is not disturbed.
 
 Usage: software writes 1 and then waits until srst_busy is 0; the configuration registers keep their values.
 
@@ -6201,7 +6201,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Handoff overrun. A received frame was lost before the filter because all transfer registers between the two clock domains were full.
 
-Usage: software reads it after a burst of frames, clears it by writing 1 and then checks the message RAM speed and PARA_CANFD_RXHOLD_NUM (section 10.11).
+Usage: software reads it after a burst of frames, clears it by writing 1 and then checks the message RAM speed and PARA_CANFD_RXHOLD_DEPTH (section 10.11).
 
 Values:
 0x0 no frame lost in the handoff;
@@ -6225,10 +6225,10 @@ Limits: none."
         "Bits": [
             {
                 "Bit Name": "req",
-                "Bit Type": "rwi",
+                "Bit Type": "w1s",
                 "Bit Field": "[31:0]",
                 "Reset Value": "0x0",
-                "Description": "Tx buffer add request. Writing 1 to bit n requests the transmission of Tx buffer n; the controller clears the bit when the frame is sent or cancelled.
+                "Description": "Tx buffer add request. Writing 1 to bit n requests the transmission of Tx buffer n; writing 0 changes nothing, so the requests of the other buffers stay; the controller clears the bit when the frame is sent or cancelled.
 
 Usage: software fills the buffer element first, then sets the bit; it must not change the element while the bit is 1.
 
@@ -6254,10 +6254,10 @@ Limits: Bits above txbuf_max of cfd_feat1 stay 0.."
         "Bits": [
             {
                 "Bit Name": "creq",
-                "Bit Type": "rwi",
+                "Bit Type": "w1s",
                 "Bit Field": "[31:0]",
                 "Reset Value": "0x0",
-                "Description": "Tx buffer cancellation request. Writing 1 to bit n asks the controller to cancel the pending request of buffer n; the bit is cleared when the cancellation is done.
+                "Description": "Tx buffer cancellation request. Writing 1 to bit n asks the controller to cancel the pending request of buffer n; writing 0 changes nothing; the bit is cleared when the cancellation is done.
 
 Usage: software sets it for a buffer whose request is no longer wanted; the result is in cfd_txb_cdone and cfd_txb_done.
 
@@ -6399,10 +6399,10 @@ Limits: Bits above txbuf_max of cfd_feat1 have no effect.."
         "Bits": [
             {
                 "Bit Name": "conf",
-                "Bit Type": "rwi",
+                "Bit Type": "w1s",
                 "Bit Field": "[31:0]",
                 "Reset Value": "0x0",
-                "Description": "Trigger transmit data confirm. Writing 1 to bit n tells the controller that the data of trigger-transmit buffer n is ready; the controller clears the bit when it has taken it.
+                "Description": "Trigger transmit data confirm. Writing 1 to bit n tells the controller that the data of trigger-transmit buffer n is ready; writing 0 changes nothing; the controller clears the bit when it has taken it.
 
 Usage: software writes the element and then sets the bit after the data request of cfd_txb_dreq.
 
@@ -6431,7 +6431,7 @@ Limits: It has an effect only when trtx_en of cfd_feat0 is 1.."
                 "Bit Type": "ro",
                 "Bit Field": "[31:0]",
                 "Reset Value": "0x0",
-                "Description": "Trigger transmit data request flags. Bit n is 1 while buffer n is the next to transmit and waits for the data.
+                "Description": "Trigger transmit data request flags. Bit n is 1 while trigger-transmit buffer n is requested, its header is read and its data is not confirmed. Several bits can be 1 at the same time.
 
 Usage: software polls it and prepares the element, then writes cfd_txb_trtx.
 
@@ -7338,7 +7338,7 @@ Read-as-zero and write-ignored."
                 "Bit Type": "rw",
                 "Bit Field": "[0]",
                 "Reset Value": "0x0",
-                "Description": "Partial networking enable. The wake-up frame filters are used during sleep instead of a wake-up by any dominant bit.
+                "Description": "Partial networking enable. The wake-up frame filters are used during sleep. This bit does not disable the wake-up by bus activity: keep wake_bus = 0 when only a matching frame shall wake the node.
 
 Usage: software sets it before it requests sleep, after the filters are programmed.
 

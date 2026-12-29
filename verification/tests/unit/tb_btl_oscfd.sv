@@ -41,7 +41,7 @@ module tb_btl_oscfd;
     .i_cfd_nbt2_nsjw(7'(NSJW)), .i_cfd_nbt2_dsjw(7'(DSJW)),
     .i_cfd_dbt_dbrp(5'(DBRP)), .i_cfd_dbt_dprop(8'(DPROP)),
     .i_cfd_dbt_dphs1(7'(DPHS1)), .i_cfd_dbt_dphs2(7'(DPHS2)),
-    .i_cfd_ctrl_efbi(1'b0), .i_cfd_ctrl_fdoe(1'b1), .i_cfg_check(cfg_check),
+    .i_cfd_ctrl_efbi(1'b0), .i_cfd_ctrl_fdoe(1'b1), .i_cfd_ctrl_brse(1'b1), .i_cfg_check(cfg_check),
     .i_bus_integrating(1'b0), .i_hard_sync_en(hs_en), .i_hs_edl(1'b0),
     .i_tx_dom(1'b0), .i_no_resync(1'b0),
     .i_rate_data_candidate(cand_d), .i_rate_nom_candidate(cand_n), .i_prev_sample_rec(1'b0),

@@ -168,6 +168,21 @@ module tb_sys_cfgx;
     chk(frames_on_bus() == nfr + 1, $sformatf("frames on bus %0d, expected %0d", frames_on_bus(), nfr + 1));
     case_end();
 
+    if (`RTR_EN_N == 0) begin
+      case_begin("X9", "element with RTR = 1 and RTR_EN 0: sent as a data frame with its data (REQ-FUNC-002, BUG-640)");
+      f = mk_std(11'h2D3, 4'd4, 1'b1);
+      g = f; g.rtr = 1'b0; g.data = cut(f.data, 4);
+      n0.mem[SHADOW]     = {1'b0, g.xtd, g.rtr, g.id29};
+      n0.mem[SHADOW + 1] = {8'd0, 1'b1, 1'b0, 1'b0, 1'b0, g.dlc, 16'hA004};
+      n0.mem[SHADOW + 2] = g.data[31:0];
+      n0.mem[SHADOW + 3] = 32'd0;
+      send_frame(0, 0, f, 16'hA004);
+      #20000;
+      expect_rx(1, "N1 RTR element", g);
+      expect_rx(2, "N2 RTR element", g);
+      case_end();
+    end
+
     case_begin("X5", "build limits: Tx request above TXBUF_MAX, Rx FIFO size");
     if (`TXBUF_MAX_N < 32) begin
       nfr = frames_on_bus();

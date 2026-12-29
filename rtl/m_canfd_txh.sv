@@ -38,6 +38,11 @@ module m_canfd_txh #(
   // Parameter values: 0 = disabled, 1 = enabled; default is 1.
   // Parameter unit: none
   parameter logic [31:0] PARA_CANFD_TRTX_EN = 32'd1,
+  // Parameter Description: transmit a remote frame for an element with RTR = 1; without it the RTR
+  // bit is ignored and the data of the element is sent (REQ-FUNC-002).
+  // Parameter values: 0 = disabled, 1 = enabled; default is 1.
+  // Parameter unit: none
+  parameter logic [31:0] PARA_CANFD_RTR_EN = 32'd1,
   // Parameter Description: build the parity of each Tx key cache entry (SM-12, TBD-060,
   // REQ-SAFE-008).
   // Parameter values: 0 = not built, 1 = built; default is 0.
@@ -332,6 +337,7 @@ module m_canfd_txh #(
   logic [32:0] w_event_end_ext;
   logic [32:0] w_event_cfg_end_ext;
   logic [6:0] w_selected_payload_bytes;
+  logic w_selected_rtr;
   logic [3:0] w_selected_payload_dlc;
   logic w_req_scan_valid;
   logic [LPARA_TXBUF_IDX_W-1:0] w_req_scan_idx;
@@ -889,6 +895,8 @@ module m_canfd_txh #(
     end
     w_selected_payload_bytes = 7'd0;
     w_selected_payload_dlc = 4'd0;
+    // BUG-640: the same rule as in the frame engine, else the data of the frame is not read
+    w_selected_rtr = reg_header0[w_selected_idx][29] & (PARA_CANFD_RTR_EN == 32'd1);
 
     if (w_selected_valid) begin
       w_selected_payload_bytes = f_dlc_bytes(reg_header1[w_selected_idx][19:16],
@@ -898,9 +906,9 @@ module m_canfd_txh #(
         w_selected_payload_dlc = 4'b1000;
         w_selected_payload_bytes = LPARA_BYTES_8[6:0];
       end
-      if (reg_header0[w_selected_idx][29])
+      if (w_selected_rtr)
         w_selected_payload_bytes = 7'd0;
-      if (!reg_header0[w_selected_idx][29] &&
+      if (!w_selected_rtr &&
           (w_selected_payload_bytes > w_elem_payload_bytes)) begin
         w_selected_payload_bytes = w_elem_payload_bytes;
         w_selected_payload_dlc = f_max_dlc(32'(w_selected_payload_bytes));

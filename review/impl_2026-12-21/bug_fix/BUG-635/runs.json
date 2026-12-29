@@ -1,0 +1,21 @@
+{
+  "max_tests": 5,
+  "runs": [
+    {
+      "run_id": "tb_sys_ctlbug_20261228T205620_778242Z",
+      "test": "tb_sys_ctlbug",
+      "config": "case J",
+      "seed": "1",
+      "rtl": "before",
+      "result": "FAIL"
+    },
+    {
+      "run_id": "tb_sys_ctlbug_20261229T064936_721446Z",
+      "test": "tb_sys_ctlbug",
+      "config": "all cases",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    }
+  ]
+}

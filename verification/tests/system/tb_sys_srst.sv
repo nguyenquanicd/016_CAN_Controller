@@ -11,9 +11,10 @@
 //             C2 cfd_irq_raw.tx_done (bit 9) of N0 and cfd_irq_raw.rx0_new (bit 0) of N1 are 0 (both set before)
 //             C3 the Tx event FIFO of N0 and Rx FIFO 0 of N1 are empty (fill 0)
 //             C4 cfd_txb_req is 0 after a reset with two pending requests, and the second frame is never sent
-// Not checked: the new-data flags of the dedicated Rx buffers, the cancel flags, the other raw flags, the DMA logic,
-//             the timestamp capture registers and the timeout counter (REQ-RESET-003 lists them; no check here).
-//             Only the flags listed under Checks. The reset during a frame is in tb_sys_prot.
+//             C5 every raw flag of cfd_irq_raw, set by injection: the 19 flags of REQ-RESET-003 are 0, the others stay
+// Not checked: the new-data flags of the dedicated Rx buffers, the cancel flags, the DMA logic, the timestamp capture
+//             registers and the timeout counter (REQ-RESET-003 lists them; no check here).
+//             The reset during a frame is in tb_sys_prot.
 // History   : the request, done and raw flags were not cleared before DEC-141 (TBD-056); the test passes since then.
 // Replay    : python verification/env/run_system.py tb_sys_srst
 module tb_sys_srst;
@@ -66,6 +67,14 @@ module tb_sys_srst;
     chk(v[18:12] === 7'd0, $sformatf("cfd_rxf0_sts %h after the reset of N1: the FIFO is not empty", v));
     rd(1, R_IRQ, v);
     chk(v[0] === 1'b0, $sformatf("cfd_irq_raw %h after the reset of N1: rx0_new not cleared", v));
+    case_end();
+
+    case_begin("SYS-C-20", "all raw flags after the software reset (BUG-633)");
+    n_apb_write(1, 16'h38, 32'hFFFF_FFFF); #2000; n_apb_write(1, 16'h38, 32'h0); #2000;
+    rd(1, R_IRQ, v); chk(v === 32'hFFFF_FFFF, $sformatf("cfd_irq_raw %h after the injection of all flags (set-up)", v));
+    soft_reset(1); #2000;
+    rd(1, R_IRQ, v); chk(v === 32'h7F5F_0000, $sformatf("cfd_irq_raw %h after the reset, expected 7F5F0000", v));
+    n_apb_write(1, R_IRQ, 32'hFFFF_FFFF);
     case_end();
 
     case_begin("SYS-C-20", "request flags after the software reset");

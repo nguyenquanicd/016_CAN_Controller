@@ -42,6 +42,6 @@
   "text": "WF-046 Handoff overrun when both transfer registers are full"
  },
  "foot": {
-  "text": "PARA_CANFD_RXHOLD_NUM = 2 (notes: section 10.3)"
+  "text": "PARA_CANFD_RXHOLD_DEPTH = 2 (notes: section 10.3)"
  }
 }

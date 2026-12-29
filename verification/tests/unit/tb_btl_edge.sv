@@ -36,7 +36,7 @@ module tb_btl_edge;
     .i_cfd_nbt2_nsjw(7'd1), .i_cfd_nbt2_dsjw(7'd0),
     .i_cfd_dbt_dbrp(5'(NBRP)), .i_cfd_dbt_dprop(8'd1),
     .i_cfd_dbt_dphs1(7'd3), .i_cfd_dbt_dphs2(7'd3),
-    .i_cfd_ctrl_efbi(1'b0), .i_cfd_ctrl_fdoe(1'b1), .i_cfg_check(cfg_check),
+    .i_cfd_ctrl_efbi(1'b0), .i_cfd_ctrl_fdoe(1'b1), .i_cfd_ctrl_brse(1'b1), .i_cfg_check(cfg_check),
     .i_bus_integrating(1'b0), .i_hard_sync_en(hard_sync_en), .i_hs_edl(1'b0),
     .i_tx_dom(1'b0), .i_no_resync(1'b0),
     .i_rate_data_candidate(1'b0), .i_rate_nom_candidate(1'b0), .i_prev_sample_rec(1'b0),

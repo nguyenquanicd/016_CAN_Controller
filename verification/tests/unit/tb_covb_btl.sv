@@ -26,7 +26,7 @@ module tb_covb_btl;
     .i_cfd_nbt_nbrp(nbrp), .i_cfd_nbt_nprop(nprop), .i_cfd_nbt_nphs1(nphs1), .i_cfd_nbt_nphs2(nphs2),
     .i_cfd_nbt2_nsjw(nsjw), .i_cfd_nbt2_dsjw(dsjw),
     .i_cfd_dbt_dbrp(dbrp), .i_cfd_dbt_dprop(dprop), .i_cfd_dbt_dphs1(dphs1), .i_cfd_dbt_dphs2(dphs2),
-    .i_cfd_ctrl_efbi(1'b0), .i_cfd_ctrl_fdoe(1'b1), .i_cfg_check(cfg_check),
+    .i_cfd_ctrl_efbi(1'b0), .i_cfd_ctrl_fdoe(1'b1), .i_cfd_ctrl_brse(1'b1), .i_cfg_check(cfg_check),
     .i_bus_integrating(1'b0), .i_hard_sync_en(1'b0), .i_hs_edl(1'b0), .i_tx_dom(1'b0), .i_no_resync(1'b0),
     .i_rate_data_candidate(1'b0), .i_rate_nom_candidate(1'b1), .i_prev_sample_rec(1'b0),
     .o_sample(sample), .o_timing_cfg_valid(cfg_valid), .o_cfg_fix_event(cfg_fix));

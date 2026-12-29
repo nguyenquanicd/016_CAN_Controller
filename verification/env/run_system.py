@@ -58,7 +58,7 @@ def main():
     tool_versions = {'python':sys.version}
     for label, command in [('verilator',[VERILATOR,'--version']),('compiler',['g++','--version']),
                            ('make',['make','--version']),('shell',[environment.get('SHELL','/bin/sh'),'--version'])]:
-        version = subprocess.run(command,env=environment,capture_output=True,text=True,timeout=15)
+        version = subprocess.run(command,env=environment,capture_output=True,text=True,timeout=120)
         tool_versions[label] = {'argv':command,'exit_code':version.returncode,'output':version.stdout+version.stderr}
     (out/'tool_versions.json').write_text(json.dumps(tool_versions,indent=2),encoding='utf-8')
     receipt = {'run_id':run_id,'top':top,'cwd':str(IP/'rtl'),'build_argv':cmd,

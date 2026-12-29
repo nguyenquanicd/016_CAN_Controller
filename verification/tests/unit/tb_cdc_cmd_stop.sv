@@ -7,7 +7,7 @@ module tb_cdc_cmd_stop;
   always #7 clk_c = ~clk_c;
   int errors = 0;
   logic [7:0] cmd_bus = '0, cmd_can;
-  logic [5:0] done_can = '0, done_bus;
+  logic [6:0] done_can = '0, done_bus;
   logic [63:0] rxb_set_bus = '0, rxb_set_can;
   logic [13:0] fault_can = '0, fault_bus;
   logic ovf_bus;
@@ -46,9 +46,9 @@ module tb_cdc_cmd_stop;
     repeat (12) @(posedge clk_c);
     if (cmd_can !== 8'b0) begin errors++; $display("FAIL level not dropped %b", cmd_can); end
     // done word: one pulse per bit
-    @(negedge clk_c); done_can = 6'b000010; @(negedge clk_c); done_can = '0;
+    @(negedge clk_c); done_can = 7'b0000010; @(negedge clk_c); done_can = '0;
     repeat (4) @(posedge clk_c);
-    @(negedge clk_c); done_can = 6'b100001; @(negedge clk_c); done_can = '0;
+    @(negedge clk_c); done_can = 7'b0100001; @(negedge clk_c); done_can = '0;
     repeat (30) @(posedge clk_b);
     if (done_cnt[0] !== 1 || done_cnt[1] !== 1 || done_cnt[5] !== 1 || done_cnt[2] !== 0 ||
         done_cnt[3] !== 0 || done_cnt[4] !== 0) begin

@@ -105,7 +105,7 @@ module m_canfd_cdc #(
                                                      LPARA_EVENT_CELL_TYPE_2FF : LPARA_EVENT_CELL_TYPE_DFF2,
   localparam logic [31:0] LPARA_AFIFO_RST_N_INACTIVE = 32'd1,
   localparam logic [31:0] LPARA_INIT_HOLD_CLK = 32'd3,
-  localparam logic [31:0] LPARA_CMD_DONE_W = 32'd6,
+  localparam logic [31:0] LPARA_CMD_DONE_W = 32'd7,
   localparam logic [31:0] LPARA_TT_NUMCFG_W = 32'd16,
   localparam logic [31:0] LPARA_FAULT_W = 32'd14,
   localparam logic [31:0] LPARA_RXB_W = 32'd64
@@ -120,6 +120,10 @@ module m_canfd_cdc #(
 
   // Program-before-use configuration snapshot from BUS to CAN
   input  wire                            i_init_bus,
+  input  wire                            i_init_force_bus,  // INIT set by hardware: no waiting
+  input  wire                            i_frame_busy_can,
+  input  wire                            i_timing_ok_can,   // the checked timing tuple is legal
+  output logic                           o_timing_rej_bus,  // level: keep cfd_ctrl.init at 1
   input  wire  [PARA_CANFD_CFG_W-1:0]    i_cfg_bus,
   output logic                           o_init_can,
   output logic                           o_init_seen_bus,  // rising-INIT copy is done (CDC-024)
@@ -287,6 +291,10 @@ module m_canfd_cdc #(
 );
 
   logic w_init_can_sync;
+  logic w_init_force_can;
+  logic w_init_can_req;
+  logic reg_init_can_out_d;
+  logic reg_init_rej;
   logic reg_init_can_d;
   logic [1:0] reg_init_hold_cnt;
   logic [PARA_CANFD_CFG_W-1:0] reg_cfg_can;
@@ -351,6 +359,39 @@ module m_canfd_cdc #(
     .o_data      (w_init_can_sync)
   );
 
+  m_canfd_sync_bit #(
+    .PARA_CANFD_CELL_TYPE (PARA_CANFD_CELL_TYPE)
+  ) u_canfd_sync_bit_initforce (
+    .i_clk_dst   (i_clk_can),
+    .i_rst_n_dst (i_rst_n_can),
+    .i_data      (i_init_force_bus),
+    .o_data      (w_init_force_can)
+  );
+
+  // BUG-635: a software INIT that rises in a frame waits for the end of the frame; an INIT set by
+  // the hardware (safety stop, bus-off, clock stop) acts at once.
+  // BUG-636: a rejected timing tuple raises INIT in the CAN domain until cfd_ctrl.init, which the
+  // same rejection loads, has crossed.
+  assign w_init_can_req = (w_init_can_sync &
+                           (reg_init_can_d | ~i_frame_busy_can | w_init_force_can)) |
+                          reg_init_rej;
+  // The level goes to the BUS domain and keeps loading cfd_ctrl.init until the CAN domain has seen
+  // it, so a software write in between cannot leave the two domains in different states.
+
+  // The check result is final in the clock where INIT of the CAN domain has fallen.
+  always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_init_rej
+    if (!i_rst_n_can) begin
+      reg_init_can_out_d <= 1'b0;
+      reg_init_rej <= 1'b0;
+    end else if (i_cdc_ready_can) begin
+      reg_init_can_out_d <= o_init_can;
+      if (reg_init_can_out_d && !o_init_can && !i_timing_ok_can)
+        reg_init_rej <= 1'b1;
+      else if (w_init_can_sync)
+        reg_init_rej <= 1'b0;
+    end
+  end
+
   // Capture the asynchronous configuration bundle only when the synchronized INIT level changes.
   always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_cfg_snapshot
     if (!i_rst_n_can) begin
@@ -358,11 +399,11 @@ module m_canfd_cdc #(
       reg_cfg_can    <= '0;
       reg_init_hold_cnt <= 2'd0;
     end else if (i_cdc_ready_can) begin
-      reg_init_can_d <= w_init_can_sync;
-      if (w_init_can_sync != reg_init_can_d) begin
+      reg_init_can_d <= w_init_can_req;
+      if (w_init_can_req != reg_init_can_d) begin
         reg_cfg_can <= i_cfg_bus;
         // INIT falls: INIT stays up three clocks so that the new snapshot is checked first
-        if (!w_init_can_sync)
+        if (!w_init_can_req)
           reg_init_hold_cnt <= 2'(LPARA_INIT_HOLD_CLK);
       end else if (reg_init_hold_cnt != 2'd0) begin
         reg_init_hold_cnt <= reg_init_hold_cnt - 2'd1;
@@ -373,7 +414,7 @@ module m_canfd_cdc #(
   // Expose the synchronized mode and its stable configuration snapshot to the CAN blocks.
   // BUG-422: reg_init_can_d covers the clock where the synchronized INIT has fallen and the hold
   // count is not loaded yet
-  assign o_init_can = w_init_can_sync | reg_init_can_d | (reg_init_hold_cnt != 2'd0);
+  assign o_init_can = w_init_can_req | reg_init_can_d | (reg_init_hold_cnt != 2'd0);
   assign o_cfg_can = reg_cfg_can;
 
   // BUG-611: reg_init_can_d rises in the clock that takes the copy of the rising INIT flag. Its
@@ -917,6 +958,16 @@ module m_canfd_cdc #(
     .i_rst_n_dst (i_rst_n_bus),
     .i_event_src (w_init_set_stop_can_gated),
     .o_event_dst (o_init_set_stop_bus)
+  );
+
+  // BUG-636: the rejection of the timing tuple loads cfd_ctrl.init.
+  m_canfd_sync_bit #(
+    .PARA_CANFD_CELL_TYPE (PARA_CANFD_CELL_TYPE)
+  ) u_canfd_sync_bit_timing_rej (
+    .i_clk_dst   (i_clk_bus),
+    .i_rst_n_dst (i_rst_n_bus),
+    .i_data      (reg_init_rej),
+    .o_data      (o_timing_rej_bus)
   );
 
   // Safety fault pulses of the CAN domain and the Rx handoff overrun cross as events.

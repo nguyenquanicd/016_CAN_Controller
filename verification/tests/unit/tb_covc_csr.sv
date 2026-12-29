@@ -35,7 +35,7 @@ module tb_covc_csr #(
   assign i_rst_n_reg = i_rst_n_apb;
 
   function automatic logic [31:0] wmask(int i);
-    return csr_rw(i) | csr_rwi(i) | csr_w1c(i) | csr_w1cs(i);
+    return csr_rw(i) | csr_rwi(i) | csr_w1c(i) | csr_w1cs(i) | csr_w1s(i);
   endfunction
 
   function automatic logic [31:0] lanes(logic [3:0] s);
@@ -44,7 +44,7 @@ module tb_covc_csr #(
 
   // Next value of the writable bits: rw = written lanes; rwi = written lanes, else the hardware load;
   // w1c = the hardware load, else a written one of a selected lane clears; w1cs = a hardware set bit wins over a
-  // written one and over the hardware clear.
+  // written one and over the hardware clear; w1s = a written one sets, a written 0 changes nothing.
   function automatic logic [31:0] model_nxt(int i, logic [31:0] old, bit sw, logic [31:0] d, logic [3:0] s,
                                            bit hw, logic [31:0] hd);
     logic [31:0] l, hm, n;
@@ -54,7 +54,8 @@ module tb_covc_csr #(
     n  = (csr_rw(i)  & ((l & d) | (~l & old)))
        | (csr_rwi(i) & ((l & d) | (~l & ((hm & hd) | (~hm & old)))))
        | (csr_w1c(i) & ((hm & hd) | (~hm & (old & ~(l & d)))))
-       | (csr_w1cs(i) & ((hm & hd) | (old & ~(l & d) & ~csr_hwclr(i, hm, hd))));
+       | (csr_w1cs(i) & ((hm & hd) | (old & ~(l & d) & ~csr_hwclr(i, hm, hd))))
+       | (csr_w1s(i) & ((l & d) | (hm & hd) | (~hm & old)));   // w1s: a written 0 changes nothing
     return n;
   endfunction
 
@@ -184,12 +185,14 @@ module tb_covc_csr #(
       for (int p = 0; p < 4; p++) begin
         pat = (p == 0) ? 32'hFFFF_FFFF : (p == 1) ? 32'h0 : (p == 2) ? 32'hA5A5_A5A5 : 32'h5A5A_5A5A;
         if ((csr_w1c(i) | csr_w1cs(i)) != '0) hw_load(i, 32'hFFFF_FFFF);
+        if (csr_w1s(i) != '0) hw_load(i, (p == 1) ? 32'hFFFF_FFFF : 32'h0);   // a written 0 keeps the ones
         wr_reg(i, pat);
         chk_reg(i, $sformatf("pattern %08h", pat));
       end
       for (int b = 0; b < 32; b++) begin
         if (((wmask(i) >> b) & 1) == 0 && csr_exists(i)) continue;
         if ((csr_w1c(i) | csr_w1cs(i)) != '0) hw_load(i, 32'hFFFF_FFFF);
+        if (csr_w1s(i) != '0) hw_load(i, b[0] ? 32'h0 : ~(32'h1 << b));        // the other bits stay
         wr_reg(i, 32'h1 << b);
         chk_reg(i, $sformatf("walk %0d", b));
       end

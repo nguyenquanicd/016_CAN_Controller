@@ -10,8 +10,9 @@
 // selects the next buffer in the clock after the second load. One bit of the key word of buffer 0 is flipped in that clock. Expected: the flag
 // txc_par (bit 9 of cfd_saf_sts) is set, the buffer 0 is never sent (it takes no part in the arbitration), the buffer 1 is sent after the frames
 // of N1 and of buffer 2. A clean run before the corruption has no flag.
-// Correction of 2026-12-05 (triage of 2026-12-04, group E): cfd_txb_req is rwi, a software write replaces the whole request word, so the
-// second write is 0x7 (buffers 0 and 1 added, buffer 2 kept; the earlier 0x3 removed the request of buffer 2); the flip is made in the clock in
+// Correction of 2026-12-28 (BUG-632): the second write is 0x3 again, a written 0 keeps the request of buffer 2. The change to 0x7 of
+// 2026-12-05 fitted the test to the RTL and hid the defect.
+// Correction of 2026-12-05 (triage of 2026-12-04, group E): the flip is made in the clock in
 // which both entries are valid (the earlier wait of 200 us ended before the load, and a later flip comes after the selection); the clean-state check
 // is made with buffer 2 cached; the total number of frames is checked too (the flipped bit 20 is identifier bit 2, so a wrongly sent buffer 0 would
 // carry identifier 0x104, not 0x100); the debug display is removed.
@@ -65,7 +66,7 @@ module tb_sys_txcd;
         end
       end
     join_none
-    n_apb_write(0, R_TXB_REQ, 32'h7);                        // buffers 0 and 1 added (rwi: the write replaces the word, so buffer 2 is kept)
+    n_apb_write(0, R_TXB_REQ, 32'h3);                        // buffers 0 and 1 added; the written 0 keeps buffer 2
     begin
       int k;
       k = 0;

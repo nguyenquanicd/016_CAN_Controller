@@ -22,6 +22,7 @@
 `endif
   logic tx0, tx1, tx2, rx0, rx1, rx2, bus_level;
   logic inj_dom = 0, inj_rec = 0;
+  logic flip2 = 0;                                          // inverts the bus level that only N2 receives
   logic rxd0 = 0, rxd1 = 0, rxd2 = 0;                       // receive pin of one node forced dominant
   logic irq0_0, irq1_0, irq0_1, irq1_1, irq0_2, irq1_2;
   logic stop_ack0, stop_ack1, stop_ack2;
@@ -35,7 +36,7 @@
     .o_can_tx(tx1), .i_can_rx(rx1), .o_irq_0(irq0_1), .o_irq_1(irq1_1), .i_clk_stop_req(stop_req1),
     .o_clk_stop_ack(stop_ack1), .i_trcv_wake(trcv_wake1));
   can_node #(.NODE_ID(2), .TXH_PIPE_STAGES(`TXH_PIPE_N2), .CAN_HALF_NS(`CAN_HALF_N2), .CAN_RST_DLY(81)) n2 (
-    .o_can_tx(tx2), .i_can_rx(rx2), .o_irq_0(irq0_2), .o_irq_1(irq1_2), .i_clk_stop_req(stop_req2),
+    .o_can_tx(tx2), .i_can_rx(rx2 ^ flip2), .o_irq_0(irq0_2), .o_irq_1(irq1_2), .i_clk_stop_req(stop_req2),
     .o_clk_stop_ack(stop_ack2), .i_trcv_wake(trcv_wake2));
 
   // Reference node (not a DUT, can_bfm.sv): idle and recessive until a test calls bfm.configure.

@@ -43,6 +43,7 @@ module can_bus_monitor #(
 
   // ---- verdict counters
   int n_frames = 0, n_valid = 0, n_fd = 0, n_brs = 0, n_ackerr = 0, n_ef = 0, n_ovl = 0, n_glitch = 0;
+  int n_ovl_bit [1:2] = '{0, 0};                // overload flags by the intermission bit in which they start
   int n_fail = 0, n_excused = 0, n_edges = 0, n_edges_chk = 0;
   real max_e_nom = 0.0, max_e_dat = 0.0;
   string allow_why = "";                           // non-empty: violations are excused with this reason
@@ -312,6 +313,7 @@ module can_bus_monitor #(
   function automatic void ifs_sample(input real ts, input bit b);
     ifs_i++;
     if (!b && ifs_i < 3) begin
+      n_ovl_bit[ifs_i]++;
       report($sformatf("overload flag in intermission bit %0d", ifs_i), 0);
       start_ef(ts, 1, 1);
       return;

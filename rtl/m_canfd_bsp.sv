@@ -174,6 +174,7 @@ module m_canfd_bsp #(
   output logic                           o_can_tx,
   output logic                           o_can_tx_nxt,
   output logic                           o_frame_active,
+  output logic                           o_frame_busy,   // a software INIT waits for its end
   output logic                           o_bus_idle,
 
   // Tx SOF capture pulse and atomic terminal result
@@ -431,6 +432,7 @@ module m_canfd_bsp #(
   logic w_del_dom;
   logic w_ack_dom;
   logic w_ovl_req;
+  logic reg_ovl_win;
   logic w_hold_integ;
   logic w_idle_restart;
   logic w_window_lost;
@@ -833,6 +835,11 @@ module m_canfd_bsp #(
     o_can_tx_nxt = w_tx_bit_nxt;
     o_frame_active = (reg_fsm_bsp_current_state != ENUM_ST_INTEG) &
                      (reg_fsm_bsp_current_state != ENUM_ST_IDLE);
+    // BUG-635: the delimiter and the bus-off are not included, they have no upper time limit
+    o_frame_busy = ((reg_fsm_bsp_current_state >= ENUM_ST_SOF) &
+                    (reg_fsm_bsp_current_state <= ENUM_ST_EOF)) |
+                   (reg_fsm_bsp_current_state == ENUM_ST_ERR_FLAG) |
+                   (reg_fsm_bsp_current_state == ENUM_ST_OVL);
     o_bus_idle = (reg_fsm_bsp_current_state == ENUM_ST_IDLE);
     o_cfg_check = i_cfd_ctrl_init;
     // Bus-off recovery is a bus integration period for the BTL (REQ-BTL-010, BUG-102)
@@ -1085,10 +1092,11 @@ module m_canfd_bsp #(
                           ((reg_tx_role & (i_cfd_ctrl_lbk_int | i_cfd_ctrl_lbk_ext)) |
                            (~reg_tx_role & reg_rx_store_en));
 
-  // Request an overload frame in the first intermission bit while the Rx path is full, at most
-  // twice in a row.
-  assign w_ovl_req = (reg_fsm_bsp_current_state == ENUM_ST_INTERM) & w_frame_step &
-                     (reg_interm_count == 4'd0) & i_cfd_ctrl_ovl_en & i_rx_frame_full_can &
+  // Request an overload frame while the Rx path is full, at most twice in a row. The request is
+  // taken before the transmit point of the first intermission bit, so that the flag starts with
+  // this bit (ISO 6.6.21.3.2, BUG-638); the full flag then counts the frame that has just ended.
+  assign w_ovl_req = (reg_fsm_bsp_current_state == ENUM_ST_INTERM) & reg_ovl_win & ~i_tx_point &
+                     i_cfd_ctrl_ovl_en & i_rx_frame_full_can &
                      (reg_ovl_req_count < 4'(LPARA_OVL_REQ_MAX));
 
   // Advance the frame engine through fields, intermission and error signaling.
@@ -1329,7 +1337,8 @@ module m_canfd_bsp #(
     endcase
   end
 
-  // INIT (or a clock domain that is not ready) abandons the frame in progress: the node
+  // INIT (or a clock domain that is not ready) abandons the frame in progress (a software INIT
+  // arrives here only after the frame, BUG-635; a safety stop arrives at once): the node
   // re-integrates after INIT (ISO 6.6.7.5) and must not resume the rest of the frame when INIT is
   // released.
   // A rejected timing tuple keeps the node in integration like INIT (REQ-ERR-005, BUG-117)
@@ -1747,6 +1756,16 @@ module m_canfd_bsp #(
         reg_rx_frame_esi <= reg_tx_role ? (i_err_passive | reg_tx_esi) : reg_rx_esi;
       end
     end
+  end
+
+  // The window of the overload request closes at the first transmit point of the intermission.
+  always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_ovl_win
+    if (!i_rst_n_can)
+      reg_ovl_win <= 1'b0;
+    else if (reg_fsm_bsp_current_state != ENUM_ST_INTERM)
+      reg_ovl_win <= 1'b1;
+    else if (i_tx_point)
+      reg_ovl_win <= 1'b0;
   end
 
   // Count the overload frames in a row; the count clears in bus idle with room in the Rx path.

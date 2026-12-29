@@ -53,6 +53,7 @@ module m_canfd_btl #(
   input  wire  [6:0] i_cfd_dbt_dphs2,
   input  wire        i_cfd_ctrl_efbi,
   input  wire        i_cfd_ctrl_fdoe,
+  input  wire        i_cfd_ctrl_brse,
   input  wire        i_cfg_check,
 
   // Frame-state controls for synchronization and rate switching
@@ -241,15 +242,17 @@ module m_canfd_btl #(
                    ({2'b00, w_dphs2_eff} >= {2'b00, w_dsjw_eff}) &
                    ({2'b00, w_dsjw_eff} <= {2'b00, w_dphs1_eff}) &
                    (w_data_total <= w_nom_total);
-    w_cfg_tuple_valid = w_nom_valid & (~w_data_used | w_data_valid);
+    w_cfg_tuple_valid = w_nom_valid & (~w_data_used | ~i_cfd_ctrl_brse | w_data_valid);
   end
 
-  // The data-phase timing is used only by a node that takes part in FD frames. It does not depend
-  // on brse: a receiver follows the BRS bit of the other node (BUG-630).
+  // The data-phase timing is used only by a node that takes part in FD frames (BUG-630). An illegal
+  // data tuple keeps the node in INIT only with brse = 1; with brse = 0 it only sets cfg_fix,
+  // because such a node can still receive a frame with a bit rate switch (BUG-637).
   assign w_data_used = (PARA_CANFD_FD_EN == 32'd1) & i_cfd_ctrl_fdoe;
 
   // Report that a scalar field was clamped; the data-phase fields count only when they are used.
-  assign w_scalar_fix = (i_cfd_nbt_nbrp > 9'(LPARA_NBRP_CODE_MAX)) |
+  assign w_scalar_fix = (w_data_used & ~w_data_valid) |
+                        (i_cfd_nbt_nbrp > 9'(LPARA_NBRP_CODE_MAX)) |
                         (i_cfd_nbt_nprop > 9'(LPARA_NPROP_CODE_MAX)) |
                         (i_cfd_nbt_nphs2 == 7'd0) |
                         (w_data_used &

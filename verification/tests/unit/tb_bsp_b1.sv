@@ -333,7 +333,7 @@ module tb_bsp_b1 #(parameter int RTR_EN = 1);
     int d0, rx0;
     restart();
     ovl_en = 1; rx_full = 1;
-    load({W_CC, "11000000", "11111111111111111111"}); sbase = bitno + 1; d0 = n_daf; rx0 = n_rxv;
+    load({W_CC, "1000000", "111111111111111111111"}); sbase = bitno + 1; d0 = n_daf; rx0 = n_rxv;
     wait_bits(W_CC.len() + 40);
     report("BUG-114 ovl_dom_after", (n_daf - d0 == 0) && (n_rxv - rx0 == 1),
            $sformatf("dominant-after-flag events=%0d (expected 0), stored=%0d", n_daf - d0, n_rxv - rx0));

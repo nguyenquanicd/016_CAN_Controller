@@ -328,7 +328,7 @@
           "bits": "[0]",
           "type": "rwi",
           "reset": "0x1",
-          "description": "Initialization. Stops the protocol engine so that the configuration can be changed; it is also set by the hardware on bus-off, on a clock stop and on a safety stop.\n\nUsage: software clears it after the configuration to start the bus integration; software sets it to stop; bus-off and safety errors set it and software clears it again.\n\nValues:\n0x0 the controller takes part in the bus communication (reset value is 1);\n0x1 the controller is stopped and its pins are recessive.\n\nUnit: none.\n\nLimits: none."
+          "description": "Initialization. Stops the protocol engine so that the configuration can be changed; it is also set by the hardware on bus-off, on a clock stop, on a safety stop and when the bit timing is rejected (cfg_fix).\n\nUsage: software clears it after the configuration to start the bus integration; software sets it to stop, and a frame that is on the bus is completed first (init_ack); bus-off and safety errors set it and software clears it again.\n\nValues:\n0x0 the controller takes part in the bus communication (reset value is 1);\n0x1 the controller is stopped and its pins are recessive.\n\nUnit: none.\n\nLimits: none."
         },
         {
           "name": "cce",
@@ -419,7 +419,7 @@
           "bits": "[13]",
           "type": "rwi",
           "reset": "0x0",
-          "description": "Sleep request. Software asks the controller to finish the frame, set init and put the transceiver in standby; hardware clears it when the controller wakes up.\n\nUsage: software sets it to enter sleep; hardware clears it after the wake-up is acknowledged in cfd_wake.\n\nValues:\n0x0 no sleep request;\n0x1 enter sleep.\n\nUnit: none.\n\nLimits: none."
+          "description": "Sleep request. Software asks the controller to finish the frame, set init and put the transceiver in standby; hardware clears it when the controller wakes up.\n\nUsage: software sets it to enter sleep; hardware clears it after the wake-up is acknowledged in cfd_wake. Software that clears it wakes the controller up: o_wake_req and wake_pend are set and the wake-up is acknowledged as for the other sources, and no source flag of cfd_wksrc is set.\n\nValues:\n0x0 no sleep request;\n0x1 enter sleep.\n\nUnit: none.\n\nLimits: none."
         },
         {
           "name": "bus_sel",
@@ -622,7 +622,7 @@
           "bits": "[13]",
           "type": "ro",
           "reset": "0x0",
-          "description": "Configuration correction or rejection. Indicates that a scalar timing value was clamped or an invalid cross-field timing tuple prevented INIT from clearing, or that a filter list size above its limit (sf_num above 128, ef_num above 64) is used as the limit. The flag stays 1 while the timing tuple is invalid.\n\nUsage: software reads this flag after attempting to leave INIT, then corrects timing registers.\n\nValues:\n0x0 no correction or invalid tuple is pending;\n0x1 a timing value was clamped or the tuple is invalid.\n\nUnit: none.\n\nLimits: An invalid cross-field tuple is never silently repaired; the controller remains in INIT until software corrects it."
+          "description": "Configuration correction or rejection. Indicates that a scalar timing value was clamped or an invalid cross-field timing tuple prevented INIT from clearing, or that a filter list size above its limit (sf_num above 128, ef_num above 64) is used as the limit. The flag stays 1 while the timing tuple is invalid. With brse = 0 an invalid data-phase tuple sets this flag but does not keep the controller in INIT.\n\nUsage: software reads this flag after attempting to leave INIT, then corrects timing registers.\n\nValues:\n0x0 no correction or invalid tuple is pending;\n0x1 a timing value was clamped or the tuple is invalid.\n\nUnit: none.\n\nLimits: An invalid cross-field tuple is never silently repaired; the controller remains in INIT, and init reads 1 again, until software corrects it and clears init."
         },
         {
           "name": "red_act",
@@ -699,7 +699,7 @@
           "bits": "[2]",
           "type": "ro",
           "reset": "0x1",
-          "description": "Initialization acknowledge. Shows that the protocol engine in the CAN domain has seen init and stopped.\n\nUsage: software waits for it after it sets init and before it changes the configuration.\n\nValues:\n0x0 the engine is running or still stopping;\n0x1 the engine is stopped.\n\nUnit: none.\n\nLimits: none."
+          "description": "Initialization acknowledge. Shows that the protocol engine in the CAN domain has seen init and stopped. After init is set by software the frame on the bus is completed first; an init set by the hardware stops at once.\n\nUsage: software waits for it after it sets init and before it changes the configuration.\n\nValues:\n0x0 the engine is running or still stopping;\n0x1 the engine is stopped.\n\nUnit: none.\n\nLimits: none."
         },
         {
           "name": "act",
@@ -2323,7 +2323,7 @@
           "bits": "[0]",
           "type": "rwi",
           "reset": "0x0",
-          "description": "Software reset command. The message handling side (Rx and Tx handlers, FIFOs, flags, DMA, timestamp and timeout counters) returns to its reset state; the protocol engine, the error counters and the bus pins are not changed and a frame on the bus is not disturbed.\n\nUsage: software writes 1 and then waits until srst_busy is 0; the configuration registers keep their values.\n\nValues:\n0x0 no action;\n0x1 start the software reset (hardware clears the bit when it has finished).\n\nUnit: none.\n\nLimits: none."
+          "description": "Software reset command. The message handling side (Rx and Tx handlers, FIFOs, flags, DMA and timeout counter) returns to its reset state; the timestamp counter keeps running; the protocol engine, the error counters and the bus pins are not changed and a frame on the bus is not disturbed.\n\nUsage: software writes 1 and then waits until srst_busy is 0; the configuration registers keep their values.\n\nValues:\n0x0 no action;\n0x1 start the software reset (hardware clears the bit when it has finished).\n\nUnit: none.\n\nLimits: none."
         },
         {
           "name": "srst_busy",
@@ -2524,9 +2524,9 @@
         {
           "name": "req",
           "bits": "[31:0]",
-          "type": "rwi",
+          "type": "w1s",
           "reset": "0x0",
-          "description": "Tx buffer add request. Writing 1 to bit n requests the transmission of Tx buffer n; the controller clears the bit when the frame is sent or cancelled.\n\nUsage: software fills the buffer element first, then sets the bit; it must not change the element while the bit is 1.\n\nValues:\n0x0 no request or finished;\n0x1 transmission requested.\n\nUnit: none.\n\nLimits: Bits above txbuf_max of cfd_feat1 stay 0.."
+          "description": "Tx buffer add request. Writing 1 to bit n requests the transmission of Tx buffer n; writing 0 changes nothing, so the requests of the other buffers stay; the controller clears the bit when the frame is sent or cancelled.\n\nUsage: software fills the buffer element first, then sets the bit; it must not change the element while the bit is 1.\n\nValues:\n0x0 no request or finished;\n0x1 transmission requested.\n\nUnit: none.\n\nLimits: Bits above txbuf_max of cfd_feat1 stay 0.."
         }
       ]
     },
@@ -2538,9 +2538,9 @@
         {
           "name": "creq",
           "bits": "[31:0]",
-          "type": "rwi",
+          "type": "w1s",
           "reset": "0x0",
-          "description": "Tx buffer cancellation request. Writing 1 to bit n asks the controller to cancel the pending request of buffer n; the bit is cleared when the cancellation is done.\n\nUsage: software sets it for a buffer whose request is no longer wanted; the result is in cfd_txb_cdone and cfd_txb_done.\n\nValues:\n0x0 no cancellation;\n0x1 cancel the request.\n\nUnit: none.\n\nLimits: A frame that has already started is sent to the end.."
+          "description": "Tx buffer cancellation request. Writing 1 to bit n asks the controller to cancel the pending request of buffer n; writing 0 changes nothing; the bit is cleared when the cancellation is done.\n\nUsage: software sets it for a buffer whose request is no longer wanted; the result is in cfd_txb_cdone and cfd_txb_done.\n\nValues:\n0x0 no cancellation;\n0x1 cancel the request.\n\nUnit: none.\n\nLimits: A frame that has already started is sent to the end.."
         }
       ]
     },
@@ -2608,9 +2608,9 @@
         {
           "name": "conf",
           "bits": "[31:0]",
-          "type": "rwi",
+          "type": "w1s",
           "reset": "0x0",
-          "description": "Trigger transmit data confirm. Writing 1 to bit n tells the controller that the data of trigger-transmit buffer n is ready; the controller clears the bit when it has taken it.\n\nUsage: software writes the element and then sets the bit after the data request of cfd_txb_dreq.\n\nValues:\n0x0 no confirmation;\n0x1 data is ready.\n\nUnit: none.\n\nLimits: It has an effect only when trtx_en of cfd_feat0 is 1.."
+          "description": "Trigger transmit data confirm. Writing 1 to bit n tells the controller that the data of trigger-transmit buffer n is ready; writing 0 changes nothing; the controller clears the bit when it has taken it.\n\nUsage: software writes the element and then sets the bit after the data request of cfd_txb_dreq.\n\nValues:\n0x0 no confirmation;\n0x1 data is ready.\n\nUnit: none.\n\nLimits: It has an effect only when trtx_en of cfd_feat0 is 1.."
         }
       ]
     },
@@ -2624,7 +2624,7 @@
           "bits": "[31:0]",
           "type": "ro",
           "reset": "0x0",
-          "description": "Trigger transmit data request flags. Bit n is 1 while buffer n is the next to transmit and waits for the data.\n\nUsage: software polls it and prepares the element, then writes cfd_txb_trtx.\n\nValues:\n0x0 no request;\n0x1 data requested.\n\nUnit: none.\n\nLimits: It has an effect only when trtx_en of cfd_feat0 is 1.."
+          "description": "Trigger transmit data request flags. Bit n is 1 while trigger-transmit buffer n is requested, its header is read and its data is not confirmed. Several bits can be 1 at the same time.\n\nUsage: software polls it and prepares the element, then writes cfd_txb_trtx.\n\nValues:\n0x0 no request;\n0x1 data requested.\n\nUnit: none.\n\nLimits: It has an effect only when trtx_en of cfd_feat0 is 1.."
         }
       ]
     },
@@ -2841,7 +2841,7 @@
           "bits": "[15:0]",
           "type": "ro",
           "reset": "0x0",
-          "description": "Timeout counter value. The present value of the down-counter.\n\nUsage: software reads it; hardware updates it, the value is a snapshot from the CAN domain.\n\nValues:\n0x0000 to 0xFFFF counter value.\n\nUnit: timeout ticks.\n\nLimits: The counter stops at 0.."
+          "description": "Timeout counter value. The present value of the down-counter.\n\nUsage: software reads it; hardware updates it, the counter is in the BUS clock domain.\n\nValues:\n0x0000 to 0xFFFF counter value.\n\nUnit: BUS clock periods.\n\nLimits: The counter stops at 0 in the FIFO modes and starts again in the continuous mode.."
         }
       ]
     },
@@ -3009,7 +3009,7 @@
           "bits": "[0]",
           "type": "w1c",
           "reset": "0x0",
-          "description": "Handoff overrun. A received frame was lost before the filter because all transfer registers between the two clock domains were full.\n\nUsage: software reads it after a burst of frames, clears it by writing 1 and then checks the message RAM speed and PARA_CANFD_RXHOLD_NUM (section 10.11).\n\nValues:\n0x0 no frame lost in the handoff;\n0x1 a frame was lost (write 1 to clear).\n\nUnit: none.\n\nLimits: none."
+          "description": "Handoff overrun. A received frame was lost before the filter because all transfer registers between the two clock domains were full.\n\nUsage: software reads it after a burst of frames, clears it by writing 1 and then checks the message RAM speed and PARA_CANFD_RXHOLD_DEPTH (section 10.11).\n\nValues:\n0x0 no frame lost in the handoff;\n0x1 a frame was lost (write 1 to clear).\n\nUnit: none.\n\nLimits: none."
         },
         {
           "name": "flt_busy",
@@ -3093,7 +3093,7 @@
           "bits": "[0]",
           "type": "rw",
           "reset": "0x0",
-          "description": "Partial networking enable. The wake-up frame filters are used during sleep instead of a wake-up by any dominant bit.\n\nUsage: software sets it before it requests sleep, after the filters are programmed.\n\nValues:\n0x0 wake-up by a dominant bit if wake_bus is set;\n0x1 wake-up only by a matching frame.\n\nUnit: none.\n\nLimits: none."
+          "description": "Partial networking enable. The wake-up frame filters are used during sleep. This bit does not disable the wake-up by bus activity: keep wake_bus = 0 when only a matching frame shall wake the node.\n\nUsage: software sets it before it requests sleep, after the filters are programmed.\n\nValues:\n0x0 no wake-up by a frame;\n0x1 wake-up by a matching frame.\n\nUnit: none.\n\nLimits: none."
         },
         {
           "name": "pnf_upd",

@@ -6,7 +6,7 @@
  * Date         : 2026-12-23
  * Description  : Simulation checkers of HDS section 15.3 (BUG-420: SVA-006; BUG-421: SVA-001, 002, 004, 005, 008,
  *                009, 012, 013, 016, 017, 020, 022, 023, 024, 025, 029, 030; BUG-602, 2026-12-23: SVA-007, 015, 021,
- *                026, 027, 028), bound to the RTL with `bind`.
+ *                026, 027, 028; BUG-632 to BUG-637, 2026-12-28: SVA-031 to SVA-035), bound to the RTL with `bind`.
  *                Verification only: not in rtl/filelist.f, never synthesized. Every concurrent assertion is clocked
  *                by the clock of its domain and disabled during the reset of that domain, except the in-reset part
  *                of SVA-002 and the reset-release check of SVA-004, which are about the reset itself.
@@ -98,6 +98,10 @@
  *  - SVA-027/028: checked at the m_canfd_pwr ports in the CAN domain (i_wake_ack is the acknowledge after its crossing,
  *    i_clk_stop_req the synchronized request, i_pn_on already gated with PARA_CANFD_PN_EN). "o_clkc_stop_ack holds
  *    while i_clk_can is stopped" cannot be observed in simulation with a running checker clock.
+ *  - SVA-031: a rise is accepted up to eight BUS clocks after the write; the hardware clear itself is not judged.
+ *  - SVA-032: only an INIT that software wrote; the end of the wait is checked by tb_sys_ctlbug, not by the rule. The
+ *    counter 032_init_in_frame_states tells in how many frame fields an INIT was requested.
+ *  - SVA-035: counts the overload frames that start from a recessive bit in the intermission (own request).
  */
 `timescale 1ns/1ps
 
@@ -376,7 +380,10 @@ module canfd_sva_bsp (
   wire c_interm = (st == S_INTERM) && sample && !wire_bit && (interm_count < 4'd2);
   wire c_eof    = (st == S_EOF) && sample && !wire_bit && (field_idx == 10'd6) && !tx_role;
   wire c_errdel = (st == S_ERR_DEL) && sample && !wire_bit && (err_del_count == 4'd7);
-  wire c_llc    = (st == S_INTERM) && sample && wire_bit && (interm_count == 4'd0) && ovl_en && rx_full;
+  // BUG-638: the flag of a requested overload is the first intermission bit, so the state changes before its transmit point
+  logic pre_tx = 0;
+  always_ff @(posedge clk) pre_tx <= (st != S_INTERM) || (pre_tx && !tx_point && !sample);
+  wire c_llc    = (st == S_INTERM) && pre_tx && !tx_point && ovl_en && rx_full;
   wire ovl_entry = (st != S_OVL) && (st_nxt == S_OVL);
   wire normal = !init && ready && timing_valid && !rest && !err_detect;
   logic [2:0] llc_cnt;
@@ -1253,3 +1260,128 @@ endmodule
 bind m_canfd_bsp canfd_sva_rx_bundle #(.FW(LPARA_CANFD_FRAME_W)) u_sva_rx_bundle (
   .clk(i_clk_can), .rst_n(i_rst_n_can), .valid(o_rx_frame_valid_can), .frame(o_rx_frame_can)
 );
+
+// =====================================================================================================================
+// Control and command rules (BUG-632 to BUG-637, 2026-12-28), checked in every system test
+// =====================================================================================================================
+// SVA-031: a bit of a Tx command register changes only for its two causes: a written 1 sets it, the hardware clears it.
+module canfd_sva_cmdreg (
+  input logic        clk, rst_n, psel, penable, pwrite,
+  input logic [15:0] paddr,
+  input logic [31:0] pwdata, req, creq, conf, req_clr, creq_clr, conf_clr
+);
+  logic [31:0] s_req = 0, s_creq = 0, s_conf = 0, req_q = 0, creq_q = 0, conf_q = 0, rc_q = 0, cc_q = 0, fc_q = 0;
+  int age_r = 0, age_c = 0, age_f = 0;
+  int unsigned cnt_031_part = 0, cnt_031_set = 0, cnt_031_clr = 0;
+  wire wr = psel & penable & pwrite;
+  always_ff @(posedge clk) begin
+    if (!rst_n) begin
+      s_req <= 0; s_creq <= 0; s_conf <= 0; req_q <= 0; creq_q <= 0; conf_q <= 0; rc_q <= 0; cc_q <= 0; fc_q <= 0;
+    end else begin
+      req_q <= req; creq_q <= creq; conf_q <= conf; rc_q <= req_clr; cc_q <= creq_clr; fc_q <= conf_clr;
+      // the ones written in the last clocks
+      if (wr && paddr == 16'h00A0) begin s_req <= pwdata; age_r <= 0; if ((req & ~pwdata) != 0) cnt_031_part <= cnt_031_part + 1; end
+      else if (age_r < 8) age_r <= age_r + 1; else s_req <= 0;
+      if (wr && paddr == 16'h00A4) begin s_creq <= pwdata; age_c <= 0; end
+      else if (age_c < 8) age_c <= age_c + 1; else s_creq <= 0;
+      if (wr && paddr == 16'h00B8) begin s_conf <= pwdata; age_f <= 0; end
+      else if (age_f < 8) age_f <= age_f + 1; else s_conf <= 0;
+      if ((req & ~req_q) != 0) cnt_031_set <= cnt_031_set + 1;
+      if ((~req & req_q) != 0) cnt_031_clr <= cnt_031_clr + 1;
+    end
+  end
+  a_sva_031_req_fall: assert property (@(posedge clk) disable iff (!rst_n) (req_q & ~req & ~rc_q) == 32'd0)
+    else $error("SVA-031: cfd_txb_req %h -> %h without a hardware clear", req_q, req);
+  a_sva_031_creq_fall: assert property (@(posedge clk) disable iff (!rst_n) (creq_q & ~creq & ~cc_q) == 32'd0)
+    else $error("SVA-031: cfd_txb_cancel %h -> %h without a hardware clear", creq_q, creq);
+  a_sva_031_conf_fall: assert property (@(posedge clk) disable iff (!rst_n) (conf_q & ~conf & ~fc_q) == 32'd0)
+    else $error("SVA-031: cfd_txb_trtx %h -> %h without a hardware clear", conf_q, conf);
+  a_sva_031_req_rise: assert property (@(posedge clk) disable iff (!rst_n) (req & ~req_q & ~s_req) == 32'd0)
+    else $error("SVA-031: cfd_txb_req %h -> %h without a written 1", req_q, req);
+  a_sva_031_creq_rise: assert property (@(posedge clk) disable iff (!rst_n) (creq & ~creq_q & ~s_creq) == 32'd0)
+    else $error("SVA-031: cfd_txb_cancel %h -> %h without a written 1", creq_q, creq);
+  a_sva_031_conf_rise: assert property (@(posedge clk) disable iff (!rst_n) (conf & ~conf_q & ~s_conf) == 32'd0)
+    else $error("SVA-031: cfd_txb_trtx %h -> %h without a written 1", conf_q, conf);
+  final $display("SVA-COV %m 031_partial_writes=%0d 031_sets=%0d 031_clears=%0d", cnt_031_part, cnt_031_set, cnt_031_clr);
+endmodule
+bind m_canfd_top canfd_sva_cmdreg u_sva_cmdreg (
+  .clk(i_clk_bus), .rst_n(w_rst_n_bus), .psel(i_apb_psel), .penable(i_apb_penable), .pwrite(i_apb_pwrite),
+  .paddr(16'(i_apb_paddr)), .pwdata(i_apb_pwdata), .req(w_cfd_txb_req_req), .creq(w_cfd_txb_cancel_creq),
+  .conf(w_cfd_txb_trtx_conf), .req_clr({32{w_req_hw_we}} & ~w_req_hw_wdata),
+  .creq_clr({32{w_cancel_hw_we}} & ~w_cancel_hw_wdata), .conf_clr({32{w_confirm_hw_we}} & ~w_confirm_hw_wdata)
+);
+
+// SVA-032: an INIT written by software takes effect in the CAN domain only outside a frame, an error flag (26) and an
+//          overload flag (28); the state in which it was
+//          requested is a coverage bin. The source of INIT is taken with the BUS clock, in which cfd_ctrl.init is
+//          loaded: the hardware load pulse is too short for the CAN clock. SVA-033: a node with a rejected timing tuple shows init = 1.
+module canfd_sva_initfrm (
+  input logic       clk, rst_n, clk_bus, rst_n_bus, init_bus, hw_set_bus, local_stop, init_eff, timing_ok,
+  input logic [4:0] state
+);
+  logic init_q = 0, eff_q = 0, sw = 0, sw_q = 0;
+  int rej = 0;
+  int unsigned cov_state [32];
+  int unsigned hit;
+  initial for (int i = 0; i < 32; i++) cov_state[i] = 0;
+  // sw: INIT rose without a hardware request; a later hardware request ends the waiting time too
+  always_ff @(posedge clk_bus) begin
+    if (!rst_n_bus) begin init_q <= 1; sw <= 0; end
+    else begin
+      init_q <= init_bus;
+      if (hw_set_bus || !init_bus) sw <= 0;
+      else if (!init_q) sw <= 1;
+    end
+  end
+  always_ff @(posedge clk) begin
+    if (!rst_n) begin eff_q <= 1; sw_q <= 0; rej <= 0; end
+    else begin
+      eff_q <= init_eff; sw_q <= sw;
+      if (sw && !sw_q) cov_state[state] <= cov_state[state] + 1;
+      rej <= (!timing_ok && !init_bus && !init_eff) ? rej + 1 : 0;
+    end
+  end
+  a_sva_032_frame_completed: assert property (@(posedge clk) disable iff (!rst_n)
+      (init_eff && !eff_q && sw && !local_stop) |-> !(((state >= 5'd2) && (state <= 5'd23)) || state == 5'd26 || state == 5'd28))
+    else $error("SVA-032: a software INIT cuts the frame in state %0d", state);
+  a_sva_033_rejected_init: assert property (@(posedge clk) disable iff (!rst_n) rej < 64)
+    else $error("SVA-033: rejected timing tuple with cfd_ctrl.init = 0");
+  final begin
+    hit = 0;
+    for (int i = 2; i <= 24; i++) if (cov_state[i] != 0) hit++;
+    $display("SVA-COV %m 032_init_in_frame_states=%0d_of_23", hit);
+  end
+endmodule
+bind m_canfd_top canfd_sva_initfrm u_sva_initfrm (
+  .clk(i_clk_can), .rst_n(w_rst_n_can), .clk_bus(i_clk_bus), .rst_n_bus(w_rst_n_bus), .init_bus(w_cfd_ctrl_init),
+  .hw_set_bus(w_init_set_bus | reg_init_req_bus | w_tt_s3_bus | w_timing_rej_bus), .local_stop(reg_local_stop),
+  .init_eff(w_init_eff_can), .timing_ok(w_timing_cfg_valid),
+  .state(u_bsp.reg_fsm_bsp_current_state)
+);
+
+// SVA-034: a sleeping node leaves the sleep when software clears sleep_req.
+module canfd_sva_slpreq (input logic clk, rst_n, sleep, sleep_req);
+  int n = 0;
+  always_ff @(posedge clk) n <= (rst_n && sleep && !sleep_req) ? n + 1 : 0;
+  a_sva_034_sleep_exit: assert property (@(posedge clk) disable iff (!rst_n) n < 8)
+    else $error("SVA-034: the node stays asleep with sleep_req = 0");
+endmodule
+bind m_canfd_pwr canfd_sva_slpreq u_sva_slpreq (.clk(i_clk_can), .rst_n(i_rst_n_can), .sleep(o_sleep), .sleep_req(i_sleep_req));
+
+// SVA-035: at most two overload frames that the node starts by itself follow each other (ISO 11898-1). A reactive overload
+//          flag, after a dominant bit in the intermission or the delimiter, does not count.
+module canfd_sva_ovlrow (input logic clk, rst_n, sample, wire_bit, input logic [4:0] state);
+  logic [4:0] q = 0;
+  logic last = 1;
+  int row = 0;
+  always_ff @(posedge clk) begin
+    q <= state;
+    if (sample) last <= wire_bit;
+    if (!rst_n || (state == 5'd3 && q != 5'd3)) row <= 0;
+    else if (state == 5'd28 && q == 5'd24 && last) row <= row + 1;
+  end
+  a_sva_035_two_overloads: assert property (@(posedge clk) disable iff (!rst_n) row <= 2)
+    else $error("SVA-035: %0d own overload frames in a row", row);
+endmodule
+bind m_canfd_bsp canfd_sva_ovlrow u_sva_ovlrow (.clk(i_clk_can), .rst_n(i_rst_n_can), .sample(i_sample),
+  .wire_bit(w_rx_wire_bit), .state(reg_fsm_bsp_current_state));

@@ -73,9 +73,10 @@ module m_canfd_pwr #(
   output logic        o_clk_stop_ack,
   output logic        o_clkc_stop_ack,
 
-  // One-clock pulses: INIT request of the clock stop, and the wake acknowledge that ends sleep_req
+  // One-clock pulses: INIT request of the clock stop, end of wake_ack, end of sleep_req
   output logic        o_init_set_clk,
-  output logic        o_wake_ack_done
+  output logic        o_wake_ack_done,
+  output logic        o_sleep_req_done
 );
 
   typedef enum logic [2:0] {
@@ -102,6 +103,7 @@ module m_canfd_pwr #(
   logic reg_clkc_stop_ack;
   logic reg_stop_cond_d;
   logic reg_wake_ack_done;
+  logic reg_sleep_req_done;
   logic w_stop_cond;
   logic w_tx_busy;
   logic w_wake_listen;
@@ -109,6 +111,7 @@ module m_canfd_pwr #(
   logic w_wake_bus_ev;
   logic w_wake_trcv_ev;
   logic w_wake_frame_ev;
+  logic w_wake_sw_ev;
   logic reg_refuse_done;
   logic reg_sleep_refused;
   logic w_bus_sel_eff;
@@ -132,6 +135,8 @@ module m_canfd_pwr #(
   assign w_wake_bus_ev = i_wake_bus_event & w_wake_listen;
   assign w_wake_trcv_ev = i_wake_trcv_event & w_wake_listen;
   assign w_wake_frame_ev = i_wake_frame_event & w_wake_listen;
+  // BUG-634: software that clears sleep_req wakes the sleeping node; no source flag is set
+  assign w_wake_sw_ev = (reg_fsm_pwr_current_state == ENUM_ST_SLEEP) & ~i_sleep_req;
   // A sleep request is refused in the normal state with a Tx request pending or a TT mode active
   assign w_sleep_refuse = (reg_fsm_pwr_current_state == ENUM_ST_NORMAL) & i_sleep_req &
                           (i_tt_active | w_tx_busy);
@@ -166,8 +171,11 @@ module m_canfd_pwr #(
                        ~(w_wake_listen & i_pn_on);
   // Pulse the INIT request in the first clock of the stop condition
   assign o_init_set_clk = w_stop_cond & ~reg_stop_cond_d;
-  // The done pulse ends sleep_req at the wake acknowledge and when the request was refused
+  // The done pulse ends wake_ack
   assign o_wake_ack_done = reg_wake_ack_done | reg_refuse_done;
+  // BUG-639: sleep_req ends at the acknowledge of a wake-up and when the request was refused; an
+  // acknowledge in another state keeps it, because sleep_req = 0 wakes the node
+  assign o_sleep_req_done = reg_sleep_req_done | reg_refuse_done;
 
   // Select power-state transitions while preserving the wake source for software.
   always_comb begin : p_com_pwr_nxt_state
@@ -182,8 +190,10 @@ module m_canfd_pwr #(
       end
       ENUM_ST_SLEEP_PEND: begin
         // A Tx request that crossed after the sleep decision (RV-004) refuses the sleep late:
-        // NORMAL then raises the refusal flag and ends sleep_req (DEC-171)
-        casez ({(w_wake_bus_ev | w_wake_trcv_ev | w_wake_frame_ev), (i_tt_active | w_tx_busy),
+        // NORMAL then raises the refusal flag and ends sleep_req (DEC-171).
+        // BUG-634: software that clears sleep_req before the sleep withdraws the request
+        casez ({(w_wake_bus_ev | w_wake_trcv_ev | w_wake_frame_ev),
+                (i_tt_active | w_tx_busy | ~i_sleep_req),
                 (~i_frame_active & i_bus_idle)})
           3'b1??: w_fsm_pwr_nxt_state = ENUM_ST_WAKE_PEND;
           3'b01?: w_fsm_pwr_nxt_state = ENUM_ST_NORMAL;
@@ -192,7 +202,7 @@ module m_canfd_pwr #(
         endcase
       end
       ENUM_ST_SLEEP: begin
-        if (w_wake_bus_ev || w_wake_trcv_ev || w_wake_frame_ev)
+        if (w_wake_bus_ev || w_wake_trcv_ev || w_wake_frame_ev || w_wake_sw_ev)
           w_fsm_pwr_nxt_state = ENUM_ST_WAKE_PEND;
       end
       ENUM_ST_WAKE_PEND: begin
@@ -245,7 +255,7 @@ module m_canfd_pwr #(
         reg_wake_src_wuf <= 1'b1;
       if (i_wake_ack)
         reg_wake_req <= 1'b0;
-      else if (w_wake_bus_ev || w_wake_trcv_ev || w_wake_frame_ev)
+      else if (w_wake_bus_ev || w_wake_trcv_ev || w_wake_frame_ev || w_wake_sw_ev)
         reg_wake_req <= 1'b1;
     end
   end
@@ -328,15 +338,17 @@ module m_canfd_pwr #(
     end
   end
 
-  // Remember the stop condition; the wake acknowledge is the done pulse of sleep_req and wake_ack.
+  // Remember the stop condition; build the done pulses of wake_ack and sleep_req.
   always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_pwr_done
     if (!i_rst_n_can) begin
       reg_stop_cond_d <= 1'b0;
       reg_wake_ack_done <= 1'b0;
+      reg_sleep_req_done <= 1'b0;
       reg_refuse_done <= 1'b0;
     end else begin
       reg_stop_cond_d <= w_stop_cond;
       reg_wake_ack_done <= i_wake_ack;
+      reg_sleep_req_done <= i_wake_ack & (reg_fsm_pwr_current_state == ENUM_ST_WAKE_PEND);
       reg_refuse_done <= w_sleep_refuse;
     end
   end

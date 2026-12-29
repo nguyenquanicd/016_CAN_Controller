@@ -25,7 +25,7 @@ module m_canfd_irq #(
   parameter logic [31:0] PARA_CANFD_IRQ_INJ_EN = 32'd1,
   localparam logic [31:0] LPARA_CANFD_EVENT_W = PARA_CANFD_EVENT_W,
   localparam logic [31:0] LPARA_INJ_ON = (PARA_CANFD_IRQ_INJ_EN == 32'd1) ? 32'd1 : 32'd0,
-  localparam logic [31:0] LPARA_SRST_RAW_MASK = 32'h00A0_FFFF,
+  localparam logic [31:0] LPARA_SRST_RAW_MASK = 32'h80A0_FFFF,
   localparam logic [31:0] LPARA_TX_EMP_BIT = 32'd11,
   localparam logic [31:0] LPARA_FC_EVENT_LSB = 32'd16,
   localparam logic [31:0] LPARA_FC_EVENT_W = 32'd3,
@@ -104,8 +104,9 @@ module m_canfd_irq #(
 
   // A rising injection bit has the same sticky-raw effect as its hardware event.
   assign w_irq_inj_edge = (i_irq_inj & ~reg_irq_inj_d) & {LPARA_CANFD_EVENT_W{LPARA_INJ_ON[0]}};
-  // The software reset clears the raw flags of the message handling side (Rx, Tx, Tx event, RAM
-  // fault, timeout); the flags of the protocol engine, safety and TT are not touched (10.10)
+  // The software reset clears the raw flags of the message side (Rx, Tx, Tx event, RAM
+  // fault, timeout, high priority message: BUG-633); those of the protocol engine, safety and TT
+  // are not touched (10.10)
   assign w_srst_clr = {LPARA_CANFD_EVENT_W{i_srst_req_bus}} & LPARA_SRST_RAW_MASK[PARA_CANFD_EVENT_W-1:0];
   assign o_irq_raw_hw_data = ~w_srst_clr;
 

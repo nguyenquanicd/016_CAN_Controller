@@ -12,8 +12,8 @@
 //   S   BUG-627 (CAN_32)  a dominant edge in PHASE_SEG2 of FDF does not make the transmitter lose its res bit
 //   C   (CAN_04)          a Classic frame whose CRC sequence completes five equal bits has the stuff bit after it
 //   T   BUG-625 (CAN_07)  a clamped nbrp sets cfg_fix after INIT is cleared; (CAN_06) so does a nominal bit of 7 tq
-//   D   BUG-630 (CAN_24)  the data timing is not checked with fdoe = 0; it is with fdoe = 1, also with brse = 0,
-//                         because such a node receives frames with a bit rate switch
+//   D   BUG-630 (CAN_24)  the data timing is not checked with fdoe = 0; BUG-637 (2026-12-28): with fdoe = 1 and brse = 0
+//                         an illegal data tuple sets cfg_fix and does not keep the node in INIT
 //   B   BUG-629 (CAN_08)  bus_off, err_psv and err_wrn are raised when the node leaves the state; INIT stays 0
 //   X   BUG-628           rxb_new is set when a dedicated Rx buffer stores a frame
 // Not checked: the interrupt pins (tb_sys_irq), err_wrn and err_psv alone (unit test tb_irq_event_map).
@@ -173,7 +173,7 @@ module tb_sys_canbug;
     chk(v[2] === 1'b0 && v[13] === 1'b0, $sformatf("BUG-630: cfd_sts %h: cfd_dbt = 0 rejected with fdoe = 0", v));
     f = mk_std(11'h2AA, 4'd4, 1'b0); send(2, 0, f, ok); chk(ok, "Classic frame not sent with fdoe = 0 and cfd_dbt = 0");
     set_t(16'h18, 32'd0, OPTS | 32'h40); rd(2, R_STS, v);
-    chk(v[2] === 1'b1 && v[13] === 1'b1, $sformatf("cfd_sts %h: cfd_dbt = 0 accepted with fdoe = 1, brse = 0", v));
+    chk(v[2] === 1'b0 && v[13] === 1'b1, $sformatf("BUG-637: cfd_sts %h: cfd_dbt = 0 with fdoe = 1, brse = 0: expected init_ack 0, cfg_fix 1", v));
     set_t(16'h18, dbt0, OPTS | 32'h40);
     n_rx0_pop(2, got, w0, w1, w2, d);
     while (got) n_rx0_pop(2, got, w0, w1, w2, d);

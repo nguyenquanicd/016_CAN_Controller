@@ -278,7 +278,7 @@ module m_canfd_top #(
   // PARA_CANFD_RXBUF_MAX = 0 elaborates (the bit is 0)
   localparam logic [31:0] LPARA_CANFD_RXB_TT_W = (PARA_CANFD_RXBUF_MAX == 32'd0) ? 32'd1 : PARA_CANFD_RXBUF_MAX,
   localparam logic [31:0] LPARA_CANFD_FAULT_W = 32'd14,
-  localparam logic [31:0] LPARA_CANFD_CMD_DONE_W = 32'd6,
+  localparam logic [31:0] LPARA_CANFD_CMD_DONE_W = 32'd7,
   localparam logic [31:0] LPARA_CANFD_DATA_MAX_CODE = (PARA_CANFD_DATA_MAX == 32'd8) ? 32'd0 : (PARA_CANFD_DATA_MAX == 32'd12) ? 32'd1 : (PARA_CANFD_DATA_MAX == 32'd16) ? 32'd2 : (PARA_CANFD_DATA_MAX == 32'd20) ? 32'd3 : (PARA_CANFD_DATA_MAX == 32'd24) ? 32'd4 : (PARA_CANFD_DATA_MAX == 32'd32) ? 32'd5 : (PARA_CANFD_DATA_MAX == 32'd48) ? 32'd6 : 32'd7,
   localparam logic [31:0] LPARA_CANFD_TTB_W = PARA_CANFD_TXBUF_MAX,
   localparam logic [31:0] LPARA_CANFD_DMA_CH_NUM = 32'd4
@@ -509,6 +509,7 @@ module m_canfd_top #(
   logic w_can_tx;
   logic w_can_tx_nxt;
   logic w_frame_active;
+  logic w_frame_busy;
   logic w_bus_idle;
   logic w_tx_sof_sample;
   logic w_sof_sample_can;
@@ -771,6 +772,9 @@ module m_canfd_top #(
   logic [13:0] w_fault_event_can;
   logic w_init_set_bus;
   logic reg_init_req_bus;
+  logic reg_init_force_bus;
+  logic w_timing_rej_bus;
+  logic w_init_hw_set_bus;
   logic w_saf_err_bus;
   logic reg_saf_err_bus;
   logic w_miss_ready_bus;
@@ -1185,6 +1189,7 @@ module m_canfd_top #(
   logic w_tt_in_gap_can;
   logic w_init_set_clk;
   logic w_wake_ack_done;
+  logic w_sleep_req_done;
   logic w_cfd_ctrl_init_stp_en;
   logic w_cfd_ctrl_init_bo_en;
   logic w_cfd_pn_cfg_pnf_upd;
@@ -1304,6 +1309,10 @@ module m_canfd_top #(
     .i_rst_n_bus                   (w_rst_n_bus),
     .i_cdc_ready_bus               (w_ready_bus),
     .i_init_bus                    (w_cfd_ctrl_init),
+    .i_init_force_bus              (reg_init_force_bus),
+    .i_frame_busy_can              (w_frame_busy),
+    .i_timing_ok_can               (w_timing_cfg_valid),
+    .o_timing_rej_bus              (w_timing_rej_bus),
     .i_cfg_bus                     ({w_cfd_tt_cfg_refo, w_cfd_tt_gap_tmg, w_cfd_tt_gap_epe, w_cfd_trig_cfg_num, w_cfd_trig_cfg_start, w_cfd_tt_cfg_ccm, w_cfd_ts_cfg_ts_sel, w_cfd_ts_cfg_ts_pres, w_cfd_tt_clk_sws, w_cfd_tt_tmark_tmark, w_cfd_tt_tmark_tm_src, w_cfd_tt_wd_appwd_lim, w_cfd_tt_mtx_ett, w_cfd_tt_mtx_rdlc, w_cfd_tt_mtx_tew, w_cfd_tt_turd_ldsdl, w_cfd_tt_turd_denom, w_cfd_tt_turn_numcfg, w_cfd_tt_ref_ref_id, w_cfd_tt_ref_ref_xtd, w_cfd_tt_cfg_tm_prio, w_cfd_tt_cfg_tm_en, w_cfd_tt_cfg_tt_mode, w_cfd_wake_wup_len, w_cfd_wake_trcv_dly, w_cfd_wake_trcv_auto, w_cfd_wake_trcv_on, w_cfd_wake_wake_bus, w_cfd_pn_cfg_pn_on, w_cfd_bo_cfg_bo_cnt, w_cfd_ctrl_bus_sel, w_cfd_tdc_tdco, w_cfd_tdc_tdcf, w_cfd_nbt_nprop, w_cfd_nbt_nphs2, w_cfd_nbt_nphs1, w_cfd_nbt_nbrp, w_cfd_nbt2_nsjw, w_cfd_nbt2_dsjw, w_cfd_dom_cfg_dom_lim, w_cfd_dbt_dprop, w_cfd_dbt_dphs2, w_cfd_dbt_dphs1, w_cfd_dbt_dbrp, w_cfd_ctrl_tdc_ena, w_cfd_ctrl_rest, w_cfd_ctrl_pxd, w_cfd_ctrl_ovl_en, w_cfd_ctrl_niso, w_cfd_ctrl_mon, w_cfd_ctrl_lbk_int, w_cfd_ctrl_lbk_ext, w_cfd_ctrl_fdoe, w_cfd_ctrl_efbi, w_cfd_ctrl_dar, w_cfd_ctrl_brse}),
     .o_init_can                    (w_init_can),
     .o_init_seen_bus               (w_init_seen_bus),
@@ -1416,7 +1425,8 @@ module m_canfd_top #(
     .o_ttb_miss_set_bus            (w_ttb_miss_set_bus),
     .o_ttr_miss_set_bus            (w_ttr_miss_set_bus),
     .o_pnf_done_bus                (w_pnf_done_bus),
-    .i_cmd_done_can                ({w_tt_ecs_clear_can, w_tt_sgt_clear_can, w_tt_cmd_done_can, w_wake_ack_done}),
+    .i_cmd_done_can                ({w_sleep_req_done, w_tt_ecs_clear_can, w_tt_sgt_clear_can,
+                                     w_tt_cmd_done_can, w_wake_ack_done}),
     .o_cmd_done_bus                (w_cmd_done_bus),
     .i_clk_stop_req_bus            (i_clk_stop_req),
     .o_clk_stop_req_can            (w_clk_stop_req_can),
@@ -1465,6 +1475,7 @@ module m_canfd_top #(
     .i_cfd_dbt_dphs2       (w_cfg_can[30:24]),
     .i_cfd_ctrl_efbi       (w_cfg_can[2]),
     .i_cfd_ctrl_fdoe       (w_cfg_can[3]),
+    .i_cfd_ctrl_brse       (w_cfg_can[0]),
     .i_cfg_check           (w_cfg_check),
     .i_bus_integrating     (w_bus_integrating),
     .i_hard_sync_en        (w_hard_sync_en),
@@ -1656,6 +1667,7 @@ module m_canfd_top #(
     .o_can_tx                    (w_can_tx),
     .o_can_tx_nxt               (w_can_tx_nxt),
     .o_frame_active              (w_frame_active),
+    .o_frame_busy                (w_frame_busy),
     .o_bus_idle                  (w_bus_idle),
     .o_tx_sof_sample             (w_tx_sof_sample),
     .o_sof_sample_can            (w_sof_sample_can),
@@ -1785,11 +1797,11 @@ module m_canfd_top #(
         .i_x_cfg_can_30_24 (w_cfg_can[30:24]),
         .i_x_cfg_can_2 (w_cfg_can[2]),
         .i_x_cfg_can_3 (w_cfg_can[3]),
+        .i_x_cfg_can_0 (w_cfg_can[0]),
         .i_x_cfg_can_107_100 (w_cfg_can[107:100]),
         .i_x_cfg_can_99_93 (w_cfg_can[99:93]),
         .i_x_ready_can (w_ready_can),
         .i_x_init_eff_can (w_init_eff_can),
-        .i_x_cfg_can_0 (w_cfg_can[0]),
         .i_x_cfg_can_7 (w_cfg_can[7]),
         .i_x_cfg_can_9 (w_cfg_can[9]),
         .i_x_cfg_can_6 (w_cfg_can[6]),
@@ -1856,6 +1868,7 @@ module m_canfd_top #(
         .i_m_can_tx (w_can_tx),
         .i_m_can_tx_nxt (w_can_tx_nxt),
         .i_m_frame_active (w_frame_active),
+        .i_m_frame_busy (w_frame_busy),
         .i_m_bus_idle (w_bus_idle),
         .i_m_tx_sof_sample (w_tx_sof_sample),
         .i_m_sof_sample_can (w_sof_sample_can),
@@ -2042,6 +2055,7 @@ module m_canfd_top #(
     .PARA_CANFD_MRAM_AW (PARA_CANFD_MRAM_AW),
     .PARA_CANFD_TXEVT_EN (PARA_CANFD_TXEVT_EN),
     .PARA_CANFD_TRTX_EN (PARA_CANFD_TRTX_EN),
+    .PARA_CANFD_RTR_EN (PARA_CANFD_RTR_EN),
     .PARA_CANFD_SAF_TXC_BUILD ({31'd0, LPARA_CANFD_SAF_BUILD[8]}),
     .PARA_CANFD_TXH_PIPE_STAGES (PARA_CANFD_TXH_PIPE_STAGES)
   ) u_txh (
@@ -2663,7 +2677,8 @@ module m_canfd_top #(
     .o_clk_stop_ack     (w_clk_stop_ack),
     .o_clkc_stop_ack    (o_clkc_stop_ack),
     .o_init_set_clk     (w_init_set_clk),
-    .o_wake_ack_done    (w_wake_ack_done)
+    .o_wake_ack_done    (w_wake_ack_done),
+    .o_sleep_req_done   (w_sleep_req_done)
   );
 
   // The fault-injection pin is asynchronous (CDC-011): one two-flop synchronizer in the BUS domain
@@ -2729,15 +2744,22 @@ module m_canfd_top #(
     .i_init_stp_en_bus     (w_cfd_ctrl_init_stp_en)
   );
 
+  // Every hardware source of INIT: safety stop, bus-off, clock stop, TT stop, rejected timing
+  assign w_init_hw_set_bus = w_init_set_bus | reg_init_req_bus | w_tt_s3_bus | w_timing_rej_bus;
+
   // BUG-401: the INIT load of a bus-off or clock-stop event is a one-clock pulse, and a software
   // write of cfd_ctrl in the
   // same clock wins (rwi). Keep the request until INIT reads 1, so the load is repeated in the
   // next clocks.
   always_ff @(posedge i_clk_bus, negedge w_rst_n_bus) begin : p_ff_init_req
-    if (!w_rst_n_bus)
+    if (!w_rst_n_bus) begin
       reg_init_req_bus <= 1'b0;
-    else
+      reg_init_force_bus <= 1'b0;
+    end else begin
       reg_init_req_bus <= w_init_set_bus | (reg_init_req_bus & ~w_cfd_ctrl_init);
+      // BUG-635: remember that the hardware set INIT, until software clears INIT
+      reg_init_force_bus <= w_init_hw_set_bus | (reg_init_force_bus & w_cfd_ctrl_init);
+    end
   end
 
   // BUG-419: the safety error pin leaves the IP from a flop (REQ-RTL-002)
@@ -2953,7 +2975,7 @@ module m_canfd_top #(
     .o_cfd_ctrl_bus_sel             (w_cfd_ctrl_bus_sel),
     .o_cfd_ctrl_sleep_req           (w_cfd_ctrl_sleep_req),
     .i_hw_wdata_cfd_ctrl_sleep_req  (1'b0),
-    .i_hw_we_cfd_ctrl_sleep_req     (w_cmd_done_bus[0]),
+    .i_hw_we_cfd_ctrl_sleep_req     (w_cmd_done_bus[6]),
     .o_cfd_ctrl_efbi                (w_cfd_ctrl_efbi),
     .o_cfd_ctrl_tdc_ena             (w_cfd_ctrl_tdc_ena),
     .o_cfd_ctrl_dar                 (w_cfd_ctrl_dar),
@@ -3660,7 +3682,7 @@ module m_canfd_top #(
     .o_cfd_ctrl_init_stp_en         (w_cfd_ctrl_init_stp_en),
     .o_cfd_ctrl_init_bo_en          (w_cfd_ctrl_init_bo_en),
     .i_hw_wdata_cfd_ctrl_init       (1'b1),
-    .i_hw_we_cfd_ctrl_init          (w_init_set_bus | reg_init_req_bus | w_tt_s3_bus),
+    .i_hw_we_cfd_ctrl_init          (w_init_hw_set_bus),
     .o_cfd_pn_cfg_pnf_upd           (w_cfd_pn_cfg_pnf_upd),
     .i_hw_wdata_cfd_pn_cfg_pnf_upd  (1'b0),
     .i_hw_we_cfd_pn_cfg_pnf_upd     (w_pnf_done_bus)

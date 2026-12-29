@@ -64,7 +64,7 @@ module tb_irq_event_map;
     @(negedge clk) expect_we("tx_emp one clock", 32'd0);
     // requests cleared by a software reset give no tx_emp; the next request does
     @(negedge clk) txp = 1;
-    @(negedge clk) srst = 1; expect_we("software reset", 32'h00A0_FFFF);
+    @(negedge clk) srst = 1; expect_we("software reset", 32'h80A0_FFFF);
     @(negedge clk) srst = 0;
     @(negedge clk) txp = 0; expect_we("no tx_emp from the reset", 32'd0);
     @(negedge clk) txp = 1;
