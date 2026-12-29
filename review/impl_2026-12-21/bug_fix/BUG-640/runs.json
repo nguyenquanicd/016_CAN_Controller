@@ -4,7 +4,7 @@
     {
       "run_id": "regression_b6y_cfg_min_20261229T022642_197211Z",
       "test": "b6y_cfg_min",
-      "config": "CFG-MIN, case X9",
+      "config": "CFG-MIN",
       "seed": "1",
       "rtl": "before",
       "result": "FAIL"

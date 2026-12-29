@@ -10,6 +10,14 @@
       "result": "FAIL"
     },
     {
+      "run_id": "tb_sys_ctlbug_20261228T212810_691756Z",
+      "test": "tb_sys_ctlbug",
+      "config": "case W",
+      "seed": "1",
+      "rtl": "after",
+      "result": "PASS"
+    },
+    {
       "run_id": "tb_sys_ctlbug_20261229T064936_721446Z",
       "test": "tb_sys_ctlbug",
       "config": "all cases",

@@ -6,7 +6,7 @@
 | IP | 016_CAN_Controller |
 | Version | 1.0 |
 | Date | 2026-12-28 |
-| Status | 30 of 39 closed; BUG-632 to BUG-640 fixed, wait for the full regression |
+| Status | 39 of 39 closed; full regression on the RTL of BUG-632 to BUG-640 not finished |
 | Author | Claude (review), decisions by Nguyen Quan |
 
 ## 1. Index
@@ -43,19 +43,21 @@
 | BUG-629 | No event when the node leaves bus-off, error passive or error warning | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
 | BUG-630 | A Classic-only node must program a legal data timing | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
 | BUG-631 | cfg_fix reads 1 after a hardware reset | Low | RTL defect | Fix RTL | Fix RTL | Closed |
-| BUG-632 | A write to one Tx request bit removes the pending requests of the other buffers | High | RTL defect | Fix RTL | Fix RTL | Fixed - awaiting regression |
-| BUG-633 | The soft reset does not clear the interrupt flag hpm | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - awaiting regression |
-| BUG-634 | Software cannot wake the node up | High | RTL defect | Fix RTL | Fix RTL | Fixed - awaiting regression |
-| BUG-635 | A software INIT cuts the frame on the bus | High | RTL defect | Fix RTL | Fix RTL | Fixed - awaiting regression |
-| BUG-636 | cfd_ctrl.init reads 0 although the timing tuple was rejected | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - awaiting regression |
-| BUG-637 | An illegal data timing keeps the node in INIT although brse = 0 | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - awaiting regression |
-| BUG-638 | A requested overload flag starts one bit too late | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - awaiting regression |
-| BUG-639 | A wake acknowledge without a pending wake-up removes sleep_req and wakes the node | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - awaiting regression |
-| BUG-640 | An element with RTR = 1 is sent with zero data when PARA_CANFD_RTR_EN = 0 | Medium | RTL defect | Fix RTL | Fix RTL | Fixed - awaiting regression |
+| BUG-632 | A write to one Tx request bit removes the pending requests of the other buffers | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-633 | The soft reset does not clear the interrupt flag hpm | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-634 | Software cannot wake the node up | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-635 | A software INIT cuts the frame on the bus | High | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-636 | cfd_ctrl.init reads 0 although the timing tuple was rejected | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-637 | An illegal data timing keeps the node in INIT although brse = 0 | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-638 | A requested overload flag starts one bit too late | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-639 | A wake acknowledge without a pending wake-up removes sleep_req and wakes the node | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-640 | An element with RTR = 1 is sent with zero data when PARA_CANFD_RTR_EN = 0 | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
 
 ## 2. Summary
 
 **External bug list of 2026-12-28 (items with severity High): BUG-632 to BUG-637 (new, RTL) are fixed on the engineer's order "fix all these bugs and improve the testcases and checkers". BUG-638 (new, RTL) was found by the improved checkers and is fixed on the engineer's order of 2026-12-29. An independent review then found BUG-639, a side effect of the first fix of BUG-634, and the check of the specification found BUG-640, a rest of BUG-119; both are fixed and confirmed by the engineer on 2026-12-29.** Several of them were hidden by the verification: a test or a text of the specification had been written from the behavior of the RTL. The expected values of the new test `tb_sys_ctlbug` (SYS-C-47) come from the bug list and the register description. The RTL before the fixes fails in each of the seven bugs. The fixed RTL passes all cases. Strength of the checkers: 15 faults were put into the RTL one at a time, and the test or an assertion detects all 15; 14 of them were run before the fix of BUG-638 (see section 7 of the DV specification).
+
+**Status on 2026-12-30: 39 of 39 bugs Closed.** BUG-632 to BUG-640: commit 2f001a3 on `main`. They are closed on their direct tests (fail before, pass after), by the order of the engineer. The full regression with coverage on this RTL is not finished; a bug is opened again if a job fails because of its fix.
 
 **Status on 2026-12-28: 30 of 30 bugs Closed.** BUG-611 and BUG-621 to BUG-631: commit e40890c on `main`.
 
@@ -744,14 +746,14 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Symptom | Software writes the bit of one buffer in `cfd_txb_req` while other requests wait: the other requests disappear and their frames are never sent. `cfd_txb_cancel` and `cfd_txb_trtx` behave the same. |
 | Expected | A written 0 changes nothing (REQ-MSG-024). |
 | Root-cause analysis | `rtl/csr/m_vlsit_csr_canfd.sv`: the access `rwi` loads the whole written word. It was hidden by a test change of 2026-12-05: `tb_sys_txcd` was adapted to the RTL by writing all pending bits again. |
-| Evidence | RTL before the fix: 14 of 18 checks of case Q fail, SVA-031 fails. Fixed RTL: case Q, 18 checks, 0 errors. Run before the fix: `tb_sys_ctlbug_20261228T194336_797356Z` (case Q). Run of all cases on the fixed RTL with the assertions: `tb_sys_ctlbug_20261229T064936_721446Z`, 1941 checks, 0 errors. |
+| Evidence | RTL before the fix: 14 of 18 checks of case Q fail, SVA-031 fails. Fixed RTL: case Q, 18 checks, 0 errors. Run before the fix: `tb_sys_ctlbug_20261228T194336_797356Z` (case Q). Same case on the fixed RTL: `tb_sys_ctlbug_20261228T212810_691756Z`. Run of all cases on the fixed RTL with the assertions: `tb_sys_ctlbug_20261229T064936_721446Z`, 1941 checks, 0 errors. |
 | Classification | RTL defect |
 | Proposed action | New access type `w1s` in the register generator and in the three fields. |
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-28 |
-| Resolution | `spec/CAN_FD_Controller_CSR.xlsx`, `spec/regs_canfd.json`, `spec/csr/*`, `rtl/csr/m_vlsit_csr_canfd.sv`; `tb_sys_txcd` writes single bits again; HDS REQ-MSG-024, DEC-186. |
-| Status | Fixed - awaiting regression |
+| Resolution | `spec/CAN_FD_Controller_CSR.xlsx`, `spec/regs_canfd.json`, `spec/csr/*`, `rtl/csr/m_vlsit_csr_canfd.sv`; `tb_sys_txcd` writes single bits again; HDS REQ-MSG-024, DEC-186. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression goes on after the closing. |
+| Status | Closed |
 
 ### BUG-633 The soft reset does not clear the interrupt flag hpm
 
@@ -766,14 +768,14 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Symptom | `cfd_irq_raw.hpm` stays 1 after the soft reset although it is a flag of the Rx handler, which is reset. |
 | Expected | Cleared, like the other flags of the reset units. |
 | Root-cause analysis | `rtl/m_canfd_irq.sv`: the clear mask was 0x00A0FFFF. The HDS text had been written from the RTL, so the review did not see it. |
-| Evidence | RTL before the fix: 2 of 7 checks of case R fail. Fixed RTL: case R, 7 checks, 0 errors. Run before the fix: `tb_sys_ctlbug_20261228T205620_778242Z` (case R). Run of all cases on the fixed RTL with the assertions: `tb_sys_ctlbug_20261229T064936_721446Z`, 1941 checks, 0 errors. |
+| Evidence | RTL before the fix: 2 of 7 checks of case R fail. Fixed RTL: case R, 7 checks, 0 errors. Run before the fix: `tb_sys_ctlbug_20261228T205620_778242Z` (case R). Same case on the fixed RTL: `tb_sys_ctlbug_20261228T212810_691756Z`. Run of all cases on the fixed RTL with the assertions: `tb_sys_ctlbug_20261229T064936_721446Z`, 1941 checks, 0 errors. |
 | Classification | RTL defect |
 | Proposed action | Mask 0x80A0FFFF. |
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-28 |
-| Resolution | `rtl/m_canfd_irq.sv`; `tb_sys_srst` now injects all 32 flags; HDS REQ-RESET-003 text. |
-| Status | Fixed - awaiting regression |
+| Resolution | `rtl/m_canfd_irq.sv`; `tb_sys_srst` now injects all 32 flags; HDS REQ-RESET-003 text. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression goes on after the closing. |
+| Status | Closed |
 
 ### BUG-634 Software cannot wake the node up
 
@@ -788,14 +790,14 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Symptom | Software clears `cfd_ctrl.sleep_req` while the node sleeps: the node stays asleep until a bus or transceiver event. |
 | Expected | The node wakes up and raises the wake request. |
 | Root-cause analysis | `rtl/m_canfd_pwr.sv`: the state SLEEP had no exit for `sleep_req` = 0. |
-| Evidence | RTL before the fix: 3 checks of case W fail and SVA-034 stops the run. Fixed RTL: case W, 12 checks, 0 errors. Run before the fix: `tb_sys_ctlbug_20261228T194336_797356Z` (case W). Run of all cases on the fixed RTL with the assertions: `tb_sys_ctlbug_20261229T064936_721446Z`, 1941 checks, 0 errors. |
+| Evidence | RTL before the fix: 3 checks of case W fail and SVA-034 stops the run. Fixed RTL: case W, 12 checks, 0 errors. Run before the fix: `tb_sys_ctlbug_20261228T194336_797356Z` (case W). Same case on the fixed RTL: `tb_sys_ctlbug_20261228T212810_691756Z`. Run of all cases on the fixed RTL with the assertions: `tb_sys_ctlbug_20261229T064936_721446Z`, 1941 checks, 0 errors. |
 | Classification | RTL defect |
 | Proposed action | New wake-up event from `sleep_req` = 0; the sleep entry also ends when the request is withdrawn. |
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-28 |
-| Resolution | `rtl/m_canfd_pwr.sv`; HDS REQ-PWR-005, 10.15.2, 10.15.5. |
-| Status | Fixed - awaiting regression |
+| Resolution | `rtl/m_canfd_pwr.sv`; HDS REQ-PWR-005, 10.15.2, 10.15.5. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression goes on after the closing. |
+| Status | Closed |
 
 ### BUG-635 A software INIT cuts the frame on the bus
 
@@ -810,14 +812,14 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Symptom | INIT written during a frame stops the node at once: as transmitter the frame is destroyed for every node, as receiver the acknowledge is missing. |
 | Expected | The frame is completed, then INIT is entered. |
 | Root-cause analysis | The INIT level acted directly on the frame engine (documented in DEC-161). `tb_sys_initx` expected the cut frame. |
-| Evidence | RTL before the fix: 56 of 186 checks of case I (first frame format) and 2 of 11 of case J fail, SVA-032 fails. Fixed RTL: case I, 1876 checks in three frame formats, and case J, 11 checks, 0 errors. Run before the fix: `tb_sys_ctlbug_20261228T205620_778242Z` (case J). Run of all cases on the fixed RTL with the assertions: `tb_sys_ctlbug_20261229T064936_721446Z`, 1941 checks, 0 errors. |
+| Evidence | RTL before the fix: 56 of 186 checks of case I (first frame format) and 2 of 11 of case J fail, SVA-032 fails. Fixed RTL: case I, 1876 checks in three frame formats, and case J, 11 checks, 0 errors. Run before the fix: `tb_sys_ctlbug_20261228T205620_778242Z` (case J). Same case on the fixed RTL: `tb_sys_ctlbug_20261228T212810_691756Z`. Run of all cases on the fixed RTL with the assertions: `tb_sys_ctlbug_20261229T064936_721446Z`, 1941 checks, 0 errors. |
 | Classification | RTL defect |
 | Proposed action | A software INIT waits in the CAN domain for the end of the frame or its error flag. An INIT set by the hardware (safety stop, bus-off, clock stop, TT stop, rejected timing) acts at once as before. |
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-28 |
-| Resolution | `rtl/m_canfd_cdc.sv`, `m_canfd_bsp.sv`, `m_canfd_top.sv`, `m_canfd_dcls.sv` generated again; `tb_sys_initx`; HDS REQ-FUNC-023. |
-| Status | Fixed - awaiting regression |
+| Resolution | `rtl/m_canfd_cdc.sv`, `m_canfd_bsp.sv`, `m_canfd_top.sv`, `m_canfd_dcls.sv` generated again; `tb_sys_initx`; HDS REQ-FUNC-023. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression goes on after the closing. |
+| Status | Closed |
 
 ### BUG-636 cfd_ctrl.init reads 0 although the timing tuple was rejected
 
@@ -832,14 +834,14 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Symptom | After a rejected timing tuple the node stays in INIT (`init_ack` = 1), but `cfd_ctrl.init` reads 0. |
 | Expected | `init` reads 1. |
 | Root-cause analysis | The rejection was visible only in `cfd_sts` (documented in REQ-ERR-005). |
-| Evidence | RTL before the fix: 1 of 3 checks of case T fails, SVA-033 fails. Fixed RTL: case T, 3 checks, 0 errors. Run before the fix: `tb_sys_ctlbug_20261228T194336_797356Z` (case T). Run of all cases on the fixed RTL with the assertions: `tb_sys_ctlbug_20261229T064936_721446Z`, 1941 checks, 0 errors. |
+| Evidence | RTL before the fix: 1 of 3 checks of case T fails, SVA-033 fails. Fixed RTL: case T, 3 checks, 0 errors. Run before the fix: `tb_sys_ctlbug_20261228T194336_797356Z` (case T). Same case on the fixed RTL: `tb_sys_ctlbug_20261228T212810_691756Z`. Run of all cases on the fixed RTL with the assertions: `tb_sys_ctlbug_20261229T064936_721446Z`, 1941 checks, 0 errors. |
 | Classification | RTL defect |
 | Proposed action | The rejection loads `cfd_ctrl.init` with 1; a level keeps loading until the CAN domain has seen it. |
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-28 |
-| Resolution | `rtl/m_canfd_cdc.sv`, `m_canfd_top.sv`; HDS REQ-ERR-005, 10.6.1. |
-| Status | Fixed - awaiting regression |
+| Resolution | `rtl/m_canfd_cdc.sv`, `m_canfd_top.sv`; HDS REQ-ERR-005, 10.6.1. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression goes on after the closing. |
+| Status | Closed |
 
 ### BUG-637 An illegal data timing keeps the node in INIT although brse = 0
 
@@ -854,14 +856,14 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Symptom | With `fdoe` = 1, `brse` = 0 and an illegal `cfd_dbt` the node does not leave INIT. |
 | Expected | The node starts; `cfg_fix` = 1. |
 | Root-cause analysis | `rtl/m_canfd_btl.sv`: BUG-630 removed the check only for `fdoe` = 0. The case with `brse` = 0 was left out on purpose, and `tb_sys_canbug` expected it. |
-| Evidence | RTL before the fix: case D: INIT is not left with `fdoe` = 1 and `brse` = 0. Fixed RTL: case D, 5 checks, 0 errors. Run before the fix: `tb_sys_ctlbug_20261228T194336_797356Z` (case D). Run of all cases on the fixed RTL with the assertions: `tb_sys_ctlbug_20261229T064936_721446Z`, 1941 checks, 0 errors. |
+| Evidence | RTL before the fix: case D: INIT is not left with `fdoe` = 1 and `brse` = 0. Fixed RTL: case D, 5 checks, 0 errors. Run before the fix: `tb_sys_ctlbug_20261228T194336_797356Z` (case D). Same case on the fixed RTL: `tb_sys_ctlbug_20261228T212810_691756Z`. Run of all cases on the fixed RTL with the assertions: `tb_sys_ctlbug_20261229T064936_721446Z`, 1941 checks, 0 errors. |
 | Classification | RTL defect |
 | Proposed action | The data tuple blocks only with `brse` = 1. Limit: with an illegal data tuple the node cannot receive frames with a bit rate switch correctly; `cfg_fix` reports it. |
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-28 |
-| Resolution | `rtl/m_canfd_btl.sv`, `m_canfd_top.sv`; `tb_sys_canbug` case D; HDS REQ-ERR-005, 10.6.1. |
-| Status | Fixed - awaiting regression |
+| Resolution | `rtl/m_canfd_btl.sv`, `m_canfd_top.sv`; `tb_sys_canbug` case D; HDS REQ-ERR-005, 10.6.1. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression goes on after the closing. |
+| Status | Closed |
 
 ### BUG-638 A requested overload flag starts one bit too late
 
@@ -876,14 +878,14 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Symptom | With the Rx path full, the overload flag starts in the second intermission bit. |
 | Expected | It starts in the first intermission bit (ISO 11898-1:2024 6.6.21.3.2). |
 | Root-cause analysis | `rtl/m_canfd_bsp.sv`: the request was taken at the sample point of the first intermission bit, so the flag could start only with the next bit. The first version of SVA-020 accepted this. |
-| Evidence | RTL before the fix: 1 of 4 checks of case O fails, SVA-020 fails: both flags start in the second bit. Fixed RTL: case O, 4 checks, 0 errors. Run before the fix: `tb_sys_ctlbug_20261228T205620_778242Z` (case O). Run of all cases on the fixed RTL with the assertions: `tb_sys_ctlbug_20261229T064936_721446Z`, 1941 checks, 0 errors. |
+| Evidence | RTL before the fix: 1 of 4 checks of case O fails, SVA-020 fails: both flags start in the second bit. Fixed RTL: case O, 4 checks, 0 errors. Run before the fix: `tb_sys_ctlbug_20261228T205620_778242Z` (case O). Same case on the fixed RTL: `tb_sys_ctlbug_20261228T212810_691756Z`. Run of all cases on the fixed RTL with the assertions: `tb_sys_ctlbug_20261229T064936_721446Z`, 1941 checks, 0 errors. |
 | Classification | RTL defect |
 | Proposed action | The request is taken before the transmit point of the first intermission bit. Limit: with a nominal PHASE_SEG2 of two CAN clocks the full flag comes too late and no overload frame is requested. |
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-29 |
-| Resolution | `rtl/m_canfd_bsp.sv`; SVA-020; HDS 10.7.7, DEC-187. |
-| Status | Fixed - awaiting regression |
+| Resolution | `rtl/m_canfd_bsp.sv`; SVA-020; HDS 10.7.7, DEC-187. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression goes on after the closing. |
+| Status | Closed |
 
 ### BUG-639 A wake acknowledge without a pending wake-up removes sleep_req and wakes the node
 
@@ -904,8 +906,8 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-29 |
-| Resolution | `rtl/m_canfd_pwr.sv`, `m_canfd_top.sv`, `m_canfd_cdc.sv` (one more bit); HDS REQ-PWR-005, DEC-189. |
-| Status | Fixed - awaiting regression |
+| Resolution | `rtl/m_canfd_pwr.sv`, `m_canfd_top.sv`, `m_canfd_cdc.sv` (one more bit); HDS REQ-PWR-005, DEC-189. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression goes on after the closing. |
+| Status | Closed |
 
 ### BUG-640 An element with RTR = 1 is sent with zero data when PARA_CANFD_RTR_EN = 0
 
@@ -926,8 +928,8 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-29 |
-| Resolution | `rtl/m_canfd_txh.sv`, `m_canfd_top.sv` (parameter); HDS DEC-189. |
-| Status | Fixed - awaiting regression |
+| Resolution | `rtl/m_canfd_txh.sv`, `m_canfd_top.sv` (parameter); HDS DEC-189. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression goes on after the closing. |
+| Status | Closed |
 
 ## 4. Closing rules
 
