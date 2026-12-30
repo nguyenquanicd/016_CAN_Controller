@@ -4,7 +4,7 @@
 
 Controller for Controller Area Network (CAN) communications, including verification and model collateral.
 
-**Status (2026-12-30):** 36 SystemVerilog files in `rtl/`, 57 unit and 75 system test files in `verification/tests/`. The top level is simulated with several nodes. The full regression of the current RTL is still running; see the status in the English section below.
+**Status (2026-12-30):** 36 SystemVerilog files in `rtl/`, 57 unit and 75 system test files in `verification/tests/`. The top level is simulated with several nodes. The full regression of the current RTL passes; see the status in the English section below.
 
 ## Standard directory structure
 
@@ -40,7 +40,7 @@ Controller for Controller Area Network (CAN) communications, including verificat
 
 Controller for Controller Area Network (CAN) communications, including verification and model collateral.
 
-**Trạng thái (2026-12-30):** 36 file SystemVerilog trong `rtl/`, 57 file test đơn vị và 75 file test hệ thống trong `verification/tests/`. Top đã được mô phỏng với nhiều node. Hồi quy đầy đủ của RTL hiện tại đang chạy; xem trạng thái ở phần Tiếng Việt bên dưới.
+**Trạng thái (2026-12-30):** 36 file SystemVerilog trong `rtl/`, 57 file test đơn vị và 75 file test hệ thống trong `verification/tests/`. Top đã được mô phỏng với nhiều node. Hồi quy đầy đủ của RTL hiện tại đạt; xem trạng thái ở phần Tiếng Việt bên dưới.
 
 ## Cấu trúc thư mục chuẩn
 
@@ -88,9 +88,9 @@ This folder contains the CAN FD Controller hardware design specification and its
 **Status (2026-12-30):**
 
 - **RTL:** the fixes of BUG-632 to BUG-640 are in, and all 39 bugs of the report are closed. The new fixes cover the Tx request registers (a written zero has no effect), the soft reset of `hpm`, the wake-up by software and `wake_ack`, INIT written by software during a frame, a rejected timing tuple, an illegal data timing with `brse = 0`, the start of a requested overload flag, and Tx elements with RTR = 1 when `PARA_CANFD_RTR_EN = 0`. The bug report is [`B6_bug_report.md`](review/impl_2026-12-21/bug_fix/B6_bug_report.md).
-- **Regression:** the full regression with coverage on this RTL is not finished: 103 of 283 jobs have run and all 103 pass (2026-12-30). The last full regression was on the RTL before BUG-632 to BUG-640: 212 of 212 unit tests and 70 of 70 system runs pass (2026-12-28).
+- **Regression:** the full regression on this RTL passes: 212 of 212 unit tests and 71 of 71 system runs (2026-12-30, Verilator 5.054; the system tests with the assertions).
 - **Test of BUG-632 to BUG-640:** `tb_sys_ctlbug` (BUG-632 to BUG-639) fails on the RTL before each fix and passes all 1941 checks with the assertions on this RTL. `b6y_cfg_min` (BUG-640) fails 8 of 156 checks before the fix and passes 156 of 156 after it.
-- **Coverage:** measured on 2026-12-24, before these fixes; see section 9.1 of the DV specification. Functional coverage is not implemented.
+- **Coverage:** statement + branch 100.0 % (2431 of 2431 points) with 42 unreachable points excluded, 98.3 % without exclusions, on this RTL (2026-12-30). Toggle coverage is 50.0 %, from the unit tests only, and has no target. Functional coverage is not implemented. Report: [`coverage_2026-12-30.md`](review/coverage_2026-12-30.md).
 - **Lint:** `m_canfd_top` has 0 errors; the warnings did not change with these fixes (20 parameter configurations).
 - **Not claimed:** synthesis with a cell library, static timing analysis and ISO 16845-1 conformance.
 
@@ -120,9 +120,9 @@ Thư mục này chứa đặc tả thiết kế phần cứng CAN FD và các t�
 **Trạng thái (2026-12-30):**
 
 - **RTL:** đã có bản sửa của BUG-632 đến BUG-640, và cả 39 bug của báo cáo đã đóng. Các bản sửa mới gồm các thanh ghi yêu cầu Tx (ghi 0 không có tác dụng), soft reset của `hpm`, đánh thức bằng phần mềm và `wake_ack`, INIT do phần mềm ghi khi đang có khung, bộ timing bị từ chối, data timing sai khi `brse = 0`, thời điểm bắt đầu overload flag, và phần tử Tx có RTR = 1 khi `PARA_CANFD_RTR_EN = 0`. Báo cáo bug: [`B6_bug_report.md`](review/impl_2026-12-21/bug_fix/B6_bug_report.md).
-- **Hồi quy:** hồi quy đầy đủ kèm coverage trên RTL này chưa xong: đã chạy 103 trên 283 job và cả 103 đều đạt (2026-12-30). Lần hồi quy đầy đủ gần nhất là trên RTL trước BUG-632 đến BUG-640: 212 trên 212 test đơn vị và 70 trên 70 lượt chạy hệ thống đạt (2026-12-28).
+- **Hồi quy:** hồi quy đầy đủ trên RTL này đạt: 212 trên 212 test đơn vị và 71 trên 71 lượt chạy hệ thống (2026-12-30, Verilator 5.054; test hệ thống có bật assertion).
 - **Test của BUG-632 đến BUG-640:** `tb_sys_ctlbug` (BUG-632 đến BUG-639) báo lỗi với RTL trước mỗi bản sửa và đạt cả 1941 kiểm tra, có bật assertion, trên RTL này. `b6y_cfg_min` (BUG-640) sai 8 trên 156 kiểm tra trước khi sửa và đạt 156 trên 156 sau khi sửa.
-- **Coverage:** đo ngày 2026-12-24, trước các bản sửa này; xem mục 9.1 của DV spec. Chưa có functional coverage.
+- **Coverage:** statement + branch 100,0 % (2431 trên 2431 điểm) khi loại trừ 42 điểm không thể tới, 98,3 % khi không loại trừ, trên RTL này (2026-12-30). Toggle đạt 50,0 %, chỉ lấy từ test đơn vị và không có mục tiêu. Chưa có functional coverage. Báo cáo: [`coverage_2026-12-30.md`](review/coverage_2026-12-30.md).
 - **Lint:** `m_canfd_top` có 0 lỗi; các cảnh báo không đổi sau các bản sửa này (20 cấu hình parameter).
 - **Chưa có bằng chứng:** tổng hợp với thư viện cell, phân tích timing tĩnh và tuân thủ ISO 16845-1.
 

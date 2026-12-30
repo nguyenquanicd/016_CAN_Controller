@@ -106,7 +106,7 @@ The work is done at four levels. Page 2 of the diagram (Figure 2) shows the orac
 | Time-triggered CAN | tt_cmd_done, tt_extsync*, tt_b3_* (tb_tt_b3.sv, 20 cases), tt_miss_b3, bsp_ttref_b3 (BUG-301 to BUG-323, 2026-12-22) | tt, ttb, ttg, ttm, ttn, ttr, ttw, trgp, txcp, san | - | all | Runs; 11 builds fail on the scoreboard (section 8.2) |
 | Safety mechanisms SM-03 ... SM-16 | init_pnf, wprot_init_hold, cdc_cmd_stop | saf*, safev, clkm, regp, fsmc, dcls*, e2e, dma, trgp, txcp, san, rvstop, prot, lock, srst | - | all | Runs; e2e, dcls, rvstop, san fail (section 8.2) |
 | Parameter configurations | param_elab (35 configurations) | defines of system_tests.txt | - | - | Elaboration result not retained |
-| Code coverage | run_bsp_coverage.py | run_sys_coverage.py | - | - | Measured 2026-12-24 (section 9.1); functional coverage not implemented |
+| Code coverage | run_bsp_coverage.py | run_sys_coverage.py | - | - | Measured 2026-12-30 (section 9.1); functional coverage not implemented |
 | Assertions (SVA) | b6_btl_cmp_fd/cc bind `verification/sva/m_canfd_btl_sva.sv` (SVA-010, 011, 014) | `verification/sva/canfd_sva_bind.sv` (24 rows of HDS 15.3, bound to any system test with `--assert`, 2026-12-22; SVA-007, 015, 021, 026, 027, 028 added by BUG-602, 2026-12-23) | - | - | Implemented; the system bind file is not part of the default system regression |
 
 ---
@@ -161,7 +161,7 @@ The node clocks differ on purpose: the CAN clock half periods are 12.5375 / 12.5
 | `verification/env/run_busmon_qual.py` | 129 | Qualification of the package and the monitor |
 | `verification/tests/env_qual/tb_iso_pkg_qual.sv`, `tb_busmon_qual.sv` | 119, 201 | Qualification benches |
 | `verification/models/can_frame_model.py` | 253 | Independent ISO frame model |
-| `verification/env/run_sys_coverage.py`, `run_bsp_coverage.py` | 148, 108 | Coverage scripts (the result of 2026-12-24 in section 9.1 was made with a union script of the review, not with these two) |
+| `verification/env/run_sys_coverage.py`, `run_bsp_coverage.py` | 148, 108 | Coverage scripts (the result of 2026-12-30 in section 9.1 was made with a union script of the review, not with these two) |
 
 Make targets (`Makefile:25-80`): `make verify` (unit regression), `make system TB=tb_sys_NAME`, `make system-suite SYSTEM_TESTS=...`, `make system-all`, `make txh-pipeline`, `make txh-baseline`, `make txh-negative`, `make txh-functions`, `make lint`, `make rule`, `make elaborate`, `make dead-reg`.
 
@@ -1689,14 +1689,15 @@ The claim "51 of 51" is therefore **verifiable from files for the 44 TESTS rows 
 - Optional test-name arguments.
 - Output: `verification/sim/cov_bsp_<stamp>/`, kept.
 
-**Measured results (2026-12-24, RTL of the batch-integration tree of the implementation review 2026-12-21).**
+**Measured results (2026-12-30, RTL of commit 2f001a3 with the fixes of BUG-632 to BUG-640).** The report is `review/coverage_2026-12-30.md`.
 
-Tests: 208 of 208 unit tests and 65 of 65 system builds pass; 273 coverage data files, merged as a union per source point (a point is covered when any build covers it). Tool: Verilator 5.054.
+Tests: 212 of 212 unit tests and 71 of 71 system builds pass; 283 coverage data files, merged as a union per source point (a point is covered when any build covers it). Tool: Verilator 5.054.
 
 | Data | Statement | Branch | Statement + branch | Without exclusions | Toggle |
 |---|---|---|---|---|---|
-| Unit tests only | 403/403 (100.0%) | 1950/1998 (97.6%) | 2353/2401 (98.0%) | 2353/2443 (96.3%) | 49.5% |
-| Unit and system tests | 409/409 (100.0%) | 2006/2006 (100.0%) | 2415/2415 (100.0%) | 2415/2457 (98.3%) | 49.5% |
+| Unit tests only | 408/408 (100.0%) | 1973/2009 (98.2%) | 2381/2417 (98.5%) | 2381/2459 (96.8%) | 66939/133760 (50.0%) |
+| System tests only | 409/412 (99.3%) | 1699/2014 (84.4%) | 2108/2426 (86.9%) | 2108/2469 (85.4%) | not measured |
+| Unit and system tests | 414/414 (100.0%) | 2017/2017 (100.0%) | 2431/2431 (100.0%) | 2431/2473 (98.3%) | 66939/133760 (50.0%) |
 
 The target of 95 % applies to statement + branch. 42 points are excluded as unreachable, each with a reason in `verification/coverage/cov_exclusions.txt`. Limits of these numbers:
 
@@ -1708,43 +1709,43 @@ The target of 95 % applies to statement + branch. 42 points are excluded as unre
 | File | Statement | Branch | Statement + branch | Excluded | Without exclusions | Toggle |
 |---|---|---|---|---|---|---|
 | m_canfd_apbchk.sv | 1/1 (100.0%) | 8/8 (100.0%) | 9/9 (100.0%) | 0 | 9/9 (100.0%) | - |
-| m_canfd_bsp.sv | 37/37 (100.0%) | 455/455 (100.0%) | 492/492 (100.0%) | 9 | 492/501 (98.2%) | 3680/5064 (72.7%) |
-| m_canfd_btl.sv | 11/11 (100.0%) | 79/79 (100.0%) | 90/90 (100.0%) | 0 | 90/90 (100.0%) | 709/812 (87.3%) |
-| m_canfd_cdc.sv | 10/10 (100.0%) | 50/50 (100.0%) | 60/60 (100.0%) | 0 | 60/60 (100.0%) | 343/4722 (7.3%) |
-| m_canfd_cfgfix.sv | - | - | - | 0 | - | 2/6 (33.3%) |
+| m_canfd_bsp.sv | 38/38 (100.0%) | 456/456 (100.0%) | 494/494 (100.0%) | 9 | 494/503 (98.2%) | 3925/5068 (77.4%) |
+| m_canfd_btl.sv | 11/11 (100.0%) | 81/81 (100.0%) | 92/92 (100.0%) | 0 | 92/92 (100.0%) | 718/824 (87.1%) |
+| m_canfd_cdc.sv | 11/11 (100.0%) | 56/56 (100.0%) | 67/67 (100.0%) | 0 | 67/67 (100.0%) | 580/4746 (12.2%) |
+| m_canfd_cfgfix.sv | - | - | - | 0 | - | 0/6 (0.0%) |
 | m_canfd_clkmon.sv | 2/2 (100.0%) | 9/9 (100.0%) | 11/11 (100.0%) | 0 | 11/11 (100.0%) | - |
 | m_canfd_crc.sv | 1/1 (100.0%) | 7/7 (100.0%) | 8/8 (100.0%) | 0 | 8/8 (100.0%) | 336/336 (100.0%) |
 | m_canfd_dcls.sv | 2/2 (100.0%) | 4/4 (100.0%) | 6/6 (100.0%) | 0 | 6/6 (100.0%) | - |
 | m_canfd_dcls_dly.sv | 3/3 (100.0%) | 2/2 (100.0%) | 5/5 (100.0%) | 0 | 5/5 (100.0%) | - |
-| m_canfd_dma.sv | 5/5 (100.0%) | 30/30 (100.0%) | 35/35 (100.0%) | 0 | 35/35 (100.0%) | 324/1368 (23.7%) |
+| m_canfd_dma.sv | 5/5 (100.0%) | 30/30 (100.0%) | 35/35 (100.0%) | 0 | 35/35 (100.0%) | 340/1368 (24.9%) |
 | m_canfd_e2e_sig.sv | - | - | - | 0 | - | 11029/41868 (26.3%) |
 | m_canfd_eml.sv | 8/8 (100.0%) | 23/23 (100.0%) | 31/31 (100.0%) | 0 | 31/31 (100.0%) | 318/344 (92.4%) |
 | m_canfd_faddr.sv | 1/1 (100.0%) | 6/6 (100.0%) | 7/7 (100.0%) | 0 | 7/7 (100.0%) | 57/268 (21.3%) |
 | m_canfd_flt.sv | 1/1 (100.0%) | 12/12 (100.0%) | 13/13 (100.0%) | 2 | 13/15 (86.7%) | 362/362 (100.0%) |
-| m_canfd_irq.sv | 5/5 (100.0%) | 11/11 (100.0%) | 16/16 (100.0%) | 0 | 16/16 (100.0%) | 101/1388 (7.3%) |
+| m_canfd_irq.sv | 7/7 (100.0%) | 13/13 (100.0%) | 20/20 (100.0%) | 0 | 20/20 (100.0%) | 233/1470 (15.9%) |
 | m_canfd_mram.sv | 3/3 (100.0%) | 56/56 (100.0%) | 59/59 (100.0%) | 6 | 59/65 (90.8%) | 1351/1710 (79.0%) |
 | m_canfd_pn.sv | 6/6 (100.0%) | 31/31 (100.0%) | 37/37 (100.0%) | 1 | 37/38 (97.4%) | 5535/6656 (83.2%) |
-| m_canfd_pwr.sv | 9/9 (100.0%) | 56/56 (100.0%) | 65/65 (100.0%) | 2 | 65/67 (97.0%) | 130/220 (59.1%) |
+| m_canfd_pwr.sv | 9/9 (100.0%) | 56/56 (100.0%) | 65/65 (100.0%) | 2 | 65/67 (97.0%) | 134/226 (59.3%) |
 | m_canfd_regpar.sv | 2/2 (100.0%) | 9/9 (100.0%) | 11/11 (100.0%) | 0 | 11/11 (100.0%) | 161/478 (33.7%) |
 | m_canfd_rst.sv | 3/3 (100.0%) | 13/13 (100.0%) | 16/16 (100.0%) | 1 | 16/17 (94.1%) | 19/46 (41.3%) |
 | m_canfd_rxh.sv | 19/19 (100.0%) | 186/186 (100.0%) | 205/205 (100.0%) | 4 | 205/209 (98.1%) | 2781/5326 (52.2%) |
 | m_canfd_safe.sv | - | - | - | 0 | - | 53/642 (8.3%) |
-| m_canfd_stuf.sv | 4/4 (100.0%) | 44/44 (100.0%) | 48/48 (100.0%) | 2 | 48/50 (96.0%) | 104/106 (98.1%) |
+| m_canfd_stuf.sv | 4/4 (100.0%) | 44/44 (100.0%) | 48/48 (100.0%) | 2 | 48/50 (96.0%) | 106/106 (100.0%) |
 | m_canfd_sync_bit.sv | - | - | - | 0 | - | 8/8 (100.0%) |
-| m_canfd_sync_hsk.sv | 2/2 (100.0%) | 15/15 (100.0%) | 17/17 (100.0%) | 0 | 17/17 (100.0%) | 133/1350 (9.9%) |
+| m_canfd_sync_hsk.sv | 2/2 (100.0%) | 15/15 (100.0%) | 17/17 (100.0%) | 0 | 17/17 (100.0%) | 226/1350 (16.7%) |
 | m_canfd_tdc.sv | 3/3 (100.0%) | 24/24 (100.0%) | 27/27 (100.0%) | 0 | 27/27 (100.0%) | 74/208 (35.6%) |
-| m_canfd_top.sv | 7/7 (100.0%) | 17/17 (100.0%) | 24/24 (100.0%) | 0 | 24/24 (100.0%) | 229/10696 (2.1%) |
+| m_canfd_top.sv | 7/7 (100.0%) | 17/17 (100.0%) | 24/24 (100.0%) | 0 | 24/24 (100.0%) | 228/10714 (2.1%) |
 | m_canfd_ts.sv | 4/4 (100.0%) | 31/31 (100.0%) | 35/35 (100.0%) | 0 | 35/35 (100.0%) | 166/766 (21.7%) |
-| m_canfd_tt.sv | 14/14 (100.0%) | 205/205 (100.0%) | 219/219 (100.0%) | 4 | 219/223 (98.2%) | 2298/3890 (59.1%) |
-| m_canfd_tt_miss.sv | 1/1 (100.0%) | 3/3 (100.0%) | 4/4 (100.0%) | 0 | 4/4 (100.0%) | 41/980 (4.2%) |
-| m_canfd_txh.sv | 46/46 (100.0%) | 260/260 (100.0%) | 306/306 (100.0%) | 11 | 306/317 (96.5%) | 4567/8746 (52.2%) |
+| m_canfd_tt.sv | 15/15 (100.0%) | 205/205 (100.0%) | 220/220 (100.0%) | 4 | 220/224 (98.2%) | 2314/3906 (59.2%) |
+| m_canfd_tt_miss.sv | 1/1 (100.0%) | 3/3 (100.0%) | 4/4 (100.0%) | 0 | 4/4 (100.0%) | 58/980 (5.9%) |
+| m_canfd_txh.sv | 46/46 (100.0%) | 260/260 (100.0%) | 306/306 (100.0%) | 11 | 306/317 (96.5%) | 4569/8748 (52.2%) |
 | m_canfd_txpause.sv | 1/1 (100.0%) | 6/6 (100.0%) | 7/7 (100.0%) | 0 | 7/7 (100.0%) | 6/18 (33.3%) |
 | m_canfd_wake.sv | 1/1 (100.0%) | 7/7 (100.0%) | 8/8 (100.0%) | 0 | 8/8 (100.0%) | 79/84 (94.0%) |
-| m_canfd_wprot.sv | 2/2 (100.0%) | 10/10 (100.0%) | 12/12 (100.0%) | 0 | 12/12 (100.0%) | 424/916 (46.3%) |
+| m_canfd_wprot.sv | 2/2 (100.0%) | 10/10 (100.0%) | 12/12 (100.0%) | 0 | 12/12 (100.0%) | 425/918 (46.3%) |
 | m_vlsit_csr_canfd.sv | 195/195 (100.0%) | 337/337 (100.0%) | 532/532 (100.0%) | 0 | 532/532 (100.0%) | 30748/34210 (89.9%) |
-| **Total** | 409/409 (100.0%) | 2006/2006 (100.0%) | 2415/2415 (100.0%) | 42 | 2415/2457 (98.3%) | 66168/133594 (49.5%) |
+| **Total** | 414/414 (100.0%) | 2017/2017 (100.0%) | 2431/2431 (100.0%) | 42 | 2431/2473 (98.3%) | 66939/133760 (50.0%) |
 
-Data files: 273. Not built in any run: m_vlsit_csr_sync.sv
+Data files: 283. Not built in any run: m_vlsit_csr_sync.sv
 
 ### 9.2 HDS coverage and assertion section (15.3, HDS:3755-3802)
 
@@ -1773,7 +1774,7 @@ Data files: 273. Not built in any run: m_vlsit_csr_sync.sv
 
 ### 9.4 Summary of the coverage position
 
-- **Code coverage: measured 2026-12-24.** Statement + branch 100.0 % after 42 exclusions, 98.3 % without exclusions (section 9.1).
+- **Code coverage: measured 2026-12-30.** Statement + branch 100.0 % after 42 exclusions, 98.3 % without exclusions (section 9.1).
 - **Functional coverage: not implemented.** No covergroup or cover property exists. The only coverage-style counters are the join counters of `tb_sys_bfm`.
 - **Assertions: not implemented.** The HDS SVA rows describe intended properties; none is in the code.
 - **Requirement coverage: not counted.** HDS section 19 maps requirements to TEST / SVA / COV rows, but no count and no machine-readable map exist, and 18 system builds are named by no TEST row (section 10, item 11).

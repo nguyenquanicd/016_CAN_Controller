@@ -6,7 +6,7 @@
 | IP | 016_CAN_Controller |
 | Version | 1.0 |
 | Date | 2026-12-28 |
-| Status | 39 of 39 closed; full regression on the RTL of BUG-632 to BUG-640 not finished |
+| Status | 39 of 39 closed; full regression on the RTL of BUG-632 to BUG-640 passed (2026-12-30) |
 | Author | Claude (review), decisions by Nguyen Quan |
 
 ## 1. Index
@@ -57,7 +57,7 @@
 
 **External bug list of 2026-12-28 (items with severity High): BUG-632 to BUG-637 (new, RTL) are fixed on the engineer's order "fix all these bugs and improve the testcases and checkers". BUG-638 (new, RTL) was found by the improved checkers and is fixed on the engineer's order of 2026-12-29. An independent review then found BUG-639, a side effect of the first fix of BUG-634, and the check of the specification found BUG-640, a rest of BUG-119; both are fixed and confirmed by the engineer on 2026-12-29.** Several of them were hidden by the verification: a test or a text of the specification had been written from the behavior of the RTL. The expected values of the new test `tb_sys_ctlbug` (SYS-C-47) come from the bug list and the register description. The RTL before the fixes fails in each of the seven bugs. The fixed RTL passes all cases. Strength of the checkers: 15 faults were put into the RTL one at a time, and the test or an assertion detects all 15; 14 of them were run before the fix of BUG-638 (see section 7 of the DV specification).
 
-**Status on 2026-12-30: 39 of 39 bugs Closed.** BUG-632 to BUG-640: commit 2f001a3 on `main`. They are closed on their direct tests (fail before, pass after), by the order of the engineer. The full regression with coverage on this RTL is not finished; a bug is opened again if a job fails because of its fix.
+**Status on 2026-12-30: 39 of 39 bugs Closed.** BUG-632 to BUG-640: commit 2f001a3 on `main`. They are closed on their direct tests (fail before, pass after), by the order of the engineer. The full regression with coverage on this RTL finished on 2026-12-30: 212 of 212 unit tests and 71 of 71 system runs pass (Verilator 5.054), so no bug is opened again.
 
 **Status on 2026-12-28: 30 of 30 bugs Closed.** BUG-611 and BUG-621 to BUG-631: commit e40890c on `main`.
 
@@ -752,7 +752,7 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-28 |
-| Resolution | `spec/CAN_FD_Controller_CSR.xlsx`, `spec/regs_canfd.json`, `spec/csr/*`, `rtl/csr/m_vlsit_csr_canfd.sv`; `tb_sys_txcd` writes single bits again; HDS REQ-MSG-024, DEC-186. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression goes on after the closing. |
+| Resolution | `spec/CAN_FD_Controller_CSR.xlsx`, `spec/regs_canfd.json`, `spec/csr/*`, `rtl/csr/m_vlsit_csr_canfd.sv`; `tb_sys_txcd` writes single bits again; HDS REQ-MSG-024, DEC-186. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression passed after the closing (2026-12-30). |
 | Status | Closed |
 
 ### BUG-633 The soft reset does not clear the interrupt flag hpm
@@ -774,7 +774,7 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-28 |
-| Resolution | `rtl/m_canfd_irq.sv`; `tb_sys_srst` now injects all 32 flags; HDS REQ-RESET-003 text. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression goes on after the closing. |
+| Resolution | `rtl/m_canfd_irq.sv`; `tb_sys_srst` now injects all 32 flags; HDS REQ-RESET-003 text. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression passed after the closing (2026-12-30). |
 | Status | Closed |
 
 ### BUG-634 Software cannot wake the node up
@@ -796,7 +796,7 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-28 |
-| Resolution | `rtl/m_canfd_pwr.sv`; HDS REQ-PWR-005, 10.15.2, 10.15.5. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression goes on after the closing. |
+| Resolution | `rtl/m_canfd_pwr.sv`; HDS REQ-PWR-005, 10.15.2, 10.15.5. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression passed after the closing (2026-12-30). |
 | Status | Closed |
 
 ### BUG-635 A software INIT cuts the frame on the bus
@@ -818,7 +818,7 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-28 |
-| Resolution | `rtl/m_canfd_cdc.sv`, `m_canfd_bsp.sv`, `m_canfd_top.sv`, `m_canfd_dcls.sv` generated again; `tb_sys_initx`; HDS REQ-FUNC-023. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression goes on after the closing. |
+| Resolution | `rtl/m_canfd_cdc.sv`, `m_canfd_bsp.sv`, `m_canfd_top.sv`, `m_canfd_dcls.sv` generated again; `tb_sys_initx`; HDS REQ-FUNC-023. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression passed after the closing (2026-12-30). |
 | Status | Closed |
 
 ### BUG-636 cfd_ctrl.init reads 0 although the timing tuple was rejected
@@ -840,7 +840,7 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-28 |
-| Resolution | `rtl/m_canfd_cdc.sv`, `m_canfd_top.sv`; HDS REQ-ERR-005, 10.6.1. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression goes on after the closing. |
+| Resolution | `rtl/m_canfd_cdc.sv`, `m_canfd_top.sv`; HDS REQ-ERR-005, 10.6.1. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression passed after the closing (2026-12-30). |
 | Status | Closed |
 
 ### BUG-637 An illegal data timing keeps the node in INIT although brse = 0
@@ -862,7 +862,7 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-28 |
-| Resolution | `rtl/m_canfd_btl.sv`, `m_canfd_top.sv`; `tb_sys_canbug` case D; HDS REQ-ERR-005, 10.6.1. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression goes on after the closing. |
+| Resolution | `rtl/m_canfd_btl.sv`, `m_canfd_top.sv`; `tb_sys_canbug` case D; HDS REQ-ERR-005, 10.6.1. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression passed after the closing (2026-12-30). |
 | Status | Closed |
 
 ### BUG-638 A requested overload flag starts one bit too late
@@ -880,11 +880,11 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Root-cause analysis | `rtl/m_canfd_bsp.sv`: the request was taken at the sample point of the first intermission bit, so the flag could start only with the next bit. The first version of SVA-020 accepted this. |
 | Evidence | RTL before the fix: 1 of 4 checks of case O fails, SVA-020 fails: both flags start in the second bit. Fixed RTL: case O, 4 checks, 0 errors. Run before the fix: `tb_sys_ctlbug_20261228T205620_778242Z` (case O). Same case on the fixed RTL: `tb_sys_ctlbug_20261228T212810_691756Z`. Run of all cases on the fixed RTL with the assertions: `tb_sys_ctlbug_20261229T064936_721446Z`, 1941 checks, 0 errors. |
 | Classification | RTL defect |
-| Proposed action | The request is taken before the transmit point of the first intermission bit. Limit: with a nominal PHASE_SEG2 of two CAN clocks the full flag comes too late and no overload frame is requested. |
+| Proposed action | The request is taken before the transmit point of the first intermission bit. Limit: with a nominal PHASE_SEG2 of two CAN clocks the full flag comes too late for the frame that fills the FIFO; an overload frame is requested only when the flag was set before (measured 2026-12-30). |
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-29 |
-| Resolution | `rtl/m_canfd_bsp.sv`; SVA-020; HDS 10.7.7, DEC-187. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression goes on after the closing. |
+| Resolution | `rtl/m_canfd_bsp.sv`; SVA-020; HDS 10.7.7, DEC-187. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression passed after the closing (2026-12-30). |
 | Status | Closed |
 
 ### BUG-639 A wake acknowledge without a pending wake-up removes sleep_req and wakes the node
@@ -906,7 +906,7 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-29 |
-| Resolution | `rtl/m_canfd_pwr.sv`, `m_canfd_top.sv`, `m_canfd_cdc.sv` (one more bit); HDS REQ-PWR-005, DEC-189. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression goes on after the closing. |
+| Resolution | `rtl/m_canfd_pwr.sv`, `m_canfd_top.sv`, `m_canfd_cdc.sv` (one more bit); HDS REQ-PWR-005, DEC-189. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression passed after the closing (2026-12-30). |
 | Status | Closed |
 
 ### BUG-640 An element with RTR = 1 is sent with zero data when PARA_CANFD_RTR_EN = 0
@@ -928,7 +928,7 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-29 |
-| Resolution | `rtl/m_canfd_txh.sv`, `m_canfd_top.sv` (parameter); HDS DEC-189. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression goes on after the closing. |
+| Resolution | `rtl/m_canfd_txh.sv`, `m_canfd_top.sv` (parameter); HDS DEC-189. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression passed after the closing (2026-12-30). |
 | Status | Closed |
 
 ## 4. Closing rules
