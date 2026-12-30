@@ -174,7 +174,7 @@ No RDC tool was run, and no report or waiver exists. The archive copy `VLSIT_BK/
 
 ## 9. Open questions and limits
 
-- Does the target SoC (for example the LEGACY FU3) ever reset the CAN clock domain and the bus clock domain separately? This blocks the G-01 waiver for that SoC. The default assumed here is that it does not, per REQ-RESET-002.
+- Does the target SoC (for example the integrating SoC) ever reset the CAN clock domain and the bus clock domain separately? This blocks the G-01 waiver for that SoC. The default assumed here is that it does not, per REQ-RESET-002.
 - Not analysed:
   - a single-domain reset simulation (TEST-029 covers release skew only);
   - the message RAM, which is not reset (HDS 7.3) and is outside the IP;

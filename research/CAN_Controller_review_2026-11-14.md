@@ -259,7 +259,7 @@ The default top was linted again during this deeper review:
 
 ```powershell
 # Working directory: common_rtl/016_CAN_Controller/rtl
-& C:/Tools/oss-cad-suite/bin/verilator_bin.exe --lint-only -Wall --Wno-fatal --top-module m_canfd_top -f filelist.f
+& tools/oss-cad-suite/bin/verilator_bin.exe --lint-only -Wall --Wno-fatal --top-module m_canfd_top -f filelist.f
 ```
 
 | Diagnostic | Count | Meaning |

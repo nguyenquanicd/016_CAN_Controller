@@ -130,7 +130,7 @@ says the behavior is unchanged.
 
 ## 6. Files that tools saved while this search was made
 
-WebFetch saved binary copies of the documents it read into `C:\Users\PC\.claude\projects\C--HQuan-102-MyGithub\<session>\tool-results\`: the NXP/Freescale CAN module reference manual (BCANPSV2, not used), the two Bosch iCC papers (S3, S4, text extracted to the scratchpad) and the Bosch patent PDF (S12, an image, not readable). They are outside the project and outside git.
+WebFetch saved binary copies of the documents it read into `tools/.claude/projects/project/<session>\tool-results\`: the NXP/Freescale CAN module reference manual (BCANPSV2, not used), the two Bosch iCC papers (S3, S4, text extracted to the scratchpad) and the Bosch patent PDF (S12, an image, not readable). They are outside the project and outside git.
 
 
 ## Addendum 2026-11-05: evidence from the source of the CTU CAN FD core

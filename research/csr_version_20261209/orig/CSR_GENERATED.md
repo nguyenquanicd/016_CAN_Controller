@@ -4,7 +4,7 @@ Do not edit these files by hand (rule R-073). Change the workbook and run `vlsit
 
 | Item | Value |
 |---|---|
-| Generator | APB-CSR-Generator `CSR_Generation.py` (repository `C:\HQuan\102_MyGithub\APB-CSR-Generator`) |
+| Generator | APB-CSR-Generator `CSR_Generation.py` (repository `../APB-CSR-Generator`) |
 | Generator commit | 7230ab2 (version 3.5). This commit reproduces the block of 2026-11-11 from the same workbook; later commits (3.6, 3.7) change the APB error and strobe logic and were not used |
 | Workbook | `spec/CAN_FD_Controller_CSR.xlsx` |
 | Workbook SHA-256 | 7b9544dc1ac4196bf547cdf6301673241ca4f67d941212b0c119dc4845dd09c6 (2026-12-06, DEC-181: text of `dar` and `retry_max` only; a regeneration gives the same RTL apart from the date line, so `rtl/csr` was not replaced; d7041486... at the generation of 2026-12-05) |

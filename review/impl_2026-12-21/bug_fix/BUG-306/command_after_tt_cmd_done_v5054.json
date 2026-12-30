@@ -1,5 +1,5 @@
 [
-  "/opt/verilator-5.054/bin/verilator_bin",
+  "tools/verilator-5.054/bin/verilator_bin",
   "--binary",
   "--timing",
   "-Wno-fatal",
@@ -8,12 +8,12 @@
   "--top-module",
   "tb_tt_cmd_done",
   "--Mdir",
-  "/mnt/c/AIUsage/sessions/2026-12-21_can-impl-review/wt/B3/016_CAN_Controller/verification/sim/regression_tt_cmd_done_20261222T125155_428678Z",
+  "/mntwork/sessions/2026-12-21_can-impl-review/wt/B3/016_CAN_Controller/verification/sim/regression_tt_cmd_done_20261222T125155_428678Z",
   "-MAKEFLAGS",
   "PYTHON3=/usr/bin/python3",
   "-CFLAGS",
   "-D_GLIBCXX_USE_CXX11_ABI=0",
   "-f",
   "filelist.f",
-  "/mnt/c/AIUsage/sessions/2026-12-21_can-impl-review/wt/B3/016_CAN_Controller/verification/tests/unit/tb_tt_cmd_done.sv"
+  "/mntwork/sessions/2026-12-21_can-impl-review/wt/B3/016_CAN_Controller/verification/tests/unit/tb_tt_cmd_done.sv"
 ]

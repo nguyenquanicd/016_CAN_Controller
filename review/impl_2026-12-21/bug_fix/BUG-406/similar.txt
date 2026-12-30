@@ -2,7 +2,7 @@
 RESULT: 0 hits in 37 files
 
 ### similar /PARA_CANFD_TDC_EN/ (rc=0)
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_top.sv (2)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_top.sv (2)
   29: parameter logic [31:0] PARA_CANFD_TDC_EN = 32'd1,
   2627: .i_cfd_feat0_tdc_en             (PARA_CANFD_TDC_EN[0]),
 RESULT: 2 hits in 37 files

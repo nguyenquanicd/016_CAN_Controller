@@ -4,7 +4,7 @@
 |---|---|
 | Batch | B1: m_canfd_bsp, m_canfd_btl, m_canfd_crc, m_canfd_eml |
 | Date | 2026-12-22 |
-| Simulator | Verilator 5.054 (WSL Ubuntu-24.04, /opt/verilator-5.054); the 5.020 runs of 2026-12-21 are superseded |
+| Simulator | Verilator 5.054 (WSL Ubuntu-24.04, tools/verilator-5.054); the 5.020 runs of 2026-12-21 are superseded |
 | Evidence | `B1_repro_before_regression.log`, `B1_repro_before_caselines.txt`, per bug `runs.json`, `repro_before_*.log`, `fix_plan.md`, `xref.txt`, `similar.txt`, `lint_before_<config>.log` |
 | State | Plan only: no RTL or HDS edit, nothing committed |
 

@@ -4,7 +4,7 @@
 |---|---|
 | Batch | B2: `m_canfd_txh`, `m_canfd_rxh`, `m_canfd_mram`, `m_canfd_rst`, `m_canfd_dma` |
 | RTL | 1853791 (branch `fix/impl-2026-12-21-B2`), unmodified; nothing committed |
-| Simulator | WSL Ubuntu-24.04, Verilator 5.054 (`/opt/verilator-5.054`). Earlier Verilator 5.020 runs are **superseded** and not in the ledgers |
+| Simulator | WSL Ubuntu-24.04, Verilator 5.054 (`tools/verilator-5.054`). Earlier Verilator 5.020 runs are **superseded** and not in the ledgers |
 | Engineer decision | "Fix RTL" for BUG-201..217, Nguyen Quan, 2026-12-22 |
 | Date | 2026-12-22 |
 

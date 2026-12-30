@@ -1,11 +1,11 @@
 ### similar /PARA_CANFD_TT_(L2|EXTSYNC)_EN/ (rc=0)
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_top.sv (5)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_top.sv (5)
   77: parameter logic [31:0] PARA_CANFD_TT_L2_EN = 32'd0,
   81: parameter logic [31:0] PARA_CANFD_TT_EXTSYNC_EN = 32'd0,
   2266: .PARA_CANFD_TT_L2_EN (PARA_CANFD_TT_L2_EN),
   2267: .PARA_CANFD_TT_EXTSYNC_EN (PARA_CANFD_TT_EXTSYNC_EN),
   2617: .i_cfd_feat0_tt_l2_en           (PARA_CANFD_TT_L2_EN[0]),
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_tt.sv (15)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_tt.sv (15)
   45: parameter logic [31:0] PARA_CANFD_TT_L2_EN = 32'd0,
   49: parameter logic [31:0] PARA_CANFD_TT_EXTSYNC_EN = 32'd0,
   465: ((PARA_CANFD_TT_L2_EN != 32'd1) |

@@ -4,9 +4,9 @@ Do not edit these files by hand (rule R-073). Change the workbook and run `vlsit
 
 | Item | Value |
 |---|---|
-| Generator | C:\HQuan\102_MyGithub\APB-CSR-Generator\CSR_Generation.py |
+| Generator | ../APB-CSR-Generator/CSR_Generation.py |
 | Generator commit | a5ec92e |
-| Workbook | C:\HQuan\102_MyGithub\VLSIT_OPEN_IP_CORE\016_CAN_Controller\spec\CAN_FD_Controller_CSR.xlsx |
+| Workbook | spec/CAN_FD_Controller_CSR.xlsx |
 | Workbook SHA-256 | c09954d9609d4f8ccb487da9468051e00d8d9ad1017d71b611bb50d6506a57f9 |
 | Sheet | CSR |
 | Module | m_vlsit_csr_canfd |

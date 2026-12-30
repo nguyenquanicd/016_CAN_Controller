@@ -1,5 +1,5 @@
 ### similar /PARA_CANFD_SAF_(LEVEL|AUTO_MASK)/ (rc=0)
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_safe.sv (37)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_safe.sv (37)
   17: parameter logic [31:0] PARA_CANFD_SAF_LEVEL = 32'd0,
   77: parameter logic [31:0] PARA_CANFD_SAF_AUTO_MASK = 32'd0,
   86: localparam logic [31:0] LPARA_CANFD_SAF_LEVEL1_MASK = 32'h0000_080F,
@@ -37,7 +37,7 @@
   206: w_saf_build[0]  & (i_saf_run_en_can[0]  | (PARA_CANFD_SAF_AUTO_MASK[0]  & ~i_saf_auto_off_can)),
   207: w_saf_build[0]  & (i_saf_run_en_can[0]  | (PARA_CANFD_SAF_AUTO_MASK[0]  & ~i_saf_auto_off_can))
   220: assign o_saf_auto_mask_bus = w_saf_build & PARA_CANFD_SAF_AUTO_MASK[13:0];
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_top.sv (9)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_top.sv (9)
   138: parameter logic [31:0] PARA_CANFD_SAF_LEVEL = 32'd0,
   208: parameter logic [31:0] PARA_CANFD_SAF_AUTO_MASK = 32'd0,
   231: (PARA_CANFD_SAF_LEVEL == 32'd1) ? 32'h0000_080F : ((PARA_CANFD_SAF_LEVEL == 32'd2) ? 32'h0000_2FFF :

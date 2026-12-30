@@ -1,5 +1,5 @@
 ### similar /_num\b.*\]/ (rc=0)
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\csr\m_vlsit_csr_canfd.sv (9)
+== work/wt/B4/016_CAN_Controller/rtl/csr/m_vlsit_csr_canfd.sv (9)
   4040: assign w_cfd_sf_cfg_sf_num_nxt = (w_we_cfd_sf_cfg & (|w_wmask[23:16])) ? ((reg_wdata[23:16] & w_wmas
   4068: assign w_cfd_ef_cfg_ef_num_nxt = (w_we_cfd_ef_cfg & (|w_wmask[22:16])) ? ((reg_wdata[22:16] & w_wmas
   4102: assign w_cfd_rxf0_cfg_num_nxt = (w_we_cfd_rxf0_cfg & (|w_wmask[22:16])) ? ((reg_wdata[22:16] & w_wma
@@ -9,18 +9,18 @@
   4256: assign w_cfd_txb_cfg_ded_num_nxt = (w_we_cfd_txb_cfg & (|w_wmask[21:16])) ? ((reg_wdata[21:16] & w_w
   4298: assign w_cfd_txe_cfg_num_nxt = (w_we_cfd_txe_cfg & (|w_wmask[21:16])) ? ((reg_wdata[21:16] & w_wmask
   4334: assign w_cfd_trig_cfg_num_nxt = (w_we_cfd_trig_cfg & (|w_wmask[22:16])) ? ((reg_wdata[22:16] & w_wma
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_top.sv (3)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_top.sv (3)
   2305: .i_trig_num                   (w_cfg_can[296:290]),
   2635: .i_cfd_feat1_pn_num             (PARA_CANFD_PN_NUM[3:0]),
   2636: .i_cfd_feat1_trig_num           (PARA_CANFD_TRIG_NUM[6:0]),
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_txh.sv (1)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_txh.sv (1)
   586: (i_ded_num != 6'd0) & (w_idx == 0)), i_key_flat[w_idx*35 +: 35], 5'(w_idx)};
 RESULT: 13 hits in 37 files
 
 ### similar /reg_\w*count\s*<=\s*i_\w+/ (rc=0)
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_rxh.sv (1)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_rxh.sv (1)
   659: reg_filter_count <= i_cfd_sf_cfg_sf_num;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_tt.sv (1)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_tt.sv (1)
   869: reg_cycle_count <= i_rx_frame_can[133:128];
 RESULT: 2 hits in 37 files
 

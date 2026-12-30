@@ -1,5 +1,5 @@
 ### similar /PARA_\w+_DEPTH/ (rc=0)
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_cdc.sv (10)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_cdc.sv (10)
   24: parameter logic [31:0] PARA_CANFD_RXHOLD_DEPTH = 32'd2,
   81: localparam logic [31:0] LPARA_TT_TRIGGER_MIN_DEPTH = 32'd2,
   82: localparam logic [31:0] LPARA_TT_TRIGGER_DEPTH =
@@ -10,7 +10,7 @@
   91: localparam logic [31:0] LPARA_AFIFO_FULL_THR = PARA_CANFD_RXHOLD_DEPTH,
   389: .PARA_AFIFO_DEPTH         (PARA_CANFD_RXHOLD_DEPTH),
   464: .PARA_AFIFO_DEPTH         (LPARA_TT_TRIGGER_DEPTH),
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_top.sv (2)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_top.sv (2)
   114: parameter logic [31:0] PARA_CANFD_RXHOLD_DEPTH = 32'd2,
   1218: .PARA_CANFD_RXHOLD_DEPTH (PARA_CANFD_RXHOLD_DEPTH),
 RESULT: 12 hits in 37 files

@@ -4,7 +4,7 @@ Scope: time-triggered CAN (`m_canfd_tt`, `m_canfd_tt_miss`) and the TT reset val
 BUG-321 of `B3_bug_report.md` (review 2026-12-21, RTL 1853791, worktree branch `fix/impl-2026-12-21-B3`). Decisions by
 Nguyen Quan, 2026-12-22. Phase A made no RTL, HDS or commit change; every plan waits for approval (skill rule R-009).
 
-Reproduction: Verilator 5.054 (WSL, `/opt/verilator-5.054`), seed 1, unit runner `verification/env/run_regression.py`.
+Reproduction: Verilator 5.054 (WSL, `tools/verilator-5.054`), seed 1, unit runner `verification/env/run_regression.py`.
 The first runs with Verilator 5.020 (run IDs `*_before_1`) gave identical checker messages and are superseded by
 `*_before_v54`. Structural checks: `review/impl_2026-12-21/bug_fix/check_b3_structural.py <check>` (Python, no simulator).
 Every FAIL below is a checker message of the test, not a tool error.

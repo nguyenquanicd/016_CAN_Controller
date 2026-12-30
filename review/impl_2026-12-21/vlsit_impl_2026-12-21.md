@@ -2513,8 +2513,8 @@ Each finding has an assessment, a verdict and, when it can be fixed, the RTL cha
 | F-79 | Low | Tx_Enable window must cover the BUS-domain fetch latency | m_canfd_cdc.sv:454-565, m_canfd_txh.sv:1170-1313, m_canfd_bsp.sv:578-581. | waive | Pending |  |  |  |
 | F-80 | Medium | Rx-miss "seen" window is one basic cycle, not one matrix cycle | HDS 10.13.3 (Rx trigger); m_canfd_tt.sv:875 and m_canfd_tt.sv:1060 (reg_rx_seen <= '0 at each reference). | waive | Pending |  |  |  |
 | F-81 | Medium | Verification evidence for the TT requirements is thin | HDS test table (lines 3676-3682, 3713-3721, 3741-3751); verification/tests/system/tb_sys_tt*.sv, verification/ | fix | Pending |  |  |  |
-| F-82 | Medium | Waived lint is not clean with the current Verilator | lint/vlsit_canfd_waiver.vlt, csr/m_vlsit_csr_canfd.sv:6872-7076, m_canfd_top.sv:360, logs under C:\AIUsage\ses | waive | Pending |  |  |  |
-| F-83 | High | RTL rule check fails with 266 errors and no waiver | C:\AIUsage\sessions\2026-12-21_can-impl-review\logs\rule_check_rtl.md, m_canfd_bsp.sv:636-1500 | fix | Pending |  |  |  |
+| F-82 | Medium | Waived lint is not clean with the current Verilator | lint/vlsit_canfd_waiver.vlt, csr/m_vlsit_csr_canfd.sv:6872-7076, m_canfd_top.sv:360, logs under work/ses | waive | Pending |  |  |  |
+| F-83 | High | RTL rule check fails with 266 errors and no waiver | work/logs/rule_check_rtl.md, m_canfd_bsp.sv:636-1500 | fix | Pending |  |  |  |
 | F-84 | High | Lint, rule-check, CDC and RDC evidence is older than the RTL | git commit 2fed1f8 (2026-12-09), lint/lint_20261205/, review/cdc_2026-12-08/vlsit_cdc_2026-12-08.md, review/rd | fix | Pending |  |  |  |
 | F-85 | Medium | No timing or gate-level synthesis evidence | constraints/m_canfd_top.sdc, spec/VLSIT_CAN_FD_CONTROLLER_SYN.md | none | Pending |  |  |  |
 | F-86 | Medium | Reset value of cfd_tt_mtx.rdlc is outside its legal range (found by the audit of the review) | rtl/csr/m_vlsit_csr_canfd.sv:5443, m_canfd_tt.sv:503, m_canfd_tt.sv:773-777 | fix | Pending |  |  |  |
@@ -3550,7 +3550,7 @@ Each finding has an assessment, a verdict and, when it can be fixed, the RTL cha
 
 - Severity: `Medium` (reviewer scale Minor)
 - Label: FACT
-- Evidence: `lint/vlsit_canfd_waiver.vlt`, `csr/m_vlsit_csr_canfd.sv:6872-7076`, `m_canfd_top.sv:360`, logs under `C:\AIUsage\sessions\2026-12-21_can-impl-review\logs\lint\*_waived_verilator.txt`
+- Evidence: `lint/vlsit_canfd_waiver.vlt`, `csr/m_vlsit_csr_canfd.sv:6872-7076`, `m_canfd_top.sv:360`, logs under `work/logs/lint/*_waived_verilator.txt`
 - Owner: RTL
 - Assessment: With the waiver file the 21 configurations leave 29 warnings (50 for `pn1_rxbuf0`), while `spec/VLSIT_CAN_FD_CONTROLLER_LINT.md` section 1 claims 0. All SELRANGE warnings come from the generated CSR read multiplexer, where entries 4 to 7 of the PN filter registers are indexed inside a branch whose guard is constant false for the default PN count; this is benign. The single UNUSEDSIGNAL (`w_cfg_can[117]`) is an unused bit of the configuration bundle. Left as is, a lint sign-off with Verilator 5.055 or newer fails, and a real new SELRANGE would hide among the 28.
 - Verdict: waive
@@ -3562,7 +3562,7 @@ Each finding has an assessment, a verdict and, when it can be fixed, the RTL cha
 
 - Severity: `High` (reviewer scale Major)
 - Label: FACT
-- Evidence: `C:\AIUsage\sessions\2026-12-21_can-impl-review\logs\rule_check_rtl.md`, `m_canfd_bsp.sv:636-1500`
+- Evidence: `work/logs/rule_check_rtl.md`, `m_canfd_bsp.sv:636-1500`
 - Owner: RTL
 - Assessment: The VLSIT rule check of the current RTL returns FAIL: 266 ERROR rows (180 of rule COM-13, 130 of them in `m_canfd_bsp.sv`), 216 warnings, no waiver. COM-13 is the rule that finds a signal assigned by two independent statements in one process; in a state machine this can hide an unwanted priority and several potential bugs reported by the group reviews are of this kind. The other 86 errors are style and structure rules (names, comments, localparam position, nesting depth, remainder operator in synthesizable code) already present on 2026-12-05.
 - Verdict: fix

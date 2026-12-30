@@ -760,20 +760,20 @@
                                         : ... note: In instance 'm_canfd_top.u_rxh'
   830 |                   (32'(reg_elem_buf_idx) >= PARA_CANFD_RXBUF_MAX)) begin
       |                                          ^~
-%Warning-SYNCASYNCNET: C:/HQuan/102_MyGithub/VLSIT_OPEN_IP_CORE/000_Common/rtl_cells\VLSIT_CELL_SYNC_2FF_RN.sv:31:32: Signal flopped as both synchronous and async: 'm_canfd_top.u_rst.u_vlsit_rst_sync_1.gen_sync2.u_dont_touch_sync2ff.reg_chain'
-                       C:/HQuan/102_MyGithub/VLSIT_OPEN_IP_CORE/000_Common/rtl_cells\VLSIT_CELL_SYNC_2FF_RN.sv:31:32: ... Location of async usage
+%Warning-SYNCASYNCNET: ../000_Common/rtl_cells/VLSIT_CELL_SYNC_2FF_RN.sv:31:32: Signal flopped as both synchronous and async: 'm_canfd_top.u_rst.u_vlsit_rst_sync_1.gen_sync2.u_dont_touch_sync2ff.reg_chain'
+                       ../000_Common/rtl_cells/VLSIT_CELL_SYNC_2FF_RN.sv:31:32: ... Location of async usage
    31 |   logic [LPARA_CELL_STAGE-1:0] reg_chain;
       |                                ^~~~~~~~~
-                       C:/HQuan/102_MyGithub/VLSIT_OPEN_IP_CORE/000_Common/rtl_cells\VLSIT_CELL_SYNC_2FF_RN.sv:39:21: ... Location of sync usage
+                       ../000_Common/rtl_cells/VLSIT_CELL_SYNC_2FF_RN.sv:39:21: ... Location of sync usage
    39 |       reg_chain <= {reg_chain[LPARA_CELL_STAGE-2:0], D};
       |                     ^~~~~~~~~
                        ... For warning description see https://verilator.org/warn/SYNCASYNCNET?v=5.053
                        ... Use "/* verilator lint_off SYNCASYNCNET */" and lint_on around source to disable this message.
-%Warning-SYNCASYNCNET: C:/HQuan/102_MyGithub/VLSIT_OPEN_IP_CORE/000_Common/rtl_cells\VLSIT_CELL_SYNC_2FF_RN.sv:31:32: Signal flopped as both synchronous and async: 'm_canfd_top.u_rst.u_vlsit_rst_sync_0.gen_sync2.u_dont_touch_sync2ff.reg_chain'
-                       C:/HQuan/102_MyGithub/VLSIT_OPEN_IP_CORE/000_Common/rtl_cells\VLSIT_CELL_SYNC_2FF_RN.sv:31:32: ... Location of async usage
+%Warning-SYNCASYNCNET: ../000_Common/rtl_cells/VLSIT_CELL_SYNC_2FF_RN.sv:31:32: Signal flopped as both synchronous and async: 'm_canfd_top.u_rst.u_vlsit_rst_sync_0.gen_sync2.u_dont_touch_sync2ff.reg_chain'
+                       ../000_Common/rtl_cells/VLSIT_CELL_SYNC_2FF_RN.sv:31:32: ... Location of async usage
    31 |   logic [LPARA_CELL_STAGE-1:0] reg_chain;
       |                                ^~~~~~~~~
-                       C:/HQuan/102_MyGithub/VLSIT_OPEN_IP_CORE/000_Common/rtl_cells\VLSIT_CELL_SYNC_2FF_RN.sv:39:21: ... Location of sync usage
+                       ../000_Common/rtl_cells/VLSIT_CELL_SYNC_2FF_RN.sv:39:21: ... Location of sync usage
    39 |       reg_chain <= {reg_chain[LPARA_CELL_STAGE-2:0], D};
       |                     ^~~~~~~~~
 - V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-352-gc265bd444 (mod)

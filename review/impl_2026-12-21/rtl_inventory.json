@@ -1,57 +1,57 @@
 {
-  "folder": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl",
+  "folder": "rtl",
   "files": [
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\000_Common\\rtl_lib\\m_vlsit_afifo_cell_sync.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\000_Common\\rtl_lib\\m_vlsit_rst_sync.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\000_Common\\rtl_lib\\m_vlsit_event_sync.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\000_Common\\rtl_lib\\m_vlsit_afifo_ram_macro.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\000_Common\\rtl_lib\\m_vlsit_tie.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\001_AsyncGrayFIFO\\rtl\\m_vlsit_afifo_mem.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\001_AsyncGrayFIFO\\rtl\\m_vlsit_afifo_sync.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\001_AsyncGrayFIFO\\rtl\\m_vlsit_afifo_rd.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\001_AsyncGrayFIFO\\rtl\\m_vlsit_afifo_wr.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\001_AsyncGrayFIFO\\rtl\\m_vlsit_afifo_top.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_sync_bit.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_sync_hsk.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\csr\\m_vlsit_csr_sync.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_crc.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_stuf.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_flt.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_btl.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_tdc.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_eml.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_bsp.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_pn.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_tt.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_pwr.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_rxh.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_txh.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_mram.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_ts.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_dma.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_irq.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_wprot.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_apbchk.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_regpar.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_clkmon.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_e2e_sig.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_dcls_dly.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_dcls.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_tt_miss.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_safe.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_rst.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_cfgfix.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_wake.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_txpause.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_faddr.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_cdc.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\csr\\m_vlsit_csr_canfd.sv",
-    "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv"
+    "../000_Common/rtl_lib/m_vlsit_afifo_cell_sync.sv",
+    "../000_Common/rtl_lib/m_vlsit_rst_sync.sv",
+    "../000_Common/rtl_lib/m_vlsit_event_sync.sv",
+    "../000_Common/rtl_lib/m_vlsit_afifo_ram_macro.sv",
+    "../000_Common/rtl_lib/m_vlsit_tie.sv",
+    "../001_AsyncGrayFIFO/rtl/m_vlsit_afifo_mem.sv",
+    "../001_AsyncGrayFIFO/rtl/m_vlsit_afifo_sync.sv",
+    "../001_AsyncGrayFIFO/rtl/m_vlsit_afifo_rd.sv",
+    "../001_AsyncGrayFIFO/rtl/m_vlsit_afifo_wr.sv",
+    "../001_AsyncGrayFIFO/rtl/m_vlsit_afifo_top.sv",
+    "rtl/m_canfd_sync_bit.sv",
+    "rtl/m_canfd_sync_hsk.sv",
+    "rtl/csr/m_vlsit_csr_sync.sv",
+    "rtl/m_canfd_crc.sv",
+    "rtl/m_canfd_stuf.sv",
+    "rtl/m_canfd_flt.sv",
+    "rtl/m_canfd_btl.sv",
+    "rtl/m_canfd_tdc.sv",
+    "rtl/m_canfd_eml.sv",
+    "rtl/m_canfd_bsp.sv",
+    "rtl/m_canfd_pn.sv",
+    "rtl/m_canfd_tt.sv",
+    "rtl/m_canfd_pwr.sv",
+    "rtl/m_canfd_rxh.sv",
+    "rtl/m_canfd_txh.sv",
+    "rtl/m_canfd_mram.sv",
+    "rtl/m_canfd_ts.sv",
+    "rtl/m_canfd_dma.sv",
+    "rtl/m_canfd_irq.sv",
+    "rtl/m_canfd_wprot.sv",
+    "rtl/m_canfd_apbchk.sv",
+    "rtl/m_canfd_regpar.sv",
+    "rtl/m_canfd_clkmon.sv",
+    "rtl/m_canfd_e2e_sig.sv",
+    "rtl/m_canfd_dcls_dly.sv",
+    "rtl/m_canfd_dcls.sv",
+    "rtl/m_canfd_tt_miss.sv",
+    "rtl/m_canfd_safe.sv",
+    "rtl/m_canfd_rst.sv",
+    "rtl/m_canfd_cfgfix.sv",
+    "rtl/m_canfd_wake.sv",
+    "rtl/m_canfd_txpause.sv",
+    "rtl/m_canfd_faddr.sv",
+    "rtl/m_canfd_cdc.sv",
+    "rtl/csr/m_vlsit_csr_canfd.sv",
+    "rtl/m_canfd_top.sv"
   ],
   "modules": [
     {
       "name": "m_vlsit_afifo_cell_sync",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\000_Common\\rtl_lib\\m_vlsit_afifo_cell_sync.sv",
+      "file": "../000_Common/rtl_lib/m_vlsit_afifo_cell_sync.sv",
       "line": 25,
       "ports": [
         {
@@ -119,7 +119,7 @@
     },
     {
       "name": "m_vlsit_rst_sync",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\000_Common\\rtl_lib\\m_vlsit_rst_sync.sv",
+      "file": "../000_Common/rtl_lib/m_vlsit_rst_sync.sv",
       "line": 23,
       "ports": [
         {
@@ -171,7 +171,7 @@
     },
     {
       "name": "m_vlsit_event_sync",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\000_Common\\rtl_lib\\m_vlsit_event_sync.sv",
+      "file": "../000_Common/rtl_lib/m_vlsit_event_sync.sv",
       "line": 14,
       "ports": [
         {
@@ -239,7 +239,7 @@
     },
     {
       "name": "m_vlsit_afifo_ram_macro",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\000_Common\\rtl_lib\\m_vlsit_afifo_ram_macro.sv",
+      "file": "../000_Common/rtl_lib/m_vlsit_afifo_ram_macro.sv",
       "line": 16,
       "ports": [
         {
@@ -316,7 +316,7 @@
     },
     {
       "name": "m_vlsit_tie",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\000_Common\\rtl_lib\\m_vlsit_tie.sv",
+      "file": "../000_Common/rtl_lib/m_vlsit_tie.sv",
       "line": 17,
       "ports": [
         {
@@ -345,7 +345,7 @@
     },
     {
       "name": "m_vlsit_afifo_mem",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\001_AsyncGrayFIFO\\rtl\\m_vlsit_afifo_mem.sv",
+      "file": "../001_AsyncGrayFIFO/rtl/m_vlsit_afifo_mem.sv",
       "line": 20,
       "ports": [
         {
@@ -430,7 +430,7 @@
     },
     {
       "name": "m_vlsit_afifo_sync",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\001_AsyncGrayFIFO\\rtl\\m_vlsit_afifo_sync.sv",
+      "file": "../001_AsyncGrayFIFO/rtl/m_vlsit_afifo_sync.sv",
       "line": 17,
       "ports": [
         {
@@ -482,7 +482,7 @@
     },
     {
       "name": "m_vlsit_afifo_rd",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\001_AsyncGrayFIFO\\rtl\\m_vlsit_afifo_rd.sv",
+      "file": "../001_AsyncGrayFIFO/rtl/m_vlsit_afifo_rd.sv",
       "line": 22,
       "ports": [
         {
@@ -636,7 +636,7 @@
     },
     {
       "name": "m_vlsit_afifo_wr",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\001_AsyncGrayFIFO\\rtl\\m_vlsit_afifo_wr.sv",
+      "file": "../001_AsyncGrayFIFO/rtl/m_vlsit_afifo_wr.sv",
       "line": 21,
       "ports": [
         {
@@ -813,7 +813,7 @@
     },
     {
       "name": "m_vlsit_afifo_top",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\001_AsyncGrayFIFO\\rtl\\m_vlsit_afifo_top.sv",
+      "file": "../001_AsyncGrayFIFO/rtl/m_vlsit_afifo_top.sv",
       "line": 19,
       "ports": [
         {
@@ -971,7 +971,7 @@
     },
     {
       "name": "m_canfd_sync_bit",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_sync_bit.sv",
+      "file": "rtl/m_canfd_sync_bit.sv",
       "line": 13,
       "ports": [
         {
@@ -1044,7 +1044,7 @@
     },
     {
       "name": "m_canfd_sync_hsk",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_sync_hsk.sv",
+      "file": "rtl/m_canfd_sync_hsk.sv",
       "line": 13,
       "ports": [
         {
@@ -1148,7 +1148,7 @@
     },
     {
       "name": "m_vlsit_csr_sync",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\csr\\m_vlsit_csr_sync.sv",
+      "file": "rtl/csr/m_vlsit_csr_sync.sv",
       "line": 17,
       "ports": [
         {
@@ -1190,7 +1190,7 @@
     },
     {
       "name": "m_canfd_crc",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_crc.sv",
+      "file": "rtl/m_canfd_crc.sv",
       "line": 13,
       "ports": [
         {
@@ -1292,7 +1292,7 @@
     },
     {
       "name": "m_canfd_stuf",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_stuf.sv",
+      "file": "rtl/m_canfd_stuf.sv",
       "line": 15,
       "ports": [
         {
@@ -1474,7 +1474,7 @@
     },
     {
       "name": "m_canfd_flt",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_flt.sv",
+      "file": "rtl/m_canfd_flt.sv",
       "line": 13,
       "ports": [
         {
@@ -1534,7 +1534,7 @@
     },
     {
       "name": "m_canfd_btl",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_btl.sv",
+      "file": "rtl/m_canfd_btl.sv",
       "line": 15,
       "ports": [
         {
@@ -1817,7 +1817,7 @@
     },
     {
       "name": "m_canfd_tdc",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_tdc.sv",
+      "file": "rtl/m_canfd_tdc.sv",
       "line": 14,
       "ports": [
         {
@@ -1952,7 +1952,7 @@
     },
     {
       "name": "m_canfd_eml",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_eml.sv",
+      "file": "rtl/m_canfd_eml.sv",
       "line": 13,
       "ports": [
         {
@@ -2230,7 +2230,7 @@
     },
     {
       "name": "m_canfd_bsp",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_bsp.sv",
+      "file": "rtl/m_canfd_bsp.sv",
       "line": 17,
       "ports": [
         {
@@ -3196,7 +3196,7 @@
     },
     {
       "name": "m_canfd_pn",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_pn.sv",
+      "file": "rtl/m_canfd_pn.sv",
       "line": 13,
       "ports": [
         {
@@ -3466,7 +3466,7 @@
     },
     {
       "name": "m_canfd_tt",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_tt.sv",
+      "file": "rtl/m_canfd_tt.sv",
       "line": 13,
       "ports": [
         {
@@ -4286,7 +4286,7 @@
     },
     {
       "name": "m_canfd_pwr",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_pwr.sv",
+      "file": "rtl/m_canfd_pwr.sv",
       "line": 14,
       "ports": [
         {
@@ -4612,7 +4612,7 @@
     },
     {
       "name": "m_canfd_rxh",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_rxh.sv",
+      "file": "rtl/m_canfd_rxh.sv",
       "line": 14,
       "ports": [
         {
@@ -5337,7 +5337,7 @@
     },
     {
       "name": "m_canfd_txh",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_txh.sv",
+      "file": "rtl/m_canfd_txh.sv",
       "line": 16,
       "ports": [
         {
@@ -6117,7 +6117,7 @@
     },
     {
       "name": "m_canfd_mram",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_mram.sv",
+      "file": "rtl/m_canfd_mram.sv",
       "line": 13,
       "ports": [
         {
@@ -6489,7 +6489,7 @@
     },
     {
       "name": "m_canfd_ts",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_ts.sv",
+      "file": "rtl/m_canfd_ts.sv",
       "line": 13,
       "ports": [
         {
@@ -6690,7 +6690,7 @@
     },
     {
       "name": "m_canfd_dma",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_dma.sv",
+      "file": "rtl/m_canfd_dma.sv",
       "line": 13,
       "ports": [
         {
@@ -6900,7 +6900,7 @@
     },
     {
       "name": "m_canfd_irq",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_irq.sv",
+      "file": "rtl/m_canfd_irq.sv",
       "line": 13,
       "ports": [
         {
@@ -7158,7 +7158,7 @@
     },
     {
       "name": "m_canfd_wprot",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_wprot.sv",
+      "file": "rtl/m_canfd_wprot.sv",
       "line": 13,
       "ports": [
         {
@@ -7540,7 +7540,7 @@
     },
     {
       "name": "m_canfd_apbchk",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_apbchk.sv",
+      "file": "rtl/m_canfd_apbchk.sv",
       "line": 14,
       "ports": [
         {
@@ -7635,7 +7635,7 @@
     },
     {
       "name": "m_canfd_regpar",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_regpar.sv",
+      "file": "rtl/m_canfd_regpar.sv",
       "line": 15,
       "ports": [
         {
@@ -7704,7 +7704,7 @@
     },
     {
       "name": "m_canfd_clkmon",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_clkmon.sv",
+      "file": "rtl/m_canfd_clkmon.sv",
       "line": 15,
       "ports": [
         {
@@ -7785,7 +7785,7 @@
     },
     {
       "name": "m_canfd_e2e_sig",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_e2e_sig.sv",
+      "file": "rtl/m_canfd_e2e_sig.sv",
       "line": 15,
       "ports": [
         {
@@ -7826,7 +7826,7 @@
     },
     {
       "name": "m_canfd_dcls_dly",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_dcls_dly.sv",
+      "file": "rtl/m_canfd_dcls_dly.sv",
       "line": 13,
       "ports": [
         {
@@ -7878,7 +7878,7 @@
     },
     {
       "name": "m_canfd_dcls",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_dcls.sv",
+      "file": "rtl/m_canfd_dcls.sv",
       "line": 16,
       "ports": [
         {
@@ -8852,7 +8852,7 @@
     },
     {
       "name": "m_canfd_tt_miss",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_tt_miss.sv",
+      "file": "rtl/m_canfd_tt_miss.sv",
       "line": 13,
       "ports": [
         {
@@ -8977,7 +8977,7 @@
     },
     {
       "name": "m_canfd_safe",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_safe.sv",
+      "file": "rtl/m_canfd_safe.sv",
       "line": 13,
       "ports": [
         {
@@ -9274,7 +9274,7 @@
     },
     {
       "name": "m_canfd_rst",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_rst.sv",
+      "file": "rtl/m_canfd_rst.sv",
       "line": 14,
       "ports": [
         {
@@ -9410,7 +9410,7 @@
     },
     {
       "name": "m_canfd_cfgfix",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_cfgfix.sv",
+      "file": "rtl/m_canfd_cfgfix.sv",
       "line": 13,
       "ports": [
         {
@@ -9440,7 +9440,7 @@
     },
     {
       "name": "m_canfd_wake",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_wake.sv",
+      "file": "rtl/m_canfd_wake.sv",
       "line": 17,
       "ports": [
         {
@@ -9511,7 +9511,7 @@
     },
     {
       "name": "m_canfd_txpause",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_txpause.sv",
+      "file": "rtl/m_canfd_txpause.sv",
       "line": 17,
       "ports": [
         {
@@ -9570,7 +9570,7 @@
     },
     {
       "name": "m_canfd_faddr",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_faddr.sv",
+      "file": "rtl/m_canfd_faddr.sv",
       "line": 13,
       "ports": [
         {
@@ -9641,7 +9641,7 @@
     },
     {
       "name": "m_canfd_cdc",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_cdc.sv",
+      "file": "rtl/m_canfd_cdc.sv",
       "line": 16,
       "ports": [
         {
@@ -10720,7 +10720,7 @@
     },
     {
       "name": "m_vlsit_csr_canfd",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\csr\\m_vlsit_csr_canfd.sv",
+      "file": "rtl/csr/m_vlsit_csr_canfd.sv",
       "line": 15,
       "ports": [
         {
@@ -16353,7 +16353,7 @@
     },
     {
       "name": "m_canfd_top",
-      "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+      "file": "rtl/m_canfd_top.sv",
       "line": 13,
       "ports": [
         {

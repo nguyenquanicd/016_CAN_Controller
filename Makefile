@@ -1,8 +1,8 @@
 # 016_CAN_Controller - RTL lint, rule check, elaboration checks and regression.
 # Run GNU make from the IP root (MSYS2/Git Bash on Windows). OSS CAD Suite provides Verilator, yosys-slang and iverilog.
-PY       ?= C:/Users/PC/AppData/Local/Programs/Python/Python312/python.exe
-SKILL    ?= C:/Users/PC/.dsh/skills/vlsit-rtl-generator/scripts
-OSSCAD   ?= C:/Tools/oss-cad-suite
+PY       ?= python
+SKILL    ?= tools/.dsh/skills/vlsit-rtl-generator/scripts
+OSSCAD   ?= tools/oss-cad-suite
 SLANG    ?= $(OSSCAD)/bin/slang.exe
 
 # Put OSS CAD Suite bin/ and lib/ on PATH so iverilog/vvp find their DLLs.

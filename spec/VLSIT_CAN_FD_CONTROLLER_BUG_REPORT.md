@@ -609,17 +609,17 @@ Findings observed but not yet confirmed or rejected as RTL bugs; their dispositi
 
 | Key | File (line numbers refer to this file as read on 2026-12-04) |
 |---|---|
-| OH | `C:/HQuan/102_MyGithub/VLSIT_OPEN_IP_CORE/016_CAN_Controller/spec/VLSIT_CAN_FD_CONTROLLER_HDS.md` (OPEN copy). DEC-001..104 at lines 4413-4515, DEC-105..181 at lines 1405-1481, TBD rows at lines 4549-4624 |
+| OH | `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md` (OPEN copy). DEC-001..104 at lines 4413-4515, DEC-105..181 at lines 1405-1481, TBD rows at lines 4549-4624 |
 | RV | `.../VLSIT_OPEN_IP_CORE/016_CAN_Controller/research/CAN_Controller_review_2026-11-14.md` (RV-001..011 lines 98-242; Appendix B leaf review 2026-11-09 lines 392-436; Appendix C disposition 2026-11-09 lines 474-521; Appendix E ISO review 2026-11-11 lines 570-667; Appendix G closure 2026-12-01 lines 740-765) |
 | MA | `.../VLSIT_OPEN_IP_CORE/016_CAN_Controller/research/merge_vlsit_bk_analysis_2026-12-03.md` |
 | TC | `.../VLSIT_OPEN_IP_CORE/016_CAN_Controller/research/tbd076_pre_fix/regression_compare_20261203.md` |
 | PP | `.../VLSIT_OPEN_IP_CORE/016_CAN_Controller/research/review_probe_2026-11-11/m_canfd_btl_sync_stall_fix.patch` |
 | TR | `.../VLSIT_OPEN_IP_CORE/016_CAN_Controller/research/regression_triage_20261204/regression_triage_2026-12-04.md` (triage of the 18 failing system builds, 2026-12-04; trace `txcd_debug_trace.txt` in the same folder) |
-| BH | `C:/HQuan/102_MyGithub/VLSIT_BK/IP/016_CAN_Controller/spec/VLSIT_CAN_FD_CONTROLLER_HDS.md` (BK copy; DEC-163..168 at lines 5798-5803, **BK numbering**) |
-| BR | `C:/HQuan/102_MyGithub/VLSIT_BK/IP/016_CAN_Controller/review/rtl_iso_review_2026-11-30.md` (BK ISO review, S-1, F-1..F-16) |
+| BH | `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md` (BK copy; DEC-163..168 at lines 5798-5803, **BK numbering**) |
+| BR | `review/rtl_iso_review_2026-11-30.md` (BK ISO review, S-1, F-1..F-16) |
 | GB | `git -C VLSIT_BK log -- IP/016_CAN_Controller/rtl`: d504307 2026-11-16, e78e31a 2026-11-18 "Fix bugs", fd66d78 2026-11-28 "Resolve timing violations of CAN IP", 2f39b2e 2026-12-01 "Release test plan", e11747e 2026-12-01 "Fix bug", 337aa8c 2026-12-02 "Fix bugs" |
 | GO | `git -C VLSIT_OPEN_IP_CORE/016_CAN_Controller show bb84fff` (2026-12-03, "Merge the VLSIT_BK protocol fixes and TXH timing change into this IP"); base import b13f5a8 2026-12-01 |
-| note-rel / note-bm | memory notes (background only) `C:/Users/PC/.claude/projects/C--HQuan-102-MyGithub/memory/canfd-controller-relocation.md` and `canfd-busmon-bfm-state.md` |
+| note-rel / note-bm | memory notes (background only) `tools/.claude/projects/project/memory/canfd-controller-relocation.md` and `canfd-busmon-bfm-state.md` |
 
 **Identifier collisions (read before using the IDs):**
 

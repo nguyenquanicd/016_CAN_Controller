@@ -7,7 +7,7 @@ Files checked: `m_canfd_btl.sv`, `m_canfd_sync_bit.sv`.
 Command:
 
 ```powershell
-python "C:\Users\PC\.codex\skills\vlsit-rtl-generator\scripts\vlsit_rtl_check.py" check `
+python "tools/.codex/skills/vlsit-rtl-generator/scripts/vlsit_rtl_check.py" check `
   common_rtl/016_CAN_Controller/rtl/m_canfd_btl.sv `
   common_rtl/016_CAN_Controller/rtl/m_canfd_sync_bit.sv
 ```
@@ -23,7 +23,7 @@ Result: PASS, 0 errors.
 Command:
 
 ```powershell
-python "C:\Users\PC\.codex\skills\vlsit-rtl-generator\scripts\vlsit_lint_rtl.py" lint `
+python "tools/.codex/skills/vlsit-rtl-generator/scripts/vlsit_lint_rtl.py" lint `
   common_rtl/filelist.f `
   --top m_canfd_btl --tool verilator `
   --log common_rtl/016_CAN_Controller/rtl/lint_btl_verilator_3.log

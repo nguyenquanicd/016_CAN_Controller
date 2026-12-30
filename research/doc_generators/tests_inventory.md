@@ -1,6 +1,6 @@
 # CAN FD controller IP (016_CAN_Controller): test and environment inventory for the DV specification
 
-Collected 2026-12-04 from the files only. IP root `C:/HQuan/102_MyGithub/VLSIT_OPEN_IP_CORE/016_CAN_Controller` (paths below are relative to it). "unknown" means no file shows it. `HDS` = `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`. Line numbers are `path:line`. No project file was edited.
+Collected 2026-12-04 from the files only. IP root `.` (paths below are relative to it). "unknown" means no file shows it. `HDS` = `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`. Line numbers are `path:line`. No project file was edited.
 
 Abbreviations: SB = bus scoreboard of `sys_env.svh`; BUSMON = passive monitor `can_bus_monitor.sv`; env columns: E = `sys_env.svh`, ERR = `sys_err_env.svh`, RX = `sys_rx_env.svh`.
 

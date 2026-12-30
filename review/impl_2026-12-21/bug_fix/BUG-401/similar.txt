@@ -1,5 +1,5 @@
 ### similar /i_hw_we\w*\s*\?/ (rc=0)
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\csr\m_vlsit_csr_canfd.sv (32)
+== work/wt/B4/016_CAN_Controller/rtl/csr/m_vlsit_csr_canfd.sv (32)
   2588: | ((i_hw_we_cfd_ctrl_sleep_req ? i_hw_wdata_cfd_ctrl_sleep_req : reg_cfd_ctrl_sleep_req) & ~w_wmask[
   2589: : (i_hw_we_cfd_ctrl_sleep_req ? i_hw_wdata_cfd_ctrl_sleep_req : reg_cfd_ctrl_sleep_req);
   2629: | ((i_hw_we_cfd_ctrl_init ? i_hw_wdata_cfd_ctrl_init : reg_cfd_ctrl_init) & ~w_wmask[0]))
@@ -35,7 +35,7 @@
 RESULT: 32 hits in 37 files
 
 ### similar /w_we_\w+\s*&\s*\(\|w_wmask/ (rc=0)
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\csr\m_vlsit_csr_canfd.sv (386)
+== work/wt/B4/016_CAN_Controller/rtl/csr/m_vlsit_csr_canfd.sv (386)
   2544: assign w_cfd_nbt2_nsjw_nxt = (w_we_cfd_nbt2 & (|w_wmask[6:0])) ? ((reg_wdata[6:0] & w_wmask[6:0]) | 
   2547: assign w_cfd_nbt2_dsjw_nxt = (w_we_cfd_nbt2 & (|w_wmask[13:7])) ? ((reg_wdata[13:7] & w_wmask[13:7])
   2572: assign w_cfd_ctrl_init_stp_en_nxt = (w_we_cfd_ctrl & (|w_wmask[20])) ? ((reg_wdata[20] & w_wmask[20]

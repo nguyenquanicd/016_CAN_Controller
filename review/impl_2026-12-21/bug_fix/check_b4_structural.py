@@ -14,7 +14,7 @@ Checks (each prints CHECK <name>: PASS|FAIL and the reasons; exit 1 on FAIL):
   readme_status  BUG-416: the README must not say that PARA_CANFD_SAF_DUP_EN does not instantiate the duplicate core.
   output_regs    BUG-419: the listed IP outputs must be driven by a flop (REQ-RTL-002 "every output ... a register output").
   sva006         BUG-420: an assertion with the tag SVA-006 must exist in rtl/ or verification/.
-The environment variable OSS_CAD_SUITE points at the OSS CAD Suite (default C:/AIUsage/shared/eda/oss-cad-suite-20261220/oss-cad-suite).
+The environment variable OSS_CAD_SUITE points at the OSS CAD Suite (default work/shared/eda/oss-cad-suite-20261220/oss-cad-suite).
 """
 import argparse
 import os
@@ -24,7 +24,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OSS = os.environ.get('OSS_CAD_SUITE', r'C:/AIUsage/shared/eda/oss-cad-suite-20261220/oss-cad-suite')
+OSS = os.environ.get('OSS_CAD_SUITE', r'work/shared/eda/oss-cad-suite-20261220/oss-cad-suite')
 
 
 def env():

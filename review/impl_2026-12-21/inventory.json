@@ -1,5 +1,5 @@
 {
-  "spec": "C:/HQuan/012_MyGithub/VLSIT_OPEN_IP_CORE/016_CAN_Controller/spec/VLSIT_CAN_FD_CONTROLLER_HDS.md",
+  "spec": "spec/VLSIT_CAN_FD_CONTROLLER_HDS.md",
   "front_matter": {
     "document_type": "asic_ip_design_specification",
     "document_id": "CAN-FD-CONTROLLER-SPEC",

@@ -1,26 +1,26 @@
 ### similar /PARA_CANFD_(DMA|TT|TDC|PN|TS|TOUT|RED|IRQ_INJ)_EN\b/ (rc=0)
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_irq.sv (2)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_irq.sv (2)
   25: parameter logic [31:0] PARA_CANFD_IRQ_INJ_EN = 32'd1,
   27: localparam logic [31:0] LPARA_INJ_ON = (PARA_CANFD_IRQ_INJ_EN == 32'd1) ? 32'd1 : 32'd0,
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_mram.sv (2)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_mram.sv (2)
   21: parameter logic [31:0] PARA_CANFD_TT_EN = 32'd0,
   181: assign w_req_vector = {i_tt_req & (PARA_CANFD_TT_EN == 32'd1), i_tx_req, i_rx_req};
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_pn.sv (3)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_pn.sv (3)
   17: parameter logic [31:0] PARA_CANFD_PN_EN = 32'd1,
   117: assign o_pn_active = (PARA_CANFD_PN_EN == 32'd1) & i_sleep_active & i_pn_on;
   146: if (PARA_CANFD_PN_EN == 32'd1) begin : gen_pn_enabled
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_pwr.sv (2)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_pwr.sv (2)
   18: parameter logic [31:0] PARA_CANFD_RED_EN = 32'd1,
   140: assign w_bus_sel_eff = (PARA_CANFD_RED_EN != 32'd0) ? reg_bus_sel : 1'b0;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_rxh.sv (2)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_rxh.sv (2)
   42: parameter logic [31:0] PARA_CANFD_TS_EN = 32'd1,
   890: reg_ram_wdata <= (PARA_CANFD_TS_EN == 32'd1) ?
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_safe.sv (4)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_safe.sv (4)
   81: parameter logic [31:0] PARA_CANFD_TT_EN = 32'd0,
   85: parameter logic [31:0] PARA_CANFD_DMA_EN = 32'd0,
   94: 18'd0, 3'b111, (PARA_CANFD_DMA_EN == 32'd1),
   95: (PARA_CANFD_TT_EN == 32'd1), 9'h1FF
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_top.sv (30)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_top.sv (30)
   29: parameter logic [31:0] PARA_CANFD_TDC_EN = 32'd1,
   41: parameter logic [31:0] PARA_CANFD_TS_EN = 32'd1,
   53: parameter logic [31:0] PARA_CANFD_TOUT_EN = 32'd1,
@@ -51,7 +51,7 @@
   2621: .i_cfd_feat0_tout_en            (PARA_CANFD_TOUT_EN[0]),
   2624: .i_cfd_feat0_ts_en              (PARA_CANFD_TS_EN[0]),
   2627: .i_cfd_feat0_tdc_en             (PARA_CANFD_TDC_EN[0]),
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_ts.sv (7)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_ts.sv (7)
   21: parameter logic [31:0] PARA_CANFD_TS_EN = 32'd1,
   29: parameter logic [31:0] PARA_CANFD_TOUT_EN = 32'd1,
   31: (PARA_CANFD_TS_EN == 32'd1) ? PARA_CANFD_TS_W : 32'd1,
@@ -59,7 +59,7 @@
   121: if (PARA_CANFD_TS_EN != 32'd1)
   127: if ((PARA_CANFD_TS_EN == 32'd1) && i_ts_enable && (i_ts_sel == 2'd1)) begin
   153: ((PARA_CANFD_TOUT_EN != 32'd1) | ~i_tout_on): begin
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_tt.sv (2)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_tt.sv (2)
   41: parameter logic [31:0] PARA_CANFD_TT_EN = 32'd0,
   529: o_tx_permit_can = (PARA_CANFD_TT_EN != 32'd1) | ~i_tt_en | (i_tt_mode == 2'd0) |
 RESULT: 54 hits in 37 files

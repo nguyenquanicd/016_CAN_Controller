@@ -79,7 +79,7 @@ The raw logs of the runs before 2026-12-05 were not kept: `*.log` is ignored by 
 | 2026-12-01 | Verilator `-Wall` of the default top (DEC-171 closure) | 0 errors, 91 warnings: 12 BLKSEQ, 42 PINCONNECTEMPTY, 6 UNUSEDPARAM, 31 UNUSEDSIGNAL | `lint/structural_checks_20261201.md` |
 | 2026-12-03 | Lint and multi-configuration elaboration after the BK merge | Done; no count recorded | `research/merge_vlsit_bk_analysis_2026-12-03.md` §5 |
 | 2026-12-05 | slang elaboration of CFG-MIN (synthesis for SYN.md) | Error: range `[-1:0]` with RXBUF_MAX 0 → DEC-177 | HDS DEC-177 |
-| 2026-12-05 | Formality read of the RTL (LEGACY copy, `runtime.zip`) | FMR_VLOG-091 ×42 → FM-089, reference design not set → DEC-178 | HDS DEC-178 |
+| 2026-12-05 | Formality read of the RTL (legacy copy, `runtime.zip`) | FMR_VLOG-091 ×42 → FM-089, reference design not set → DEC-178 | HDS DEC-178 |
 | 2026-12-05 | This report: 13 configurations × 2 branches + slang | Section 4 | `lint/lint_20261205/` |
 
 From 2026-12-01 to today the default simulation-branch count went from 91 to 92:

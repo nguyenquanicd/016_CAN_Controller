@@ -1,5 +1,5 @@
 ### similar /\.PARA_CANFD_SAF_\w+_EN\s*\(\s*PARA_CANFD_SAF_\w+_EN\s*\)/ (rc=0)
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_top.sv (17)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_top.sv (17)
   1619: .PARA_CANFD_SAF_CNT_EN (PARA_CANFD_SAF_CNT_EN)
   2041: .PARA_CANFD_SAF_WDT_EN (PARA_CANFD_SAF_WDT_EN),
   2042: .PARA_CANFD_SAF_RAM_EN (PARA_CANFD_SAF_RAM_EN),

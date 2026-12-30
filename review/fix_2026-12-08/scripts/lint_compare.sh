@@ -5,7 +5,7 @@
 rtl=$1; out=$2
 mkdir -p "$out"
 export PATH="/c/Tools/oss-cad-suite/bin:/c/Tools/oss-cad-suite/lib:$PATH"
-cells=$(ls /c/HQuan/102_MyGithub/VLSIT_OPEN_IP_CORE/000_Common/rtl_cells/VLSIT_CELL_*.sv)
+cells=$(ls ../000_Common/rtl_cells/VLSIT_CELL_*.sv)
 cd "$rtl" || exit 2
 while read -r name g; do
   [ -z "$name" ] && continue

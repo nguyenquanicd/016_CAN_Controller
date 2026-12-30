@@ -1,6 +1,6 @@
 #!/bin/bash
 # Launch the remaining DEC-178 checks when RAM allows: regression groups 1 and 2, equiv configs, re-synthesis.
-IP=/c/HQuan/102_MyGithub/VLSIT_OPEN_IP_CORE/016_CAN_Controller; R=$IP/research/lec_rule_20261205
+IP=.; R=$IP/research/lec_rule_20261205
 export PATH="/c/Tools/oss-cad-suite/bin:/c/Tools/oss-cad-suite/lib:$PATH"
 freegb(){ powershell -NoProfile -Command "[math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1MB,2)" | tr -d '\r'; }
 waitram(){ while :; do f=$(freegb); awk -v f="$f" -v t="$1" 'BEGIN{exit !(f>=t)}' && return; sleep 60; done; }

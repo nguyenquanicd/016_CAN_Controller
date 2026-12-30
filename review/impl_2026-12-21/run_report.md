@@ -2,7 +2,7 @@
 
 ## What was reviewed
 - Specification: `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md`; RTL: `rtl/` (HEAD 1853791, RTL last changed in 2fed1f8). SHA-256 over HDS + `rtl/*.sv` + `rtl/csr/*.sv` before and after the review: `6064e9cb...0c8` (unchanged, R-024).
-- Tools: Python 3.11 (`C:\AIUsage\shared\python`), OSS CAD Suite 20261220: Verilator 5.055, slang 12.1, yosys-slang.
+- Tools: Python 3.11 (`work/shared/python`), OSS CAD Suite 20261220: Verilator 5.055, slang 12.1, yosys-slang.
 - Runs: crosscheck of ports and parameters; lint 21 configurations x 2 branches x 2 waiver modes (84 runs, 0 errors); slang x 21 (0 warnings); rule check; dead-register check (3 configurations, 0); artefact scan; seven reviewer groups; second review of a 10 percent sample.
 - Result files (this folder): `vlsit_impl_2026-12-21.md` (final report), `matrix.csv`, `findings.json`, `inventory.json`, `rtl_inventory.json`, `artifacts.json`, `gate_metrics.txt`, `audit_result.md`, `lint_summary.json`, `rule_check_rtl.md`, `crosscheck.json`.
 

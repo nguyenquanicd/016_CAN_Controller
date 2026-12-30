@@ -1,5 +1,5 @@
 --- ../../rtl/m_canfd_btl.sv	2026-11-08 10:00:41.006000000 +0700
-+++ /c/Users/PC/AppData/Local/Temp/claude/a4837fe1d531f972/f3a3b1b9-7779-4920-9241-b461500c2f54/scratchpad/btl_tb/m_canfd_btl_patched.sv	2026-11-11 03:27:22.904591800 +0700
++++ tools/Temp/claude/a4837fe1d531f972/f3a3b1b9-7779-4920-9241-b461500c2f54/scratchpad/btl_tb/m_canfd_btl_patched.sv	2026-11-11 03:27:22.904591800 +0700
 @@ -124,6 +124,7 @@
    logic w_filtered_edge;
    logic w_sync_edge;

@@ -8,7 +8,7 @@
   "--top-module",
   "tb_tt_b3",
   "--Mdir",
-  "/mnt/c/AIUsage/sessions/2026-12-21_can-impl-review/wt/B3/016_CAN_Controller/verification/sim/regression_tt_b3_mcount_20261222T001104_513278Z",
+  "/mntwork/sessions/2026-12-21_can-impl-review/wt/B3/016_CAN_Controller/verification/sim/regression_tt_b3_mcount_20261222T001104_513278Z",
   "-MAKEFLAGS",
   "PYTHON3=/usr/bin/python3",
   "-CFLAGS",
@@ -16,5 +16,5 @@
   "-GCASE=2",
   "-f",
   "filelist.f",
-  "/mnt/c/AIUsage/sessions/2026-12-21_can-impl-review/wt/B3/016_CAN_Controller/verification/tests/unit/tb_tt_b3.sv"
+  "/mntwork/sessions/2026-12-21_can-impl-review/wt/B3/016_CAN_Controller/verification/tests/unit/tb_tt_b3.sv"
 ]

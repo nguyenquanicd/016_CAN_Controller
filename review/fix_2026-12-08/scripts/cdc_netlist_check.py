@@ -16,8 +16,8 @@ Usage: cdc_netlist_check.py --rtl <rtl dir> --tag <name> --out <dir> [--work <di
 import argparse, collections, json, os, re, subprocess, sys
 from pathlib import Path
 
-CELLS_DIR = Path('C:/HQuan/102_MyGithub/VLSIT_OPEN_IP_CORE/000_Common/rtl_cells')
-YOSYS = 'C:/Tools/oss-cad-suite/bin/yosys.exe'
+CELLS_DIR = Path('../000_Common/rtl_cells')
+YOSYS = 'tools/oss-cad-suite/bin/yosys.exe'
 COMB_SKIP = set()
 CLOCK_PORTS = ('CLK', 'WR_CLK', 'RD_CLK')   # ordered: a memory belongs to its write clock
 ASYNC_PORTS = {'ARST', 'SET', 'CLR', 'AD', 'ALOAD'}
@@ -32,7 +32,7 @@ def run_yosys(rtl, work, tag, gparams):
     script = ('read_slang -D VLSIT_SYNTHESIS %s -f filelist.f --top m_canfd_top %s; hierarchy -top m_canfd_top; '
               'proc; flatten; opt_expr; opt_clean; memory -nomap; opt_clean; write_json %s' % (cells, g, js))
     env = dict(os.environ)
-    env['PATH'] = os.pathsep.join([r'C:\Tools\oss-cad-suite\bin', r'C:\Tools\oss-cad-suite\lib', env.get('PATH', '')])
+    env['PATH'] = os.pathsep.join([r'tools/oss-cad-suite/bin', r'tools/oss-cad-suite/lib', env.get('PATH', '')])
     log = work / (tag + '_yosys.log')
     with log.open('w', encoding='utf-8') as f:
         r = subprocess.run([YOSYS, '-m', 'slang', '-p', script], cwd=rtl, env=env, stdout=f, stderr=subprocess.STDOUT)

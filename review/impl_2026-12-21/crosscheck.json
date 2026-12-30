@@ -1,5 +1,5 @@
 {
-  "spec": "C:/HQuan/012_MyGithub/VLSIT_OPEN_IP_CORE/016_CAN_Controller/spec/VLSIT_CAN_FD_CONTROLLER_HDS.md",
+  "spec": "spec/VLSIT_CAN_FD_CONTROLLER_HDS.md",
   "rtl": "rtl_inventory_top.json",
   "spec_ports": 50,
   "rtl_ports": 50,
@@ -15,7 +15,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 134
       }
     },
@@ -28,7 +28,7 @@
       },
       "rtl": {
         "default": "32'd64",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 130
       }
     },
@@ -41,7 +41,7 @@
       },
       "rtl": {
         "default": "32'd1",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 57
       }
     },
@@ -54,7 +54,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 61
       }
     },
@@ -67,7 +67,7 @@
       },
       "rtl": {
         "default": "32'd1",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 17
       }
     },
@@ -80,7 +80,7 @@
       },
       "rtl": {
         "default": "32'd1",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 94
       }
     },
@@ -93,7 +93,7 @@
       },
       "rtl": {
         "default": "32'd14",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 98
       }
     },
@@ -106,7 +106,7 @@
       },
       "rtl": {
         "default": "32'd1",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 21
       }
     },
@@ -119,7 +119,7 @@
       },
       "rtl": {
         "default": "32'd1",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 65
       }
     },
@@ -132,7 +132,7 @@
       },
       "rtl": {
         "default": "32'd4",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 69
       }
     },
@@ -145,7 +145,7 @@
       },
       "rtl": {
         "default": "32'd1",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 90
       }
     },
@@ -158,7 +158,7 @@
       },
       "rtl": {
         "default": "32'd1",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 25
       }
     },
@@ -171,7 +171,7 @@
       },
       "rtl": {
         "default": "32'd64",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 106
       }
     },
@@ -184,7 +184,7 @@
       },
       "rtl": {
         "default": "32'd2",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 102
       }
     },
@@ -197,7 +197,7 @@
       },
       "rtl": {
         "default": "32'd64",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 122
       }
     },
@@ -210,7 +210,7 @@
       },
       "rtl": {
         "default": "32'd2",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 114
       }
     },
@@ -223,7 +223,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 208
       }
     },
@@ -236,7 +236,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 158
       }
     },
@@ -249,7 +249,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 163
       }
     },
@@ -262,7 +262,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 183
       }
     },
@@ -275,7 +275,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 191
       }
     },
@@ -288,7 +288,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 197
       }
     },
@@ -301,7 +301,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 171
       }
     },
@@ -314,7 +314,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 167
       }
     },
@@ -327,7 +327,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 187
       }
     },
@@ -340,7 +340,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 138
       }
     },
@@ -353,7 +353,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 154
       }
     },
@@ -366,7 +366,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 142
       }
     },
@@ -379,7 +379,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 150
       }
     },
@@ -392,7 +392,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 202
       }
     },
@@ -405,7 +405,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 179
       }
     },
@@ -418,7 +418,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 175
       }
     },
@@ -431,7 +431,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 146
       }
     },
@@ -444,7 +444,7 @@
       },
       "rtl": {
         "default": "32'd1",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 29
       }
     },
@@ -457,7 +457,7 @@
       },
       "rtl": {
         "default": "32'd1",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 53
       }
     },
@@ -470,7 +470,7 @@
       },
       "rtl": {
         "default": "32'd16",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 85
       }
     },
@@ -483,7 +483,7 @@
       },
       "rtl": {
         "default": "32'd1",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 37
       }
     },
@@ -496,7 +496,7 @@
       },
       "rtl": {
         "default": "32'd1",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 41
       }
     },
@@ -509,7 +509,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 49
       }
     },
@@ -522,7 +522,7 @@
       },
       "rtl": {
         "default": "32'd32",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 45
       }
     },
@@ -535,7 +535,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 73
       }
     },
@@ -548,7 +548,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 81
       }
     },
@@ -561,7 +561,7 @@
       },
       "rtl": {
         "default": "32'd0",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 77
       }
     },
@@ -574,7 +574,7 @@
       },
       "rtl": {
         "default": "32'd32",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 110
       }
     },
@@ -587,7 +587,7 @@
       },
       "rtl": {
         "default": "32'd1",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 33
       }
     },
@@ -600,7 +600,7 @@
       },
       "rtl": {
         "default": "32'd32",
-        "file": "C:\\HQuan\\012_MyGithub\\VLSIT_OPEN_IP_CORE\\016_CAN_Controller\\rtl\\m_canfd_top.sv",
+        "file": "rtl/m_canfd_top.sv",
         "line": 126
       }
     }

@@ -1,5 +1,5 @@
 ### similar /assign\s+o_\w+\s*=\s*[^r;]/ (rc=0)
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\csr\m_vlsit_csr_canfd.sv (401)
+== work/wt/B4/016_CAN_Controller/rtl/csr/m_vlsit_csr_canfd.sv (401)
   2220: assign o_apb_pslverr = reg_slverr;
   2451: assign o_apb_pready = reg_pready;
   2483: assign o_apb_pready = reg_pready;
@@ -200,7 +200,7 @@
   4319: assign o_cfd_txe_cfg_mm16 = reg_cfd_txe_cfg_mm16;
   4320: assign o_cfd_txe_cfg_wm = reg_cfd_txe_cfg_wm;
   4321: assign o_cfd_txe_cfg_num = reg_cfd_txe_cfg_num;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_bsp.sv (46)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_bsp.sv (46)
   560: assign o_tt_ref_frame_ready_can = w_tx_frame_ready_common & i_tx_permit;
   564: assign o_tx_frame_ready_can = w_tx_frame_ready_base & ~i_tt_ref_frame_valid_can &
   948: assign o_rate_err_nom = w_err_detect & i_data_phase;
@@ -247,7 +247,7 @@
   2067: assign o_tt_ref_result_timestamp = reg_tx_result_timestamp;
   2068: assign o_tx_sof_sample = w_tx_sof_sample;
   2070: assign o_sof_sample_can = w_tx_sof_sample | w_rx_sof_start;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_btl.sv (7)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_btl.sv (7)
   144: assign o_sync_edge = w_edge_accept & ~w_edge_noop;
   145: assign o_data_phase = reg_phase_data;
   146: assign o_sample = reg_sample;
@@ -255,7 +255,7 @@
   148: assign o_tx_point = reg_tx_point;
   149: assign o_timing_cfg_valid = reg_timing_cfg_valid;
   150: assign o_cfg_fix_event = reg_cfg_fix_event;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_cdc.sv (22)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_cdc.sv (22)
   381: assign o_init_can = w_init_can_sync | (reg_init_hold_cnt != 2'd0);
   382: assign o_cfg_can = reg_cfg_can;
   426: assign o_rx_sig_bus = w_afifo_rd_vec[LPARA_CANFD_FRAME_W +: 16];
@@ -278,21 +278,21 @@
   968: assign o_tt_miss_valid_bus = w_tt_miss_valid_bus;
   1013: assign o_tt_ram_req_bus = w_tt_ram_req_valid_bus;
   1014: assign o_tt_ram_addr_bus = w_tt_ram_req_bus;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_cfgfix.sv (1)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_cfgfix.sv (1)
   23: assign o_cfg_fix = i_btl_cfg_fix | i_eml_cfg_fix;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_crc.sv (3)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_crc.sv (3)
   54: assign o_crc15 = reg_crc15;
   55: assign o_crc17 = reg_crc17;
   56: assign o_crc21 = reg_crc21;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_dcls_dly.sv (1)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_dcls_dly.sv (1)
   42: assign o_data = reg_pipe[PARA_CANFD_DCLS_DLY-1];
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_dma.sv (5)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_dma.sv (5)
   103: assign o_req_status = o_req;
   259: assign o_dma_wdt_event = |w_wd_fire;
   261: assign o_dma_wdt_event = 1'b0;
   290: assign o_dma_san_event = (|w_ack_no_req) | (|w_fall_bad);
   292: assign o_dma_san_event = 1'b0;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_eml.sv (15)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_eml.sv (15)
   215: assign o_tec = reg_tec;
   216: assign o_rec = reg_rec;
   217: assign o_recovery_done = reg_recovery_done;
@@ -308,9 +308,9 @@
   238: assign o_cfg_fix_event = reg_cfg_fix;
   318: assign o_saf_fault = (reg_tec_mirror != reg_tec) | (reg_rec_mirror != reg_rec);
   321: assign o_saf_fault = 1'b0;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_faddr.sv (1)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_faddr.sv (1)
   47: assign o_fault_addr = reg_fault_addr;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_irq.sv (11)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_irq.sv (11)
   96: assign o_irq_raw_hw_data = ~w_srst_clr;
   109: assign o_irq_raw_hw_we = w_irq_event_effective | w_srst_clr;
   110: assign o_irq_sts = i_irq_raw & i_irq_en;
@@ -322,7 +322,7 @@
   120: assign o_tdc_irq_sts = i_tdc_irq_raw & i_tdc_irq_en;
   124: assign o_irq_0 = i_irq_line0_en & ((|w_irq0_causes) | (o_tdc_irq_sts & ~i_tdc_irq_line));
   125: assign o_irq_1 = i_irq_line1_en & ((|w_irq1_causes) | (o_tdc_irq_sts & i_tdc_irq_line));
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_mram.sv (27)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_mram.sv (27)
   158: assign o_rx_ack = reg_rx_ack;
   159: assign o_rx_rdata = reg_rx_rdata;
   160: assign o_rx_err = reg_rx_err;
@@ -350,7 +350,7 @@
   221: assign o_mram_addr = reg_active_addr[PARA_CANFD_MRAM_AW-1:0];
   222: assign o_mram_wdata = reg_active_wdata;
   223: assign o_mram_be = (reg_mram_state == ENUM_STATE_WAIT_ACK) ? 4'b1111 : 4'b0000;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_pn.sv (7)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_pn.sv (7)
   117: assign o_pn_active = (PARA_CANFD_PN_EN == 32'd1) & i_sleep_active & i_pn_on;
   148: assign o_pn_wake_frame = reg_pn_wake_frame;
   149: assign o_pn_wake_idx = reg_pn_wake_idx;
@@ -358,7 +358,7 @@
   284: assign o_pnf_cfg_ready = 1'b1;
   285: assign o_pn_wake_frame = 1'b0;
   286: assign o_pn_wake_idx = 4'd0;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_pwr.sv (18)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_pwr.sv (18)
   117: assign o_sleep = (reg_fsm_pwr_current_state == ENUM_ST_SLEEP);
   120: assign o_silent = (reg_fsm_pwr_current_state == ENUM_ST_SLEEP) |
   134: assign o_wake_pend = (reg_fsm_pwr_current_state == ENUM_ST_WAKE_PEND);
@@ -377,13 +377,13 @@
   153: assign o_clkc_stop_ack = reg_clkc_stop_ack;
   156: assign o_init_set_clk = w_stop_cond & ~reg_stop_cond_d;
   158: assign o_wake_ack_done = reg_wake_ack_done | reg_refuse_done;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_rst.sv (5)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_rst.sv (5)
   98: assign o_ready_can = reg_o_ready_can;
   99: assign o_ready_bus = reg_o_ready_bus;
   100: assign o_soft_rst_busy_bus = (reg_srst_state != 2'(LPARA_SRESET_IDLE));
   101: assign o_soft_rst_pulse_bus = (reg_srst_state == 2'(LPARA_SRESET_PULSE));
   102: assign o_soft_rst_done_bus = (reg_srst_state == 2'(LPARA_SRESET_PULSE));
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_rxh.sv (42)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_rxh.sv (42)
   424: assign o_rx_frame_pop = reg_rx_frame_pop;
   454: assign o_e2e_event_bus = 1'b0;
   459: assign o_idle_bus = (reg_state == ENUM_STATE_IDLE) & ~reg_ram_req & ~reg_rx_frame_pop;
@@ -426,7 +426,7 @@
   504: assign o_rx_ram_addr = reg_ram_addr;
   505: assign o_rx_ram_wdata = reg_ram_wdata;
   508: assign o_cfd_rx_sts_flt_peak = reg_flt_peak;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_safe.sv (11)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_safe.sv (11)
   211: assign o_fault_event_can = i_fault_event_can & w_flag_en_can;
   219: assign o_saf_build_mask_bus = w_saf_build;
   220: assign o_saf_auto_mask_bus = w_saf_build & PARA_CANFD_SAF_AUTO_MASK[13:0];
@@ -438,26 +438,26 @@
   229: assign o_init_set_can = |(o_fault_event_can & i_saf_reaction_can);
   230: assign o_saf_lock_en = w_flag_en_bus[8];
   231: assign o_saf_key_valid = ~w_saf_build[3] | (i_saf_unlock_key == 16'hA5C3);
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_sync_hsk.sv (3)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_sync_hsk.sv (3)
   107: assign o_ready_src = i_rst_n_src & i_cdc_ready_src & ~reg_req_tgl & ~w_ack_sync;
   108: assign o_valid_dst = reg_valid_dst;
   109: assign o_data_dst = reg_data_dst;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_tdc.sv (4)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_tdc.sv (4)
   105: assign o_tdc_active = i_tdc_frame_active & reg_tdc_measure_done & w_tdc_delay_valid;
   112: assign o_tdcv = reg_tdcv;
   113: assign o_tdc_bit_err = reg_tdc_bit_err;
   114: assign o_tdc_timeout = reg_tdc_timeout;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_top.sv (2)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_top.sv (2)
   3412: assign o_clk_stop_ack = reg_clk_stop_ack_bus;
   3416: assign o_wake_req = w_wake_req;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_ts.sv (6)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_ts.sv (6)
   82: assign o_rx_timestamp = i_rx_sof_sample ? w_ts_selected : reg_rx_timestamp;
   83: assign o_tx_timestamp = i_tx_sof_sample ? w_ts_selected : reg_tx_timestamp;
   84: assign o_ts_wrap_event = reg_ts_wrap_event;
   85: assign o_tout_count = reg_tout_count;
   86: assign o_tout_event = reg_tout_event;
   103: assign o_ts_count = w_ts_selected;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_tt.sv (7)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_tt.sv (7)
   395: assign o_trg_par_event_can = w_trg_par_bad & w_trg_read;
   411: assign o_san_event_can = (reg_sched_idx != reg_san_idx_d) & reg_cache_valid & ~reg_list_done & (w_id
   413: assign o_san_event_can = 1'b0;
@@ -465,7 +465,7 @@
   1149: assign o_tt_active_can = (i_tt_mode != 2'd0) & ~reg_tt_fail;
   1150: assign o_tt_in_gap_can = reg_gap_active;
   1151: assign o_tt_master_st_can = reg_master_st;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_tt_miss.sv (7)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_tt_miss.sv (7)
   48: assign o_miss_ready_bus = ~(i_apb_psel & i_apb_penable);
   65: assign o_cfd_ttb_miss_wdata = $bits(o_cfd_ttb_miss_wdata)'(
   70: assign o_cfd_ttb_miss_we = w_miss_commit &
@@ -473,15 +473,15 @@
   73: assign o_cfd_ttr_miss0_we = w_miss_commit & (|i_ttr_miss_set_bus[31:0]);
   74: assign o_cfd_ttr_miss1_wdata = i_cfd_ttr_miss1_csr | i_ttr_miss_set_bus[63:32];
   75: assign o_cfd_ttr_miss1_we = w_miss_commit & (|i_ttr_miss_set_bus[63:32]);
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_txh.sv (2)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_txh.sv (2)
   544: assign o_txc_par_event_bus = |(w_key_bad & reg_cache_valid & i_cfd_txb_req_req[PARA_CANFD_TXBUF_MAX-
   547: assign o_txc_par_event_bus = 1'b0;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_txpause.sv (1)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_txpause.sv (1)
   50: assign o_pause_ok = (reg_pause_count == 3'd0);
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_wake.sv (2)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_wake.sv (2)
   90: assign o_wake_bus_event = reg_wake_bus_event;
   91: assign o_wake_trcv_event = reg_wake_trcv_event;
-== C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller\rtl\m_canfd_wprot.sv (9)
+== work/wt/B4/016_CAN_Controller/rtl/m_canfd_wprot.sv (9)
   225: assign o_apb_psel    = i_apb_psel;
   226: assign o_apb_penable = i_apb_penable;
   227: assign o_apb_pwrite  = i_apb_pwrite & ~w_wr_blocked;

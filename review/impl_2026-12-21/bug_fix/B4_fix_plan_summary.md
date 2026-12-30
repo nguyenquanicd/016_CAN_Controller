@@ -4,7 +4,7 @@
 |---|---|
 | Batch | B4: m_canfd_pwr, m_canfd_wake, m_canfd_safe, m_canfd_top, rtl/csr/m_vlsit_csr_canfd.sv, m_canfd_wprot, m_canfd_regpar_map, m_canfd_ts, m_canfd_irq, m_canfd_cdc |
 | RTL | 1853791, unmodified (no RTL, CSR workbook, HDS or commit change) |
-| Branch / worktree | fix/impl-2026-12-21-B4, `C:\AIUsage\sessions\2026-12-21_can-impl-review\wt\B4\016_CAN_Controller` |
+| Branch / worktree | fix/impl-2026-12-21-B4, `work/wt/B4/016_CAN_Controller` |
 | Tools | Verilator 5.054 in WSL Ubuntu-24.04 (unit and system tests); OSS CAD Suite 2026-12-20 slang / slang-hier natively on Windows (elaboration checks) |
 | Date | 2026-12-22 |
 
@@ -105,9 +105,9 @@ dead_reg_check flips) for D7.
 
 ## 6. How to rerun
 
-- Unit: `wsl.exe -d Ubuntu-24.04 -u root --exec sh -c 'cd /mnt/c/.../wt/B4/016_CAN_Controller && VERILATOR=/opt/verilator-5.054/bin/verilator_bin VERILATOR_ROOT=/opt/verilator-5.054/share/verilator python3 verification/env/run_regression.py pwr_b4_trcvlvl pwr_b4_refuse pwr_b4_stopack_tx pwr_b4_stopack_pn pwr_b4_pnstop wprot_b4_initbits'`
+- Unit: `wsl.exe -d Ubuntu-24.04 -u root --exec sh -c 'cd work/.../wt/B4/016_CAN_Controller && VERILATOR=tools/verilator-5.054/bin/verilator_bin VERILATOR_ROOT=tools/verilator-5.054/share/verilator python3 verification/env/run_regression.py pwr_b4_trcvlvl pwr_b4_refuse pwr_b4_stopack_tx pwr_b4_stopack_pn pwr_b4_pnstop wprot_b4_initbits'`
 - System: same prefix, `python3 verification/env/run_system.py tb_sys_b4_cfg +define+SAF_MASK_N=1` (positive control of B4-407: `+define+SAF_MASK_N=35`).
-- Structural (Windows): `OSS_CAD_SUITE=C:/AIUsage/shared/eda/oss-cad-suite-20261220/oss-cad-suite python review/impl_2026-12-21/bug_fix/check_b4_structural.py <elab_illegal|feat_removal|saf_level|regpar_scope|readme_status|output_regs|sva006>`
+- Structural (Windows): `OSS_CAD_SUITE=work/shared/eda/oss-cad-suite-20261220/oss-cad-suite python review/impl_2026-12-21/bug_fix/check_b4_structural.py <elab_illegal|feat_removal|saf_level|regpar_scope|readme_status|output_regs|sva006>`
 
 Not run in phase A: lint after change (no change), the full 50-test regression with the new block (only the 6 new tests were run),
 a synthesis dead-flop report (BUG-412/TS question), a CDC tool (BUG-420), the yosys output-cone check (BUG-419).

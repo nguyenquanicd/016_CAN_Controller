@@ -15,18 +15,18 @@ out.mkdir(exist_ok=True)
 source = out/'probe.cpp'
 source.write_text('#include <iostream>\nint main(){std::cout << "PROBE PASS\\n";}\n')
 legacy = env()
-ucrt = Path('C:/Users/PC/Tools/msys64/ucrt64/bin')
+ucrt = Path('tools/msys64/ucrt64/bin')
 msys = ucrt.parents[1]/'usr/bin'
 native = dict(legacy)
 native['PATH'] = os.pathsep.join([str(ucrt), str(msys), os.path.join(os.environ['SystemRoot'],'System32'), os.environ['SystemRoot']])
 bundled = dict(native)
-bundled['PATH'] = 'C:/Tools/oss-cad-suite/lib' + os.pathsep + native['PATH']
+bundled['PATH'] = 'tools/oss-cad-suite/lib' + os.pathsep + native['PATH']
 records = []
 for name, environment in [('configured',legacy),('native',native),('bundled',bundled)]:
     commands = [
         [str(ucrt/'g++.exe'), '--version'],
         [str(ucrt/'g++.exe'), '-v', str(source), '-o', str(out/(name+'.exe'))],
-        ['C:/Tools/oss-cad-suite/bin/verilator_bin.exe', '--version'],
+        ['tools/oss-cad-suite/bin/verilator_bin.exe', '--version'],
     ]
     for index, command in enumerate(commands):
         run = subprocess.run(command,env=environment,capture_output=True,text=True,timeout=60)

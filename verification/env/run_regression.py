@@ -18,10 +18,10 @@ IP = os.path.abspath(os.path.join(HERE, '..', '..'))
 RTL = os.path.join(IP, 'rtl')
 TB = os.path.join(IP, 'verification', 'tests', 'unit')
 BUILD = os.path.join(IP, 'verification', 'sim', 'regression')
-VERILATOR = os.environ.get('VERILATOR', r'C:/Tools/oss-cad-suite/bin/verilator_bin.exe')
-VROOT = os.environ.get('VERILATOR_ROOT', r'C:/Tools/oss-cad-suite/share/verilator')
-RUNTIME = [r'C:\Users\PC\Tools\msys64\ucrt64\bin', r'C:\Users\PC\Tools\msys64\usr\bin',
-           r'C:\Tools\oss-cad-suite\bin', r'C:\Tools\oss-cad-suite\lib']
+VERILATOR = os.environ.get('VERILATOR', r'tools/oss-cad-suite/bin/verilator_bin.exe')
+VROOT = os.environ.get('VERILATOR_ROOT', r'tools/oss-cad-suite/share/verilator')
+RUNTIME = [r'tools/msys64\ucrt64\bin', r'tools/msys64\usr\bin',
+           r'tools/oss-cad-suite/bin', r'tools/oss-cad-suite/lib']
 PYTHON3 = sys.executable.replace(chr(92), '/')
 
 
@@ -31,7 +31,7 @@ def env():
     e['PATH'] = os.pathsep.join([p for p in RUNTIME if os.path.isdir(p)] + [e.get('PATH', '')])
     # Pin the shell across launchers; generated make recipes use POSIX quoting.
     if os.name == 'nt':
-        shell = os.environ.get('VLSIT_BUILD_SHELL', r'C:/Users/PC/Tools/msys64/usr/bin/sh.exe')
+        shell = os.environ.get('VLSIT_BUILD_SHELL', r'tools/msys64/usr/bin/sh.exe')
         if not os.path.isfile(shell):
             raise RuntimeError('Missing MSYS2 build shell: ' + shell)
         e['SHELL'] = shell

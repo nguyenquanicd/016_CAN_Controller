@@ -18,7 +18,7 @@ for key in ('SHELL','MAKESHELL','CONFIG_SHELL'):
     else: inherited.pop(key,None)
 rows=[]
 for name,environment in [('inherited',inherited),('fixed',fixed)]:
-    command = ['C:/Users/PC/Tools/msys64/usr/bin/make.exe','-f','probe.mk']
+    command = ['tools/msys64/usr/bin/make.exe','-f','probe.mk']
     result = subprocess.run(command,cwd=out,env=environment,capture_output=True,text=True,timeout=30)
     (out/(name+'.log')).write_text(result.stdout+result.stderr,encoding='utf-8')
     rows.append({'case':name,'argv':command,'cwd':str(out),'exit_code':result.returncode,
