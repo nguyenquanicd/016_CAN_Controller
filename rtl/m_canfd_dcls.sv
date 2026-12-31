@@ -50,6 +50,8 @@ module m_canfd_dcls #(
   localparam logic [31:0] LPARA_CANFD_FRAME_W = 32'd32 * (32'd4 + PARA_CANFD_DATA_MAX / 32'd4),
   localparam logic [31:0] LPARA_DCLS_REL_W = PARA_CANFD_DCLS_DLY - 32'd1,
   localparam logic [31:0] LPARA_DCLS_WIDE_IN_W = 32'd2 * LPARA_CANFD_FRAME_W,
+  localparam logic [31:0] LPARA_DCLS_RUN_LSB = 32'd128,
+  localparam logic [31:0] LPARA_DCLS_RUN_W = 32'd32,
   localparam logic [31:0] LPARA_DCLS_WIDE_OUT_W = 32'd1 * LPARA_CANFD_FRAME_W,
   localparam logic [31:0] LPARA_DCLS_IN_W = 262,
   localparam logic [31:0] LPARA_DCLS_OUT_W = 179
@@ -447,12 +449,29 @@ module m_canfd_dcls #(
 
   // Wide frame bundles in: delayed like the other inputs, or (PARA_CANFD_DCLS_HELD = 1) read
   // directly: they are held by their producer until at least DLY clocks after the main core took
-  // them, so the shadow takes the same value DLY clocks later.
+  // them, so the shadow takes the same value DLY clocks later. Payload word 0 of the TT record
+  // holds the running global time, which is not held, so it is always delayed.
   generate
     if (PARA_CANFD_DCLS_HELD == 32'd1) begin : gen_in_held
-      // Held bundles: the shadow reads the nets of the main core.
-      assign {w_d_tx_frame_can, w_d_tt_ref_frame_can} =
-        {i_x_tx_frame_can, i_x_tt_ref_frame_can};
+      logic [LPARA_DCLS_RUN_W-1:0] w_run_dly;
+      // Payload word 0 of the TT record carries the running global time: delayed in every build.
+      m_canfd_dcls_dly #(
+        .PARA_CANFD_DCLS_W   (LPARA_DCLS_RUN_W),
+        .PARA_CANFD_DCLS_DLY (PARA_CANFD_DCLS_DLY)
+      ) u_dly_in_run (
+        .i_clk_can   (i_clk_can),
+        .i_rst_n_can (i_rst_n_can),
+        .i_data      (i_x_tt_ref_frame_can[LPARA_DCLS_RUN_LSB +: LPARA_DCLS_RUN_W]),
+        .o_data      (w_run_dly)
+      );
+
+      // Held bundle: the shadow reads the nets of the main core.
+      assign w_d_tx_frame_can = i_x_tx_frame_can;
+
+      // Held TT record: the shadow reads the nets of the main core, except the running time.
+      assign w_d_tt_ref_frame_can = {
+        i_x_tt_ref_frame_can[LPARA_CANFD_FRAME_W-1:LPARA_DCLS_RUN_LSB+LPARA_DCLS_RUN_W],
+        w_run_dly, i_x_tt_ref_frame_can[LPARA_DCLS_RUN_LSB-1:0]};
     end else begin : gen_in_wide_dly
       logic [LPARA_DCLS_WIDE_IN_W-1:0] w_wide_in_vec;
       logic [LPARA_DCLS_WIDE_IN_W-1:0] w_wide_in_dly;

@@ -81,6 +81,9 @@ module m_canfd_bsp #(
   localparam logic [31:0] LPARA_DOM_LIM_MIN = 32'd16,
   localparam logic [31:0] LPARA_ACT_RX = 32'd2,
   localparam logic [31:0] LPARA_ACT_TX = 32'd3,
+  // Disc_Bit, NTU_Res and Master_Ref_Mark of a level-2 reference message: payload bits 8 to 31
+  localparam logic [31:0] LPARA_TT_MARK_LSB = 32'd8,
+  localparam logic [31:0] LPARA_TT_MARK_W = 32'd24,
   localparam logic [31:0] LPARA_E2E_HOLD_W = LPARA_PAYLOAD_W + 32'd4 + 32'd7 + 32'd29 + 32'd4
 ) (
   // Clock and reset
@@ -463,6 +466,8 @@ module m_canfd_bsp #(
   logic w_tx_trigger_expire_pending;
   logic w_tt_ref_expire;
   logic w_tx_sof_sample;
+  logic w_tt_mark_take;
+  logic [LPARA_PAYLOAD_W-1:0] w_tx_payload_mark;
   logic w_tx_field_step;
   logic w_rx_field_step;
   logic w_frame_step;
@@ -682,6 +687,14 @@ module m_canfd_bsp #(
   // The transmitted SOF is sampled at its own sample point, or is the joined SOF of another node.
   assign w_tx_sof_sample = (i_sample & reg_tx_role &
                             (reg_fsm_bsp_current_state == ENUM_ST_SOF)) | w_tx_join;
+  // BUG-660: Master_Ref_Mark and NTU_Res are the global time at the SOF sample of the reference
+  // message (Sync_Mark). The record of m_canfd_tt carries the running time, so the two fields of
+  // the held frame are taken again there, with the Disc_Bit that belongs to this time; the other
+  // bits keep the values of the accept clock.
+  assign w_tt_mark_take = reg_tx_owner_tt & w_tx_sof_sample;
+  assign w_tx_payload_mark = {reg_tx_payload[LPARA_PAYLOAD_W-1:LPARA_TT_MARK_LSB + LPARA_TT_MARK_W],
+                              i_tt_ref_frame_can[(32'd128 + LPARA_TT_MARK_LSB) +: LPARA_TT_MARK_W],
+                              reg_tx_payload[LPARA_TT_MARK_LSB-1:0]};
   // A dominant sample is a SOF in bus idle, in the third intermission bit and in the suspend time
   assign w_rx_sof_start = i_sample & ~w_rx_wire_bit &
                           ((reg_fsm_bsp_current_state == ENUM_ST_IDLE) |
@@ -1439,8 +1452,9 @@ module m_canfd_bsp #(
       assign w_e2e_vec_new = {w_tx_payload, w_tx_dlc_cfg, w_tx_len_cfg, w_tx_header0[28:0],
                               w_tx_header0[30], w_tx_rtr_eff, w_tx_fd_eff,
                               (w_tx_header1[4] & i_cfd_ctrl_brse)};
-      // Stored values of the held frame
-      assign w_e2e_vec_reg = {reg_tx_payload, reg_tx_dlc, reg_tx_data_len, reg_tx_id,
+      // Stored values of the held frame; in the SOF sample of a reference message with its new mark
+      assign w_e2e_vec_reg = {(w_tt_mark_take ? w_tx_payload_mark : reg_tx_payload),
+                              reg_tx_dlc, reg_tx_data_len, reg_tx_id,
                               reg_tx_xtd, reg_tx_rtr, reg_tx_fd, reg_tx_brs};
       // The accept clock signs the new values, every other clock the stored ones
       assign w_e2e_vec = w_tx_accept ? w_e2e_vec_new : w_e2e_vec_reg;
@@ -1456,9 +1470,10 @@ module m_canfd_bsp #(
           reg_e2e_ref <= 16'd0;
           reg_e2e_event <= 1'b0;
         end else begin
-          if (w_tx_accept)
+          if (w_tx_accept | w_tt_mark_take)
             reg_e2e_ref <= w_e2e_sig;
-          reg_e2e_event <= reg_tx_buf_valid & ~w_tx_accept & (w_e2e_sig != reg_e2e_ref);
+          reg_e2e_event <= reg_tx_buf_valid & ~w_tx_accept & ~w_tt_mark_take &
+                           (w_e2e_sig != reg_e2e_ref);
         end
       end
       // Report a changed bit of the held frame
@@ -1507,6 +1522,8 @@ module m_canfd_bsp #(
         reg_tx_dlc <= w_tx_dlc_cfg;
         reg_tx_data_len <= w_tx_len_cfg;
         reg_tx_payload <= w_tx_payload;
+      end else if (w_tt_mark_take) begin
+        reg_tx_payload <= w_tx_payload_mark;
       end
     end
   end

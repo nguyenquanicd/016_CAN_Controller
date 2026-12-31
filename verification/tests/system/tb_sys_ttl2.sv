@@ -24,6 +24,7 @@
 // N2 is the control of the measurement: it shows the 10 NTU per basic cycle that N1 must remove.
 // Phase A: schedule, reference data, drift of the global time inside a basic cycle. Phase B: sgt at the master: one reference
 // message with Disc = 1, dis and direct phase alignment in the slaves, gtw at the wrap, compensation of N1 active again.
+// Phase C: sgt while the accepted reference message waits for its SOF: mark and Disc bit change together (BUG-660).
 module tb_sys_ttl2;
 `include "sys_env.svh"
 `include "sys_err_env.svh"
@@ -41,6 +42,13 @@ module tb_sys_ttl2;
 
   task automatic start_tt(input int n, input bit master, input int ett, input int num, input logic [31:0] per, input int ldsdl);
     set_ctrl(n, OPTS | 32'h3);
+`ifdef SAF_MASK_N
+    // Build with -DSAF_MASK_N=128: the signature of the frame data is checked during the whole test (BUG-660), report only.
+    // The enable can be written only while the configuration is open.
+    // Bit 7 of the mask: signature check, bit 12: lockstep.
+    n_apb_write(n, 16'h318, 32'h0);
+    n_apb_write(n, 16'h300, (((`SAF_MASK_N >> 7) & 1) << 4) | (((`SAF_MASK_N >> 12) & 1) << 10));
+`endif
     n_apb_write(n, R_TRIG, (32'(num) << 16) | TRIG_BASE);
     n_apb_write(n, R_TT_REF, 32'h0);
     n_apb_write(n, R_TT_TURN, 32'(`NTU_NUMCFG));
@@ -106,9 +114,12 @@ module tb_sys_ttl2;
         nframe++;
       end
     end while (got);
+    // N2 has 16 FIFO elements: a lost frame would shift the SOF time of every later frame
+    chk(nframe == bus.frame_count, $sformatf("N2 delivered %0d frames, the bus carried %0d", nframe, bus.frame_count));
   endtask
 
   int nref_a;
+  logic sgt_before_sof;
   real per, dm;
 
   initial begin
@@ -135,6 +146,17 @@ module tb_sys_ttl2;
     n_apb_write(0, 16'hA0, 32'h1);
     n_apb_write(1, 16'hA0, 32'h2);
 
+    // BUG-660: the mark in every reference message is the global time of the master at the SOF sample of that message
+    fork
+      repeat (4) begin
+        @(posedge n1.o_tt_sync_mark);
+        #1000;
+        chk(n1.dut.gen_tt.u_tt.reg_prev_master_mark ===
+            16'(n0.dut.gen_tt.u_tt.reg_sync_mark + n0.dut.gen_tt.u_tt.reg_global_offset),
+            $sformatf("Master_Ref_Mark %0d, global time of N0 at its SOF sample %0d", n1.dut.gen_tt.u_tt.reg_prev_master_mark,
+                      16'(n0.dut.gen_tt.u_tt.reg_sync_mark + n0.dut.gen_tt.u_tt.reg_global_offset)));
+      end
+    join_none
     repeat (4) @(posedge n0.o_tt_sync_mark);                         // start-up and two compensated reference messages
     for (int k = 0; k < 2; k++) begin
       measure_cycle($sformatf("cycle %0d", k));
@@ -162,9 +184,8 @@ module tb_sys_ttl2;
       per = (r_sof[i] - r_sof[i-1]) / NTU_NS;
       dm  = real'(16'(r_mark[i] - r_mark[i-1]));
       chk(per >= 4999.0 && per <= 5011.0, $sformatf("reference %0d period %0.1f NTU, expected 5000 to 5011", i, per));
-      // the mark is the global time when the frame is built (HDS 10.13.5); the SOF follows at the next bit boundary, so the
-      // step differs from the bus period by up to one bit time (5 NTU) plus 1 NTU of rounding
-      chk(dm - per <= 6.0 && per - dm <= 6.0, $sformatf("reference %0d: Master_Ref_Mark step %0.0f, bus period %0.1f NTU", i, dm, per));
+      // the mark is the global time at the SOF sample (HDS 10.13.5): only the rounding of the two marks is left
+      chk(dm - per <= 2.0 && per - dm <= 2.0, $sformatf("reference %0d: Master_Ref_Mark step %0.0f, bus period %0.1f NTU", i, dm, per));
       chk(r_cnt[i] == ((r_cnt[i-1] + 6'd1) & 6'd3), $sformatf("reference %0d: Cycle_Count %0d after %0d", i, r_cnt[i], r_cnt[i-1]));
     end
     chk(n100 >= nref - 2 && n101 >= nref - 3, $sformatf("0x100 %0d and 0x101 %0d frames in %0d basic cycles", n100, n101, nref));
@@ -190,6 +211,7 @@ module tb_sys_ttl2;
       rd(n, R_TTIRQ_RAW, v);
       chk(v[EV_DIS] == 1'b1, $sformatf("N%0d ttirq_raw %h: dis", n, v));
     end
+    drain_n2();
     repeat (3) @(posedge n0.o_tt_sync_mark);
     measure_cycle("after the wrap");
     chk(clk1[4] === 1'b1, "N1: qcs = 1 again");
@@ -203,12 +225,61 @@ module tb_sys_ttl2;
     end
     drain_n2();
     chk(ndisc == 1, $sformatf("%0d reference messages with Disc = 1, expected exactly 1", ndisc));
+`ifdef SAF_MASK_N
+    for (int n = 0; n < 3; n++) begin
+      rd(n, 16'h300, v);
+      chk({v[10], v[4]} === {1'((`SAF_MASK_N >> 12) & 1), 1'((`SAF_MASK_N >> 7) & 1)},
+          $sformatf("N%0d check enables read %h, not as written", n, v));
+      rd(n, 16'h30C, v);
+      chk(v[7] === 1'b0, $sformatf("N%0d e2e_err is %b in a clean run, expected 0", n, v[7]));
+      chk(v[12] === 1'b0, $sformatf("N%0d dup_cmp is %b in a clean run, expected 0", n, v[12]));
+    end
+`endif
     chk(nref - nref_a >= 5, $sformatf("%0d reference messages in phase B", nref - nref_a));
+    case_end();
+
+    // The offset of the global time may change between the acceptance of the reference message and its SOF. Master_Ref_Mark and
+    // Disc_Bit describe the same moment: a mark with the new offset has Disc = 1, otherwise the slaves take the step for a drift.
+    case_begin("SYS-C-43C", "level 2: sgt between the acceptance of a reference message and its SOF (BUG-660)");
+    for (int n = 0; n < 3; n++) n_apb_write(n, R_TTIRQ_RAW, 32'hFFFF);
+    nref_a = nref;
+    ndisc = 0;
+    n_apb_write(0, R_TT_GPRE, 32'h4000);
+    @(posedge n0.dut.w_tt_ref_frame_valid_can);
+    sgt_before_sof = 1'b0;
+    fork
+      n_apb_write(0, R_TT_CLK, 32'h8);
+      begin : see_order
+        @(posedge n0.dut.gen_tt.u_tt.i_tt_sgt_cmd_can or posedge n0.dut.gen_tt.u_tt.i_sof_sample_can);
+        sgt_before_sof = n0.dut.gen_tt.u_tt.i_tt_sgt_cmd_can & ~n0.dut.gen_tt.u_tt.i_sof_sample_can;
+      end
+    join
+    chk(sgt_before_sof, "sgt reached the time unit between the acceptance and the SOF");
+    measure_cycle("cycle after the late sgt");
+    chk(e1 >= -12 && e1 <= 12, $sformatf("N1 aligned by the reference message with the new time (difference %0d)", e1));
+    chk(e2 >= -12 && e2 <= 12, $sformatf("N2 aligned by the reference message with the new time (difference %0d)", e2));
+    chk(clk1[4] === 1'b0, "N1: qcs = 0 in the cycle after a discontinuity");
+    rd(1, R_TTIRQ_RAW, v);
+    chk(v[EV_DIS] == 1'b1 && v[EV_GTE] == 1'b0, $sformatf("N1 ttirq_raw %h: dis, no gte", v));
+    drain_n2();
+    repeat (3) @(posedge n0.o_tt_sync_mark);
+    #(600 * NTU_NS);
+    rd(1, R_TTIRQ_RAW, v);
+    chk(v[EV_GTE] == 1'b0, $sformatf("N1 ttirq_raw %h: no gte after three more reference messages", v));
+    drain_n2();
+    chk(nref - nref_a >= 4, $sformatf("%0d reference messages in phase C", nref - nref_a));
+    chk(ndisc == 1, $sformatf("%0d reference messages with Disc = 1 after one sgt, expected exactly 1", ndisc));
+    for (int i = nref_a; i < nref; i++) begin
+      per = (r_sof[i] - r_sof[i-1]) / NTU_NS;
+      dm  = real'(16'(r_mark[i] - r_mark[i-1]));
+      chk((dm - per <= 2.0 && per - dm <= 2.0) == (r_disc[i] === 1'b0),
+          $sformatf("reference %0d: mark step %0.0f, bus period %0.1f NTU, Disc %b", i, dm, per, r_disc[i]));
+    end
     case_end();
 
     if (errors == 0) $display("TB PASS: %0d checks, 0 errors", checks);
     else $display("TB FAIL: %0d checks, %0d errors", checks, errors);
     $finish;
   end
-  initial begin #(30 * 5010 * NTU_NS); $display("TB FAIL watchdog"); $finish; end
+  initial begin #(40 * 5010 * NTU_NS); $display("TB FAIL watchdog"); $finish; end
 endmodule

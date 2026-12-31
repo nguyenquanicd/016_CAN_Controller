@@ -85,6 +85,7 @@ module tb_bsp_frame_cosim;
     if (!$value$plusargs("TRACEFROM=%d", trace_from)) trace_from = 0;
     if (!$value$plusargs("TRACEFRAME=%d", trace_frame)) trace_frame = 0;
   end
+  int errors = 0, frames = 0;
   always @(posedge clk) if (sample && $test$plusargs("TRACE") && trace_n < 16 && (trace_frame == 0 || frames == trace_frame) && (drv_idx >= trace_from || (cap_on && cap_idx >= trace_from))) begin
     trace_n <= trace_n + 1;
     $display("  t=%0t drv=%0d cap=%0d state=%0d idx=%0d bus=%b can_tx=%b stuff=%b form=%b crc=%b dlc=%0d len=%0d rtr=%bbitv=%b rxbit=%b crc17=%b good=%b bad=%b", $time, drv_idx, cap_idx, dut.reg_fsm_bsp_current_state, dut.reg_field_idx, bus, can_tx, stuff_err_ev, form_err_ev, crc_err_ev, dut.reg_rx_dlc, dut.reg_data_len, dut.reg_rx_rtr, dut.w_rx_bit_valid, dut.w_rx_bit, dut.w_crc17, dut.reg_frame_good, dut.reg_crc_bad);
@@ -110,7 +111,6 @@ module tb_bsp_frame_cosim;
     return v;
   endfunction
 
-  int errors = 0, frames = 0;
   initial begin
     string vecfile;
     int fd, n;

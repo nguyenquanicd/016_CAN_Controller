@@ -986,6 +986,9 @@ module m_canfd_tt #(
         if (o_tt_ref_frame_valid_can) begin
           reg_ref_count_tx <= w_ref_count_nxt;
           reg_ref_disc_tx <= reg_disc_nxt;
+        end else if (reg_ref_hold && i_sof_sample_can) begin
+          // The frame engine takes mark and Disc_Bit again at the SOF of this message (BUG-660)
+          reg_ref_disc_tx <= reg_disc_nxt;
         end
         if ((PARA_CANFD_TT_EXTSYNC_EN == 32'd1) && i_tt_sgt_cmd_can) begin
           reg_global_offset <= i_gt_pre - reg_local_time;

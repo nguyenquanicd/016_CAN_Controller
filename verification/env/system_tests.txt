@@ -75,6 +75,8 @@ tb_sys_ttw,TT_EN_N=1
 # cfd_ttb_per with the time-triggered function built but switched off (BUG-657):
 tb_sys_rptbug,TT_EN_N=1
 tb_sys_ttl2,TT_EN_N=1,TT_L2_EN_N=1,TT_EXTSYNC_EN_N=1
+tb_sys_ttl2,TT_EN_N=1,TT_L2_EN_N=1,TT_EXTSYNC_EN_N=1,SAF_MASK_N=128
+tb_sys_ttl2,TT_EN_N=1,TT_L2_EN_N=1,TT_EXTSYNC_EN_N=1,SAF_MASK_N=4224,DCLS_HELD_N=1
 tb_sys_ttl2,TT_EN_N=1,TT_L2_EN_N=1,TT_EXTSYNC_EN_N=1,NTU_NUMCFG=65504,NTU_DENOM=8190,NTU_LDSDL=4
 # tb_sys_ttx0,TT_EN_N=1  -- removed 2026-12-05: debug copy of tb_sys_ttb with shortened waits (triage 2026-12-04, group D); file kept
 tb_sys_san,TT_EN_N=1,SAF_MASK_N=10240
