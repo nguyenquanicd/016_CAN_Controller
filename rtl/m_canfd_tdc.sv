@@ -41,6 +41,7 @@ module m_canfd_tdc #(
   // TDC status and error events
   output logic       o_tdc_active,
   output logic       o_tdc_bit_err,
+  output logic       o_tdc_err_rx,
   output logic       o_tdc_timeout,
   output logic [6:0] o_tdcv
 );
@@ -54,6 +55,7 @@ module m_canfd_tdc #(
   logic [6:0] reg_tdcv;
   logic reg_tdc_err_pending;
   logic reg_tdc_bit_err;
+  logic reg_tdc_err_rx;
   logic reg_tdc_timeout;
 
   logic [8:0] w_tdc_delay_tq;
@@ -119,6 +121,7 @@ module m_canfd_tdc #(
   assign w_ssp_mismatch = w_ssp_event & (w_tx_bit_hist_all[w_tdc_hist_idx] != i_rx_sync);
   assign o_tdcv = reg_tdcv;
   assign o_tdc_bit_err = reg_tdc_bit_err;
+  assign o_tdc_err_rx = reg_tdc_err_rx;
   assign o_tdc_timeout = reg_tdc_timeout;
 
   // Retain qualified Tx points and bits across the full legal SSP range.
@@ -174,13 +177,17 @@ module m_canfd_tdc #(
     end
   end
 
-  // Functional role: report SSP mismatches at the next primary sample point.
+  // Functional role: report SSP mismatches at the next primary sample point, with the level that was
+  // read at the first of them (BUG-650).
   always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_tdc_err
     if (!i_rst_n_can) begin
       reg_tdc_err_pending <= 1'b0;
       reg_tdc_bit_err <= 1'b0;
+      reg_tdc_err_rx <= 1'b1;
     end else begin
       reg_tdc_bit_err <= 1'b0;
+      if (w_ssp_mismatch && !reg_tdc_err_pending)
+        reg_tdc_err_rx <= i_rx_sync;
       if (i_tdc_measure_start) begin
         reg_tdc_err_pending <= 1'b0;
       end else begin

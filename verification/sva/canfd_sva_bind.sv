@@ -60,7 +60,7 @@
  *    inside it) and only for a configuration inside the documented ranges (no clamp, cfg_valid).
  *  - SVA-013: checked on the BTL lengths and position counter (no SEG1 lengthening while tx_dom, no change of the
  *    cell timing while no_resync).
- *  - SVA-016: cfd_srst busy lasts about two BUS clocks (shorter than one CAN clock), so the check uses a BUS-domain
+ *  - SVA-016: cfd_srst busy lasts about three BUS clocks (shorter than one CAN clock), so the check uses a BUS-domain
  *    window from the clock before busy rises to 8 BUS clocks after it falls. TEC, REC and o_can_tx/o_can_tx_b must
  *    be equal at both ends when the frame engine was idle during the whole window; with a frame on the bus they may
  *    legally change by protocol, then only "no counter cleared to 0 inside the window (bus-off excepted)" is
@@ -240,7 +240,7 @@ module canfd_sva_top #(
     else $error("SVA-029: o_saf_err low while a flag of cfd_saf_sts was set in the previous BUS clock");
 
   // SVA-016 (REQ-RESET-003): the soft reset keeps the configuration, the error counters and o_can_tx.
-  // cfd_srst busy is short (two BUS clocks on an idle node), so the check works on a window in the BUS domain: the
+  // cfd_srst busy is short (three BUS clocks on an idle node), so the check works on a window in the BUS domain: the
   // state of the BUS clock before busy rises is kept and compared 8 BUS clocks (3 CAN clocks) after busy falls.
   logic [CFG_W-1:0] s16_cfg, p16_cfg;
   logic [8:0]       s16_tec, p16_tec;
@@ -511,7 +511,8 @@ module canfd_sva_rxh (
   input logic [5:0]  pidx0, pidx1,
   input logic [31:0] nd0_set, nd1_set,
   input logic        flt_event, frame_pop,
-  input logic [2:0]  dsz0, dsz1, dszb
+  input logic [2:0]  dsz0, dsz1, dszb,
+  input logic        bad0, bad1        // index outside a smaller size: the FIFO is emptied (BUG-656), no element is stored
 );
   function automatic int unsigned words(input logic [2:0] c);
     case (c)
@@ -522,16 +523,16 @@ module canfd_sva_rxh (
   wire wr_ok = ram_req && ram_we && ram_ack && !ram_err;
   logic [31:0] a_last, a_prev, a_prev2, a_min, a_max, d_prev, d_last;
   int unsigned n_wr;
-  logic flt_pend, srst_q;
+  logic flt_pend, srst_q, bad0_q, bad1_q;
   logic [5:0] pidx0_q, pidx1_q;
   wire srst = srst_req || srst_busy;
-  wire c0 = (pidx0 != pidx0_q) && !srst_q;
-  wire c1 = (pidx1 != pidx1_q) && !srst_q;
+  wire c0 = (pidx0 != pidx0_q) && !srst_q && !bad0_q;
+  wire c1 = (pidx1 != pidx1_q) && !srst_q && !bad1_q;
   wire cb = (|nd0_set) || (|nd1_set);
   wire commit = c0 || c1 || cb;
   always_ff @(posedge clk or negedge rst_n) begin
-    if (!rst_n) begin pidx0_q <= '0; pidx1_q <= '0; srst_q <= 1'b0; end
-    else begin pidx0_q <= pidx0; pidx1_q <= pidx1; srst_q <= srst; end
+    if (!rst_n) begin pidx0_q <= '0; pidx1_q <= '0; srst_q <= 1'b0; bad0_q <= 1'b0; bad1_q <= 1'b0; end
+    else begin pidx0_q <= pidx0; pidx1_q <= pidx1; srst_q <= srst; bad0_q <= bad0; bad1_q <= bad1; end
   end
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
@@ -1001,10 +1002,14 @@ module canfd_sva_pwr (
   a_sva_027_hold_until_ack: assert property (@(posedge clk) disable iff (!rst_n) (wake_req && !wake_ack) |=> wake_req)
     else $error("SVA-027: o_wake_req fell before the wake acknowledge crossed back");
   a_sva_027_sleep_pend_wake: assert property (@(posedge clk) disable iff (!rst_n)
-      ((st == P_SLEEP_PEND) && wake_ev && !wake_ack) |=> ((st == P_WAKE_PEND) && wake_req))
+      ((st == P_SLEEP_PEND) && (ev_trcv || ev_frame)) |=> ((st == P_WAKE_PEND) && wake_req))
     else $error("SVA-027: wake event in SLEEP_PEND lost (state %0d, wake_req %0b)", st, wake_req);
+  // bus activity in SLEEP_PEND is the frame that the node still finishes (BUG-653)
+  a_sva_027_sleep_pend_bus: assert property (@(posedge clk) disable iff (!rst_n)
+      ((st == P_SLEEP_PEND) && ev_bus && !ev_trcv && !ev_frame) |=> (st != P_WAKE_PEND))
+    else $error("SVA-027: bus activity in SLEEP_PEND taken as a wake-up");
   a_sva_027_sleep_wake: assert property (@(posedge clk) disable iff (!rst_n)
-      ((st == P_SLEEP) && wake_ev && !wake_ack) |=> ((st == P_WAKE_PEND) && wake_req))
+      ((st == P_SLEEP) && wake_ev) |=> ((st == P_WAKE_PEND) && wake_req))
     else $error("SVA-027: wake event in SLEEP lost (state %0d, wake_req %0b)", st, wake_req);
 
   // ---- SVA-028 (REQ-PWR-008): o_clkc_stop_ack rises only with the request, INIT, an idle CAN domain (no frame, no
@@ -1026,7 +1031,7 @@ module canfd_sva_pwr (
     if (rst_n) begin
       if (wake_req && !wreq_q) begin cnt_027_req <= cnt_027_req + 1; $display("SVA-HIT %m 027_wake_req_rise t=%0t", $time); end
       if (wake_req && wake_ack) begin cnt_027_ack <= cnt_027_ack + 1; $display("SVA-HIT %m 027_ack_while_req t=%0t", $time); end
-      if ((st == P_SLEEP_PEND) && wake_ev) begin cnt_027_pend_ev <= cnt_027_pend_ev + 1; $display("SVA-HIT %m 027_ev_in_sleep_pend t=%0t", $time); end
+      if ((st == P_SLEEP_PEND) && (ev_trcv || ev_frame)) begin cnt_027_pend_ev <= cnt_027_pend_ev + 1; $display("SVA-HIT %m 027_ev_in_sleep_pend t=%0t", $time); end
       if ((st == P_SLEEP) && wake_ev) begin cnt_027_sleep_ev <= cnt_027_sleep_ev + 1; $display("SVA-HIT %m 027_ev_in_sleep t=%0t", $time); end
       if (clkc_stop_ack && !ack_q) begin cnt_028_rise <= cnt_028_rise + 1; $display("SVA-HIT %m 028_clkc_ack_rise t=%0t", $time); end
       if (!clkc_stop_ack && ack_q) begin cnt_028_fall <= cnt_028_fall + 1; $display("SVA-HIT %m 028_clkc_ack_fall req=%0b t=%0t", clk_stop_req, $time); end
@@ -1091,7 +1096,8 @@ bind m_canfd_rxh canfd_sva_rxh u_sva_rxh (
   .ram_req(o_rx_ram_req), .ram_we(o_rx_ram_we), .ram_ack(i_rx_ram_ack), .ram_err(i_rx_ram_err),
   .ram_addr(o_rx_ram_addr), .ram_wdata(o_rx_ram_wdata), .pidx0(o_cfd_rxf0_sts_pidx), .pidx1(o_cfd_rxf1_sts_pidx),
   .nd0_set(o_cfd_rxb_nd0_set), .nd1_set(o_cfd_rxb_nd1_set), .flt_event(o_cfd_rx_ram_flt_event),
-  .frame_pop(o_rx_frame_pop), .dsz0(i_cfd_esz_rxf0_dsz), .dsz1(i_cfd_esz_rxf1_dsz), .dszb(i_cfd_esz_rxb_dsz)
+  .frame_pop(o_rx_frame_pop), .dsz0(i_cfd_esz_rxf0_dsz), .dsz1(i_cfd_esz_rxf1_dsz), .dszb(i_cfd_esz_rxb_dsz),
+  .bad0(w_rxf0_idx_bad), .bad1(w_rxf1_idx_bad)
 );
 
 bind m_canfd_txh canfd_sva_txh #(.N(PARA_CANFD_TXBUF_MAX), .IW(LPARA_TXBUF_IDX_W)) u_sva_txh (

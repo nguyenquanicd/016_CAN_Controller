@@ -350,7 +350,10 @@ module m_canfd_txh #(
   logic [5:0] w_fifo_used_count;
   logic [5:0] w_fifo_free_count;
   logic [5:0] w_fifo_nxt_pidx;
-  logic w_fifo_new_req_valid;
+  // An index at or above the size (the size was made smaller) restarts at 0 (BUG-656)
+  logic [5:0] w_fifo_pidx_norm;
+  logic [5:0] w_fifo_gidx_norm;
+  logic w_txe_idx_bad;
   logic w_event_pop_valid;
   logic [5:0] w_event_pop_count;
   logic w_event_push;
@@ -498,8 +501,12 @@ module m_canfd_txh #(
     end
   endfunction
 
-  // Return Tx FIFO occupancy and the next put index from new requests.
-  function automatic logic [12:0] f_fifo_request_stats(
+  // Return the Tx FIFO free level, the occupancy and the next put index (BUG-655).
+  // FIFO: the put index follows the last new request in ring order, the free level counts the
+  // buffers without a request from the put index on. Queue: the put index stays while its buffer is
+  // free, then it moves to the lowest free buffer; every buffer without a request is free.
+  function automatic logic [17:0] f_fifo_request_stats(
+    input logic        i_qmode,
     input logic [5:0]  i_pidx,
     input logic [5:0]  i_ded_num,
     input logic [5:0]  i_fifo_num,
@@ -508,25 +515,70 @@ module m_canfd_txh #(
     input logic [31:0] i_req_prev);
     logic [5:0] w_used;
     logic [5:0] w_nxt_put;
-    logic w_new_req;
+    logic [5:0] w_free;
+    logic [5:0] w_pos;
+    logic [5:0] w_gap_pos;
+    logic [5:0] w_up_pos;
+    logic [5:0] w_lo_pos;
+    logic w_wrap;
+    logic w_put_busy;
+    logic w_gap_valid;
+    logic w_up_valid;
+    logic w_lo_valid;
     begin
       w_used = '0;
       w_nxt_put = i_pidx;
-      w_new_req = 1'b0;
+      w_free = i_fifo_num;
+      w_pos = '0;
+      w_gap_pos = '0;
+      w_up_pos = '0;
+      w_lo_pos = '0;
+      w_wrap = 1'b0;
+      w_put_busy = 1'b0;
+      w_gap_valid = 1'b0;
+      w_up_valid = 1'b0;
+      w_lo_valid = 1'b0;
       for (int unsigned w_idx = 0; w_idx < PARA_CANFD_TXBUF_MAX; w_idx++) begin
-        if ((w_idx >= 32'(i_ded_num)) &&
-            (w_idx < 32'(i_total_cfg)) && i_req_vec[w_idx]) begin
-          w_used = w_used + 6'd1;
-          if (!i_req_prev[w_idx]) begin
-            w_new_req = 1'b1;
-            // Guard above bounds this offset to 1..FIFO_NUM; only one wrap is possible.
-            w_nxt_put = ((w_idx - 32'(i_ded_num) + 32'd1) ==
-                         32'(i_fifo_num)) ? 6'd0 :
-                         6'(w_idx - 32'(i_ded_num) + 32'd1);
+        if ((w_idx >= 32'(i_ded_num)) && (w_idx < 32'(i_total_cfg))) begin
+          w_pos = 6'(w_idx - 32'(i_ded_num));
+          if (i_req_vec[w_idx]) begin
+            w_used = w_used + 6'd1;
+            if (w_pos == i_pidx)
+              w_put_busy = 1'b1;
+            // A new request below the old put index is later in the ring than one above it
+            if (!i_qmode && !i_req_prev[w_idx] && ((w_pos < i_pidx) || !w_wrap)) begin
+              w_nxt_put = ((w_pos + 6'd1) == i_fifo_num) ? 6'd0 : (w_pos + 6'd1);
+              w_wrap = (w_pos < i_pidx);
+            end
+          end else if (!w_gap_valid) begin
+            w_gap_valid = 1'b1;
+            w_gap_pos = w_pos;
           end
         end
       end
-      f_fifo_request_stats = {w_used, w_new_req, w_nxt_put};
+      if (i_qmode && w_put_busy && w_gap_valid)
+        w_nxt_put = w_gap_pos;
+      // First waiting buffer at or above the next put index, and the first one below it
+      for (int unsigned w_idx = 0; w_idx < PARA_CANFD_TXBUF_MAX; w_idx++) begin
+        if ((w_idx >= 32'(i_ded_num)) && (w_idx < 32'(i_total_cfg)) && i_req_vec[w_idx]) begin
+          w_pos = 6'(w_idx - 32'(i_ded_num));
+          if ((w_pos >= w_nxt_put) && !w_up_valid) begin
+            w_up_valid = 1'b1;
+            w_up_pos = w_pos;
+          end
+          if ((w_pos < w_nxt_put) && !w_lo_valid) begin
+            w_lo_valid = 1'b1;
+            w_lo_pos = w_pos;
+          end
+        end
+      end
+      casez ({i_qmode, w_up_valid, w_lo_valid})
+        3'b1??:  w_free = i_fifo_num - w_used;
+        3'b01?:  w_free = w_up_pos - w_nxt_put;
+        3'b001:  w_free = i_fifo_num - w_nxt_put + w_lo_pos;
+        default: w_free = i_fifo_num;
+      endcase
+      f_fifo_request_stats = {w_free, w_used, w_nxt_put};
     end
   endfunction
 
@@ -751,7 +803,7 @@ module m_canfd_txh #(
   always_comb begin : p_com_tx_req_scan
     logic [5:0] w_req_scan_result;
     logic [5:0] w_cancel_scan_result;
-    logic [12:0] w_fifo_stats_result;
+    logic [17:0] w_fifo_stats_result;
     logic [5:0] w_fifo_head_result;
     logic [5:0] w_tt_scan_result;
 
@@ -762,14 +814,14 @@ module m_canfd_txh #(
     w_cancel_scan_result = f_first_pending_cancel(w_req_eff, w_creq_eff);
     w_tt_scan_result = f_first_uncached_request(reg_tt_merge_mask & (w_req_eff | i_cfd_ttb_per_per),
                                                 reg_cache_valid);
-    w_fifo_stats_result = f_fifo_request_stats(reg_fifo_pidx, i_cfd_txb_cfg_ded_num,
-      i_cfd_txb_cfg_fifo_num, w_txb_total_cfg, i_cfd_txb_req_req, reg_req_prev);
-    w_fifo_head_result = f_fifo_head(reg_fifo_gidx, i_cfd_txb_cfg_fifo_num, i_cfd_txb_cfg_ded_num,
+    w_fifo_stats_result = f_fifo_request_stats(i_cfd_txb_cfg_qmode, w_fifo_pidx_norm,
+      i_cfd_txb_cfg_ded_num, i_cfd_txb_cfg_fifo_num, w_txb_total_cfg, i_cfd_txb_req_req, reg_req_prev);
+    w_fifo_head_result = f_fifo_head(w_fifo_gidx_norm, i_cfd_txb_cfg_fifo_num, i_cfd_txb_cfg_ded_num,
       w_req_eff);
     w_cancel_scan_valid = w_cancel_scan_result[5];
     w_cancel_scan_idx = LPARA_TXBUF_IDX_W'(w_cancel_scan_result[4:0]);
-    w_fifo_used_count = w_fifo_stats_result[12:7];
-    w_fifo_new_req_valid = w_fifo_stats_result[6];
+    w_fifo_free_count = w_fifo_stats_result[17:12];
+    w_fifo_used_count = w_fifo_stats_result[11:6];
     w_fifo_nxt_pidx = w_fifo_stats_result[5:0];
     w_fifo_head_valid = w_fifo_head_result[5];
     w_fifo_head_idx = LPARA_TXBUF_IDX_W'(w_fifo_head_result[4:0]);
@@ -1040,8 +1092,6 @@ module m_canfd_txh #(
 
   // Derive FIFO availability, Tx-result qualifiers and operation-specific range checks.
   always_comb begin : p_com_tx_checks
-    w_fifo_free_count = (i_cfd_txb_cfg_fifo_num > w_fifo_used_count) ?
-                        (i_cfd_txb_cfg_fifo_num - w_fifo_used_count) : 6'd0;
     // No new request is selected while the software reset is busy (it waits for an idle handler)
     w_tx_gate = i_cdc_ready_bus & ~i_srst_req_bus & ~i_srst_busy_bus & ~reg_srst_pend &
                 ~i_cfd_ctrl_init & ~i_cfd_ctrl_mon & ~i_cfd_ctrl_rest & ~i_cfd_sts_bus_off & i_tx_permit;
@@ -1189,14 +1239,22 @@ module m_canfd_txh #(
                         6'd0 : (i_cfd_txe_ack_ack_idx + 6'd1);
   end
 
-  // The put index follows each newly asserted FIFO-buffer request.
-  assign w_fifo_pidx_base = w_fifo_new_req_valid ? w_fifo_nxt_pidx : reg_fifo_pidx;
+  // An index that does not fit the configured size restarts at 0 (BUG-656)
+  assign w_fifo_pidx_norm = (reg_fifo_pidx < i_cfd_txb_cfg_fifo_num) ? reg_fifo_pidx : 6'd0;
+  assign w_fifo_gidx_norm = (reg_fifo_gidx < i_cfd_txb_cfg_fifo_num) ? reg_fifo_gidx : 6'd0;
+  // An index or a fill level outside the configured size empties the Tx event FIFO (BUG-656)
+  assign w_txe_idx_bad = (reg_txe_pidx >= i_cfd_txe_cfg_num) | (reg_txe_gidx >= i_cfd_txe_cfg_num) |
+                         (reg_txe_fill > i_cfd_txe_cfg_num);
+  // The put index follows the newly asserted FIFO-buffer requests.
+  assign w_fifo_pidx_base = w_fifo_nxt_pidx;
   // BUG-619: the get index moves over FIFO buffers without a request (HDS 10.12.8), so a buffer
   // that left the FIFO without success (cancel, retry limit, dar) and is requested again does not
   // overtake older requests
-  assign w_fifo_gidx_base = (~i_cfd_txb_cfg_qmode & w_fifo_head_valid &
-                             ~w_req_eff[5'(i_cfd_txb_cfg_ded_num + reg_fifo_gidx)]) ?
-                            (6'(w_fifo_head_idx) - i_cfd_txb_cfg_ded_num) : reg_fifo_gidx;
+  // An empty FIFO restarts at the put index, so that the next requests leave in ring order (BUG-655)
+  assign w_fifo_gidx_base = (~i_cfd_txb_cfg_qmode & (w_fifo_used_count == 6'd0)) ? w_fifo_pidx_base :
+                            (~i_cfd_txb_cfg_qmode & w_fifo_head_valid &
+                             ~w_req_eff[5'(i_cfd_txb_cfg_ded_num + w_fifo_gidx_norm)]) ?
+                            (6'(w_fifo_head_idx) - i_cfd_txb_cfg_ded_num) : w_fifo_gidx_norm;
 
   // The one-clock reset pulse is kept until the handler is idle, so that it is not lost when a
   // frame or a request is being handled at that clock (the reset waits for the frame to end).
@@ -1337,13 +1395,19 @@ module m_canfd_txh #(
       reg_txe_fill <= (w_event_pop_valid | w_event_push) ? w_txe_fill_nxt : reg_txe_fill;
       reg_fifo_pidx <= w_fifo_pidx_base;
       reg_fifo_gidx <= w_fifo_gidx_base;
+      if (w_txe_idx_bad) begin
+        reg_txe_pidx <= '0;
+        reg_txe_gidx <= '0;
+        reg_txe_fill <= '0;
+      end
 
       casez (reg_state)
         ENUM_STATE_IDLE: begin
           reg_late_cancel <= '0;
           casez ({(i_srst_req_bus | reg_srst_pend), (reg_active_tt_trigger & w_tt_active_expired),
                   (w_tt_trigger_pending & w_tt_pending_expired),
-                  w_cancel_scan_valid, w_req_scan_valid,
+                  // BUG-658: no header read starts while the software reset waits for this handler
+                  w_cancel_scan_valid, (w_req_scan_valid & ~i_srst_busy_bus),
                   (w_selected_valid & w_tx_gate)})
             6'b1?????: begin
               reg_cache_valid <= '0;

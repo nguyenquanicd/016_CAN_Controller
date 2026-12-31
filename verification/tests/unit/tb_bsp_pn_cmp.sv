@@ -31,7 +31,7 @@ module tb_bsp_pn_cmp;
   m_canfd_bsp dut (
     .i_clk_can(clk), .i_rst_n_can(rst_n), .i_cdc_ready_can(1'b1),
     .i_cfd_ctrl_init(1'b0), .i_cfd_ctrl_fdoe(1'b1), .i_cfd_ctrl_brse(1'b1), .i_cfd_ctrl_niso(1'b0),
-    .i_cfd_ctrl_pxd(1'b0), .i_cfd_ctrl_mon(1'b0), .i_pwr_silent(1'b1), .i_cfd_ctrl_rest(1'b0),
+    .i_cfd_ctrl_pxd(1'b0), .i_cfd_ctrl_mon(1'b0), .i_pwr_silent(1'b1), .i_pwr_reinteg(1'b0), .i_tdc_err_rx(1'b1), .i_cfd_ctrl_rest(1'b0),
     .i_cfd_ctrl_lbk_int(1'b0), .i_cfd_ctrl_lbk_ext(1'b0), .i_cfd_ctrl_dar(1'b0), .i_cfd_ctrl_tdc_ena(1'b0),
     .i_cfd_ctrl_ovl_en(1'b0), .i_cfd_dom_cfg_dom_lim(8'd0), .i_tx_permit(1'b1), .i_rx_frame_full_can(1'b0),
     .i_tx_timestamp_can(32'd0), .i_rx_timestamp_can(32'd0), .i_tx_result_ready_can(1'b1),

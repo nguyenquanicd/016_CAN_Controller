@@ -587,7 +587,7 @@
           "bits": "[14:8]",
           "type": "rw",
           "reset": "0x0",
-          "description": "TDC filter window: minimum allowed candidate SSP position. When tdcf is greater than tdco, the filter is enabled; dominant RX edges that would yield an SSP candidate earlier than tdcf are ignored during delay measurement. TDCF does not replace or clamp the measured delay.\n\nUsage: software writes this field only while INIT = 1 and CCE = 1; a write in another state is ignored.\n\nValues:\n0x00 to 0x7F represent 0 to 127 minimum time quanta.\n\nUnit: minimum time quanta.\n\nLimits: Filter behavior and SSP formation follow section 10.6.9."
+          "description": "TDC filter window: minimum allowed candidate SSP position. When tdcf is greater than tdco, the filter is enabled; dominant RX edges that would yield an SSP candidate earlier than tdcf are ignored during delay measurement. TDCF does not replace or clamp the measured delay.\n\nUsage: software writes this field only while INIT = 1 and CCE = 1; a write in another state is ignored.\n\nValues:\n0x00 to 0x7F represent 0 to 127 minimum time quanta.\n\nUnit: minimum time quanta.\n\nLimits: tdcf must not be larger than the smallest loop delay of the node plus tdco; with a larger value the measured delay is wrong. Filter behavior and SSP formation follow section 10.6.9."
         },
         {
           "name": "tdco",
@@ -720,7 +720,7 @@
           "bits": "[7:0]",
           "type": "ro",
           "reset": "0x0",
-          "description": "Receive error counter. Counts the errors of the receiver by the fault confinement rules; it saturates at 127.\n\nUsage: software reads it; hardware updates it, the value is a snapshot from the CAN domain.\n\nValues:\n0x0 to 0x7F counter value.\n\nUnit: count.\n\nLimits: The value is 0 to 127.."
+          "description": "Receive error counter. Counts the errors of the receiver by the fault confinement rules; it reads 127 while the internal counter is above 127 (rp = 1).\n\nUsage: software reads it; hardware updates it, the value is a snapshot from the CAN domain.\n\nValues:\n0x0 to 0x7F counter value.\n\nUnit: count.\n\nLimits: The value is 0 to 127.."
         },
         {
           "name": "tec",
@@ -2687,7 +2687,7 @@
           "bits": "[5:0]",
           "type": "ro",
           "reset": "0x0",
-          "description": "Tx FIFO free level. Number of free Tx buffers of the FIFO part.\n\nUsage: software reads it before it adds a message to the FIFO.\n\nValues:\n0x0 to 0x20 free buffers.\n\nUnit: buffers.\n\nLimits: The value is 0 to 32.."
+          "description": "Tx FIFO free level. FIFO: number of buffers without a request from pidx on, up to the first buffer that still waits. Queue: number of all buffers of the part without a request.\n\nUsage: software reads it before it adds a message to the FIFO.\n\nValues:\n0x0 to 0x20 free buffers.\n\nUnit: buffers.\n\nLimits: The value is 0 to 32.."
         },
         {
           "name": "gidx",
@@ -2701,7 +2701,7 @@
           "bits": "[15:11]",
           "type": "ro",
           "reset": "0x0",
-          "description": "Tx FIFO put index. The buffer that software fills next.\n\nUsage: software writes the next message at this index.\n\nValues:\n0x0 to 0x1F index.\n\nUnit: buffers.\n\nLimits: The value is below fifo_num of cfd_txb_cfg.."
+          "description": "Tx FIFO put index. The buffer that software fills next. FIFO: it stands after the last requested buffer in ring order, also after several requests in one write. Queue: a free buffer.\n\nUsage: software writes the next message at this index.\n\nValues:\n0x0 to 0x1F index.\n\nUnit: buffers.\n\nLimits: The value is below fifo_num of cfd_txb_cfg.."
         },
         {
           "name": "full",
@@ -3639,7 +3639,7 @@
           "bits": "[31:0]",
           "type": "rw",
           "reset": "0x0",
-          "description": "Periodic Tx buffers. Bit n = 1 makes Tx buffer n a periodic buffer: its request stays set and the buffer is sent at every active Tx trigger that points to it, without a new request; bit n = 0 is an event buffer (sent once per request in an arbitrating window).\n\nUsage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the TT registers are copied to the CAN domain with the configuration; software must keep the data of a periodic buffer valid before the time-triggered operation starts.\n\nValues:\n0x0 event buffer;\n0x1 periodic buffer.\n\nUnit: none.\n\nLimits: Bits above txbuf_max of cfd_feat1 stay 0.."
+          "description": "Periodic Tx buffers. Bit n = 1 makes Tx buffer n a periodic buffer: its request stays set and the buffer is sent at every active Tx trigger that points to it, without a new request; bit n = 0 is an event buffer (sent once per request in an arbitrating window). The register has no effect while the time-triggered mode is off (tt_mode 0 or 1) or not built.\n\nUsage: software writes it only while INIT = 1 and CCE = 1; a write in another state is ignored; the TT registers are copied to the CAN domain with the configuration; software must keep the data of a periodic buffer valid before the time-triggered operation starts.\n\nValues:\n0x0 event buffer;\n0x1 periodic buffer.\n\nUnit: none.\n\nLimits: Bits above txbuf_max of cfd_feat1 stay 0.."
         }
       ]
     },

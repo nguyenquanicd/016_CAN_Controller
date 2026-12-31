@@ -1,0 +1,45 @@
+# Parameter configurations beyond system_tests.txt, used by run_image.py (one build for each configuration).
+#   set  : <name>     : tests                      a named group of tests
+#   <id> : <defines>  : tests, sets, -test         a configuration (defines of can_node.sv) and the tests that run in it
+# Every test of a configuration is checked against expected values that follow the build defines.
+# "close" holds the functions that the unit tests do not reach in a system build: timeout counter, soft reset, wake-up,
+# transmit pause, clock stop, rejected timing and the measurement timeout of the delay compensation.
+set : close : tb_sys_cfgq tb_sys_tout tb_sys_srst tb_sys_rv
+def    :                                           : tb_sys_cfgq tb_sys_cfgx
+# --- configurations of system_tests.txt: the closing tests run there too
+lock   : SAF_LOCK_N=1                              : close
+saf_a  : SAF_MASK_N=2056                           : close
+saf_b  : SAF_MASK_N=2152                           : close
+saf_c  : SAF_MASK_N=2192                           : close tb_sys_clkm
+safev  : SAF_MASK_N=33                             : close
+ext32  : TS_EXT_N=1                                : close
+ext16  : TS_EXT_N=1 TS_W_N=16                      : close
+clkm   : SAF_MASK_N=2064                           : close
+dcls   : SAF_MASK_N=4096                           : close
+dclsh  : DCLS_HELD_N=1 SAF_MASK_N=4096             : close
+dma    : SAF_MASK_N=3072                           : close
+e2e    : SAF_MASK_N=128                            : close
+fsmc   : SAF_MASK_N=2112                           : close
+regp   : SAF_MASK_N=2052                           : close
+txcd   : SAF_MASK_N=2304                           : close
+noinj  : IRQ_INJ_N=0                               : close
+tt     : TT_EN_N=1                                 : close
+ttl2   : TT_EN_N=1 TT_L2_EN_N=1 TT_EXTSYNC_EN_N=1  : close tb_sys_ttr
+ttsan  : TT_EN_N=1 SAF_MASK_N=10240                : close tb_sys_ttr
+tttrg  : TT_EN_N=1 SAF_MASK_N=2560                 : close tb_sys_ttr
+tttxc  : TT_EN_N=1 SAF_MASK_N=2304                 : close tb_sys_ttr
+ram    : SAF_MASK_N=1                              : close
+# --- parameter values without a system build before; several independent options change together
+# off1..off4 remove options, the size values run over their legal range (HDS section 8)
+off1   : TXEVT_EN_N=0 DMA_HS_N=1 PN_NUM_N=1 TRIG_NUM_N=1 CELL_TYPE_N=1 RXHOLD_DEPTH_N=4 TXH_PIPE_N0=1 TXH_PIPE_N1=1 TXH_PIPE_N2=1 MRAM_AW_N=13  : tb_sys_cfgx close
+off2   : TRTX_EN_N=0 TS_EN_N=0 PN_EN_N=0 MRAM_AW_N=12 TXBUF_MAX_N=16 RXBUF_MAX_N=32 DATA_MAX_N=48                    : tb_sys_cfgx tb_sys_cfgq tb_sys_srst
+off3   : NISO_EN_N=0 RTR_EN_N=0 RED_EN_N=0 TOUT_EN_N=0 MRAM_AW_N=11 RXF_MAX_N=32 TXE_MAX_N=16 PN_NUM_N=2 DATA_MAX_N=32 : tb_sys_cfgx tb_sys_cfgq tb_sys_srst
+off4   : DMA_EN_N=0 RXFIFO_NUM_N=1 MRAM_AW_N=10 PN_NUM_N=8 DATA_MAX_N=24 TS_W_N=16                                   : tb_sys_cfgx tb_sys_cfgq tb_sys_srst
+cc     : FD_EN_N=0 NISO_EN_N=0 TDC_EN_N=0 DATA_MAX_N=8 MRAM_AW_N=9 PN_NUM_N=3 RXBUF_MAX_N=0                          : tb_sys_cfgx tb_sys_cfgq tb_sys_srst
+min    : FD_EN_N=0 NISO_EN_N=0 RTR_EN_N=0 TDC_EN_N=0 TXEVT_EN_N=0 TRTX_EN_N=0 TS_EN_N=0 TOUT_EN_N=0 DMA_EN_N=0 PN_EN_N=0 RED_EN_N=0 IRQ_INJ_N=0 RXFIFO_NUM_N=1 RXBUF_MAX_N=0 TXBUF_MAX_N=4 MRAM_AW_N=10 DATA_MAX_N=8 : tb_sys_cfgx tb_sys_cfgq tb_sys_srst
+ext    : NISO_EN_N=0 TRTX_EN_N=0 TS_W_N=16 TOUT_EN_N=0 DMA_EN_N=0 RED_EN_N=0 IRQ_INJ_N=0 RXFIFO_NUM_N=1 MRAM_AW_N=8 RXBUF_MAX_N=1 TXBUF_MAX_N=1 RXF_MAX_N=2 TXE_MAX_N=1 DATA_MAX_N=12 PN_NUM_N=8 RXHOLD_DEPTH_N=8 TXH_PIPE_N0=2 TXH_PIPE_N1=2 TXH_PIPE_N2=2 : tb_sys_cfgx tb_sys_cfgq tb_sys_srst
+d16    : DATA_MAX_N=16 PN_NUM_N=5 TT_EN_N=1 TRIG_NUM_N=64                                                            : tb_sys_cfgx tb_sys_cfgq tb_sys_srst
+d20    : DATA_MAX_N=20 PN_NUM_N=6 TT_EN_N=1 TT_L2_EN_N=1                                                             : tb_sys_cfgx tb_sys_cfgq tb_sys_srst
+lvl1   : SAF_LEVEL_N=1 SAF_AUTO_N=2                                                                                  : tb_sys_saflvl close
+lvl2   : SAF_LEVEL_N=2                                                                                               : tb_sys_saflvl close
+all    : PN_NUM_N=7 SAF_MASK_N=16383 TT_EN_N=1 TT_L2_EN_N=1 TT_EXTSYNC_EN_N=1                                                   : close

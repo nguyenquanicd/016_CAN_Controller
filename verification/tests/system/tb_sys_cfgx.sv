@@ -54,8 +54,8 @@ module tb_sys_cfgx;
                                        1'(`PN_EN_N), 1'(`DMA_EN_N), 1'(`TOUT_EN_N), 1'(`TS_EXT_N), (`TS_W_N == 32) ? 1'b1 : 1'b0,
                                        1'(`TS_EN_N), 1'(`TRTX_EN_N), 1'(`TXEVT_EN_N), 1'(`TDC_EN_N), 1'(`RTR_EN_N),
                                        1'(`NISO_EN_N), 1'(`FD_EN_N)};
-  // cfd_feat1 without the safety bits: mram_aw, pn_num, trig_num (default 16), rxbuf_max, txbuf_max
-  localparam logic [27:0] FEAT1_EXP = {4'(`MRAM_AW_N), 4'(`PN_NUM_N), 7'd16, 7'(`RXBUF_MAX_N), 6'(`TXBUF_MAX_N)};
+  // cfd_feat1 without the safety bits: mram_aw, pn_num, trig_num, rxbuf_max, txbuf_max
+  localparam logic [27:0] FEAT1_EXP = {4'(`MRAM_AW_N), 4'(`PN_NUM_N), 7'(`TRIG_NUM_N), 7'(`RXBUF_MAX_N), 6'(`TXBUF_MAX_N)};
   // the Message RAM map of can_node.sv (same expressions; hierarchical parameter references are avoided)
   localparam int TXB_BASE = (`MRAM_AW_N < 10) ? 16'h080 : 16'h200, TXE_BASE = (`MRAM_AW_N < 10) ? 16'h0C0 : 16'h300;
   localparam int TX_WORDS = 2 + `DATA_MAX_N / 4, RXF0_NUM = (`RXF_MAX_N < 16) ? `RXF_MAX_N : 16;

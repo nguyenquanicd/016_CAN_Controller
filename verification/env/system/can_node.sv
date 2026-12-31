@@ -100,6 +100,18 @@
 `ifndef SAF_LEVEL_N
 `define SAF_LEVEL_N 0
 `endif
+`ifndef SAF_AUTO_N
+`define SAF_AUTO_N 0
+`endif
+`ifndef DMA_HS_N
+`define DMA_HS_N 0
+`endif
+`ifndef TRIG_NUM_N
+`define TRIG_NUM_N 16
+`endif
+`ifndef CELL_TYPE_N
+`define CELL_TYPE_N 0
+`endif
 // One CAN node of the system testbench (section 15.5): the DUT m_canfd_top, its own clocks and reset, an APB driver
 // with the software flows of section 11.2, and a message RAM model. A test calls the tasks of the node by hierarchical
 // name. All times are in ns.
@@ -124,7 +136,14 @@ module can_node #(
   logic clk_bus = 0, clk_can = 0, rst_n_bus = 0, rst_n_can = 0;
   logic bus_clk_en = 1'b1;           // a test clears it to stop the BUS clock (the clock stops at a low level)
   always #5 if (bus_clk_en | clk_bus) clk_bus = ~clk_bus;
-  always #(CAN_HALF_NS) clk_can = ~clk_can;
+  // +CAN_HALF_N<node>=<ns> replaces the parameter at run time, so that tests with other clock offsets share one build
+  real can_half = rt_half();
+  function automatic real rt_half();
+    real r;
+    if (!$value$plusargs($sformatf("CAN_HALF_N%0d=%%f", NODE_ID), r)) r = CAN_HALF_NS;
+    return r;
+  endfunction
+  always #(can_half) clk_can = ~clk_can;
 
   // ---- APB
   logic        psel = 0, penable = 0, pwrite = 0;
@@ -172,7 +191,9 @@ module can_node #(
                   .PARA_CANFD_PN_EN(`PN_EN_N), .PARA_CANFD_PN_NUM(`PN_NUM_N), .PARA_CANFD_RED_EN(`RED_EN_N),
                   .PARA_CANFD_MRAM_AW(`MRAM_AW_N), .PARA_CANFD_RXFIFO_NUM(`RXFIFO_NUM_N), .PARA_CANFD_RXBUF_MAX(`RXBUF_MAX_N),
                   .PARA_CANFD_TXBUF_MAX(`TXBUF_MAX_N), .PARA_CANFD_RXHOLD_DEPTH(`RXHOLD_DEPTH_N), .PARA_CANFD_RXF_MAX(`RXF_MAX_N),
-                  .PARA_CANFD_TXE_MAX(`TXE_MAX_N), .PARA_CANFD_DATA_MAX(`DATA_MAX_N), .PARA_CANFD_SAF_LEVEL(SAF_LEVEL)) dut (
+                  .PARA_CANFD_TXE_MAX(`TXE_MAX_N), .PARA_CANFD_DATA_MAX(`DATA_MAX_N), .PARA_CANFD_SAF_LEVEL(SAF_LEVEL),
+                  .PARA_CANFD_SAF_AUTO_MASK(`SAF_AUTO_N), .PARA_CANFD_DMA_HS(`DMA_HS_N), .PARA_CANFD_TRIG_NUM(`TRIG_NUM_N),
+                  .PARA_CANFD_CELL_TYPE(`CELL_TYPE_N)) dut (
     .i_clk_can(clk_can), .i_clk_bus(clk_bus), .i_rst_n_can(rst_n_can), .i_rst_n_bus(rst_n_bus),
     .i_apb_psel(psel), .i_apb_penable(penable), .i_apb_pwrite(pwrite), .i_apb_paddr(paddr),
     .i_apb_pwdata(pwdata), .i_apb_pstrb(4'hF), .i_apb_pprot(3'd0),
@@ -227,25 +248,40 @@ module can_node #(
   end
 
   // ---- APB driver
-  task automatic apb_write(input logic [15:0] addr, input logic [31:0] data);
+  // One process of the node drives the bus. apb_write and apb_read only hand over a request and wait for its end: a simulator that
+  // copies a task into every call would otherwise repeat the whole bus sequence, for three nodes, at each access of a test.
+  // Requests of parallel processes of a test are served one after the other.
+  int          rq_n = 0, dn_n = 0;      // number of requests and of finished accesses
+  logic        rq_we;
+  logic [15:0] rq_addr;
+  logic [31:0] rq_wdata, rq_rdata;
+  initial forever begin
+    while (rq_n == dn_n) @(rq_n);
     @(posedge clk_bus);
-    #1 psel = 1; pwrite = 1; paddr = addr; pwdata = data; penable = 0;
+    #1 psel = 1; pwrite = rq_we; paddr = rq_addr; penable = 0;
+    if (rq_we) pwdata = rq_wdata;
     @(posedge clk_bus);
     #1 penable = 1;
     @(posedge clk_bus);
     while (!pready) @(posedge clk_bus);
+    rq_rdata = prdata;
     #1 psel = 0; penable = 0; pwrite = 0;
+    dn_n++;
+  end
+
+  task automatic apb_write(input logic [15:0] addr, input logic [31:0] data);
+    while (rq_n != dn_n) @(dn_n);
+    rq_we = 1; rq_addr = addr; rq_wdata = data;
+    rq_n++;
+    while (rq_n != dn_n) @(dn_n);
   endtask
 
   task automatic apb_read(input logic [15:0] addr, output logic [31:0] data);
-    @(posedge clk_bus);
-    #1 psel = 1; pwrite = 0; paddr = addr; penable = 0;
-    @(posedge clk_bus);
-    #1 penable = 1;
-    @(posedge clk_bus);
-    while (!pready) @(posedge clk_bus);
-    data = prdata;
-    #1 psel = 0; penable = 0;
+    while (rq_n != dn_n) @(dn_n);
+    rq_we = 0; rq_addr = addr;
+    rq_n++;
+    while (rq_n != dn_n) @(dn_n);
+    data = rq_rdata;
   endtask
 
   // ---- register addresses (byte) and fields
@@ -293,7 +329,22 @@ module can_node #(
   // Nominal timing of 500 kbit/s on a 40 MHz CAN clock: m = 1, 80 tq of 25 ns, sample point 87.5 %.
   // Data timing 2 Mbit/s (20 tq, sample point 80 %) or 5 Mbit/s (8 tq, sample point 75 %).
   // opts: bit 6 fdoe, 7 brse, 8 niso, 9 pxd, 10 dar, 11 tdc_ena, 2 mon, 3 rest, 4 lbk_int, 5 lbk_ext, 12 efbi
+  // configure hands over to one process of the node, for the same reason as the bus access
+  int          cf_n = 0, cf_dn = 0, cf_mbit;
+  logic [31:0] cf_opts;
+  logic [7:0]  cf_tdco;
+  initial forever begin
+    while (cf_n == cf_dn) @(cf_n);
+    configure_seq(cf_opts, cf_mbit, cf_tdco);
+    cf_dn++;
+  end
   task automatic configure(input logic [31:0] opts, input int data_mbit, input logic [7:0] tdco);
+    while (cf_n != cf_dn) @(cf_dn);
+    cf_opts = opts; cf_mbit = data_mbit; cf_tdco = tdco;
+    cf_n++;
+    while (cf_n != cf_dn) @(cf_dn);
+  endtask
+  task automatic configure_seq(input logic [31:0] opts, input int data_mbit, input logic [7:0] tdco);
     logic [31:0] r;
     ctrl_opts = opts;
     apb_read(A_VER, r);

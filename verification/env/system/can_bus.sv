@@ -18,24 +18,35 @@ module can_bus #(
   input  logic rxd0, rxd1, rxd2, // force the receive pin of one node dominant (a fault seen by that node only)
   output logic bus_level
 );
+  // +BUS_D<n>=<ns> replaces the parameter D<n> at run time, so that tests with other line delays share one build
+  function automatic int rt_delay(input int n, input int def);
+    int d;
+    if (!$value$plusargs($sformatf("BUS_D%0d=%%d", n), d)) d = def;
+    return d;
+  endfunction
+  int d0 = rt_delay(0, D0), d1 = rt_delay(1, D1), d2 = rt_delay(2, D2), d3 = rt_delay(3, D3);
   wire tx0_d, tx1_d, tx2_d;
-  assign #(D0) tx0_d = tx0;
-  assign #(D1) tx1_d = tx1;
-  assign #(D2) tx2_d = tx2;
+  assign #(d0) tx0_d = tx0;
+  assign #(d1) tx1_d = tx1;
+  assign #(d2) tx2_d = tx2;
   wire tx3_d;
-  assign #(D3) tx3_d = tx3;
+  assign #(d3) tx3_d = tx3;
   wire bus = ((tx0_d & tx1_d & tx2_d & tx3_d) | inj_rec) & ~inj_dom;
   assign bus_level = bus;
-  assign #(D0) rx0 = bus & ~rxd0;
-  assign #(D1) rx1 = bus & ~rxd1;
-  assign #(D2) rx2 = bus & ~rxd2;
-  assign #(D3) rx3 = bus;
+  assign #(d0) rx0 = bus & ~rxd0;
+  assign #(d1) rx1 = bus & ~rxd1;
+  assign #(d2) rx2 = bus & ~rxd2;
+  assign #(d3) rx3 = bus;
 
   // Passive ISO bus monitor (always on): timing, frame coding, error and overload frames; see can_bus_monitor.sv
-  localparam int D_MAX01 = (D0 > D1) ? D0 : D1;
-  localparam int D_MAX23 = (D2 > D3) ? D2 : D3;
-  localparam int D_MAX = (D_MAX01 > D_MAX23) ? D_MAX01 : D_MAX23;
-  can_bus_monitor #(.D_MAX(D_MAX)) mon (.bus(bus), .inj_dom(inj_dom), .inj_rec(inj_rec), .rxd0(rxd0), .rxd1(rxd1), .rxd2(rxd2));
+  can_bus_monitor mon (.bus(bus), .inj_dom(inj_dom), .inj_rec(inj_rec), .rxd0(rxd0), .rxd1(rxd1), .rxd2(rxd2));
+
+  initial begin                      // the largest line delay is part of the edge tolerance of the monitor
+    if (d0 > mon.d_max) mon.d_max = d0;
+    if (d1 > mon.d_max) mon.d_max = d1;
+    if (d2 > mon.d_max) mon.d_max = d2;
+    if (d3 > mon.d_max) mon.d_max = d3;
+  end
 
   // ---- edge recorder: frames are separated by at least 9 recessive nominal bits (18 us at 500 kbit/s)
   // frame_count counts every frame of the run without limit; the edge arrays keep the last MAX_FRAMES frames and are

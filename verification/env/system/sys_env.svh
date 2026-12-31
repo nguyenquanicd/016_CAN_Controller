@@ -77,9 +77,9 @@
   endfunction
   initial begin
     real dmax;
-    dmax = abs_dev(`CAN_HALF_N0);
-    if (abs_dev(`CAN_HALF_N1) > dmax) dmax = abs_dev(`CAN_HALF_N1);
-    if (abs_dev(`CAN_HALF_N2) > dmax) dmax = abs_dev(`CAN_HALF_N2);
+    dmax = abs_dev(n0.can_half);
+    if (abs_dev(n1.can_half) > dmax) dmax = abs_dev(n1.can_half);
+    if (abs_dev(n2.can_half) > dmax) dmax = abs_dev(n2.can_half);
     bus.mon.cfg_clock(dmax);
   end
 

@@ -98,6 +98,7 @@ module m_canfd_bsp #(
   input  wire                            i_cfd_ctrl_pxd,
   input  wire                            i_cfd_ctrl_mon,
   input  wire                            i_pwr_silent,
+  input  wire                            i_pwr_reinteg,
   input  wire                            i_cfd_ctrl_rest,
   input  wire                            i_cfd_ctrl_lbk_int,
   input  wire                            i_cfd_ctrl_lbk_ext,
@@ -129,6 +130,7 @@ module m_canfd_bsp #(
   // TDC feedback
   input  wire                            i_tdc_active,
   input  wire                            i_tdc_bit_err,
+  input  wire                            i_tdc_err_rx,
 
   // Tx frame bundle
   // Per REQ-MSG-021, BSP ignores reserved metadata words 2/3 and header bits.
@@ -475,6 +477,9 @@ module m_canfd_bsp #(
   logic w_arb_loss;
   logic w_tx_bit_err;
   logic w_flag_bit_err;
+  logic w_ovl_bit_err;
+  logic w_err_phase_data;
+  logic w_err_rx_level;
   logic w_tx_exception2;
   logic w_form_err;
   logic w_del_form_err;
@@ -699,8 +704,8 @@ module m_canfd_bsp #(
     case (reg_fsm_bsp_current_state)
       ENUM_ST_SOF, ENUM_ST_ID_A, ENUM_ST_RTR1, ENUM_ST_IDE, ENUM_ST_ID_B,
       ENUM_ST_RTR2, ENUM_ST_FDF, ENUM_ST_R0, ENUM_ST_RES, ENUM_ST_BRS,
-      ENUM_ST_ESI, ENUM_ST_DLC, ENUM_ST_DATA, ENUM_ST_SBC, ENUM_ST_CRC,
-      ENUM_ST_CRC_DEL, ENUM_ST_ACK, ENUM_ST_ACK_DEL, ENUM_ST_EOF:
+      ENUM_ST_ESI, ENUM_ST_DLC, ENUM_ST_DATA, ENUM_ST_FIX_PRE, ENUM_ST_SBC, ENUM_ST_FIX,
+      ENUM_ST_CRC, ENUM_ST_CRC_DEL, ENUM_ST_ACK, ENUM_ST_ACK_DEL, ENUM_ST_EOF:
         w_frame_active = 1'b1;
       default: w_frame_active = 1'b0;
     endcase
@@ -823,9 +828,12 @@ module m_canfd_bsp #(
 
   // Pack Rx metadata words and the fixed word-4 payload offset. Word 0: ESI, XTD, RTR, identifier.
   // Word 1: FDF bit 21, BRS bit 20, DLC bits 19..16. Word 2: timestamp. Word 3: zero.
+  // A Classic frame has no BRS and no ESI; the registers then keep the bits of the last FD frame.
   assign o_rx_frame_can = {reg_rx_payload, 32'd0, reg_rx_timestamp,
-                           10'd0, reg_rx_frame_fd, reg_rx_frame_brs, reg_rx_dlc, 16'd0,
-                           reg_rx_frame_esi, reg_rx_frame_xtd, reg_rx_frame_rtr, reg_rx_id};
+                           10'd0, reg_rx_frame_fd, (reg_rx_frame_brs & reg_rx_frame_fd),
+                           reg_rx_dlc, 16'd0,
+                           (reg_rx_frame_esi & reg_rx_frame_fd), reg_rx_frame_xtd, reg_rx_frame_rtr,
+                           reg_rx_id};
 
   // Drive timing, status, CAN pin and TDC qualification outputs.
   always_comb begin : p_com_outputs
@@ -871,7 +879,7 @@ module m_canfd_bsp #(
                      ~i_timing_cfg_valid | i_btl_cfg_fix_event |
                      (reg_fsm_bsp_current_state == ENUM_ST_INTEG);
     o_sts_rfdf = reg_rx_frame_fd;
-    // BRS and ESI of the last stored frame (BUG-113)
+    // BRS and ESI of the last received FD frame (BUG-113, BUG-647)
     o_sts_rbrs = reg_rx_frame_brs;
     o_sts_resi = reg_rx_frame_esi;
     o_sts_pxe = reg_sts_pxe;
@@ -991,12 +999,15 @@ module m_canfd_bsp #(
 
   // Detect recessive bus samples that contradict an active error/overload flag.
   // An overload flag is always dominant (BUG-108, BUG-115). A flag that is not on the bus (sleep,
-  // restart, bus monitoring mode) is read internally as sent, ISO 11898-1 6.6.20 (BUG-118, BUG-126)
-  assign w_flag_internal = i_pwr_silent | i_cfd_ctrl_mon;
+  // restart, bus monitoring mode) is read internally as sent, ISO 11898-1 6.6.20 (BUG-118, BUG-126).
+  // A bus-off node sends nothing either.
+  assign w_flag_internal = i_pwr_silent | i_cfd_ctrl_mon | i_bus_off;
   assign w_flag_bit_err = i_sample & ~w_flag_internal &
                           (((reg_fsm_bsp_current_state == ENUM_ST_ERR_FLAG) & ~reg_err_passive) |
                            (reg_fsm_bsp_current_state == ENUM_ST_OVL)) &
                           w_rx_wire_bit;
+  // A bit error of the overload flag is a new error, also after a frame with an error (BUG-644)
+  assign w_ovl_bit_err = w_flag_bit_err & (reg_fsm_bsp_current_state == ENUM_ST_OVL);
 
   // Apply the arbitration stuff-error exception only to its specified wire condition.
   assign w_tx_exception2 = reg_tx_role & w_stuff_err & w_arb_field &
@@ -1009,11 +1020,13 @@ module m_canfd_bsp #(
                           (reg_err_del_count != 4'd0) &
                           (reg_err_del_count < 4'(LPARA_ERR_DEL_LAST));
   // A violated fixed stuff bit is a form error (ISO 6.6.13.3.1); it carries no valid destuffed bit.
+  // After a CRC error the bits between the CRC delimiter and the error flag are not checked
+  // (ISO 11898-1:2024 6.6.21.3.1, BUG-643).
   assign w_form_err = w_del_form_err |
                       (i_sample &
                       ((w_rx_bit_valid &
                         ((((reg_fsm_bsp_current_state == ENUM_ST_CRC_DEL) |
-                           ((reg_fsm_bsp_current_state == ENUM_ST_ACK_DEL) &
+                           ((reg_fsm_bsp_current_state == ENUM_ST_ACK_DEL) & ~reg_crc_bad &
                             ~(w_ack_tol_en & reg_ack_dom_seen))) &
                           ~w_rx_bit) |
                          ((reg_fsm_bsp_current_state == ENUM_ST_EOF) &
@@ -1024,15 +1037,26 @@ module m_canfd_bsp #(
                           w_rx_bit & ((PARA_CANFD_FD_EN != 32'd1) |
                                        ~i_cfd_ctrl_fdoe)))) |
                        w_rx_fixed_err));
-  // Any error starts an error flag; a protocol exception is not an error
+  // Any error starts an error flag at the next bit, also a bit error in the own active error or
+  // overload flag (ISO 11898-1:2024 6.6.21.3.1, BUG-645); a protocol exception is not an error
   assign w_err_detect = ~w_pxe_event &
                           (w_stuff_err | w_form_err | w_ack_err |
-                           w_tx_bit_err | i_tdc_bit_err);
+                           w_tx_bit_err | i_tdc_bit_err | w_flag_bit_err);
   // Only the first error of a frame is captured
   assign w_err_first = w_err_detect & ~reg_err_seen;
   // ISO 11898-1:2024 6.6.21.3.1: an error detected in the data phase returns the bit time to
   // nominal before the error flag; m_canfd_btl applies it to the rest of the bit (F-16)
-  assign o_rate_err_nom = w_err_detect & i_data_phase;
+  // The restart after a wake-up also leaves the data phase of a frame that was only listened to.
+  assign o_rate_err_nom = (w_err_detect | i_pwr_reinteg) & i_data_phase;
+  // Phase of the bit in which an error is found (BUG-646). m_canfd_btl changes the rate at the sample
+  // point itself: the CRC delimiter still belongs to the data phase and the BRS bit to the
+  // arbitration phase; a TDC error always belongs to the data phase. The CRC error of a receiver
+  // belongs to the phase of its frame (BUG-110).
+  assign w_err_phase_data = i_tdc_bit_err |
+                            ((w_crc_flag_start |
+                              (reg_fsm_bsp_current_state == ENUM_ST_CRC_DEL)) ?
+                             (reg_frame_fd & reg_frame_brs) :
+                             (i_data_phase & (reg_fsm_bsp_current_state != ENUM_ST_BRS)));
   // The CRC error of a receiver starts its error flag without an error event of the frame engine:
   // Classic after the ACK delimiter (first EOF bit), FD three bit times after the CRC delimiter.
   assign w_crc_flag_start = ~w_err_detect & reg_crc_bad & w_frame_step &
@@ -1095,8 +1119,10 @@ module m_canfd_bsp #(
   // Request an overload frame while the Rx path is full, at most twice in a row. The request is
   // taken before the transmit point of the first intermission bit, so that the flag starts with
   // this bit (ISO 6.6.21.3.2, BUG-638); the full flag then counts the frame that has just ended.
+  // A node whose flag is not on the bus cannot delay the next frame: it makes no request (BUG-649).
   assign w_ovl_req = (reg_fsm_bsp_current_state == ENUM_ST_INTERM) & reg_ovl_win & ~i_tx_point &
-                     i_cfd_ctrl_ovl_en & i_rx_frame_full_can &
+                     i_cfd_ctrl_ovl_en & i_rx_frame_full_can & ~w_flag_internal &
+                     ~i_cfd_ctrl_rest &
                      (reg_ovl_req_count < 4'(LPARA_OVL_REQ_MAX));
 
   // Advance the frame engine through fields, intermission and error signaling.
@@ -1330,8 +1356,14 @@ module m_canfd_bsp #(
           w_bsp_field_nxt = ENUM_ST_OVL;
       end
       ENUM_ST_BUS_OFF: begin
-        if (!i_bus_off && !i_cfd_ctrl_init)
-          w_bsp_field_nxt = ENUM_ST_INTEG;
+        // ISO 11898-1:2024 6.6.7.5: the last occurrence of 11 recessive bits is also the idle
+        // condition, so the bus is idle (BUG-648). INIT that comes at the end of the recovery starts
+        // a new integration.
+        casez ({i_bus_off, (i_cfd_ctrl_init | ~i_cdc_ready_can)})
+          2'b1?:   w_bsp_field_nxt = ENUM_ST_BUS_OFF;
+          2'b01:   w_bsp_field_nxt = ENUM_ST_INTEG;
+          default: w_bsp_field_nxt = ENUM_ST_IDLE;
+        endcase
       end
       default: w_bsp_field_nxt = ENUM_ST_INTEG;
     endcase
@@ -1341,8 +1373,9 @@ module m_canfd_bsp #(
   // arrives here only after the frame, BUG-635; a safety stop arrives at once): the node
   // re-integrates after INIT (ISO 6.6.7.5) and must not resume the rest of the frame when INIT is
   // released.
-  // A rejected timing tuple keeps the node in integration like INIT (REQ-ERR-005, BUG-117)
-  assign w_hold_integ = (i_cfd_ctrl_init | ~i_cdc_ready_can | ~i_timing_cfg_valid) &
+  // A rejected timing tuple keeps the node in integration like INIT (REQ-ERR-005, BUG-117), and the
+  // transceiver start-up time after a wake-up does the same (REQ-PWR-006, BUG-652)
+  assign w_hold_integ = (i_cfd_ctrl_init | ~i_cdc_ready_can | ~i_timing_cfg_valid | i_pwr_reinteg) &
                         (reg_fsm_bsp_current_state != ENUM_ST_BUS_OFF) & ~w_abandon_wait;
   // Restricted operation sends no error and no overload flag: the condition is a protocol
   // exception, the node sends recessive bits and re-integrates (ISO 11898-1 6.6.17.2, 6.6.19)
@@ -1485,7 +1518,8 @@ module m_canfd_bsp #(
     if (!i_rst_n_can) begin
       reg_tx_buf_valid <= 1'b0;
     end else begin
-      if (w_arb_loss || w_init_abandon || (reg_tx_role && (w_err_detect || w_tx_end_good)) ||
+      if (w_arb_loss || w_init_abandon ||
+          (reg_tx_role && ((w_err_detect && w_frame_active) || w_tx_end_good)) ||
           w_tx_trigger_expire_pending || w_tt_ref_expire)
         reg_tx_buf_valid <= 1'b0;
       else if (w_tx_accept)
@@ -1540,7 +1574,8 @@ module m_canfd_bsp #(
         4'b0001: reg_rx_store_en <= 1'b0;
         default: reg_rx_store_en <= reg_rx_store_en;
       endcase
-      if (w_err_detect && reg_tx_role)
+      // Only an error inside the own frame fails it: an error in a later overload frame does not
+      if (w_err_detect && reg_tx_role && w_frame_active)
         reg_tx_fail_pending <= 1'b1;
       else if (w_init_abandon || w_tx_fail_result || w_tx_join || w_tx_start)
         reg_tx_fail_pending <= 1'b0;
@@ -1709,7 +1744,7 @@ module m_canfd_bsp #(
         reg_crc_bad <= 1'b1;
       else if (w_rx_sof_start || w_tx_start)
         reg_crc_bad <= 1'b0;
-      if (w_err_detect)
+      if (w_err_detect || w_crc_flag_start)
         reg_err_seen <= 1'b1;
       else if (w_rx_sof_start || w_tx_start)
         reg_err_seen <= 1'b0;
@@ -1750,10 +1785,13 @@ module m_canfd_bsp #(
     end else begin
       if (w_rx_store_end) begin
         reg_rx_frame_fd <= reg_frame_fd;
-        reg_rx_frame_brs <= reg_frame_brs;
         reg_rx_frame_xtd <= reg_tx_role ? reg_tx_xtd : reg_rx_xtd;
         reg_rx_frame_rtr <= reg_tx_role ? reg_tx_rtr : (reg_rx_rtr & ~reg_frame_fd);
-        reg_rx_frame_esi <= reg_tx_role ? (i_err_passive | reg_tx_esi) : reg_rx_esi;
+        // Only an FD frame has BRS and ESI: a Classic frame keeps the last values (BUG-647)
+        if (reg_frame_fd) begin
+          reg_rx_frame_brs <= reg_frame_brs;
+          reg_rx_frame_esi <= reg_tx_role ? (i_err_passive | reg_tx_esi) : reg_rx_esi;
+        end
       end
     end
   end
@@ -1904,7 +1942,7 @@ module m_canfd_bsp #(
   assign w_del_sample = (reg_fsm_bsp_current_state == ENUM_ST_ERR_DEL) & i_sample;
 
   // Count only consecutive recessive samples in the error delimiter. A new delimiter counts from 0
-  // (BUG-104); rules 2 and 6 follow only an error flag (BUG-114).
+  // (BUG-104); rule 2 follows only an error flag (BUG-114).
   always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_err_del
     if (!i_rst_n_can) begin
       reg_err_del_count <= 4'd0;
@@ -1962,7 +2000,9 @@ module m_canfd_bsp #(
   // ISO 11898-1:2024 6.6.7.5: the count starts when the bus re-integration starts, so it stays
   // cleared while INIT or the clock domain crossing holds the state INTEG.
   // ISO 11898-1:2024 6.6.7.5, third reset condition: a synchronizing edge restarts the count.
-  assign w_idle_restart = (w_bo_recover &
+  // The restart after a wake-up clears the count too: its hold can be one clock long (BUG-652).
+  assign w_idle_restart = i_pwr_reinteg |
+                          (w_bo_recover &
                            (~reg_bo_recover_d |
                             (i_sample & w_rx_wire_bit &
                              (reg_idle_count == 4'(LPARA_IDLE_BITS - 32'd1))))) |
@@ -1984,6 +2024,10 @@ module m_canfd_bsp #(
     end else begin
       if (w_idle_restart || (i_sample && !w_rx_wire_bit))
         reg_idle_count <= 4'd0;
+      else if ((reg_fsm_bsp_current_state == ENUM_ST_BUS_OFF) &&
+               (w_fsm_bsp_nxt_state == ENUM_ST_IDLE))
+        // The recovery ends with 11 recessive bits: a transmission may start at once
+        reg_idle_count <= 4'(LPARA_IDLE_BITS);
       else if (i_sample && (reg_idle_count < 4'(LPARA_IDLE_BITS)))
         reg_idle_count <= $bits(reg_idle_count)'(reg_idle_count + 4'd1);
       reg_bo_recover_d <= w_bo_recover;
@@ -2133,6 +2177,9 @@ module m_canfd_bsp #(
     end
   end
 
+  // Level read in the wrong bit: with the TDC the level at the secondary sample point (BUG-650)
+  assign w_err_rx_level = i_tdc_bit_err ? i_tdc_err_rx : w_rx_wire_bit;
+
   // Capture the first error of a frame with its phase and code.
   // The CRC error flag of a receiver is captured as code 6, in dlec for an FD frame with BRS
   // (BUG-110)
@@ -2142,16 +2189,18 @@ module m_canfd_bsp #(
       reg_err_phase_data <= 1'b0;
       reg_err_code <= 3'd0;
     end else begin
-      reg_err_start <= w_err_first | w_del_form_err | (w_crc_flag_start & ~reg_err_seen);
-      if (w_err_first || w_del_form_err || (w_crc_flag_start && !reg_err_seen)) begin
-        reg_err_phase_data <= w_crc_flag_start ? (reg_frame_fd & reg_frame_brs) : i_data_phase;
-        // Read recessive = bit0 error (5), read dominant = bit1 error (4)
-        casez ({w_stuff_err, w_form_err, w_ack_err,
-                w_tx_bit_err | i_tdc_bit_err})
+      reg_err_start <= w_err_first | w_del_form_err | w_ovl_bit_err |
+                       (w_crc_flag_start & ~reg_err_seen);
+      if (w_err_first || w_del_form_err || w_ovl_bit_err ||
+          (w_crc_flag_start && !reg_err_seen)) begin
+        reg_err_phase_data <= w_err_phase_data;
+        // A node that reads back another level than it sent reports the bit error, not the form error
+        // of the same bit (BUG-642). Read recessive = bit0 error (5), read dominant = bit1 error (4)
+        casez ({w_stuff_err, (w_tx_bit_err | i_tdc_bit_err | w_flag_bit_err), w_form_err, w_ack_err})
           4'b1???: reg_err_code <= 3'b001;
-          4'b01??: reg_err_code <= 3'b010;
-          4'b001?: reg_err_code <= 3'b011;
-          4'b0001: reg_err_code <= w_rx_wire_bit ? 3'b101 : 3'b100;
+          4'b01??: reg_err_code <= w_err_rx_level ? 3'b101 : 3'b100;
+          4'b001?: reg_err_code <= 3'b010;
+          4'b0001: reg_err_code <= 3'b011;
           default: reg_err_code <= 3'b110;
         endcase
       end
@@ -2165,7 +2214,7 @@ module m_canfd_bsp #(
   assign w_psv_ack_flag = reg_tx_passive_ack_pending & i_sample &
                           (reg_fsm_bsp_current_state == ENUM_ST_ERR_FLAG);
   // Count a transmit error at once, or at the end of the passive flag of an ACK error
-  assign w_tx_err_cnt_ev = ((w_err_first | w_del_form_err) & reg_tx_role &
+  assign w_tx_err_cnt_ev = ((w_err_first | w_del_form_err) & reg_tx_role & ~w_flag_bit_err &
                             ~(i_err_passive & w_ack_err) & ~w_tx_exception2) |
                            (w_psv_ack_flag & w_flag_done &
                             (reg_tx_passive_ack_dom_seen | ~w_rx_wire_bit));
@@ -2205,9 +2254,9 @@ module m_canfd_bsp #(
 
   // The own frame is delivered to the Rx path in the loopback modes.
   assign w_lbk_store = w_tx_end_good & reg_tx_role & (i_cfd_ctrl_lbk_int | i_cfd_ctrl_lbk_ext);
-  // Dominant sample in the delimiter of an error flag: rules 2 and 6 (HDS 10.8.3) apply after an
-  // error flag only (BUG-114).
-  assign w_del_dom = w_del_sample & ~reg_del_after_ovl & ~w_rx_wire_bit;
+  // Dominant sample in the delimiter (HDS 10.8.3): rule 6 applies after every active flag
+  // (BUG-641), rule 2 only after an error flag (BUG-114).
+  assign w_del_dom = w_del_sample & ~w_rx_wire_bit;
 
   // Emit one-cycle EML/IRQ events.
   always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_events
@@ -2230,15 +2279,17 @@ module m_canfd_bsp #(
       reg_evt_pxe <= 1'b0;
       reg_evt_dom_to <= 1'b0;
     end else begin
-      // A silent node (sleep, restart) delivers nothing to the Rx path
+      // A silent node (sleep, restart) delivers no frame to the Rx path; its error counter still
+      // follows the good frames (HDS 10.8.3 rule 8, BUG-651)
       reg_rx_frame_valid_can <= (w_rx_end_good & ~i_pwr_silent) | w_lbk_store;
-      reg_evt_rx_success <= (w_rx_ok_good & ~i_pwr_silent) | w_lbk_store;
+      reg_evt_rx_success <= w_rx_ok_good | w_lbk_store;
       reg_evt_tx_success <= w_res_good;
       // The CRC error counts once, when it starts the error flag; an error that comes first counts
-      // by itself (ISO 11898-1 8.1.4.2 a)
-      reg_evt_rx_err <= ~reg_tx_role & (w_err_detect | w_crc_flag_start);
+      // by itself (ISO 11898-1 8.1.4.2 a). A bit error in the own flag counts only by rule 5.
+      reg_evt_rx_err <= ~reg_tx_role & ((w_err_detect & ~w_flag_bit_err) | w_crc_flag_start);
       reg_evt_tx_err_count <= w_tx_err_cnt_ev;
-      reg_evt_rx_dom_after_flag <= w_del_dom & ~reg_err_del_first_seen & ~reg_tx_role;
+      reg_evt_rx_dom_after_flag <= w_del_dom & ~reg_del_after_ovl & ~reg_err_del_first_seen &
+                                   ~reg_tx_role;
       reg_evt_tx_bit_err_flag <= w_flag_bit_err & reg_tx_role;
       reg_evt_rx_bit_err_flag <= w_flag_bit_err & ~reg_tx_role;
       reg_evt_tx_dom_seq8 <= w_del_dom & (reg_del_dom_count == 3'(LPARA_DOM_SEQ_LAST)) &
@@ -2257,14 +2308,14 @@ module m_canfd_bsp #(
     end
   end
 
-  // Count the dominant samples in a row after an error flag, modulo 8; the count restarts in every
+  // Count the dominant samples in a row after an active flag, modulo 8; the count restarts in every
   // delimiter (BUG-125).
   always_ff @(posedge i_clk_can, negedge i_rst_n_can) begin : p_ff_del_dom
     if (!i_rst_n_can) begin
       reg_del_dom_count <= 3'd0;
     end else begin
       if ((reg_fsm_bsp_current_state != ENUM_ST_ERR_DEL) ||
-          (i_sample && !reg_del_after_ovl && w_rx_wire_bit))
+          (i_sample && w_rx_wire_bit))
         reg_del_dom_count <= 3'd0;
       else if (w_del_dom)
         reg_del_dom_count <= $bits(reg_del_dom_count)'(reg_del_dom_count + 3'd1);

@@ -319,6 +319,8 @@ module m_canfd_rxh #(
   logic [5:0] reg_rxf1_gidx;
   logic [5:0] reg_rxf1_pidx;
   logic [6:0] reg_rxf1_fill;
+  logic w_rxf0_idx_bad;
+  logic w_rxf1_idx_bad;
   logic reg_ram_req;
   logic reg_ram_we;
   logic [31:0] reg_ram_addr;
@@ -542,6 +544,14 @@ module m_canfd_rxh #(
     end
   end
 
+  // An index or a fill level outside the configured size empties the Rx FIFO: the size was made
+  // smaller (BUG-656)
+  assign w_rxf0_idx_bad = ({1'b0, reg_rxf0_gidx} >= i_cfd_rxf0_cfg_num) |
+                          ({1'b0, reg_rxf0_pidx} >= i_cfd_rxf0_cfg_num) |
+                          (reg_rxf0_fill > i_cfd_rxf0_cfg_num);
+  assign w_rxf1_idx_bad = ({1'b0, reg_rxf1_gidx} >= i_cfd_rxf1_cfg_num) |
+                          ({1'b0, reg_rxf1_pidx} >= i_cfd_rxf1_cfg_num) |
+                          (reg_rxf1_fill > i_cfd_rxf1_cfg_num);
   // The event leaves the module from its flop.
   assign o_e2e_event_bus = reg_e2e_event_bus;
 
@@ -763,6 +773,17 @@ module m_canfd_rxh #(
       reg_srst_nd_clr <= 1'b0;
       reg_drain_ovr <= 1'b0;
 
+      if (w_rxf0_idx_bad) begin
+        reg_rxf0_gidx <= '0;
+        reg_rxf0_pidx <= '0;
+        reg_rxf0_fill <= '0;
+      end
+      if (w_rxf1_idx_bad) begin
+        reg_rxf1_gidx <= '0;
+        reg_rxf1_pidx <= '0;
+        reg_rxf1_fill <= '0;
+      end
+
       casez (reg_state)
         ENUM_STATE_IDLE: begin
           reg_ram_req <= 1'b0;
@@ -787,14 +808,14 @@ module m_canfd_rxh #(
             end
             5'b01???: begin
               if (({1'b0, i_cfd_rxf0_ack_ack_idx} < i_cfd_rxf0_cfg_num) &&
-                  !(w_ack0_count > reg_rxf0_fill)) begin
+                  !(w_ack0_count > reg_rxf0_fill) && !w_rxf0_idx_bad) begin
                 reg_rxf0_gidx <= f_index_inc(i_cfd_rxf0_ack_ack_idx, i_cfd_rxf0_cfg_num);
                 reg_rxf0_fill <= reg_rxf0_fill - w_ack0_count;
               end
             end
             5'b001??: begin
               if (({1'b0, i_cfd_rxf1_ack_ack_idx} < i_cfd_rxf1_cfg_num) &&
-                  !(w_ack1_count > reg_rxf1_fill)) begin
+                  !(w_ack1_count > reg_rxf1_fill) && !w_rxf1_idx_bad) begin
                 reg_rxf1_gidx <= f_index_inc(i_cfd_rxf1_ack_ack_idx, i_cfd_rxf1_cfg_num);
                 reg_rxf1_fill <= reg_rxf1_fill - w_ack1_count;
               end

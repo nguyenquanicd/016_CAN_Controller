@@ -71,9 +71,9 @@ module tb_sys_srst;
 
     case_begin("SYS-C-20", "all raw flags after the software reset (BUG-633)");
     n_apb_write(1, 16'h38, 32'hFFFF_FFFF); #2000; n_apb_write(1, 16'h38, 32'h0); #2000;
-    rd(1, R_IRQ, v); chk(v === 32'hFFFF_FFFF, $sformatf("cfd_irq_raw %h after the injection of all flags (set-up)", v));
+    rd(1, R_IRQ, v); chk(v === (`IRQ_INJ_N ? 32'hFFFF_FFFF : 32'h0), $sformatf("cfd_irq_raw %h after the injection of all flags (no effect when PARA_CANFD_IRQ_INJ_EN = 0)", v));
     soft_reset(1); #2000;
-    rd(1, R_IRQ, v); chk(v === 32'h7F5F_0000, $sformatf("cfd_irq_raw %h after the reset, expected 7F5F0000", v));
+    rd(1, R_IRQ, v); chk(v === (`IRQ_INJ_N ? 32'h7F5F_0000 : 32'h0), $sformatf("cfd_irq_raw %h after the reset, expected 7F5F0000, or 0 without injection", v));
     n_apb_write(1, R_IRQ, 32'hFFFF_FFFF);
     case_end();
 

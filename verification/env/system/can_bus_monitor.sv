@@ -28,6 +28,7 @@ module can_bus_monitor #(
   input wire bus,
   input wire inj_dom, inj_rec, rxd0, rxd1, rxd2
 );
+  int d_max = D_MAX;                       // the bus model raises it to its largest run-time delay
   import can_iso_pkg::*;
 
   // ---- timing configuration
@@ -371,7 +372,7 @@ module can_bus_monitor #(
 
   function automatic void edge_check(input real te, input real e);
     real tol, ae;
-    tol = (dphase ? (1.0 * tq_ns) : (3.0 * tq_ns + 2.0 * D_MAX)) + 2.0 + clk_dev * (te - anchor);
+    tol = (dphase ? (1.0 * tq_ns) : (3.0 * tq_ns + 2.0 * d_max)) + 2.0 + clk_dev * (te - anchor);
     ae = (e < 0.0) ? -e : e;
     n_edges_chk++;
     if (dphase) begin if (ae > max_e_dat) max_e_dat = ae; end
@@ -405,12 +406,13 @@ module can_bus_monitor #(
       end
       default: begin
         e = te - bs;
-        if (e > tbit / 2.0) e = e - tbit;         // never: samples before te were processed
+        // e is at most tsp (the samples before te were processed): an edge between the bit start and the sample point has a
+        // positive phase error also behind the middle of the bit (7.3.5.2), an edge after the sample point a negative one
         if (tr_on()) $display("BUSMON TRACE edge t=%0.1f level=%b e=%0.1f st=%s last_sample=%b synced=%b", te, nl, e, mst.name(), last_sample, synced);
         // a dominant run that contains a detected violation holds an error or overload flag: at least 6 nominal bits
         if (nl && mst == M_EF && ef_dom_tv && !ef_dur_done) begin
           ef_dur_done = 1;
-          if (te - t_fall < 6.0 * tn - (3.0 * tq_ns + 2.0 * D_MAX + 2.0 + clk_dev * 6.0 * tn))
+          if (te - t_fall < 6.0 * tn - (3.0 * tq_ns + 2.0 * d_max + 2.0 + clk_dev * 6.0 * tn))
             report($sformatf("dominant run of %0.1f ns holds the error (at least a 6-bit flag of %0.1f ns at the nominal rate expected)",
                              te - t_fall, 6.0 * tn), 1, 1);
         end

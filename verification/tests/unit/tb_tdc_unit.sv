@@ -18,6 +18,8 @@ module tb_tdc_unit;
   logic rx_sync;
   logic active, bit_err, timeout;
   logic [6:0] tdcv;
+  logic [6:0] tdcf = 0;
+  logic err_rx, err_lvl = 0;
   logic min_tq_tick = 0;
   int ph = 0;
   always @(posedge clk) begin ph <= (ph == M - 1) ? 0 : ph + 1; min_tq_tick <= (ph == M - 2) || (M == 1); end
@@ -34,11 +36,11 @@ module tb_tdc_unit;
 `endif
     .i_sample(sample), .i_rx_sync(rx_sync), .i_tx_point(tx_point), .i_tx_bit(tx_bit),
     .i_tdc_frame_active(frame_active), .i_tdc_measure_start(meas_start),
-    .i_cfd_tdc_tdco(8'(TDCO)), .i_cfd_tdc_tdcf(7'd0),
-    .o_tdc_active(active), .o_tdc_bit_err(bit_err), .o_tdc_timeout(timeout), .o_tdcv(tdcv));
+    .i_cfd_tdc_tdco(8'(TDCO)), .i_cfd_tdc_tdcf(tdcf),
+    .o_tdc_active(active), .o_tdc_bit_err(bit_err), .o_tdc_err_rx(err_rx), .o_tdc_timeout(timeout), .o_tdcv(tdcv));
 
   int errors = 0, n_err = 0;
-  always @(posedge clk) if (bit_err) n_err <= n_err + 1;
+  always @(posedge clk) if (bit_err) begin n_err <= n_err + 1; if (n_err == 0) err_lvl <= err_rx; end
 
   task automatic check(input string n, input logic ok);
     if (!ok) begin errors++; $display("FAIL %s", n); end else $display("PASS %s", n);
@@ -63,20 +65,33 @@ module tb_tdc_unit;
     for (int i = 0; i < 12; i++) send(i[0] ^ i[1], 0);
     repeat (40) @(posedge clk);
     check($sformatf("undisturbed stream: %0d bit errors", n_err), n_err == 0);
-    // flip the echo for the bit window that contains the SSP of one bit
-    n_err = 0;
-    for (int i = 0; i < 4; i++) send(i[0], 0);
-    begin
-      logic b; b = 1;
+    // flip the echo for the bit window that contains the SSP of one bit, for a recessive and a dominant bit; the level
+    // read there is reported (BUG-650)
+    for (int q = 0; q < 2; q++) begin
+      logic b; b = (q == 0);
+      n_err = 0;
+      for (int i = 0; i < 4; i++) send(i[0] ^ ~b, 0);
       tx_bit = b; tx_point = 1; wire_tx = b; @(posedge clk); tx_point = 0;
       repeat (DELAY + TDCO - 2) @(posedge clk);
       flip = 1; repeat (3) @(posedge clk); flip = 0;        // three clocks around the SSP
       sample = 1; @(posedge clk); sample = 0;
       repeat (BIT) @(posedge clk);
+      for (int i = 0; i < 6; i++) send(i[0], 0);
+      repeat (60) @(posedge clk);
+      check($sformatf("echo of a %0d bit flipped at the SSP: %0d bit errors, level read %0d", b, n_err, err_lvl), n_err >= 1 && err_lvl == ~b);
     end
-    for (int i = 0; i < 6; i++) send(i[0], 0);
-    repeat (60) @(posedge clk);
-    check($sformatf("echo flipped at the SSP: %0d bit errors", n_err), n_err >= 1);
+    // filter window of DEC-083 (kept 2026-12-30): a level held through the threshold completes the measurement there,
+    // a pulse that ends before it does not
+    frame_active = 0; wire_tx = 1; repeat (300) @(posedge clk);
+    tdcf = 7'(DELAY + TDCO + 30);
+    wire_tx = 0; meas_start = 1; @(posedge clk); meas_start = 0;
+    repeat (140) @(posedge clk);
+    check($sformatf("tdcf %0d, level held: tdcv = %0d (%0d)", tdcf, tdcv, DELAY + 30), tdcv >= DELAY + 29 && tdcv <= DELAY + 31);
+    wire_tx = 1; repeat (300) @(posedge clk);
+    wire_tx = 0; meas_start = 1; @(posedge clk); meas_start = 0;
+    repeat (10) @(posedge clk); wire_tx = 1; repeat (40) @(posedge clk); wire_tx = 0;
+    repeat (100) @(posedge clk);
+    check($sformatf("tdcf %0d, early pulse: tdcv = %0d (%0d)", tdcf, tdcv, DELAY + 51), tdcv >= DELAY + 50 && tdcv <= DELAY + 52);
     $display("TB %s (%0d errors)", errors == 0 ? "PASS" : "FAIL", errors);
     $finish;
   end

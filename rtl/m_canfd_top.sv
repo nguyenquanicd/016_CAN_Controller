@@ -360,6 +360,7 @@ module m_canfd_top #(
   logic w_ready_bus;
   logic w_soft_rst_busy_bus;
   logic w_pwr_silent;
+  logic w_pwr_reinteg;
   logic [3:0] w_wksrc_lvl_bus;
   logic [3:0] reg_wksrc_lvl_d_bus;
   logic [3:0] w_wksrc_we_bus;
@@ -479,6 +480,7 @@ module m_canfd_top #(
   logic w_cfg_fix_hold;
   logic w_tdc_active;
   logic w_tdc_bit_err;
+  logic w_tdc_err_rx;
   logic w_tdc_timeout;
   logic [6:0] w_tdcv;
   logic w_tx_frame_ready_can;
@@ -1513,6 +1515,7 @@ module m_canfd_top #(
         .i_cfd_tdc_tdcf      (w_cfg_can[99:93]),
         .o_tdc_active        (w_tdc_active),
         .o_tdc_bit_err       (w_tdc_bit_err),
+        .o_tdc_err_rx        (w_tdc_err_rx),
         .o_tdc_timeout       (w_tdc_timeout),
         .o_tdcv              (w_tdcv)
       );
@@ -1528,6 +1531,7 @@ module m_canfd_top #(
       // Outputs of the absent compensation.
       assign w_tdc_active = '0;
       assign w_tdc_bit_err = '0;
+      assign w_tdc_err_rx = 1'b1;
       assign w_tdc_timeout = '0;
       assign w_tdcv = '0;
     end
@@ -1606,6 +1610,7 @@ module m_canfd_top #(
     .i_cfd_ctrl_pxd              (w_cfg_can[9]),
     .i_cfd_ctrl_mon              (w_cfg_can[6]),
     .i_pwr_silent                (w_pwr_silent),
+    .i_pwr_reinteg               (w_pwr_reinteg),
     .i_cfd_ctrl_rest             (w_cfg_can[10]),
     .i_cfd_ctrl_lbk_int          (w_cfg_can[5]),
     .i_cfd_ctrl_lbk_ext          (w_cfg_can[4]),
@@ -1631,6 +1636,7 @@ module m_canfd_top #(
     .i_btl_cfg_fix_event         (w_cfg_fix_event),
     .i_tdc_active                (w_tdc_active),
     .i_tdc_bit_err               (w_tdc_bit_err),
+    .i_tdc_err_rx                (w_tdc_err_rx),
     .i_tx_frame_valid_can        (w_tx_frame_valid_can),
     .i_tx_frame_can              (w_tx_frame_can),
     .i_tx_trigger_tag_valid_can  (w_tx_trigger_tag_valid_can),
@@ -1806,6 +1812,7 @@ module m_canfd_top #(
         .i_x_cfg_can_9 (w_cfg_can[9]),
         .i_x_cfg_can_6 (w_cfg_can[6]),
         .i_x_pwr_silent (w_pwr_silent),
+        .i_x_pwr_reinteg (w_pwr_reinteg),
         .i_x_cfg_can_10 (w_cfg_can[10]),
         .i_x_cfg_can_5 (w_cfg_can[5]),
         .i_x_cfg_can_4 (w_cfg_can[4]),
@@ -1838,6 +1845,7 @@ module m_canfd_top #(
         .i_m_cfg_fix_hold (w_cfg_fix_hold),
         .i_m_tdc_active (w_tdc_active),
         .i_m_tdc_bit_err (w_tdc_bit_err),
+        .i_m_tdc_err_rx (w_tdc_err_rx),
         .i_m_tdc_timeout (w_tdc_timeout),
         .i_m_tdcv (w_tdcv),
         .i_m_tx_frame_ready_can (w_tx_frame_ready_can),
@@ -2074,7 +2082,9 @@ module m_canfd_top #(
     .i_cfd_txe_cfg_num           (w_cfd_txe_cfg_num),
     .i_cfd_txe_cfg_start         (w_cfd_txe_cfg_start),
     .i_cfd_txb_req_req           (w_cfd_txb_req_req),
-    .i_cfd_ttb_per_per           (w_cfd_ttb_per_per),
+    // BUG-657: a periodic buffer exists only while the TT function is built and active (REQ-TT-009)
+    .i_cfd_ttb_per_per           (w_cfd_ttb_per_per &
+                                  {32{(PARA_CANFD_TT_EN != 32'd0) & w_cfd_tt_cfg_tt_mode[1]}}),
     .i_cfd_txb_cancel_creq       (w_cfd_txb_cancel_creq),
     .i_cfd_txb_trtx_conf         (w_cfd_txb_trtx_conf),
     .i_cfd_txb_done_done         (w_cfd_txb_done_done),
@@ -2663,6 +2673,7 @@ module m_canfd_top #(
     .o_tx_permit        (w_tx_permit),
     .o_sleep            (w_sleep),
     .o_silent           (w_pwr_silent),
+    .o_reinteg          (w_pwr_reinteg),
     .o_wake_req         (w_wake_req),
     .o_wake_pend        (w_wake_pend),
     .o_wake_src_bus     (w_wake_src_bus),
@@ -3018,7 +3029,8 @@ module m_canfd_top #(
     .i_cfd_sts_act                  (w_sts_bus[14:13]),
     .i_cfd_ecnt_rp                  (w_sts_bus[36]),
     .i_cfd_ecnt_tec                 (w_sts_bus[28:20]),
-    .i_cfd_ecnt_rec                 (w_sts_bus[36:29]),
+    // BUG-654: the register shows at most 127; rp tells that the counter is at 128 or more
+    .i_cfd_ecnt_rec                 ({1'b0, (w_sts_bus[35:29] | {7{w_sts_bus[36]}})}),
     .i_cfd_lec_dlec                 (w_sts_bus[42:40]),
     .i_cfd_lec_lec                  (w_sts_bus[39:37]),
     .o_cfd_wake_trcv_dly            (w_cfd_wake_trcv_dly),

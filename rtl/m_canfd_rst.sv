@@ -19,7 +19,8 @@ module m_canfd_rst #(
   localparam logic [31:0] LPARA_RST_SYNC_TYPE_2 = 32'd2,
   localparam logic [31:0] LPARA_SRESET_IDLE = 32'd0,
   localparam logic [31:0] LPARA_SRESET_DRAIN = 32'd1,
-  localparam logic [31:0] LPARA_SRESET_PULSE = 32'd2
+  localparam logic [31:0] LPARA_SRESET_PULSE = 32'd2,
+  localparam logic [31:0] LPARA_SRESET_CLEAR = 32'd3
 ) (
   // CAN clock and reset domain
   input  wire  i_clk_can,
@@ -123,7 +124,8 @@ module m_canfd_rst #(
     end
   end
 
-  // Drain BUS-side work, pulse the selected handler reset, then return to the idle state.
+  // Drain BUS-side work, pulse the selected handler reset, wait for the CSR clear, then return to
+  // the idle state.
   always_ff @(posedge i_clk_bus, negedge o_rst_n_bus) begin : p_ff_srst_fsm
     if (!o_rst_n_bus) begin
       reg_srst_state <= 2'(LPARA_SRESET_IDLE);
@@ -138,9 +140,13 @@ module m_canfd_rst #(
             reg_srst_state <= 2'(LPARA_SRESET_PULSE);
         end
         2'(LPARA_SRESET_PULSE): begin
+          reg_srst_state <= 2'(LPARA_SRESET_CLEAR);
+        end
+        2'(LPARA_SRESET_CLEAR): begin
+          // The handlers clear the CSR bits in this clock: busy falls when they read 0 (BUG-658)
           reg_srst_state <= 2'(LPARA_SRESET_IDLE);
         end
-        default: begin   // COV: unused state code 3
+        default: begin
           reg_srst_state <= 2'(LPARA_SRESET_IDLE);
         end
       endcase

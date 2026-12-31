@@ -37,7 +37,7 @@ module tb_bsp_rand;
   m_canfd_bsp #(.PARA_CANFD_DATA_MAX(DATA_MAX)) dut (
     .i_clk_can(clk), .i_rst_n_can(rst_n), .i_cdc_ready_can(c_cdc),
     .i_cfd_ctrl_init(c_init), .i_cfd_ctrl_fdoe(c_fdoe), .i_cfd_ctrl_brse(c_brse), .i_cfd_ctrl_niso(c_niso),
-    .i_cfd_ctrl_pxd(c_pxd), .i_cfd_ctrl_mon(c_mon), .i_pwr_silent(c_silent), .i_cfd_ctrl_rest(c_rest),
+    .i_cfd_ctrl_pxd(c_pxd), .i_cfd_ctrl_mon(c_mon), .i_pwr_silent(c_silent), .i_pwr_reinteg(1'b0), .i_tdc_err_rx(1'b1), .i_cfd_ctrl_rest(c_rest),
     .i_cfd_ctrl_lbk_int(c_lbki), .i_cfd_ctrl_lbk_ext(c_lbke), .i_cfd_ctrl_dar(c_dar), .i_cfd_ctrl_tdc_ena(c_tdc),
     .i_cfd_ctrl_ovl_en(c_ovl), .i_cfd_dom_cfg_dom_lim(c_domlim), .i_tx_permit(c_permit), .i_rx_frame_full_can(c_full),
     .i_tx_timestamp_can(32'h1234_5678), .i_rx_timestamp_can(32'h8765_4321), .i_tx_result_ready_can(1'b1),

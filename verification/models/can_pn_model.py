@@ -177,10 +177,13 @@ def cmp_vectors(path, n_cases=400, seed=1, n_filt=8):
 
 def sleep_next(state, ev):
     """Power state machine: 'NORMAL' -> 'SLEEP_PEND' -> 'SLEEP' -> 'WAKE_PEND' -> 'RESTART' -> 'NORMAL'."""
+    # 'wake_event': transceiver or wake-up frame; 'bus_activity': a dominant level with wake_bus = 1. In SLEEP_PEND the
+    # bus activity belongs to the frame that the node still finishes, so it does not wake (REQ-PWR-004, BUG-653).
     t = {
         ('NORMAL', 'sleep_req'): 'SLEEP_PEND', ('NORMAL', 'sleep_req_blocked'): 'NORMAL',
         ('SLEEP_PEND', 'bus_idle_and_tx_done'): 'SLEEP', ('SLEEP_PEND', 'sleep_cancel'): 'NORMAL',
         ('SLEEP', 'wake_event'): 'WAKE_PEND', ('SLEEP_PEND', 'wake_event'): 'WAKE_PEND',
+        ('SLEEP', 'bus_activity'): 'WAKE_PEND', ('SLEEP_PEND', 'bus_activity'): 'SLEEP_PEND',
         ('WAKE_PEND', 'wake_ack'): 'RESTART', ('RESTART', 'init_cleared_and_integrated'): 'NORMAL',
     }
     return t.get((state, ev), state)
@@ -230,6 +233,8 @@ def selftest():
     else:
         check(True, 'state machine: normal, sleep pending, sleep, wake pending, restart, normal')
     check(sleep_next('SLEEP_PEND', 'wake_event') == 'WAKE_PEND', 'a wake event during the sleep entry is not lost')
+    check(sleep_next('SLEEP_PEND', 'bus_activity') == 'SLEEP_PEND' and sleep_next('SLEEP', 'bus_activity') == 'WAKE_PEND',
+          'bus activity wakes the node in sleep and not during the sleep entry')
     print('SELFTEST', 'PASS' if ok else 'FAIL')
     return 0 if ok else 1
 

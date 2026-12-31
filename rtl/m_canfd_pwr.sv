@@ -59,6 +59,7 @@ module m_canfd_pwr #(
   output logic        o_tx_permit,
   output logic        o_sleep,
   output logic        o_silent,
+  output logic        o_reinteg,
   output logic        o_wake_req,
   output logic        o_wake_pend,
   output logic        o_wake_src_bus,
@@ -126,13 +127,17 @@ module m_canfd_pwr #(
   assign o_silent = (reg_fsm_pwr_current_state == ENUM_ST_SLEEP) |
                     (reg_fsm_pwr_current_state == ENUM_ST_WAKE_PEND) |
                     (reg_fsm_pwr_current_state == ENUM_ST_RESTART);
+  // REQ-PWR-006 (BUG-652): the bus integration starts again after the transceiver start-up time; the
+  // recessive bits seen before the acknowledge do not count
+  assign o_reinteg = (reg_fsm_pwr_current_state == ENUM_ST_RESTART) & ~reg_trcv_delay_done;
   // A Tx request counts as pending from its request bit on, not only after its frame crossed
   assign w_tx_busy = i_tx_pending | i_tx_req_pending;
   // The wake detector works only while the node sleeps or is about to (10.15.5)
   assign w_wake_listen = (reg_fsm_pwr_current_state == ENUM_ST_SLEEP_PEND) |
                          (reg_fsm_pwr_current_state == ENUM_ST_SLEEP);
-  // Gate the three wake events with the detector enable
-  assign w_wake_bus_ev = i_wake_bus_event & w_wake_listen;
+  // Gate the three wake events with the detector enable. Bus activity counts only in SLEEP: in
+  // SLEEP_PEND it belongs to the frame that the node still finishes (REQ-PWR-004, BUG-653)
+  assign w_wake_bus_ev = i_wake_bus_event & (reg_fsm_pwr_current_state == ENUM_ST_SLEEP);
   assign w_wake_trcv_ev = i_wake_trcv_event & w_wake_listen;
   assign w_wake_frame_ev = i_wake_frame_event & w_wake_listen;
   // BUG-634: software that clears sleep_req wakes the sleeping node; no source flag is set
@@ -241,22 +246,23 @@ module m_canfd_pwr #(
         reg_sleep_blocked <= 1'b0;
       else if (w_sleep_refuse)
         reg_sleep_blocked <= 1'b1;
-      if (i_wake_ack)
-        reg_wake_src_bus <= 1'b0;
-      else if (w_wake_bus_ev)
+      // BUG-659: a new wake event has priority over an acknowledge that has nothing to acknowledge
+      if (w_wake_bus_ev)
         reg_wake_src_bus <= 1'b1;
-      if (i_wake_ack)
-        reg_wake_src_trcv <= 1'b0;
-      else if (w_wake_trcv_ev)
+      else if (i_wake_ack)
+        reg_wake_src_bus <= 1'b0;
+      if (w_wake_trcv_ev)
         reg_wake_src_trcv <= 1'b1;
-      if (i_wake_ack)
-        reg_wake_src_wuf <= 1'b0;
-      else if (w_wake_frame_ev)
+      else if (i_wake_ack)
+        reg_wake_src_trcv <= 1'b0;
+      if (w_wake_frame_ev)
         reg_wake_src_wuf <= 1'b1;
-      if (i_wake_ack)
-        reg_wake_req <= 1'b0;
-      else if (w_wake_bus_ev || w_wake_trcv_ev || w_wake_frame_ev || w_wake_sw_ev)
+      else if (i_wake_ack)
+        reg_wake_src_wuf <= 1'b0;
+      if (w_wake_bus_ev || w_wake_trcv_ev || w_wake_frame_ev || w_wake_sw_ev)
         reg_wake_req <= 1'b1;
+      else if (i_wake_ack)
+        reg_wake_req <= 1'b0;
     end
   end
 

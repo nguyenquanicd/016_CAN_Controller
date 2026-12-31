@@ -4,9 +4,9 @@
 |---|---|
 | Document | `review/impl_2026-12-21/bug_fix/B6_bug_report.md` |
 | IP | 016_CAN_Controller |
-| Version | 1.0 |
-| Date | 2026-12-28 |
-| Status | 39 of 39 closed; full regression on the RTL of BUG-632 to BUG-640 passed (2026-12-30) |
+| Version | 1.1 |
+| Date | 2026-12-31 |
+| Status | 39 of 58 closed; BUG-641 to BUG-659 fixed, full regression running (2026-12-31) |
 | Author | Claude (review), decisions by Nguyen Quan |
 
 ## 1. Index
@@ -52,8 +52,53 @@
 | BUG-638 | A requested overload flag starts one bit too late | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
 | BUG-639 | A wake acknowledge without a pending wake-up removes sleep_req and wakes the node | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
 | BUG-640 | An element with RTR = 1 is sent with zero data when PARA_CANFD_RTR_EN = 0 | Medium | RTL defect | Fix RTL | Fix RTL | Closed |
+| BUG-641 | Rule 6 is not applied after an overload flag | Medium | RTL defect | Fix RTL | Fix RTL | Fixed, regression running |
+| BUG-642 | A transmitter reports a form error where it reads a wrong bit of its own | High | RTL defect | Fix RTL | Fix RTL | Fixed, regression running |
+| BUG-643 | A dominant ACK delimiter after a CRC error is counted as a form error | High | RTL defect | Fix RTL | Fix RTL | Fixed, regression running |
+| BUG-644 | A bit error in an overload flag sets no error code and no error interrupt | High | RTL defect | Fix RTL | Fix RTL | Fixed, regression running |
+| BUG-645 | A bit error in the own active error flag does not start a new flag | High | RTL defect | Fix RTL | Fix RTL | Fixed, regression running |
+| BUG-646 | Phase of an error at the CRC delimiter and at the BRS bit | High | RTL defect | Fix RTL | Fix RTL | Fixed, regression running |
+| BUG-647 | rbrs and resi change with a Classic frame | High | RTL defect | Fix RTL | Fix RTL | Fixed, regression running |
+| BUG-648 | The node integrates again after the bus-off recovery | High | RTL defect | Fix RTL | Fix RTL | Fixed, regression running |
+| BUG-649 | Overload request in the silent modes | Medium | RTL defect | Fix RTL | Fix RTL | Fixed, regression running |
+| BUG-650 | Wrong bit1/bit0 code of a bit error with the TDC | Medium | RTL defect | Fix RTL | Fix RTL | Fixed, regression running |
+| BUG-651 | REC does not fall in sleep | High | RTL defect | Fix RTL | Fix RTL | Fixed, regression running |
+| BUG-652 | No bus integration after a wake-up | High | RTL defect | Fix RTL | Fix RTL | Fixed, regression running |
+| BUG-653 | A sleep request inside a frame drops the frame with wake_bus = 1 | High | RTL defect | Fix RTL | Fix RTL | Fixed, regression running |
+| BUG-654 | cfd_ecnt.rec reads more than 127 | High | RTL defect | Fix RTL | Fix RTL | Fixed, regression running |
+| BUG-655 | Put index, free level and order of the Tx FIFO | High | RTL defect | Fix RTL | Fix RTL | Fixed, regression running |
+| BUG-656 | Indexes stay outside a smaller FIFO | High | RTL defect | Fix RTL | Fix RTL | Fixed, regression running |
+| BUG-657 | cfd_ttb_per repeats a frame without the time-triggered mode | High | RTL defect | Fix RTL | Fix RTL | Fixed, regression running |
+| BUG-658 | Busy of the soft reset falls before the requests are cleared | High | RTL defect | Fix RTL | Fix RTL | Fixed, regression running |
+| BUG-659 | A wake-up event in the clock of a wake_ack is lost | Low | RTL defect | Fix RTL | Fix RTL | Fixed, regression running |
 
 ## 2. Summary
+
+**External bug report of 2026-12-30 (severity High): BUG-641 to BUG-659 are fixed in the RTL and not closed yet.** The direct tests fail before and pass after the fix; lint shows no new message in 12 parameter configurations. The full regression on this RTL is running (2026-12-31): the unit tests finished so far pass, the system runs have no complete result yet.
+
+| Item of the report | Bug | Result |
+|---|---|---|
+| CAN_11 | BUG-646 | RTL fixed |
+| CAN_15, CAN_30 | BUG-647 | RTL fixed |
+| CAN_40 | BUG-658 | RTL fixed |
+| CAN_45 | BUG-657 | RTL fixed |
+| CAN_47 | BUG-642 | RTL fixed |
+| CAN_48 | BUG-643 | RTL fixed |
+| CAN_50 | BUG-654 | RTL fixed |
+| CAN_51 | BUG-645 | RTL fixed |
+| CAN_52 | BUG-644 | RTL fixed |
+| CAN_53 | BUG-651 | RTL fixed |
+| CAN_55 | BUG-652 | RTL fixed |
+| CAN_56 | BUG-653 | RTL fixed |
+| CAN_58 | BUG-655 | RTL fixed |
+| CAN_59 | BUG-656 | RTL fixed |
+| CAN_67 | BUG-648 | RTL fixed |
+| CAN_57, CAN_21 | - | RTL kept by decision of the engineer (2026-12-30; DEC-083, DEC-091); the HDS gives the limit of `tdcf` |
+| CAN_60 | - | No RTL change: REQ-ERR-005 is kept |
+| CAN_18 | - | No RTL change: the Message RAM is outside the IP by design |
+| CAN_02 | - | Not treated, by decision of the engineer |
+
+BUG-641, BUG-649, BUG-650 and BUG-659 are not in the report; they were found by the search for similar bugs.
 
 **External bug list of 2026-12-28 (items with severity High): BUG-632 to BUG-637 (new, RTL) are fixed on the engineer's order "fix all these bugs and improve the testcases and checkers". BUG-638 (new, RTL) was found by the improved checkers and is fixed on the engineer's order of 2026-12-29. An independent review then found BUG-639, a side effect of the first fix of BUG-634, and the check of the specification found BUG-640, a rest of BUG-119; both are fixed and confirmed by the engineer on 2026-12-29.** Several of them were hidden by the verification: a test or a text of the specification had been written from the behavior of the RTL. The expected values of the new test `tb_sys_ctlbug` (SYS-C-47) come from the bug list and the register description. The RTL before the fixes fails in each of the seven bugs. The fixed RTL passes all cases. Strength of the checkers: 15 faults were put into the RTL one at a time, and the test or an assertion detects all 15; 14 of them were run before the fix of BUG-638 (see section 7 of the DV specification).
 
@@ -930,6 +975,424 @@ Bugs: 17. BUG-601, BUG-603, BUG-604: Fixed - awaiting commit (testbench only). B
 | Date | 2026-12-29 |
 | Resolution | `rtl/m_canfd_txh.sv`, `m_canfd_top.sv` (parameter); HDS DEC-189. Commit 2f001a3 on `main` (2026-12-30). Closed on the direct tests by the order of the engineer (2026-12-30); the full regression passed after the closing (2026-12-30). |
 | Status | Closed |
+
+### BUG-641 Rule 6 is not applied after an overload flag
+
+| Field | Value |
+|---|---|
+| ID | BUG-641 |
+| Title | Rule 6 is not applied after an overload flag |
+| Review ID | External bug report of 2026-12-30: New, found with CAN_51/52; REQ-ERR-002; ISO 11898-1:2024 8.1.4.2 f) |
+| Testcase | b6_r7_ovl |
+| Seed | 1 |
+| Reproduction | `python3 verification/env/run_regression.py b6_r7_ovl` |
+| Symptom | Dominant bits after an overload flag do not raise TEC or REC. |
+| Expected | +8 after 14 consecutive dominant bits counted from the start of the overload flag, and after each further 8. |
+| Root-cause analysis | m_canfd_bsp.sv: the dominant run was counted only after an error flag. |
+| Evidence | RTL before the fix: the new case of `b6_r7_ovl` fails. Fixed RTL: `b6_r7_ovl` passes. |
+| Classification | RTL defect |
+| Proposed action | The run is counted after both flags. |
+| Engineer Confirmation | Fix RTL |
+| Engineer | Nguyen Quan |
+| Date | 2026-12-30 |
+| Resolution | The run is counted after both flags. HDS DEC-192. Committed on `main` on 2026-12-31 by the order of the engineer, before the end of the full regression; the bug is closed when the regression passes. |
+| Status | Fixed, regression running |
+
+### BUG-642 A transmitter reports a form error where it reads a wrong bit of its own
+
+| Field | Value |
+|---|---|
+| ID | BUG-642 |
+| Title | A transmitter reports a form error where it reads a wrong bit of its own |
+| Review ID | External bug report of 2026-12-30: CAN_47; REQ-ERR-001 |
+| Testcase | b6_r7_code |
+| Seed | 1 |
+| Reproduction | `python3 verification/env/run_regression.py b6_r7_code` |
+| Symptom | lec or dlec = 2 when a transmitter reads dominant in its CRC delimiter, ACK delimiter or EOF, or a wrong fixed stuff bit. |
+| Expected | A transmitter reports the bit error (4 or 5). |
+| Root-cause analysis | m_canfd_bsp.sv: the form check had no role condition. |
+| Evidence | RTL before the fix: the new case of `b6_r7_code` fails. Fixed RTL: `b6_r7_code` passes. |
+| Classification | RTL defect |
+| Proposed action | For a transmitter these positions are bit errors. |
+| Engineer Confirmation | Fix RTL |
+| Engineer | Nguyen Quan |
+| Date | 2026-12-30 |
+| Resolution | For a transmitter these positions are bit errors. HDS DEC-192. Committed on `main` on 2026-12-31 by the order of the engineer, before the end of the full regression; the bug is closed when the regression passes. |
+| Status | Fixed, regression running |
+
+### BUG-643 A dominant ACK delimiter after a CRC error is counted as a form error
+
+| Field | Value |
+|---|---|
+| ID | BUG-643 |
+| Title | A dominant ACK delimiter after a CRC error is counted as a form error |
+| Review ID | External bug report of 2026-12-30: CAN_48; REQ-FUNC-014 |
+| Testcase | b6_r7_crc |
+| Seed | 1 |
+| Reproduction | `python3 verification/env/run_regression.py b6_r7_crc` |
+| Symptom | A receiver with a CRC error that reads a dominant ACK delimiter reports the form error, one bit before the CRC error flag. |
+| Expected | The CRC error is reported and its flag starts at the first EOF bit. |
+| Root-cause analysis | m_canfd_bsp.sv: the form check did not look at a pending CRC error. |
+| Evidence | RTL before the fix: the new case of `b6_r7_crc` fails. Fixed RTL: `b6_r7_crc` passes. |
+| Classification | RTL defect |
+| Proposed action | A pending CRC error masks the form check of the ACK delimiter. |
+| Engineer Confirmation | Fix RTL |
+| Engineer | Nguyen Quan |
+| Date | 2026-12-30 |
+| Resolution | A pending CRC error masks the form check of the ACK delimiter. HDS DEC-192. Committed on `main` on 2026-12-31 by the order of the engineer, before the end of the full regression; the bug is closed when the regression passes. |
+| Status | Fixed, regression running |
+
+### BUG-644 A bit error in an overload flag sets no error code and no error interrupt
+
+| Field | Value |
+|---|---|
+| ID | BUG-644 |
+| Title | A bit error in an overload flag sets no error code and no error interrupt |
+| Review ID | External bug report of 2026-12-30: CAN_52; REQ-ERR-001 |
+| Testcase | b6_r7_ovl |
+| Seed | 1 |
+| Reproduction | `python3 verification/env/run_regression.py b6_r7_ovl` |
+| Symptom | TEC or REC + 8, but lec and per_arb do not change. |
+| Expected | The first error after a good frame sets lec = 5 and per_arb. |
+| Root-cause analysis | m_canfd_bsp.sv: the error capture was limited to a frame. |
+| Evidence | RTL before the fix: the new case of `b6_r7_ovl` fails. Fixed RTL: `b6_r7_ovl` passes. |
+| Classification | RTL defect |
+| Proposed action | The capture includes the overload flag. |
+| Engineer Confirmation | Fix RTL |
+| Engineer | Nguyen Quan |
+| Date | 2026-12-30 |
+| Resolution | The capture includes the overload flag. HDS DEC-192. Committed on `main` on 2026-12-31 by the order of the engineer, before the end of the full regression; the bug is closed when the regression passes. |
+| Status | Fixed, regression running |
+
+### BUG-645 A bit error in the own active error flag does not start a new flag
+
+| Field | Value |
+|---|---|
+| ID | BUG-645 |
+| Title | A bit error in the own active error flag does not start a new flag |
+| Review ID | External bug report of 2026-12-30: CAN_51; ISO 11898-1:2024 6.6.13 |
+| Testcase | b6_r7_flag |
+| Seed | 1 |
+| Reproduction | `python3 verification/env/run_regression.py b6_r7_flag` |
+| Symptom | The flag goes on after a wrong bit. |
+| Expected | A new error flag starts at the next bit; TEC or REC + 8. |
+| Root-cause analysis | m_canfd_bsp.sv: only the counter reacted to the bit error. |
+| Evidence | RTL before the fix: the new case of `b6_r7_flag` fails. Fixed RTL: `b6_r7_flag` passes. One added sub-case, the failed Tx result of a waiting frame after an error in the flag of a good frame, did not fail on the RTL before the fix. |
+| Classification | RTL defect |
+| Proposed action | The flag starts again. The failed Tx result is given only for a frame on the bus, so that a flag after a good frame does not report the waiting frame as failed. |
+| Engineer Confirmation | Fix RTL |
+| Engineer | Nguyen Quan |
+| Date | 2026-12-30 |
+| Resolution | The flag starts again. The failed Tx result is given only for a frame on the bus, so that a flag after a good frame does not report the waiting frame as failed. HDS DEC-192. Committed on `main` on 2026-12-31 by the order of the engineer, before the end of the full regression; the bug is closed when the regression passes. |
+| Status | Fixed, regression running |
+
+### BUG-646 Phase of an error at the CRC delimiter and at the BRS bit
+
+| Field | Value |
+|---|---|
+| ID | BUG-646 |
+| Title | Phase of an error at the CRC delimiter and at the BRS bit |
+| Review ID | External bug report of 2026-12-30: CAN_11; REQ-ERR-004; HDS 10.7.7 |
+| Testcase | b6_r7_phase |
+| Seed | 1 |
+| Reproduction | `python3 verification/env/run_regression.py b6_r7_phase` |
+| Symptom | An error at the CRC delimiter of a frame with BRS = 1 is recorded in lec. |
+| Expected | dlec and per_dat for the CRC delimiter; lec and per_arb for the BRS bit. |
+| Root-cause analysis | m_canfd_bsp.sv: the phase was read after the bit rate switch. |
+| Evidence | RTL before the fix: the new case of `b6_r7_phase` fails. Fixed RTL: `b6_r7_phase` passes. |
+| Classification | RTL defect |
+| Proposed action | The phase is taken from the position of the bit. |
+| Engineer Confirmation | Fix RTL |
+| Engineer | Nguyen Quan |
+| Date | 2026-12-30 |
+| Resolution | The phase is taken from the position of the bit. HDS DEC-192. Committed on `main` on 2026-12-31 by the order of the engineer, before the end of the full regression; the bug is closed when the regression passes. |
+| Status | Fixed, regression running |
+
+### BUG-647 rbrs and resi change with a Classic frame
+
+| Field | Value |
+|---|---|
+| ID | BUG-647 |
+| Title | rbrs and resi change with a Classic frame |
+| Review ID | External bug report of 2026-12-30: CAN_15, CAN_30; Register description of cfd_sts |
+| Testcase | b6_r7_sts |
+| Seed | 1 |
+| Reproduction | `python3 verification/env/run_regression.py b6_r7_sts` |
+| Symptom | rbrs and resi go to 0 after a Classic frame; a Classic loopback element shows ESI. |
+| Expected | They keep the values of the last FD frame; ESI is 0 in a Classic element. |
+| Root-cause analysis | m_canfd_bsp.sv: the flags were loaded at the end of each frame. |
+| Evidence | RTL before the fix: the new case of `b6_r7_sts` fails. Fixed RTL: `b6_r7_sts` passes. |
+| Classification | RTL defect |
+| Proposed action | They are loaded for FD frames only; the loopback element masks ESI. |
+| Engineer Confirmation | Fix RTL |
+| Engineer | Nguyen Quan |
+| Date | 2026-12-30 |
+| Resolution | They are loaded for FD frames only; the loopback element masks ESI. HDS DEC-192. Committed on `main` on 2026-12-31 by the order of the engineer, before the end of the full regression; the bug is closed when the regression passes. |
+| Status | Fixed, regression running |
+
+### BUG-648 The node integrates again after the bus-off recovery
+
+| Field | Value |
+|---|---|
+| ID | BUG-648 |
+| Title | The node integrates again after the bus-off recovery |
+| Review ID | External bug report of 2026-12-30: CAN_67; REQ-ERR-003 |
+| Testcase | b6_r7_boff |
+| Seed | 1 |
+| Reproduction | `python3 verification/env/run_regression.py b6_r7_boff` |
+| Symptom | The node waits 11 more recessive bits after the end of the recovery. |
+| Expected | The node is idle at the end of the recovery sequence. |
+| Root-cause analysis | m_canfd_bsp.sv: BUS_OFF went to INTEG. |
+| Evidence | RTL before the fix: the new case of `b6_r7_boff` fails. Fixed RTL: `b6_r7_boff` passes. |
+| Classification | RTL defect |
+| Proposed action | BUS_OFF goes to IDLE. |
+| Engineer Confirmation | Fix RTL |
+| Engineer | Nguyen Quan |
+| Date | 2026-12-30 |
+| Resolution | BUS_OFF goes to IDLE. HDS DEC-192. Committed on `main` on 2026-12-31 by the order of the engineer, before the end of the full regression; the bug is closed when the regression passes. |
+| Status | Fixed, regression running |
+
+### BUG-649 Overload request in the silent modes
+
+| Field | Value |
+|---|---|
+| ID | BUG-649 |
+| Title | Overload request in the silent modes |
+| Review ID | External bug report of 2026-12-30: New, similar-bug search; REQ-FUNC-018; HDS 10.7.7 |
+| Testcase | b6_r7_mode |
+| Seed | 1 |
+| Reproduction | `python3 verification/env/run_regression.py b6_r7_mode` |
+| Symptom | With ovl_en = 1 and a full Rx path, a node in bus monitoring or restricted operation takes a requested overload and its REC rises. |
+| Expected | No requested overload in these modes. |
+| Root-cause analysis | m_canfd_bsp.sv: the request had no mode condition. |
+| Evidence | RTL before the fix: the new case of `b6_r7_mode` fails. Fixed RTL: `b6_r7_mode` passes. |
+| Classification | RTL defect |
+| Proposed action | The request is masked in bus monitoring, restricted operation and the silent power states. |
+| Engineer Confirmation | Fix RTL |
+| Engineer | Nguyen Quan |
+| Date | 2026-12-30 |
+| Resolution | The request is masked in bus monitoring, restricted operation and the silent power states. HDS DEC-192. Committed on `main` on 2026-12-31 by the order of the engineer, before the end of the full regression; the bug is closed when the regression passes. |
+| Status | Fixed, regression running |
+
+### BUG-650 Wrong bit1/bit0 code of a bit error with the TDC
+
+| Field | Value |
+|---|---|
+| ID | BUG-650 |
+| Title | Wrong bit1/bit0 code of a bit error with the TDC |
+| Review ID | External bug report of 2026-12-30: New, similar-bug search; Register description of cfd_lec |
+| Testcase | tb_sys_rptbug D, tdc_* |
+| Seed | 1 |
+| Reproduction | `python3 verification/env/run_system.py tb_sys_rptbug` |
+| Symptom | The code follows the level at the primary sample point, one or more bits after the disturbed bit. |
+| Expected | The code follows the level read at the secondary sample point. |
+| Root-cause analysis | m_canfd_tdc.sv gave no level with the error. |
+| Evidence | `tb_sys_rptbug`, RTL before the fix: 7 errors carry the code of the other level. Fixed RTL: all 124 checks pass (run `tb_sys_rptbug_20261230T210404_494053Z`; before the fix 28 checks fail, run `tb_sys_rptbug_20261230T222444_557557Z`). `tdc_m1` fails before the fix (level read 1 instead of 0) and passes after it. |
+| Classification | RTL defect |
+| Proposed action | New output with the level at the first mismatch. |
+| Engineer Confirmation | Fix RTL |
+| Engineer | Nguyen Quan |
+| Date | 2026-12-30 |
+| Resolution | New output with the level at the first mismatch. HDS DEC-192. Committed on `main` on 2026-12-31 by the order of the engineer, before the end of the full regression; the bug is closed when the regression passes. |
+| Status | Fixed, regression running |
+
+### BUG-651 REC does not fall in sleep
+
+| Field | Value |
+|---|---|
+| ID | BUG-651 |
+| Title | REC does not fall in sleep |
+| Review ID | External bug report of 2026-12-30: CAN_53; ISO 11898-1:2024 8.1.4.2 h); HDS 10.15.6 |
+| Testcase | b6_r7_silent, tb_sys_rptbug R |
+| Seed | 1 |
+| Reproduction | `python3 verification/env/run_regression.py b6_r7_silent` |
+| Symptom | A good frame does not lower REC of a sleeping node. |
+| Expected | REC - 1, or 127 when it was above 127. |
+| Root-cause analysis | m_canfd_bsp.sv: the good-frame event was blocked together with the delivery. |
+| Evidence | `tb_sys_rptbug`, RTL before the fix: REC stays 7 after two good frames in sleep, expected 2. Fixed RTL: all 124 checks pass (run `tb_sys_rptbug_20261230T210404_494053Z`; before the fix 28 checks fail, run `tb_sys_rptbug_20261230T222444_557557Z`). |
+| Classification | RTL defect |
+| Proposed action | Only the delivery is blocked. |
+| Engineer Confirmation | Fix RTL |
+| Engineer | Nguyen Quan |
+| Date | 2026-12-30 |
+| Resolution | Only the delivery is blocked. HDS DEC-193. Committed on `main` on 2026-12-31 by the order of the engineer, before the end of the full regression; the bug is closed when the regression passes. |
+| Status | Fixed, regression running |
+
+### BUG-652 No bus integration after a wake-up
+
+| Field | Value |
+|---|---|
+| ID | BUG-652 |
+| Title | No bus integration after a wake-up |
+| Review ID | External bug report of 2026-12-30: CAN_55; REQ-PWR-006 |
+| Testcase | tb_sys_rptbug W, covb_pwr |
+| Seed | 1 |
+| Reproduction | `python3 verification/env/run_system.py tb_sys_rptbug` |
+| Symptom | The first SOF comes directly after wake_ack, or directly after trcv_dly. |
+| Expected | trcv_dly, then 11 recessive bits, then SOF. |
+| Root-cause analysis | m_canfd_pwr.sv, m_canfd_bsp.sv: the engine stayed integrated in sleep. |
+| Evidence | `tb_sys_rptbug`, RTL before the fix: first SOF 17.1 us after `wake_ack`, expected 16 us delay and 22 us integration; 1.1 us without transceiver control. Fixed RTL: all 124 checks pass (run `tb_sys_rptbug_20261230T210404_494053Z`; before the fix 28 checks fail, run `tb_sys_rptbug_20261230T222444_557557Z`). `covb_pwr` fails before the fix and passes after it. |
+| Classification | RTL defect |
+| Proposed action | The power controller holds the engine in INTEG until the delay is over. |
+| Engineer Confirmation | Fix RTL |
+| Engineer | Nguyen Quan |
+| Date | 2026-12-30 |
+| Resolution | The power controller holds the engine in INTEG until the delay is over. HDS DEC-193. Committed on `main` on 2026-12-31 by the order of the engineer, before the end of the full regression; the bug is closed when the regression passes. |
+| Status | Fixed, regression running |
+
+### BUG-653 A sleep request inside a frame drops the frame with wake_bus = 1
+
+| Field | Value |
+|---|---|
+| ID | BUG-653 |
+| Title | A sleep request inside a frame drops the frame with wake_bus = 1 |
+| Review ID | External bug report of 2026-12-30: CAN_56; REQ-PWR-004 |
+| Testcase | tb_sys_rptbug F, covb_pwr |
+| Seed | 1 |
+| Reproduction | `python3 verification/env/run_system.py tb_sys_rptbug` |
+| Symptom | A dominant bit of the same frame is taken as a wake-up: no ACK, no storage. |
+| Expected | The frame is acknowledged and stored, then the node sleeps. |
+| Root-cause analysis | m_canfd_pwr.sv: the source bus activity was used in SLEEP_PEND. |
+| Evidence | `tb_sys_rptbug`, RTL before the fix: no acknowledge, frame not stored, `cfd_sts` 00000801. Fixed RTL: all 124 checks pass (run `tb_sys_rptbug_20261230T210404_494053Z`; before the fix 28 checks fail, run `tb_sys_rptbug_20261230T222444_557557Z`). `covb_pwr` fails before the fix and passes after it. |
+| Classification | RTL defect |
+| Proposed action | It is used only in SLEEP. |
+| Engineer Confirmation | Fix RTL |
+| Engineer | Nguyen Quan |
+| Date | 2026-12-30 |
+| Resolution | It is used only in SLEEP. HDS DEC-193. Committed on `main` on 2026-12-31 by the order of the engineer, before the end of the full regression; the bug is closed when the regression passes. |
+| Status | Fixed, regression running |
+
+### BUG-654 cfd_ecnt.rec reads more than 127
+
+| Field | Value |
+|---|---|
+| ID | BUG-654 |
+| Title | cfd_ecnt.rec reads more than 127 |
+| Review ID | External bug report of 2026-12-30: CAN_50; Register description of cfd_ecnt |
+| Testcase | tb_sys_rptbug R |
+| Seed | 1 |
+| Reproduction | `python3 verification/env/run_system.py tb_sys_rptbug` |
+| Symptom | rec reads 128 to 255 with rp = 1. |
+| Expected | rec reads at most 127. |
+| Root-cause analysis | m_canfd_top.sv connected the internal counter. |
+| Evidence | `tb_sys_rptbug`, RTL before the fix: `rec` reads 139, expected at most 127. Fixed RTL: all 124 checks pass (run `tb_sys_rptbug_20261230T210404_494053Z`; before the fix 28 checks fail, run `tb_sys_rptbug_20261230T222444_557557Z`). |
+| Classification | RTL defect |
+| Proposed action | The readback is limited to 127. |
+| Engineer Confirmation | Fix RTL |
+| Engineer | Nguyen Quan |
+| Date | 2026-12-30 |
+| Resolution | The readback is limited to 127. HDS DEC-193. Committed on `main` on 2026-12-31 by the order of the engineer, before the end of the full regression; the bug is closed when the regression passes. |
+| Status | Fixed, regression running |
+
+### BUG-655 Put index, free level and order of the Tx FIFO
+
+| Field | Value |
+|---|---|
+| ID | BUG-655 |
+| Title | Put index, free level and order of the Tx FIFO |
+| Review ID | External bug report of 2026-12-30: CAN_58; HDS 10.12.8 |
+| Testcase | cova_txh_ring |
+| Seed | 1 |
+| Reproduction | `python3 verification/env/run_regression.py cova_txh_ring` |
+| Symptom | After several requests in one write over the end of the ring the put index is wrong; after a cancel to empty the next frames leave in the wrong order. |
+| Expected | Ring order, put index after the last requested buffer, free level from the put index on. |
+| Root-cause analysis | m_canfd_txh.sv: the last request in buffer order was taken as the newest; the get index did not follow a cancel. |
+| Evidence | `cova_txh_ring` (ring model): 159 of 651 checks fail before the fix (together with BUG-656), 0 on the fixed RTL (run `regression_cova_txh_ring_20261230T181733_504182Z`). |
+| Classification | RTL defect |
+| Proposed action | The scan uses the ring order from the put index. |
+| Engineer Confirmation | Fix RTL |
+| Engineer | Nguyen Quan |
+| Date | 2026-12-30 |
+| Resolution | The scan uses the ring order from the put index. HDS DEC-193. Committed on `main` on 2026-12-31 by the order of the engineer, before the end of the full regression; the bug is closed when the regression passes. |
+| Status | Fixed, regression running |
+
+### BUG-656 Indexes stay outside a smaller FIFO
+
+| Field | Value |
+|---|---|
+| ID | BUG-656 |
+| Title | Indexes stay outside a smaller FIFO |
+| Review ID | External bug report of 2026-12-30: CAN_59; HDS 10.11.5, 10.12.8 |
+| Testcase | cova_txh_ring, cova_rxh_full |
+| Seed | 1 |
+| Reproduction | `python3 verification/env/run_regression.py cova_txh_ring` |
+| Symptom | After a change from 24 to 4 buffers the indexes keep 9; elements are read and written outside the section. |
+| Expected | The indexes are inside the new size. |
+| Root-cause analysis | m_canfd_txh.sv, m_canfd_rxh.sv: the indexes were compared with the size only for equality. |
+| Evidence | `cova_rxh_full`: 4 of 256 checks fail before the fix (put and get index stay at 9 in a FIFO of 4), 0 on the fixed RTL. `cova_txh_ring`: see BUG-655. |
+| Classification | RTL defect |
+| Proposed action | An index outside the size empties the FIFO (Rx FIFOs, Tx event FIFO) or restarts at 0 (Tx FIFO). |
+| Engineer Confirmation | Fix RTL |
+| Engineer | Nguyen Quan |
+| Date | 2026-12-30 |
+| Resolution | An index outside the size empties the FIFO (Rx FIFOs, Tx event FIFO) or restarts at 0 (Tx FIFO). HDS DEC-193. Committed on `main` on 2026-12-31 by the order of the engineer, before the end of the full regression; the bug is closed when the regression passes. |
+| Status | Fixed, regression running |
+
+### BUG-657 cfd_ttb_per repeats a frame without the time-triggered mode
+
+| Field | Value |
+|---|---|
+| ID | BUG-657 |
+| Title | cfd_ttb_per repeats a frame without the time-triggered mode |
+| Review ID | External bug report of 2026-12-30: CAN_45; HDS 10.13.11; REQ-TT-009 |
+| Testcase | tb_sys_rptbug P |
+| Seed | 1 |
+| Reproduction | `python3 verification/env/run_system.py tb_sys_rptbug` |
+| Symptom | A buffer marked in cfd_ttb_per is sent again and again in event mode. |
+| Expected | One frame for each request. |
+| Root-cause analysis | m_canfd_top.sv connected the register without a mode condition. |
+| Evidence | `tb_sys_rptbug`, RTL before the fix: one request sends 12 frames. Fixed RTL: all 124 checks pass (run `tb_sys_rptbug_20261230T210404_494053Z`; before the fix 28 checks fail, run `tb_sys_rptbug_20261230T222444_557557Z`). |
+| Classification | RTL defect |
+| Proposed action | The register is masked when the TT function is not built or tt_mode is 0 or 1. |
+| Engineer Confirmation | Fix RTL |
+| Engineer | Nguyen Quan |
+| Date | 2026-12-30 |
+| Resolution | The register is masked when the TT function is not built or tt_mode is 0 or 1. HDS DEC-193. Committed on `main` on 2026-12-31 by the order of the engineer, before the end of the full regression; the bug is closed when the regression passes. |
+| Status | Fixed, regression running |
+
+### BUG-658 Busy of the soft reset falls before the requests are cleared
+
+| Field | Value |
+|---|---|
+| ID | BUG-658 |
+| Title | Busy of the soft reset falls before the requests are cleared |
+| Review ID | External bug report of 2026-12-30: CAN_40; REQ-RESET-003; HDS 10.10 |
+| Testcase | tb_sys_rptbug S |
+| Seed | 1 |
+| Reproduction | `python3 verification/env/run_system.py tb_sys_rptbug` |
+| Symptom | cfd_txb_req is not 0 at the first busy = 0; a Tx element is read after it. |
+| Expected | busy = 0 only when the clear is complete. |
+| Root-cause analysis | m_canfd_rst.sv: busy fell with the pulse, one clock before the register clear; m_canfd_txh.sv started header reads meanwhile. |
+| Evidence | `tb_sys_rptbug`, RTL before the fix: `cfd_txb_req` is not 0 in 60 of 60 resets, header reads in 58 of 60. Fixed RTL: all 124 checks pass (run `tb_sys_rptbug_20261230T210404_494053Z`; before the fix 28 checks fail, run `tb_sys_rptbug_20261230T222444_557557Z`). |
+| Classification | RTL defect |
+| Proposed action | One more busy clock; no header read during busy. |
+| Engineer Confirmation | Fix RTL |
+| Engineer | Nguyen Quan |
+| Date | 2026-12-30 |
+| Resolution | One more busy clock; no header read during busy. HDS DEC-193. Committed on `main` on 2026-12-31 by the order of the engineer, before the end of the full regression; the bug is closed when the regression passes. |
+| Status | Fixed, regression running |
+
+### BUG-659 A wake-up event in the clock of a wake_ack is lost
+
+| Field | Value |
+|---|---|
+| ID | BUG-659 |
+| Title | A wake-up event in the clock of a wake_ack is lost |
+| Review ID | External bug report of 2026-12-30: New, similar-bug search; REQ-PWR-004 |
+| Testcase | covb_pwr |
+| Seed | 1 |
+| Reproduction | `python3 verification/env/run_regression.py covb_pwr` |
+| Symptom | The node goes to WAKE_PEND without o_wake_req and source flag. |
+| Expected | The event is kept. |
+| Root-cause analysis | m_canfd_pwr.sv: the acknowledge had priority over the event. |
+| Evidence | Fixed RTL with only the old priority put back: `covb_pwr` fails in this one check (`o_wake_req` 0, source flag 0). Fixed RTL: passes. |
+| Classification | RTL defect |
+| Proposed action | The event has priority. |
+| Engineer Confirmation | Fix RTL |
+| Engineer | Nguyen Quan |
+| Date | 2026-12-30 |
+| Resolution | The event has priority. HDS DEC-193. Committed on `main` on 2026-12-31 by the order of the engineer, before the end of the full regression; the bug is closed when the regression passes. |
+| Status | Fixed, regression running |
 
 ## 4. Closing rules
 

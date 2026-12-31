@@ -1313,7 +1313,38 @@ External bug list of 2026-12-28 (BUG-632 to BUG-637) and BUG-638: the system tes
 
 Strength of these checks: 15 faults were put into the RTL one at a time; the test or an assertion detects all 15. A Tx request that is lost for three clocks is detected only by SVA-031. Fourteen faults were run on the RTL with BUG-632 to BUG-637 fixed; the lost soft-reset status escaped there, so case R was extended, and this fault is detected on the final RTL. The old-RTL results of the cases Q, W, I, T and D were also taken before the fix of BUG-638 and before the last changes of the test.
 
-Review of these fixes (2026-12-29): BUG-639 is checked in case W of `tb_sys_ctlbug` (`wake_ack` directly before `sleep_req`, and `wake_ack` in sleep). BUG-640 is checked in case X9 of `tb_sys_cfgx` in the build `b6y_cfg_min` (an element with RTR = 1 is received as a data frame with its data). SVA-032 now covers the error flag and the overload flag too. Not covered by a test: a software INIT between the SOF edge and its sample point, where a receiver may drop the frame; a requested overload frame with PHASE_SEG2 of two CAN clocks.
+Review of these fixes (2026-12-29): BUG-639 is checked in case W of `tb_sys_ctlbug` (`wake_ack` directly before `sleep_req`, and `wake_ack` in sleep). BUG-640 is checked in case X9 of `tb_sys_cfgx` in the build `b6y_cfg_min` (an element with RTR = 1 is received as a data frame with its data). SVA-032 now covers the error flag and the overload flag too. Two situations had no test at that time: a software INIT between the SOF edge and its sample point, and a requested overload frame with a short PHASE_SEG2. `tb_sys_initovl` covers them now (below).
+
+Tests added on 2026-12-30. The system test `tb_sys_initovl` (SYS-C-48, TEST-140) writes INIT at many positions around the SOF bit, for a receiver and for a transmitter (cases R, Q, T, P), and requests overload frames with a short PHASE_SEG2 (cases L and V). `+ONLY=<letters>` runs selected cases. The unit test `txh_word_clk` (TEST-141, builds with `PIPE` = 0, 1 and 2) checks that the Tx handler needs 3 + W bus clocks for each Message RAM word, where W is the number of wait clocks. Result on this RTL: no failed check in any case; no RTL defect was found.
+
+Strength of these checks: ten faults for the system test and one for the unit test were put into the RTL one at a time. Each of them is detected by failed checks (9 to 690 for the system test, 280 for the unit test).
+
+The system test `tb_sys_cfgq` (SYS-C-49, TEST-142) checks functions that every build must have: a rejected nominal timing tuple keeps the node in INIT, an FD frame in internal loopback with the delay compensation on ends its measurement by the timeout, and the traffic after both is correct. `verification/env/config_sweep.txt` lists the build configurations for it.
+
+External bug report of 2026-12-30 (BUG-641 to BUG-659). The expected values come from the report, ISO 11898-1:2024 and the register description, not from the RTL. The system test `tb_sys_rptbug` (SYS-C-50, TEST-143) runs in the default build and with `TT_EN_N=1`; `+ONLY=<letters>` runs selected cases.
+
+| Case | Content | Bug | RTL before the fix | Fixed RTL |
+|---|---|---|---|---|
+| S | Soft reset swept over the request writes and the header scan (60 positions) | BUG-658 | requests not cleared at busy = 0 in 60 of 60 resets, header reads in 58 of 60 | pass |
+| P | `cfd_ttb_per` with the time-triggered mode off | BUG-657 | one request sends 12 frames | pass |
+| W | Transceiver delay and bus integration after a wake-up | BUG-652 | first SOF 17.1 us after `wake_ack` (delay 16 us and integration 22 us expected) | pass |
+| F | Sleep request inside a frame with `wake_bus` = 1, `wup_len` 0, 1 and 2 | BUG-653 | no acknowledge, frame not stored, node awake | pass |
+| R | REC of a sleeping node and its readback | BUG-651, BUG-654 | REC does not fall; `rec` reads 139 | pass |
+| D | Bit errors in 28 data bits in a row with the TDC | BUG-650 | 7 errors carry the code of the other level | pass |
+
+Result: 124 checks pass on the fixed RTL; 28 checks fail on the RTL before the fix.
+
+| Unit test | Content | Bug |
+|---|---|---|
+| `b6_r7_*` (`tb_bsp_eml_err`) | Rule 6 after an overload flag, error codes, errors in the own flags, phase of an error, status bits, bus-off end, silent modes | BUG-641 to BUG-649, BUG-651 |
+| `cova_txh_ring`, `cova_txh_ring_p2` | Tx FIFO, Tx queue and Tx event FIFO indexes against an independent ring model, random requests, cancels and frames, smaller sizes | BUG-655, BUG-656 |
+| `cova_rxh_full` (case S11) | Rx FIFO indexes after a change to a smaller size | BUG-656 |
+| `covb_pwr` | Bus activity in SLEEP_PEND, wake event in the clock of an acknowledge, length of the integration hold | BUG-652, BUG-653, BUG-659 |
+| `tdc_m1`, `tdc_m2`, `tdc_m2_d11` | Level reported with a mismatch | BUG-650 |
+
+BUG-659 was also checked alone: with only the old priority put back into the fixed RTL, `covb_pwr` fails in this one check.
+
+Bus monitor: an edge between the middle of the bit and the sample point now has a positive phase error (ISO 11898-1:2024 7.3.5.2). The monitor took it as negative and moved away from the nodes after a disturbance. The qualification of the monitor (9 scenarios and the frame decoder) passes after this change.
 
 CDC and RDC evidence (BUG-611): the system test `tb_sys_initgate` (SYS-C-44, TEST-134) and the structural check `cdc_struct` (TEST-135, `verification/env/tools/cdc_struct_check.py`, needs yosys with the slang plugin).
 

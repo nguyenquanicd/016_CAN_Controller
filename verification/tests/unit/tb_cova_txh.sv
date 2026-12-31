@@ -21,6 +21,8 @@
 //   CASE 8  TTCAN trigger descriptors: current, stale, missing request, no buffer, window expiry in every handler state,
 //           merged windows, retries inside a merged window, periodic buffers (HDS 10.13.5, REQ-TT-006/009)
 //   CASE 9  small builds: TXBUF_MAX = 1 and MRAM_AW = 8 (request bits above the limit, FIFO of one buffer, range fault)
+//   CASE 11 Tx FIFO and queue indexes, free level and order against a ring model of the software view: several requests in
+//           one write across the end, cancels, a smaller size, and the Tx event FIFO after a smaller size (BUG-655, BUG-656)
 // Pass      : "TB PASS" and no "FAIL" line. Replay: python verification/env/run_regression.py cova_txh_<name>
 module tb_cova_txh;
   parameter integer CASE = 1;
@@ -253,6 +255,43 @@ module tb_cova_txh;
   endtask
   task automatic ack_txe(input int idx);
     @(negedge clk); txe_ack_idx = 6'(idx); txe_ack_go = 1; ticks(3);
+  endtask
+
+  // ring model of CASE 11: positions in request order, next position that software fills
+  int m_q [$];
+  int m_put = 0;
+  logic [31:0] m_w0 [0:31];
+  int m_seq = 0;
+  function automatic int m_free();
+    int f = 0;
+    while (f < int'(fifo_num)) begin
+      foreach (m_q[i]) if (m_q[i] == (m_put + f) % int'(fifo_num)) return f;
+      f++;
+    end
+    return f;
+  endfunction
+  task automatic chk_fifo(input string s);
+    ticks(3);
+    chk(int'(txf_pidx) == m_put && int'(txf_free) == m_free() && txf_full == (m_free() == 0),
+        $sformatf("%s: put index %0d (%0d) free %0d (%0d) full %b", s, txf_pidx, m_put, txf_free, m_free(), txf_full));
+  endtask
+  task automatic fifo_req(input int n);
+    logic [31:0] m = 0;
+    for (int k = 0; k < n; k++) begin
+      // header only: put() writes 16 data words, which would cover the headers of the next elements
+      mem[eb(int'(ded_num) + m_put)] = h0(11'(m_seq)); mem[eb(int'(ded_num) + m_put) + 1] = 32'd0;
+      m_w0[m_put] = h0(11'(m_seq)); m_seq++;
+      m[int'(ded_num) + m_put] = 1; m_q.push_back(m_put);
+      m_put = (m_put + 1) % int'(fifo_num);
+    end
+    set_req(m);
+  endtask
+  task automatic fifo_send(input string s);
+    int p;
+    p = m_q.pop_front();
+    clr_cnt(); permit = 1; wait_frame(got);
+    chk(got && frame[31:0] == m_w0[p], $sformatf("%s: buffer at position %0d sent, id %0h (%0h)", s, p, frame[28:18], m_w0[p][28:18]));
+    accept(); permit = 0; result(0); wait_idle();
   endtask
 
   bit got;
@@ -807,6 +846,77 @@ module tb_cova_txh;
         do_reset(); ram_w = 3; put(5, h0(11'h115), h1(0, 0, 0, 0, 0, 0, 0)); put(6, h0(11'h116), h1(0, 0, 0, 0, 0, 0, 0));
         set_req(32'h60); wait_state(2); @(negedge clk); srst_req = 1; @(negedge clk); srst_req = 0; wait_idle(); ticks(3);
         chk(req == 0 && dut.reg_cache_valid == 0, "reset during the header cache fill: applied after the RAM word, cache empty");
+      end
+      // ---------------------------------------------------------------- CASE 11 FIFO indexes against a ring model
+      11: begin
+        int n, r, k;
+        do_reset(); ded_num = 2; fifo_num = 4; m_q.delete(); m_put = 0;
+        // the reported case: put index 2, four requests in one write
+        fifo_req(2); fifo_send("start"); fifo_send("start"); chk_fifo("two frames sent");
+        fifo_req(4); chk_fifo("CAN_58 four requests in one write");
+        fifo_send("CAN_58"); chk_fifo("CAN_58 one frame sent");
+        chk(txf_gidx == 3, $sformatf("CAN_58 get index %0d (3)", txf_gidx));
+        while (m_q.size() != 0) fifo_send("CAN_58 drain");
+        // an empty FIFO after a cancel: the next two requests leave in ring order
+        fifo_req(1); wait_idle(); set_creq(32'h1 << (2 + m_q.pop_front())); wait_idle(); chk_fifo("cancelled to empty");
+        fifo_req(2); fifo_send("after a cancel"); fifo_send("after a cancel");
+        // random traffic
+        for (int it = 0; it < 400; it++) begin
+          r = $urandom_range(0, 9);
+          if (r < 4) begin
+            n = m_free();
+            if (n > 0) begin fifo_req($urandom_range(1, n)); wait_idle(); chk_fifo($sformatf("random %0d request", it)); end
+          end else if (r < 8) begin
+            if (m_q.size() != 0) begin fifo_send($sformatf("random %0d send", it)); chk_fifo($sformatf("random %0d sent", it)); end
+          end else if (r == 8) begin
+            if (m_q.size() != 0) begin
+              k = $urandom_range(0, m_q.size() - 1);
+              set_creq(32'h1 << (int'(ded_num) + m_q[k])); m_q.delete(k); wait_idle();
+              chk_fifo($sformatf("random %0d cancel", it));
+            end
+          end else if (m_q.size() == 0) begin
+            fifo_num = 6'($urandom_range(1, 30)); init = 1; ticks(3); init = 0;
+            if (m_put >= int'(fifo_num)) m_put = 0;
+            chk_fifo($sformatf("random %0d size %0d", it, fifo_num));
+            chk(txf_gidx < fifo_num, $sformatf("get index %0d below the size %0d", txf_gidx, fifo_num));
+          end
+        end
+        // the reported case: 24 buffers, 9 frames, then 4 buffers
+        do_reset(); ded_num = 0; fifo_num = 24; m_q.delete(); m_put = 0;
+        repeat (9) begin fifo_req(1); fifo_send("CAN_59"); end
+        chk(txf_pidx == 9 && txf_gidx == 9, "CAN_59 both indexes 9");
+        fifo_num = 4; m_put = 0; chk_fifo("CAN_59 size 4");
+        chk(txf_gidx == 0, $sformatf("CAN_59 get index %0d (0)", txf_gidx));
+        fifo_req(1); fifo_send("CAN_59 next frame");
+        // queue: the put index is a free buffer whatever the order in which the frames leave
+        do_reset(); ded_num = 2; fifo_num = 4; qmode = 1;
+        for (int b = 0; b < 4; b++) put(2 + b, h0(b == 2 ? 11'h010 : b == 0 ? 11'h020 : 11'h300 + 11'(b)), h1(0, 0, 0, 0, 0, 0, 0));
+        set_req(32'h3C); wait_cached(32'h3C);
+        chk(txf_free == 0 && txf_full, "queue full");
+        permit = 1; attempt(0); permit = 0; wait_idle(); ticks(2);
+        chk(txf_pidx == 2 && txf_free == 1, $sformatf("queue: position 2 left: put index %0d (2) free %0d (1)", txf_pidx, txf_free));
+        permit = 1; attempt(0); permit = 0; wait_idle(); ticks(2);
+        chk(txf_pidx == 2 && txf_free == 2, $sformatf("queue: position 0 left: put index %0d stays (2) free %0d (2)", txf_pidx, txf_free));
+        set_req(32'h10); wait_idle(); ticks(2);
+        chk(txf_pidx == 0 && txf_free == 1, $sformatf("queue: position 2 requested: put index %0d (0) free %0d (1)", txf_pidx, txf_free));
+        // Tx event FIFO: 9 events of 16, all acknowledged, then size 4
+        if (TXEVT_EN == 1) begin
+          do_reset(); ded_num = 4; txe_num = 16;
+          for (int e = 0; e < 9; e++) begin
+            put(1, h0(11'h400 + 11'(e)), h1(0, 0, 1, 0, 0, 0, 16'(e)));
+            set_req(32'h2); wait_cached(32'h2); permit = 1; attempt(0); permit = 0; wait_idle();
+          end
+          ack_txe(8);
+          chk(txe_pidx == 9 && txe_gidx == 9 && txe_fill == 0, "nine events written and acknowledged");
+          txe_num = 4; ticks(3);
+          chk(txe_pidx == 0 && txe_gidx == 0 && txe_fill == 0, $sformatf("event FIFO of 4: put %0d get %0d fill %0d (0)", txe_pidx, txe_gidx, txe_fill));
+          for (int a = 0; a < 200; a++) mem[int'(txe_start) + a] = 32'hDEAD_BEEF;
+          set_req(32'h2); wait_cached(32'h2); permit = 1; attempt(0); permit = 0; wait_idle();
+          n = 0;
+          for (int a = 12; a < 200; a++) if (mem[int'(txe_start) + a] != 32'hDEAD_BEEF) n++;
+          chk(mem[int'(txe_start)] != 32'hDEAD_BEEF && n == 0 && txe_fill == 1,
+              $sformatf("next event in the first element, %0d words outside the section (0), fill %0d (1)", n, txe_fill));
+        end
       end
       default: chk(0, "unknown CASE");
     endcase

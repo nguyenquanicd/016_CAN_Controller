@@ -350,6 +350,24 @@ module tb_cova_rxh;
     else chk(fill1 == 0, "no extended filter matches, anfe 1 without FIFO 1: dropped");
     clr_cnt(); @(negedge clk); srst = 1; @(negedge clk); srst = 0; ticks(4);
     chk(fill0 == 0 && pidx0 == 0 && gidx0 == 0 && fill1 == 0 && n_drain == 0, "soft reset without a frame: indexes and fill cleared, no ovr");
+    // ------------------------------------------------------------ S11 a smaller FIFO after traffic (BUG-656)
+    if (RXF_MAX >= 16) for (int e = 0; e < 2; e++) begin
+      // e = 0: empty FIFO with indexes 9; e = 1: nine elements still stored
+      do_reset(); f0_num = 16; f1_num = 16; sf_num = 1; mem[10] = sfe(1, 1, 11'h1F1, 11'h1F1); anfs = 2'd1;
+      for (int k = 0; k < 9; k++) begin rx(29'h1F1, 0, 0, 0, 1); if (RXFIFO_NUM == 2) rx(29'h1F2, 0, 0, 0, 1); end
+      if (e == 0) begin ack0(8); if (RXFIFO_NUM == 2) ack1(8); end
+      chk(pidx0 == 9 && gidx0 == (e ? 0 : 9) && fill0 == (e ? 9 : 0), "FIFO 0 of 16 after nine frames");
+      f0_num = 4; f1_num = 4; ticks(3);
+      chk(pidx0 == 0 && gidx0 == 0 && fill0 == 0 && pidx1 == 0 && gidx1 == 0 && fill1 == 0,
+          $sformatf("size 4: FIFO 0 put %0d get %0d fill %0d, FIFO 1 put %0d get %0d fill %0d (all 0)", pidx0, gidx0, fill0, pidx1, gidx1, fill1));
+      for (int a = 1000; a < 5000; a++) mem[a] = 32'hDEAD_BEEF;
+      rx(29'h1F1, 0, 0, 0, 1); rx(29'h1F2, 0, 0, 0, 1);
+      w = 0;
+      for (int a = 1000 + 20; a < 3000; a++) if (mem[a] != 32'hDEAD_BEEF) w++;
+      for (int a = 3000 + 20; a < 5000; a++) if (mem[a] != 32'hDEAD_BEEF) w++;
+      chk(w == 0 && mem[1000] == {3'b000, 11'h1F1, 18'd0} && fill0 == 1 && (RXFIFO_NUM == 1 || (mem[3000] == {3'b000, 11'h1F2, 18'd0} && fill1 == 1)),
+          $sformatf("next frames in the first elements, %0d words outside the sections (0)", w));
+    end
     // ------------------------------------------------------------ S10 frame signature (SM-08)
     chk(n_e2e == 0, $sformatf("no E2E event in the fault-free cases (%0d)", n_e2e));
     if (E2E == 1) begin
