@@ -16,5 +16,5 @@ coordinator). Alternative not taken: flush CDC-014 on INIT (larger change, two c
 
 ## Verification
 
-Before: `BUG-324_before_1` tb_sys_san FAIL (B3 RTL without the fix; N2 cache shifted, cfe, INIT, phase D fails); probe on 1853791
+Before: `BUG-324_before_1` tb_sys_san FAIL (B3 RTL without the fix; N2 cache shifted, cfe, INIT, phase D fails); probe on ed45112
 shows the shifted list (`probe_before_cache_shift_1853791.log`). After: tb_sys_san and the TT system and unit tests, see runs.json.

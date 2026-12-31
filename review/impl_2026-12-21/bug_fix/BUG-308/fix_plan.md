@@ -6,7 +6,7 @@ commit change was made. Evidence files in this folder: `intake.txt`, `runs.json`
 
 | Item | Value |
 |---|---|
-| Reproduction | Reproduced on RTL 1853791 with Verilator 5.054: `tt_b3_mode0_wd` (TT_EN=1, tt_mode 0, appwd_lim 1 (CSR reset value), seed 1) FAIL, run ID `BUG-308_before_v54` (checker: "tt_mode 0: apw 1 tt_fail 1 level 3, expected 0 0 0"); the Verilator 5.020 run `BUG-308_before_1` (same checker messages) is superseded. |
+| Reproduction | Reproduced on RTL ed45112 with Verilator 5.054: `tt_b3_mode0_wd` (TT_EN=1, tt_mode 0, appwd_lim 1 (CSR reset value), seed 1) FAIL, run ID `BUG-308_before_v54` (checker: "tt_mode 0: apw 1 tt_fail 1 level 3, expected 0 0 0"); the Verilator 5.020 run `BUG-308_before_1` (same checker messages) is superseded. |
 | Root cause | `m_canfd_tt.sv:752` runs the NTU generator with `i_tt_en` only, so `w_ntu_tick` exists in mode 0 and the watchdog (`:1102-1119`) counts and fires with the reset limit 1 (`rtl/csr/m_vlsit_csr_canfd.sv:5477`). |
 | Requirement clauses | REQ-TT-008 / HDS 10.13.10: watchdog served by kick within appwd_lim x 256 NTU, limit 0 disables - covered in TT modes; mode 0 is event-driven CAN (CSR tt_mode) - newly broken; time mark `tmi` (`:1089`) also fires in mode 0 every 65536 NTU (sweep) - same fix; global-time wrap `gtw` (`:762`) in mode 0 - same fix. |
 | Similar-bug sweep | `similar` (similar.txt): :752 NTU enable = this bug; :1089 time mark, :1085 window counter, :1106 watchdog - all fed by `w_ntu_tick`, fixed together. |

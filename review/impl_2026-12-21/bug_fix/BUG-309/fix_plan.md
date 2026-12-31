@@ -6,7 +6,7 @@ commit change was made. Evidence files in this folder: `intake.txt`, `runs.json`
 
 | Item | Value |
 |---|---|
-| Reproduction | Reproduced on RTL 1853791 with Verilator 5.054: `tt_b3_swatch` (TT_EN=1, sws = cycle time, seed 1) FAIL, run ID `BUG-309_before_v54` (checker: "edge after the swe clear: 1 swe events ... expected a second capture"; the RTL has no input that tells TT that software cleared swe, so the TB models the clear in its own state); the Verilator 5.020 run `BUG-309_before_1` (same checker messages) is superseded. |
+| Reproduction | Reproduced on RTL ed45112 with Verilator 5.054: `tt_b3_swatch` (TT_EN=1, sws = cycle time, seed 1) FAIL, run ID `BUG-309_before_v54` (checker: "edge after the swe clear: 1 swe events ... expected a second capture"; the RTL has no input that tells TT that software cleared swe, so the TB models the clear in its own state); the Verilator 5.020 run `BUG-309_before_1` (same checker messages) is superseded. |
 | Root cause | `m_canfd_tt.sv:1094-1100`: `reg_swatch_armed` is cleared at a capture and set again only while `swatch_src` = 0; no input carries the state of `cfd_ttirq_raw.swe` (BUS domain) to TT. |
 | Requirement clauses | HDS 10.13.9 / REQ-TT-007: (1) sws selects local/cycle/global - covered; (2) with sws != 0 and swe clear the next rising edge captures and sets swe - first capture right, later ones broken; (3) software clears swe to arm the next capture - newly broken; (4) time mark `tmi` and `o_tt_time_mark` - unaffected. |
 | Similar-bug sweep | `similar` `armed` (similar.txt): m_canfd_tdc.sv `reg_tdc_rx_armed` - not a defect (re-armed by the bus edge, no software state). |

@@ -7,7 +7,7 @@
 | Document | `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md` |
 | HDS sections | 3 (REQ-PN-002); 10.15.5 (wake-up source table, bus activity); 11.2 (software sequence, step S15) |
 | Other documents | DV spec and `spec/README.md` checked: they do not state the corrected fact; not changed |
-| RTL baseline | 1853791 (no RTL change) |
+| RTL baseline | ed45112 (no RTL change) |
 | Date / author | 2026-12-22 / Claude for Nguyen Quan |
 
 ## RTL evidence

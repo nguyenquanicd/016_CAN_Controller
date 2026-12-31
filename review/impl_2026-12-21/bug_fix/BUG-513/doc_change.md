@@ -7,7 +7,7 @@
 | Document | `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md` |
 | HDS sections | 3 (REQ-PD-001) |
 | Other documents | DV spec and `spec/README.md` checked: they do not state the corrected fact; not changed |
-| RTL baseline | 1853791 (no RTL change) |
+| RTL baseline | ed45112 (no RTL change) |
 | Date / author | 2026-12-22 / Claude for Nguyen Quan |
 
 ## RTL evidence

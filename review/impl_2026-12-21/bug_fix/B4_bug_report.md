@@ -38,7 +38,7 @@
 
 ## 2. Summary
 
-**Status on 2026-12-24: 22 of 22 bugs Closed. Fix commit c0261b7, merged into main by b1ea66d.** The paragraphs below are the earlier history.
+**Status on 2026-12-24: 22 of 22 bugs Closed. Fix commit 43adf50, merged into main by 7c12957.** The paragraphs below are the earlier history.
 
 Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0. Version 0.2 (fix phase B, 2026-12-22). Decisions recorded by Nguyen Quan on 2026-12-22: "fix all RTL bugs; update the HDS so that RTL and HDS agree". All phase-A recommendations D1 to D15 were approved ("Duyệt tất cả"). BUG-421 was confirmed as Fix RTL (add assertions). BUG-422 is new: SVA-006 found it in phase B, and it is fixed per the session goal "auto fix bugs with less RTL changes". Deviations from the phase-A plan are listed in the Resolution of BUG-401, 410, 412 and 419.
 
@@ -63,7 +63,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `rtl/m_canfd_top.sv` (flop `reg_init_req_bus`, process `p_ff_init_req`, ORed into `i_hw_we_cfd_ctrl_init`); HDS REQ-ERR-003; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | `rtl/m_canfd_top.sv` (flop `reg_init_req_bus`, process `p_ff_init_req`, ORed into `i_hw_we_cfd_ctrl_init`); HDS REQ-ERR-003; committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-402 Clock stop request in a sleeping partial-networking node sets INIT and blinds the wake-up frame filter
@@ -85,7 +85,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `rtl/m_canfd_pwr.sv` (input `i_pn_on`, stop condition and `o_clk_stop_ack` with `i_pn_active`), `rtl/m_canfd_top.sv` (`.i_pn_on`); HDS REQ-PWR-008; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | `rtl/m_canfd_pwr.sv` (input `i_pn_on`, stop condition and `o_clk_stop_ack` with `i_pn_active`), `rtl/m_canfd_top.sv` (`.i_pn_on`); HDS REQ-PWR-008; committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-403 The transceiver wake source is edge-only; a wake level already high is lost
@@ -107,7 +107,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `rtl/m_canfd_wake.sv` (the transceiver event is the synchronized level); HDS REQ-PWR-004; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | `rtl/m_canfd_wake.sv` (the transceiver event is the synchronized level); HDS REQ-PWR-004; committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-404 A refused sleep request can turn into a sleep entry when the Tx request drains before the done pulse arrives
@@ -129,7 +129,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `rtl/m_canfd_pwr.sv` (flop `reg_sleep_refused`); HDS REQ-PWR-004; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | `rtl/m_canfd_pwr.sv` (flop `reg_sleep_refused`); HDS REQ-PWR-004; committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-405 DMA requests can still rise when PARA_CANFD_DMA_EN is 0
@@ -151,7 +151,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `rtl/m_canfd_top.sv` (generate `gen_dma`/`gen_no_dma`, `o_dma_req_*` tied to 0); committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | `rtl/m_canfd_top.sv` (generate `gen_dma`/`gen_no_dma`, `o_dma_req_*` tied to 0); committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-406 Illegal parameter values elaborate silently into an undefined design
@@ -173,7 +173,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `rtl/m_canfd_top.sv` (REQ-PARAM-002 `$error` block), `verification/env/run_regression.py` and `run_system.py` (`-Werror-USERERROR -Werror-USERFATAL`); committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | `rtl/m_canfd_top.sv` (REQ-PARAM-002 `$error` block), `verification/env/run_regression.py` and `run_system.py` (`-Werror-USERERROR -Werror-USERFATAL`); committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-407 SAF_LEVEL presets do not enable the RAM ECC, memory watchdog and counter mirror producers
@@ -195,7 +195,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `rtl/m_canfd_top.sv` (`u_eml` gets `LPARA_CANFD_SAF_BUILD[5]`; the RAM/WDT part was fixed by B2 BUG-218); committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | `rtl/m_canfd_top.sv` (`u_eml` gets `LPARA_CANFD_SAF_BUILD[5]`; the RAM/WDT part was fixed by B2 BUG-218); committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-408 Illegal `PARA_CANFD_TS_W` (for example 64) is not rejected at elaboration
@@ -217,7 +217,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `rtl/m_canfd_top.sv` (`$error` for TS_W other than 16 or 32); lint configuration `dmahs_tsext` uses TS_W = 32; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | `rtl/m_canfd_top.sv` (`$error` for TS_W other than 16 or 32); lint configuration `dmahs_tsext` uses TS_W = 32; committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-409 Clock-stop acknowledge conditions differ from REQ-PWR-008
@@ -239,7 +239,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `rtl/m_canfd_pwr.sv` (both acknowledges need no pending Tx; `o_clkc_stop_ack` uses `i_pn_on`); HDS REQ-PWR-008; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | `rtl/m_canfd_pwr.sv` (both acknowledges need no pending Tx; `o_clkc_stop_ack` uses `i_pn_on`); HDS REQ-PWR-008; committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-410 Filter list counts are not clamped to the documented limits
@@ -255,13 +255,13 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Symptom | `sf_num` is 8 bits (max 255) and `ef_num` 7 bits (max 127); values above 128 and 64 are accepted unchanged. Besides the hang of PB-26, `ef_num` 65..127 simply walks more elements than the documented limit. |
 | Expected | `sf_num` is 8 bits (max 255) and `ef_num` 7 bits (max 127); values above 128 and 64 are accepted unchanged. Besides the hang of PB-26, `ef_num` 65..127 simply walks more elements than the documented limit. |
 | Root-cause analysis | `rtl/csr/m_vlsit_csr_canfd.sv:4040`; `spec/regs_canfd.json` (sf_num limit 0..128); `rtl/m_canfd_rxh.sv:647-659`; REQ-MSG-003 (up to 128 and 64). Trigger: - |
-| Evidence | Fix phase B 2026-12-22 (Verilator 5.054, WSL Ubuntu-24.04; slang/yosys of OSS CAD Suite 20261220): fail-before BUG-410_before_1 (RTL 1853791) and `tb_sys_b4_cfg_20261222T191339_959756Z` (cfg_fix check on the integrated base); pass-after `tb_sys_b4_cfg_20261222T191339_912581Z` (B4-410). |
+| Evidence | Fix phase B 2026-12-22 (Verilator 5.054, WSL Ubuntu-24.04; slang/yosys of OSS CAD Suite 20261220): fail-before BUG-410_before_1 (RTL ed45112) and `tb_sys_b4_cfg_20261222T191339_959756Z` (cfg_fix check on the integrated base); pass-after `tb_sys_b4_cfg_20261222T191339_912581Z` (B4-410). |
 | Classification | RTL defect |
 | Proposed action | Clamp both values with `cfg_fix`, as done for the timing fields (HDS section 9 closing paragraph). |
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `rtl/m_canfd_top.sv` (`cfg_fix` ORs `sf_num > 128` and `ef_num > 64`; the clamp itself is B2 BUG-205 in `m_canfd_rxh`); workbook `cfd_sts.cfg_fix` text; HDS 10.6.1 and 9; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | `rtl/m_canfd_top.sv` (`cfg_fix` ORs `sf_num > 128` and `ef_num > 64`; the clamp itself is B2 BUG-205 in `m_canfd_rxh`); workbook `cfd_sts.cfg_fix` text; HDS 10.6.1 and 9; committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-411 No elaboration-time rejection of illegal parameter combinations (REQ-PARAM-002 not implemented)
@@ -283,7 +283,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `rtl/m_canfd_top.sv` (`$error` checks, 31 `_EN` parameters and CELL_TYPE plus the B2 BUG-215 block), Verilator `-Werror-USERERROR -Werror-USERFATAL` in `run_regression.py` and `run_system.py`, `verification/env/tools/dead_reg_check.py` (legal flips), lint configurations; HDS section 8; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | `rtl/m_canfd_top.sv` (`$error` checks, 31 `_EN` parameters and CELL_TYPE plus the B2 BUG-215 block), Verilator `-Werror-USERERROR -Werror-USERFATAL` in `run_regression.py` and `run_system.py`, `verification/env/tools/dead_reg_check.py` (legal flips), lint configurations; HDS section 8; committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-412 TDC_EN, DMA_EN and TT_EN do not remove their logic (REQ-PARAM-001)
@@ -305,7 +305,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `rtl/m_canfd_top.sv` (generate `gen_tdc`, `gen_dma`, `gen_tt`), `rtl/m_canfd_cdc.sv` (parameter `PARA_CANFD_TT_EN`, generate `gen_tt_trigger`, `gen_tt_irq`, `gen_tt_ram`); HDS REQ-PARAM-001; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | `rtl/m_canfd_top.sv` (generate `gen_tdc`, `gen_dma`, `gen_tt`), `rtl/m_canfd_cdc.sv` (parameter `PARA_CANFD_TT_EN`, generate `gen_tt_trigger`, `gen_tt_irq`, `gen_tt_ram`); HDS REQ-PARAM-001; committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-413 No elaboration-time check of illegal safety parameter combinations
@@ -327,7 +327,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `rtl/m_canfd_top.sv` (`$error` for SAF_TRG_EN, SAF_DMA_EN, SAF_AUTO_MASK); committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | `rtl/m_canfd_top.sv` (`$error` for SAF_TRG_EN, SAF_DMA_EN, SAF_AUTO_MASK); committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-414 Register parity covers only the CAN-bound configuration bundle
@@ -349,7 +349,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `rtl/m_canfd_top.sv` (`w_cfg_bus_vec`, REGPAR_W = 682), `rtl/m_canfd_regpar_map.svh` (36 registers), `verification/env/tools/make_regpar_map.py`, `verification/env/tools/cdc_bundle_table.py`; HDS 18.3 SM-03; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | `rtl/m_canfd_top.sv` (`w_cfg_bus_vec`, REGPAR_W = 682), `rtl/m_canfd_regpar_map.svh` (36 registers), `verification/env/tools/make_regpar_map.py`, `verification/env/tools/cdc_bundle_table.py`; HDS 18.3 SM-03; committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-415 Interrupt raw bits saf_unc and saf_cor are never set by hardware
@@ -371,7 +371,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `rtl/m_canfd_top.sv` (interrupt event bits 29/28/27 = other/unc/cor from the fault set; summary event removed); committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | `rtl/m_canfd_top.sv` (interrupt event bits 29/28/27 = other/unc/cor from the fault set; summary event removed); committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-416 Status note of the README on REQ-SAFE-010 is stale
@@ -393,7 +393,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `README.md` (English and Vietnamese status lines); committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | `README.md` (English and Vietnamese status lines); committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-417 init_bo_en and init_stp_en are unprotected and absent from the register description
@@ -415,7 +415,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `rtl/m_canfd_wprot.sv` (`LPARA_MASK_CFD_CTRL = 32'h0019_DFFC`), workbook and `spec/regs_canfd.json` (fields `init_stp_en`, `init_bo_en`), CSR regenerated; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | `rtl/m_canfd_wprot.sv` (`LPARA_MASK_CFD_CTRL = 32'h0019_DFFC`), workbook and `spec/regs_canfd.json` (fields `init_stp_en`, `init_bo_en`), CSR regenerated; committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-418 No elaboration check of illegal parameter combinations (REQ-PARAM-002)
@@ -437,7 +437,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `rtl/m_canfd_top.sv` (`$error` for RXHOLD_DEPTH; TXH_PIPE_STAGES/RXFIFO_NUM checks of B2 BUG-215); committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | `rtl/m_canfd_top.sv` (`$error` for RXHOLD_DEPTH; TXH_PIPE_STAGES/RXFIFO_NUM checks of B2 BUG-215); committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-419 Several outputs are combinational functions of flops, not register outputs
@@ -459,7 +459,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `rtl/m_canfd_irq.sv` (`reg_irq_0/1`), `rtl/m_canfd_pwr.sv` (`reg_trcv_en`), `rtl/m_canfd_top.sv` (`reg_saf_err_bus` to `o_saf_err`); HDS REQ-RTL-002 exceptions; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | `rtl/m_canfd_irq.sv` (`reg_irq_0/1`), `rtl/m_canfd_pwr.sv` (`reg_trcv_en`), `rtl/m_canfd_top.sv` (`reg_saf_err_bus` to `o_saf_err`); HDS REQ-RTL-002 exceptions; committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-420 Crossing structure audit incomplete and SVA-006 not found
@@ -481,7 +481,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `verification/sva/canfd_sva_bind.sv` (new); HDS 15.3 status paragraph; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | `verification/sva/canfd_sva_bind.sv` (new); HDS 15.3 status paragraph; committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-421 No HDS 15.3 assertion is implemented; 17 SVA IDs are not tracked by any bug
@@ -493,7 +493,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Review ID | none (found by the similar-bug sweep of BUG-420, fix phase A, 2026-12-22) |
 | Testcase | `review/impl_2026-12-21/bug_fix/check_b4_structural.py sva006` (same search, extended to every SVA ID in phase B) |
 | Seed | - (structural search) |
-| Reproduction | Search of `rtl/` and `verification/` on RTL 1853791: 0 files contain `assert property` or a `bind`; SVA IDs appear only in comments. Log `work/data/agents/fix_B4/logs/struct_sva006_before.log`. |
+| Reproduction | Search of `rtl/` and `verification/` on RTL ed45112: 0 files contain `assert property` or a `bind`; SVA IDs appear only in comments. Log `work/data/agents/fix_B4/logs/struct_sva006_before.log`. |
 | Symptom | HDS 15.3 lists 30 assertions (SVA-001 to SVA-030) as verification methods of requirements; none exists. Bugs of other batches track 13 of them (SVA-003, 007, 010, 011, 014, 015, 021, 026, 027, 028 in B6; SVA-006 BUG-420; SVA-018 B2; SVA-019 B5). The other 17 have no owner: SVA-001 (REQ-FUNC-001/005), 002 (REQ-IF-005), 004 (REQ-RESET-001), 005 (REQ-MSG-006), 008 (REQ-IF-003/008/009), 009 (REQ-SAFE-005), 012 and 013 (REQ-BTL-003), 016 (REQ-RESET-003), 017 (REQ-MSG-001/010/012), 020 (REQ-FUNC-018), 022 (REQ-TT-006), 023 (REQ-TT-005), 024 (REQ-TT-004), 025 (REQ-IF-008..010), 029 (REQ-SAFE-004/005), 030 (REQ-SAFE-006). |
 | Expected | Each requirement whose verification method names an SVA has that assertion in the repository, compiled in the simulation flow (or a formal run), or the HDS verification method is changed. |
 | Root-cause analysis | HDS 15.3 lines 3768-3803; no `verification/sva/` folder; `verification/env/run_system.py` and `run_regression.py` do not pass `--assert` sources. Not an RTL logic defect. |
@@ -503,7 +503,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | `verification/sva/canfd_sva_bind.sv` (new); HDS 15.3; DV spec sections 2 and 7; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. Decision basis: add assertions. |
+| Resolution | `verification/sva/canfd_sva_bind.sv` (new); HDS 15.3; DV spec sections 2 and 7; committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. Decision basis: add assertions. |
 | Status | Closed |
 
 
@@ -526,7 +526,7 @@ Bugs: 22 (BUG-401 to BUG-422). Status `Fixed - awaiting regression`: 22. Open: 0
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 (per session goal "auto fix bugs with less RTL changes") |
-| Resolution | `rtl/m_canfd_cdc.sv` (`o_init_can = w_init_can_sync \| reg_init_can_d \| (reg_init_hold_cnt != 2'd0)`); HDS CDC-003; committed on fix/impl-2026-12-21. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | `rtl/m_canfd_cdc.sv` (`o_init_can = w_init_can_sync \| reg_init_can_d \| (reg_init_hold_cnt != 2'd0)`); HDS CDC-003; committed on fix/impl-2026-12-21. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ## 4. Closing rules
@@ -535,4 +535,4 @@ A `Fix RTL` bug is Closed only when its Resolution names the commit and the fail
 
 ## Integration note (2026-12-24)
 
-All batches B1 to B6 are integrated and committed together on branch `fix/impl-2026-12-21`. The integrated regression passed: 208 of 208 unit runs and 65 of 65 system runs. Text above that says "awaiting B4", "awaiting regression" or "commit pending" describes the state before the integration. The fixes are commit c0261b7, merged into main by b1ea66d. `Fix RTL` bugs were closed after `close-check` passed; `Update document` bugs were closed because the revised document is in that commit.
+All batches B1 to B6 are integrated and committed together on branch `fix/impl-2026-12-21`. The integrated regression passed: 208 of 208 unit runs and 65 of 65 system runs. Text above that says "awaiting B4", "awaiting regression" or "commit pending" describes the state before the integration. The fixes are commit 43adf50, merged into main by 7c12957. `Fix RTL` bugs were closed after `close-check` passed; `Update document` bugs were closed because the revised document is in that commit.

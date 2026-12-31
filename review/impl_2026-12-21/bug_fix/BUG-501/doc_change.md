@@ -7,7 +7,7 @@
 | Document | `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md` |
 | HDS sections | 3 (REQ-ERR-005); 9 (data representation table, nominal bit-time CSR fields); 9 (paragraph after the data representation table); 10.6.1 (timing check paragraph); 11.2 (software sequence, step S03); 12 (error table, ERR-011) |
 | Other documents | DV spec and `spec/README.md` checked: they do not state the corrected fact; not changed |
-| RTL baseline | 1853791 (no RTL change) |
+| RTL baseline | ed45112 (no RTL change) |
 | Date / author | 2026-12-22 / Claude for Nguyen Quan |
 
 ## RTL evidence

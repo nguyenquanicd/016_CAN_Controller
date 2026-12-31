@@ -7,7 +7,7 @@ commit change was made. Evidence files in this folder: `intake.txt`, `runs.json`
 | Item | Value |
 |---|---|
 | Gate | `intake` exit 4: decision `Update document`; no RTL change, no reproduction (FIX_BRIEF step 1). |
-| Finding confirmed by reading | No window-kind output, SOF latch, FD form error or Tx refusal exists: `m_canfd_tt.sv:528-534` gives only a permit; `m_canfd_bsp.sv:1383-1388` and `:1454-1461` have no TT term (RTL 1853791). |
+| Finding confirmed by reading | No window-kind output, SOF latch, FD form error or Tx refusal exists: `m_canfd_tt.sv:528-534` gives only a permit; `m_canfd_bsp.sv:1383-1388` and `:1454-1461` have no TT term (RTL ed45112). |
 | Engineer decision | Nguyen Quan, 2026-12-22: REQ-TT-018 (FD frames in TT windows) is not supported in this release; TT schedules Classical frames only. |
 | HDS clauses to change | line 83 FEAT-013; line 235 REQ-TT-001 (last sentence); line 252 REQ-TT-018; line 1404 WF-072; line 2209 (10.13 intro); line 2352 (10.13.11 Frame formats); line 3741 TEST-065; line 3805 COV-013; line 4363 traceability; line 4493 DEC-072; line 4565 TBD-017; DV spec lines 1460-1462 (COV-013 criteria). |
 | Similar sweep | Not applicable (document-only). |

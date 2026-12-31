@@ -25,7 +25,7 @@ Counts of the table above refer to the findings `F-NN`; the potential bugs `PB-N
 ### 1.1 Scope and inputs
 
 - **FACT** Specification: `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md` (4684 lines, 137 requirements `REQ-*`, 133 tests, 43 properties, 108 open items).
-- **FACT** RTL: 37 files under `rtl/` including the CSR pair under `rtl/csr/` and `m_canfd_regpar_map.svh` (15 641 lines in `rtl/*.sv`, plus the generated CSR file of more than 7000 lines), top `m_canfd_top`, git commit HEAD 1853791 (merge of feature/cdc-rdc-fixes, 2026-12-09 07:27 +0700); the RTL last changed in 2fed1f8 (DEC-182/DEC-183), file list `rtl/filelist.f`.
+- **FACT** RTL: 37 files under `rtl/` including the CSR pair under `rtl/csr/` and `m_canfd_regpar_map.svh` (15 641 lines in `rtl/*.sv`, plus the generated CSR file of more than 7000 lines), top `m_canfd_top`, git commit HEAD ed45112 (merge of feature/cdc-rdc-fixes, 2026-12-09 07:27 +0700); the RTL last changed in 9d463bb (DEC-182/DEC-183), file list `rtl/filelist.f`.
 - **FACT** Companion artefacts read: `spec/*LINT.md`, `*SYN.md`, `*DV_SPEC.md`, `*BUG_REPORT.md`, `*BUG_FIX_REPORT.md`, `lint/` (60 rule reports and `lint_20261205/`), `review/cdc_2026-12-08`, `review/rdc_2026-12-08`, `constraints/m_canfd_top.sdc`, `verification/` (228 artefacts scanned).
 - **FACT** Method: seven independent reviewer groups (A timing, B frame engine, C errors/partial networking/power, D message handling, E interfaces/reset/parameters, F safety, G time-triggered CAN) each read the HDS and the RTL for their requirements and wrote matrix rows, review items, potential bugs and findings. The main reviewer ran the tools of section 1.2, merged the results, and had a second reviewer audit a deterministic 10 percent sample (section 1.5). The design under review was not modified (R-024): the RTL tree and the HDS are unchanged. No simulation of the IP was run.
 
@@ -38,7 +38,7 @@ Counts of the table above refer to the findings `F-NN`; the potential bugs `PB-N
 | Elaboration, 21 configurations | slang 12.1 (synthesis branch, `VLSIT_SYNTHESIS`) | 0 errors, 0 warnings in all 21. |
 | Dead registers | yosys-slang (`verification/env/tools/dead_reg_check.py`) | 0 dead register cells in `default`, `all_off`, `all_on`; the `flip:` configurations were not run. |
 | VLSIT RTL rule check | `vlsit_rtl_check.py check rtl` (rules v2) | RESULT FAIL: 266 ERROR rows (COM-13 x180, NAM-TBL x31, CMT-05 x15, FIL-06 x9, PAR-01 x7, COM-11 x5, others 19) and 216 WARN rows; no waiver exists. |
-| Evidence age (R-023) | `vlsit_artifact_scan.py` plus git history | Lint of 2026-12-05 and CDC/RDC of 2026-12-08 are older than RTL commit 2fed1f8 (2026-12-09): STALE. No SDC STA report and no mapped synthesis report exist. |
+| Evidence age (R-023) | `vlsit_artifact_scan.py` plus git history | Lint of 2026-12-05 and CDC/RDC of 2026-12-08 are older than RTL commit 9d463bb (2026-12-09): STALE. No SDC STA report and no mapped synthesis report exist. |
 
 Lint warnings by configuration (Verilator 5.055; `raw` = no waiver; `waived` = with the waiver file; all runs 0 errors, slang 0 warnings):
 
@@ -163,7 +163,7 @@ FN: `rtl/csr/m_vlsit_csr_canfd.sv` (reset of `cfd_tt_mtx.rdlc`, about line 5433,
 
 ### 1.6 Tóm tắt (Tiếng Việt)
 
-Review RTL của CAN FD Controller (`m_canfd_top`, HEAD 1853791, RTL của commit 2fed1f8) so với HDS: **114 review item** (65 có vấn đề), **55 potential bug** (Critical 1, High 17, Medium 24, Low 13) và **86 finding** (đã gộp trùng). Ma trận nhất quán có đủ 137 requirement: 52 match, 61 mismatch, 22 chưa có bằng chứng, 2 chưa implement. Lint Verilator 5.055 và slang 12.1 trên 21 cấu hình parameter: 0 lỗi, slang 0 cảnh báo; với file waiver còn 29 cảnh báo SELRANGE/UNUSEDSIGNAL lành tính. Rule check VLSIT FAIL với 266 ERROR (180 là COM-13). Gate FAIL vì còn 1 Critical chưa waive: bước half-step của đồng bộ thời gian TTCAN level 2 (`PB-42`). Mọi dòng của findings register đang `Pending`: chỉ engineer có tên mới quyết định. Chưa chạy mô phỏng nào; các potential bug có nhãn `INFERENCE` cần test định hướng để xác nhận.
+Review RTL của CAN FD Controller (`m_canfd_top`, HEAD ed45112, RTL của commit 9d463bb) so với HDS: **114 review item** (65 có vấn đề), **55 potential bug** (Critical 1, High 17, Medium 24, Low 13) và **86 finding** (đã gộp trùng). Ma trận nhất quán có đủ 137 requirement: 52 match, 61 mismatch, 22 chưa có bằng chứng, 2 chưa implement. Lint Verilator 5.055 và slang 12.1 trên 21 cấu hình parameter: 0 lỗi, slang 0 cảnh báo; với file waiver còn 29 cảnh báo SELRANGE/UNUSEDSIGNAL lành tính. Rule check VLSIT FAIL với 266 ERROR (180 là COM-13). Gate FAIL vì còn 1 Critical chưa waive: bước half-step của đồng bộ thời gian TTCAN level 2 (`PB-42`). Mọi dòng của findings register đang `Pending`: chỉ engineer có tên mới quyết định. Chưa chạy mô phỏng nào; các potential bug có nhãn `INFERENCE` cần test định hướng để xác nhận.
 
 ## 2. Review items
 
@@ -1533,12 +1533,12 @@ Every review point is checked one by one. Each item names its scope, the behavio
 
 - Scope: R-022 and R-023 of the review skill; artefacts under `lint/`, `review/`, `constraints/`, `verification/`, `spec/`.
 - RTL: `m_canfd_top.sv:1-262` (the design the evidence claims to cover), `constraints/m_canfd_top.sdc`.
-- Behaviour: the artefact scanner found 228 artefacts (cdc 81, lint 30, rdc 2, timing 23, verification 57, other 35). File dates of a git checkout all equal the checkout time and carry no information, so the age was judged from the git history: the RTL last changed in commit 2fed1f8 (2026-12-09 07:27 +0700, DEC-182/183) and before that in c104ef7 (2026-12-06, DEC-179..181). The lint run, its 26 logs and the rule-check report are of 2026-12-05 and therefore older than both RTL commits: STALE. The CDC and RDC reports of 2026-12-08 precede commit 2fed1f8 of 2026-12-09, which says it contains CDC/RDC fixes: STALE (the group E review found their SDC, timestamp, `i_saf_inj` and tx_permit findings closed in the current RTL). The SDC `constraints/m_canfd_top.sdc` is a reference with informative values, with no STA report. No gate-level synthesis report with a named library exists (SYN.md is generic synthesis without a library), so R-008 numbers are proxies. The scanner reports no synthesis artefact. No simulation result newer than the RTL was re-run in this review.
+- Behaviour: the artefact scanner found 228 artefacts (cdc 81, lint 30, rdc 2, timing 23, verification 57, other 35). File dates of a git checkout all equal the checkout time and carry no information, so the age was judged from the git history: the RTL last changed in commit 9d463bb (2026-12-09 07:27 +0700, DEC-182/183) and before that in c104ef7 (2026-12-06, DEC-179..181). The lint run, its 26 logs and the rule-check report are of 2026-12-05 and therefore older than both RTL commits: STALE. The CDC and RDC reports of 2026-12-08 precede commit 9d463bb of 2026-12-09, which says it contains CDC/RDC fixes: STALE (the group E review found their SDC, timestamp, `i_saf_inj` and tx_permit findings closed in the current RTL). The SDC `constraints/m_canfd_top.sdc` is a reference with informative values, with no STA report. No gate-level synthesis report with a named library exists (SYN.md is generic synthesis without a library), so R-008 numbers are proxies. The scanner reports no synthesis artefact. No simulation result newer than the RTL was re-run in this review.
 - Expected: evidence is newer than the RTL it covers; an absent artefact is a gap, not a pass (R-022, R-023).
 - Result: `issue`
 - Related: F-84, F-85
 - Reqs: none (evidence item)
-- VN: lint, CDC, RDC cũ hơn commit RTL 2fed1f8 nên STALE; chưa có STA hay netlist tổng hợp với thư viện.
+- VN: lint, CDC, RDC cũ hơn commit RTL 9d463bb nên STALE; chưa có STA hay netlist tổng hợp với thư viện.
 
 ## 3. Potential bugs
 
@@ -2515,7 +2515,7 @@ Each finding has an assessment, a verdict and, when it can be fixed, the RTL cha
 | F-81 | Medium | Verification evidence for the TT requirements is thin | HDS test table (lines 3676-3682, 3713-3721, 3741-3751); verification/tests/system/tb_sys_tt*.sv, verification/ | fix | Pending |  |  |  |
 | F-82 | Medium | Waived lint is not clean with the current Verilator | lint/vlsit_canfd_waiver.vlt, csr/m_vlsit_csr_canfd.sv:6872-7076, m_canfd_top.sv:360, logs under work/ses | waive | Pending |  |  |  |
 | F-83 | High | RTL rule check fails with 266 errors and no waiver | work/logs/rule_check_rtl.md, m_canfd_bsp.sv:636-1500 | fix | Pending |  |  |  |
-| F-84 | High | Lint, rule-check, CDC and RDC evidence is older than the RTL | git commit 2fed1f8 (2026-12-09), lint/lint_20261205/, review/cdc_2026-12-08/vlsit_cdc_2026-12-08.md, review/rd | fix | Pending |  |  |  |
+| F-84 | High | Lint, rule-check, CDC and RDC evidence is older than the RTL | git commit 9d463bb (2026-12-09), lint/lint_20261205/, review/cdc_2026-12-08/vlsit_cdc_2026-12-08.md, review/rd | fix | Pending |  |  |  |
 | F-85 | Medium | No timing or gate-level synthesis evidence | constraints/m_canfd_top.sdc, spec/VLSIT_CAN_FD_CONTROLLER_SYN.md | none | Pending |  |  |  |
 | F-86 | Medium | Reset value of cfd_tt_mtx.rdlc is outside its legal range (found by the audit of the review) | rtl/csr/m_vlsit_csr_canfd.sv:5443, m_canfd_tt.sv:503, m_canfd_tt.sv:773-777 | fix | Pending |  |  |  |
 | PB-01 | High | Soft resynchronization that corrects SEG1/SEG2 skips the prescaler tick | m_canfd_btl.sv:359-436 (branch order); the affected branches are m_canfd_btl.sv:379-382 (SEG1 lengthen) and m_ | fix | Pending |  |  |  |
@@ -3252,7 +3252,7 @@ Each finding has an assessment, a verdict and, when it can be fixed, the RTL cha
 - Label: FACT
 - Evidence: SDC lines 26-39 use ports and clocks only (CDC F-02, RDC F-02); top.sv:3037 (timestamp read through the status snapshot, CDC F-01); top.sv:2413 (u_canfd_sync_bit_safinj, CDC F-04); top.sv:3386-3396 (reg_tx_permit_can before the synchronizer, CDC F-05); rst.sv:51 (AND of the reset pins, RDC F-01 and F-03). CDC F-03 (run-time fields in the INIT-edge snapshot, cdc.sv:362-378) and F-06 (wake on the selected pair) were not re-checked. i_dma_ack_* has a CLK_BUS input delay and no synchronizer (ASM-018).
 - Owner: unknown
-- Assessment: the review of 2026-12-08 predates commit 2fed1f8 (2026-12-09, DEC-182); its High findings that belong to this group are fixed. Two Medium items were not re-derived here.
+- Assessment: the review of 2026-12-08 predates commit 9d463bb (2026-12-09, DEC-182); its High findings that belong to this group are fixed. Two Medium items were not re-derived here.
 - Verdict: none
 - Fix: none for this group; the CDC and RDC reports should be re-issued after the fixes.
 - Why: a stale report that lists closed findings misleads a sign-off.
@@ -3574,13 +3574,13 @@ Each finding has an assessment, a verdict and, when it can be fixed, the RTL cha
 
 - Severity: `High` (reviewer scale Major)
 - Label: FACT
-- Evidence: git commit 2fed1f8 (2026-12-09), `lint/lint_20261205/`, `review/cdc_2026-12-08/vlsit_cdc_2026-12-08.md`, `review/rdc_2026-12-08/vlsit_rdc_2026-12-08.md`
+- Evidence: git commit 9d463bb (2026-12-09), `lint/lint_20261205/`, `review/cdc_2026-12-08/vlsit_cdc_2026-12-08.md`, `review/rdc_2026-12-08/vlsit_rdc_2026-12-08.md`
 - Owner: verification
-- Assessment: The lint evidence of 2026-12-05 predates the RTL commits of 2026-12-06 and 2026-12-09, and the CDC and RDC reports of 2026-12-08 predate commit 2fed1f8 (CDC/RDC fixes). None of them proves anything about the current RTL. This review re-ran lint, slang elaboration, the rule check and the dead-register check on the current RTL (results in RI-112 and RI-113), but CDC and RDC (a Spyglass, Questa or VC CDC run) were not re-run and cannot be re-run here.
+- Assessment: The lint evidence of 2026-12-05 predates the RTL commits of 2026-12-06 and 2026-12-09, and the CDC and RDC reports of 2026-12-08 predate commit 9d463bb (CDC/RDC fixes). None of them proves anything about the current RTL. This review re-ran lint, slang elaboration, the rule check and the dead-register check on the current RTL (results in RI-112 and RI-113), but CDC and RDC (a Spyglass, Questa or VC CDC run) were not re-run and cannot be re-run here.
 - Verdict: fix
-- Fix: Re-run the CDC and RDC tools on commit 2fed1f8 or later, with `constraints/m_canfd_top.sdc`, and store the reports and the tool version beside the RTL commit hash.
+- Fix: Re-run the CDC and RDC tools on commit 9d463bb or later, with `constraints/m_canfd_top.sdc`, and store the reports and the tool version beside the RTL commit hash.
 - Why: evidence dated after the RTL change is the only evidence that covers it.
-- VN: bằng chứng lint, CDC, RDC cũ hơn commit 2fed1f8; cần chạy lại CDC/RDC trên RTL hiện tại.
+- VN: bằng chứng lint, CDC, RDC cũ hơn commit 9d463bb; cần chạy lại CDC/RDC trên RTL hiện tại.
 
 ### F-85 No timing or gate-level synthesis evidence
 
@@ -3647,7 +3647,7 @@ Hành động: sửa các mục Critical/High trước khi sign-off (cột `Bloc
 ## 6. Limits
 
 - No simulation, formal run or directed test was executed (R-024: tests only after approval of a plan). The potential bugs labelled `INFERENCE` and the `not verified` matrix rows need the directed tests named in their `Confirm` fields; a test plan for approval is proposed in the reply to the requester.
-- No CDC or RDC tool (Spyglass, Questa, VC) is available on this machine; the CDC/RDC reports of 2026-12-08 are older than RTL commit 2fed1f8 and were read, not re-run.
+- No CDC or RDC tool (Spyglass, Questa, VC) is available on this machine; the CDC/RDC reports of 2026-12-08 are older than RTL commit 9d463bb and were read, not re-run.
 - No STA and no library synthesis exist; area and timing statements are structural proxies (R-008).
 - ISO 11898-1:2024 itself and the non-ISO Bosch CAN FD specification (REF-002) were not available to the reviewers; protocol clauses are quoted only as the HDS cites them, and the non-ISO behaviour could not be assessed. `research/iso_11898_1_2024_technical_extract.md` was cited by the brief but is absent in the folder.
 - `vlsit_crosscheck.py` selects the CSR module as the top when the CSR instance is not recognised and compares `32'dN` against `N` as unequal; the cross-check was therefore run on `m_canfd_top` only and the 46 reported default mismatches were treated as normalisation artefacts. Fixing the script is outside this review.

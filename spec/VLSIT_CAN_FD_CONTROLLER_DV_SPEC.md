@@ -1315,6 +1315,8 @@ Strength of these checks: 15 faults were put into the RTL one at a time; the tes
 
 Review of these fixes (2026-12-29): BUG-639 is checked in case W of `tb_sys_ctlbug` (`wake_ack` directly before `sleep_req`, and `wake_ack` in sleep). BUG-640 is checked in case X9 of `tb_sys_cfgx` in the build `b6y_cfg_min` (an element with RTR = 1 is received as a data frame with its data). SVA-032 now covers the error flag and the overload flag too. Two situations had no test at that time: a software INIT between the SOF edge and its sample point, and a requested overload frame with a short PHASE_SEG2. `tb_sys_initovl` covers them now (below).
 
+Regression of 2027-01-01 on the RTL with BUG-641 to BUG-660: 232 of 232 unit tests, `param_elab` (35 configurations), `cdc_struct` (3 builds) and 76 of 76 system runs pass. In case L of `tb_sys_initovl` the Rx path may become free in the PHASE_SEG2 before the overload flag, because HDS 10.7.7 tests the full flag between the sample point and the transmit point; the check was corrected for this (12414 checks, 0 errors).
+
 Tests added on 2026-12-30. The system test `tb_sys_initovl` (SYS-C-48, TEST-140) writes INIT at many positions around the SOF bit, for a receiver and for a transmitter (cases R, Q, T, P), and requests overload frames with a short PHASE_SEG2 (cases L and V). `+ONLY=<letters>` runs selected cases. The unit test `txh_word_clk` (TEST-141, builds with `PIPE` = 0, 1 and 2) checks that the Tx handler needs 3 + W bus clocks for each Message RAM word, where W is the number of wait clocks. Result on this RTL: no failed check in any case; no RTL defect was found.
 
 Strength of these checks: ten faults for the system test and one for the unit test were put into the RTL one at a time. Each of them is detected by failed checks (9 to 690 for the system test, 280 for the unit test).
@@ -1720,7 +1722,7 @@ The claim "51 of 51" is therefore **verifiable from files for the 44 TESTS rows 
 - Optional test-name arguments.
 - Output: `verification/sim/cov_bsp_<stamp>/`, kept.
 
-**Measured results (2026-12-30, RTL of commit 2f001a3 with the fixes of BUG-632 to BUG-640).** The report is `review/coverage_2026-12-30.md`.
+**Measured results (2026-12-30, RTL of commit 5fcab1f with the fixes of BUG-632 to BUG-640).** The report is `review/coverage_2026-12-30.md`.
 
 Tests: 212 of 212 unit tests and 71 of 71 system builds pass; 283 coverage data files, merged as a union per source point (a point is covered when any build covers it). Tool: Verilator 5.054.
 

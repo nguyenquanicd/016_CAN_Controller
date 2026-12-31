@@ -6,7 +6,7 @@ commit change was made. Evidence files in this folder: `intake.txt`, `runs.json`
 
 | Item | Value |
 |---|---|
-| Reproduction | Reproduced on RTL 1853791 with Verilator 5.054: `tt_b3_iwt` (TT_EN=1, slave, list = Watch at 50, no traffic, seed 1) FAIL, run ID `BUG-317_before_v54` (checker: "no message seen: iwt raised 1 times at cycle time 51 before the maximum cycle time"); the Verilator 5.020 run `BUG-317_before_1` (same checker messages) is superseded. |
+| Reproduction | Reproduced on RTL ed45112 with Verilator 5.054: `tt_b3_iwt` (TT_EN=1, slave, list = Watch at 50, no traffic, seed 1) FAIL, run ID `BUG-317_before_v54` (checker: "no message seen: iwt raised 1 times at cycle time 51 before the maximum cycle time"); the Verilator 5.020 run `BUG-317_before_1` (same checker messages) is superseded. |
 | Root cause | `m_canfd_tt.sv:1002-1004` raises `iwt` at the first Watch trigger in state OUT; there is no "message seen" state and no Initial_Watch_Trigger at the maximum cycle time. |
 | Requirement clauses | HDS 10.13.6 table / REQ-TT-016: (1) watch ignored until a message was seen - missing; (2) iwt at the Initial_Watch_Trigger (maximum cycle time) - missing; (3) the unit freezes and waits for the first reference - D-317-2; (4) a node that sees another message before the Watch_Trigger goes to the fatal error - missing (D-317-1); (5) out of sync -> synchronising -> in schedule/gap - right; (6) iwt level 3 "restartable" (10.13.10 table) - D-317-3. |
 | Similar-bug sweep | `similar` `LPARA_EVT_IWT|LPARA_SYNC_OUT))` (similar.txt): :1002 = this bug; :872/:885/:1044/:1072 OUT handling - right. |

@@ -1,6 +1,6 @@
 # Fix work of the implementation review 2026-12-21 - decisions for the engineer (phase A result)
 
-Date 2026-12-22. Every bug of B1..B4 was reproduced on the unmodified RTL 1853791 (Verilator 5.054, WSL) or by a structural/elaboration check; none was disproved. No RTL was edited. Per-bug fix plans: `wt/Bn/.../bug_fix/BUG-*/fix_plan.md`; batch summaries are copied next to this file.
+Date 2026-12-22. Every bug of B1..B4 was reproduced on the unmodified RTL ed45112 (Verilator 5.054, WSL) or by a structural/elaboration check; none was disproved. No RTL was edited. Per-bug fix plans: `wt/Bn/.../bug_fix/BUG-*/fix_plan.md`; batch summaries are copied next to this file.
 
 Approving 'all recommendations' means: every decision below takes its Recommended option, the new bugs (BUG-125, 126, 218, 219, 322, 323, 421) become Fix RTL, BUG-203 keeps its severity, BUG-123 becomes Update document (B1 option A).
 

@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Batch | B4: m_canfd_pwr, m_canfd_wake, m_canfd_safe, m_canfd_top, rtl/csr/m_vlsit_csr_canfd.sv, m_canfd_wprot, m_canfd_regpar_map, m_canfd_ts, m_canfd_irq, m_canfd_cdc |
-| RTL | 1853791, unmodified (no RTL, CSR workbook, HDS or commit change) |
+| RTL | ed45112, unmodified (no RTL, CSR workbook, HDS or commit change) |
 | Branch / worktree | fix/impl-2026-12-21-B4, `work/wt/B4/016_CAN_Controller` |
 | Tools | Verilator 5.054 in WSL Ubuntu-24.04 (unit and system tests); OSS CAD Suite 2026-12-20 slang / slang-hier natively on Windows (elaboration checks) |
 | Date | 2026-12-22 |

@@ -6,7 +6,7 @@ commit change was made. Evidence files in this folder: `intake.txt`, `runs.json`
 
 | Item | Value |
 |---|---|
-| Reproduction | Reproduced on RTL 1853791 with Verilator 5.054: `tt_b3_events` (TT_EN=1, slave, ccm 3, counts 1,2,3,0,1, seed 1) FAIL, run ID `BUG-319_before_v54` (checker: sbc 0 at every reference (expected 1), ssm 1 at every reference (expected only at count 0), csm 1 at references 3-5 in schedule (expected 0)); the Verilator 5.020 run `BUG-319_before_1` (same checker messages) is superseded. |
+| Reproduction | Reproduced on RTL ed45112 with Verilator 5.054: `tt_b3_events` (TT_EN=1, slave, ccm 3, counts 1,2,3,0,1, seed 1) FAIL, run ID `BUG-319_before_v54` (checker: sbc 0 at every reference (expected 1), ssm 1 at every reference (expected only at count 0), csm 1 at references 3-5 in schedule (expected 0)); the Verilator 5.020 run `BUG-319_before_1` (same checker messages) is superseded. |
 | Root cause | `m_canfd_tt.sv:883` raises `ssm` at every received reference, `:1061` raises `sbc` only at the own reference, `:889` and `:1076` raise `csm` at every reference after the first whether the state changes or not. |
 | Requirement clauses | HDS 10.13.10 table: ssm = start of matrix cycle - broken; sbc = start of basic cycle - broken for slaves; csm = change of synchronisation mode - broken; gap = start of gap - right; REQ-TT-007 `o_tt_sync_mark` at each basic cycle start - right (`:884`, `:1071`). |
 | Similar-bug sweep | `similar` `LPARA_EVT_(SSM|SBC|CSM)` (similar.txt): the four sites above; state changes to GAP (`:947`, `:1000`) raise no csm today - covered by the edge detector. |

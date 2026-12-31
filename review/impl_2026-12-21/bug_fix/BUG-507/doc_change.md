@@ -7,7 +7,7 @@
 | Document | `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md` |
 | HDS sections | 3 (REQ-ERR-003); 3 (REQ-PWR-001); 10.1 (mode table, INIT); 10.1 (mode table, error states); 10.2 (OP-008); 10.15.4; 11.2 (software sequence, step S14) |
 | Other documents | DV spec and `spec/README.md` checked: they do not state the corrected fact; not changed |
-| RTL baseline | 1853791 (no RTL change) |
+| RTL baseline | ed45112 (no RTL change) |
 | Date / author | 2026-12-22 / Claude for Nguyen Quan |
 
 ## RTL evidence

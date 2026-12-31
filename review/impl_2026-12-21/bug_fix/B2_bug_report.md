@@ -36,7 +36,7 @@
 
 ## 2. Summary
 
-**Status on 2026-12-24: 20 of 20 bugs Closed. Fix commit c0261b7, merged into main by b1ea66d.** The paragraphs below are the earlier history.
+**Status on 2026-12-24: 20 of 20 bugs Closed. Fix commit 43adf50, merged into main by 7c12957.** The paragraphs below are the earlier history.
 
 Bugs: 20 (BUG-201 to BUG-220). Fixed - awaiting regression: 17 (BUG-201 to 208, 210 to 214, 216 to 218, 220). Fixed in B2, awaiting batch B4: 3 (BUG-209 and BUG-219 CSR access, BUG-215 top parameter check). Open: 0. Version 0.2 (phase B, 2026-12-22). Decisions recorded by Nguyen Quan on 2026-12-22 ("fix all RTL bugs; update the HDS so that RTL and HDS agree").
 
@@ -63,7 +63,7 @@ Phase B verification (2026-12-22, uncommitted worktree): unit regression 65 of 6
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files: rtl/m_canfd_txh.sv (one fill update `fill + push - pop_count`; watermark/full events use the new value). HDS: none (RTL now matches 10.12.9/REQ-MSG-008). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | Files: rtl/m_canfd_txh.sv (one fill update `fill + push - pop_count`; watermark/full events use the new value). HDS: none (RTL now matches 10.12.9/REQ-MSG-008). Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-202 Rx soft-reset pulse is lost when a frame becomes valid in the pulse clock
@@ -85,7 +85,7 @@ Phase B verification (2026-12-22, uncommitted worktree): unit regression 65 of 6
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files: rtl/m_canfd_rxh.sv (reg_srst_pend; the reset branch runs before and independent of a frame take). HDS: 10.10. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | Files: rtl/m_canfd_rxh.sv (reg_srst_pend; the reset branch runs before and independent of a frame take). HDS: 10.10. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-203 Soft-reset pulse is lost when the Rx handler is busy
@@ -107,7 +107,7 @@ Phase B verification (2026-12-22, uncommitted worktree): unit regression 65 of 6
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files: rtl/m_canfd_rxh.sv (pulse kept in reg_srst_pend until IDLE); rtl/m_canfd_top.sv (`i_rx_fifo_empty_bus` of m_canfd_rst = FIFO empty AND `w_rxh_idle_bus`). HDS: 10.10. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | Files: rtl/m_canfd_rxh.sv (pulse kept in reg_srst_pend until IDLE); rtl/m_canfd_top.sv (`i_rx_fifo_empty_bus` of m_canfd_rst = FIFO empty AND `w_rxh_idle_bus`). HDS: 10.10. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-204 Overwrite mode: generation number is written after the data, so a torn read can go unnoticed
@@ -129,7 +129,7 @@ Phase B verification (2026-12-22, uncommitted worktree): unit regression 65 of 6
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files: rtl/m_canfd_rxh.sv (STORE_MARK_ISSUE/WAIT: odd generation mark before the data for overwrite FIFO and buffers; generation +2 per write). HDS: 10.11.5, section 9 Rx word 1, REQ-MSG-012. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | Files: rtl/m_canfd_rxh.sv (STORE_MARK_ISSUE/WAIT: odd generation mark before the data for overwrite FIFO and buffers; generation +2 per write). HDS: 10.11.5, section 9 Rx word 1, REQ-MSG-012. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-205 Filter walk never ends for `sf_num` above 128
@@ -151,7 +151,7 @@ Phase B verification (2026-12-22, uncommitted worktree): unit regression 65 of 6
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files: rtl/m_canfd_rxh.sv (w_sf_num_eff = min(sf_num,128), w_ef_num_eff = min(ef_num,64)); the top clamp + cfg_fix is B4 BUG-410. HDS: 10.11.7. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | Files: rtl/m_canfd_rxh.sv (w_sf_num_eff = min(sf_num,128), w_ef_num_eff = min(ef_num,64)); the top clamp + cfg_fix is B4 BUG-410. HDS: 10.11.7. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-206 Request/cancel bits of Tx buffers above `TXBUF_MAX` can never be cleared and block sleep
@@ -173,7 +173,7 @@ Phase B verification (2026-12-22, uncommitted worktree): unit regression 65 of 6
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files: rtl/m_canfd_txh.sv (LPARA_TXBUF_MASK, hw clear of bits above the limit, new output o_tx_req_pend_bus); rtl/m_canfd_top.sv (reg_txreq_pend_bus from o_tx_req_pend_bus). HDS: 10.12.1, 10.15.3. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | Files: rtl/m_canfd_txh.sv (LPARA_TXBUF_MASK, hw clear of bits above the limit, new output o_tx_req_pend_bus); rtl/m_canfd_top.sv (reg_txreq_pend_bus from o_tx_req_pend_bus). HDS: 10.12.1, 10.15.3. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-207 Completed or cancelled buffer is read again because the CSR clears the request one clock late
@@ -195,7 +195,7 @@ Phase B verification (2026-12-22, uncommitted worktree): unit regression 65 of 6
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files: rtl/m_canfd_txh.sv (w_req_eff/w_creq_eff mask pending clears in every scan, cache, pipeline and TT path). HDS: 10.12.9. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | Files: rtl/m_canfd_txh.sv (w_req_eff/w_creq_eff mask pending clears in every scan, cache, pipeline and TT path). HDS: 10.12.9. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-208 A cancel bit written for a buffer without a pending request stays set and cancels the next request
@@ -217,7 +217,7 @@ Phase B verification (2026-12-22, uncommitted worktree): unit regression 65 of 6
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files: rtl/m_canfd_txh.sv (clean loop clears a cancel bit without request, period or active frame). HDS: 10.12.9. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | Files: rtl/m_canfd_txh.sv (clean loop clears a cancel bit without request, period or active frame). HDS: 10.12.9. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-209 Rx buffer new-data: hardware set overwrites a simultaneous software write-1-to-clear
@@ -239,7 +239,7 @@ Phase B verification (2026-12-22, uncommitted worktree): unit regression 65 of 6
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files: rtl/m_canfd_rxh.sv (per-bit set vectors o_cfd_rxb_nd*_set and soft-reset clear o_rxb_nd_srst_clr_bus available); CSR access "w1c with per-bit hardware set" to be generated by B4 (csr_change_for_B4.md). HDS: 10.11.5. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | Files: rtl/m_canfd_rxh.sv (per-bit set vectors o_cfd_rxb_nd*_set and soft-reset clear o_rxb_nd_srst_clr_bus available); CSR access "w1c with per-bit hardware set" to be generated by B4 (csr_change_for_B4.md). HDS: 10.11.5. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-210 Local range rejection has no bubble: the same rejected request is granted again
@@ -261,7 +261,7 @@ Phase B verification (2026-12-22, uncommitted worktree): unit regression 65 of 6
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files: rtl/m_canfd_mram.sv (BUBBLE state after a local range rejection). HDS: 10.5 (internal client arbitration). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | Files: rtl/m_canfd_mram.sv (BUBBLE state after a local range rejection). HDS: 10.5 (internal client arbitration). Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-211 Tx arbitration key uses bits [17:0] of base-frame identifiers
@@ -283,7 +283,7 @@ Phase B verification (2026-12-22, uncommitted worktree): unit regression 65 of 6
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files: rtl/m_canfd_txh.sv (base-frame key uses identifier bits 28:18 only). HDS: 10.12.3, section 9 Tx word 0. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | Files: rtl/m_canfd_txh.sv (base-frame key uses identifier bits 28:18 only). HDS: 10.12.3, section 9 Tx word 0. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-212 Automatic enable of the message RAM watchdog has no effect
@@ -305,7 +305,7 @@ Phase B verification (2026-12-22, uncommitted worktree): unit regression 65 of 6
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files: rtl/m_canfd_mram.sv (new input i_wdt_auto_en, w_wdt_active = build & (wdt_en|auto_en)); rtl/m_canfd_top.sv (connection AUTO_MASK[1] & ~auto_off). HDS: 18.3.3. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | Files: rtl/m_canfd_mram.sv (new input i_wdt_auto_en, w_wdt_active = build & (wdt_en|auto_en)); rtl/m_canfd_top.sv (connection AUTO_MASK[1] & ~auto_off). HDS: 18.3.3. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-213 Soft-reset drain, Rx-handler idle and `ovr` of HDS 10.10 are not implemented
@@ -327,7 +327,7 @@ Phase B verification (2026-12-22, uncommitted worktree): unit regression 65 of 6
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files: rtl/m_canfd_rxh.sv (drain discard while i_srst_busy_bus, o_rx_drain_ovr_bus, e2e latch blocked); rtl/m_canfd_top.sv (rst `i_rx_fifo_empty_bus` AND rxh idle; connections; ovr hw_we OR drain). HDS: 10.10, 10.11.6. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | Files: rtl/m_canfd_rxh.sv (drain discard while i_srst_busy_bus, o_rx_drain_ovr_bus, e2e latch blocked); rtl/m_canfd_top.sv (rst `i_rx_fifo_empty_bus` AND rxh idle; connections; ovr hw_we OR drain). HDS: 10.10, 10.11.6. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-214 Soft reset does not clear the Rx buffer new-data flags
@@ -349,7 +349,7 @@ Phase B verification (2026-12-22, uncommitted worktree): unit regression 65 of 6
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files: rtl/m_canfd_rxh.sv (one-clock clear of nd0/nd1 and hp_vld after the soft reset; new outputs o_cfd_hpm_sts_hp_vld_hw_we/_wdata); rtl/m_canfd_top.sv (hp_vld CSR connection). HDS: 10.10. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | Files: rtl/m_canfd_rxh.sv (one-clock clear of nd0/nd1 and hp_vld after the soft reset; new outputs o_cfd_hpm_sts_hp_vld_hw_we/_wdata); rtl/m_canfd_top.sv (hp_vld CSR connection). HDS: 10.10. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-215 No elaboration-time parameter check; invalid `TXH_PIPE_STAGES` silently disables Tx
@@ -365,13 +365,13 @@ Phase B verification (2026-12-22, uncommitted worktree): unit regression 65 of 6
 | Symptom | REQ-PARAM-002 requires illegal combinations (for example TXBUF_MAX outside 1..32, TS_W not 16/32) to stop elaboration with `$error` in a generate-if; none exists in the files of this group (and none was found in the whole `rtl/` tree). For `PARA_CANFD_TXH_PIPE_STAGES` > 2 the generate branch `gen_pipe_invalid` ties the candidate to 0, so the IP builds but never transmits; `RXFIFO_NUM`, `RXF_MAX`, `RXBUF_MAX`, `TXE_MAX`, `MRAM_AW`, `DATA_MAX` are not range-checked either. |
 | Expected | REQ-PARAM-002 requires illegal combinations (for example TXBUF_MAX outside 1..32, TS_W not 16/32) to stop elaboration with `$error` in a generate-if; none exists in the files of this group (and none was found in the whole `rtl/` tree). For `PARA_CANFD_TXH_PIPE_STAGES` > 2 the generate branch `gen_pipe_invalid` ties the candidate to 0, so the IP builds but never transmits; `RXFIFO_NUM`, `RXF_MAX`, `RXBUF_MAX`, `TXE_MAX`, `MRAM_AW`, `DATA_MAX` are not range-checked either. |
 | Root-cause analysis | `rtl/` has no `$error`/`$fatal` (searched); HDS REQ-PARAM-002, TEST-030; `rtl/m_canfd_txh.sv:734-737`. Trigger: - |
-| Evidence | before: `BUG-215_before_1` FAIL; after: `BUG-215_after_1` PASS (same test/config/seed). elab_215_after_5054.log: 11 of 13 illegal values now rejected; TS_W=24 and SAF_LEVEL=3 need the top block of B4. Lint (Verilator 5.055 -Wall, sim+syn, run_lint_configs.py options): only new warnings are 5 PINCONNECTEMPTY of the B2 outputs kept open for B4 (lint_diff_after.txt); slang syn 0/0. Full unit regression 2026-12-22 (WSL, Verilator 5.054, log data/agents/fix_B2/logs/full_regr_after1.log): 65 of 67 PASS (51 baseline + 16 B2 tests); the 2 FAILs are param_elab (no yosys in WSL as at baseline; PASS on Windows, 0 findings in 35 configurations) and b2_rxh_209 (awaiting B4). tb_txh_pipeline PIPE 0/1/2 PASS. on commit c0261b7 the script rejects 13 of 13 illegal values. Ledger pair: `BUG-215_after_1` FAIL, `BUG-215_after_c0261b7` PASS. |
+| Evidence | before: `BUG-215_before_1` FAIL; after: `BUG-215_after_1` PASS (same test/config/seed). elab_215_after_5054.log: 11 of 13 illegal values now rejected; TS_W=24 and SAF_LEVEL=3 need the top block of B4. Lint (Verilator 5.055 -Wall, sim+syn, run_lint_configs.py options): only new warnings are 5 PINCONNECTEMPTY of the B2 outputs kept open for B4 (lint_diff_after.txt); slang syn 0/0. Full unit regression 2026-12-22 (WSL, Verilator 5.054, log data/agents/fix_B2/logs/full_regr_after1.log): 65 of 67 PASS (51 baseline + 16 B2 tests); the 2 FAILs are param_elab (no yosys in WSL as at baseline; PASS on Windows, 0 findings in 35 configurations) and b2_rxh_209 (awaiting B4). tb_txh_pipeline PIPE 0/1/2 PASS. on commit 43adf50 the script rejects 13 of 13 illegal values. Ledger pair: `BUG-215_after_1` FAIL, `BUG-215_after_c0261b7` PASS. |
 | Classification | RTL defect |
 | Proposed action | Add generate-if `$error` checks in `m_canfd_top` for every range in HDS section 8 and for `TXH_PIPE_STAGES` in 0..2. |
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files: rtl/m_canfd_txh.sv, rtl/m_canfd_rxh.sv, rtl/m_canfd_mram.sv ($error generate checks of their own parameters); top cross-parameter block for B4 in BUG-215/top_param_check_for_B4.sv.txt. HDS: section 8 (illegal combinations). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | Files: rtl/m_canfd_txh.sv, rtl/m_canfd_rxh.sv, rtl/m_canfd_mram.sv ($error generate checks of their own parameters); top cross-parameter block for B4 in BUG-215/top_param_check_for_B4.sv.txt. HDS: section 8 (illegal combinations). Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-216 Unused payload bytes in the last fetched word of a Tx element are not cleared
@@ -393,7 +393,7 @@ Phase B verification (2026-12-22, uncommitted worktree): unit regression 65 of 6
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files: rtl/m_canfd_txh.sv (reg_payload_last_bytes, w_last_word_mask on the last fetched word). HDS: section 9 Tx element data. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | Files: rtl/m_canfd_txh.sv (reg_payload_last_bytes, w_last_word_mask on the last fetched word). HDS: section 9 Tx element data. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-217 A merged window does not arbitrate by priority
@@ -415,7 +415,7 @@ Phase B verification (2026-12-22, uncommitted worktree): unit regression 65 of 6
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files: rtl/m_canfd_txh.sv (reg_tt_merge_mask, f_select_tt, window tracking reg_tt_win_*; misses only when no frame of the window started). HDS: 10.13.3 (merged arbitrating row). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | Files: rtl/m_canfd_txh.sv (reg_tt_merge_mask, f_select_tt, window tracking reg_tt_win_*; misses only when no frame of the window started). HDS: 10.13.3 (merged arbitrating row). Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-218 Message RAM watchdog and ECC flags are not built for the safety-level presets
@@ -437,7 +437,7 @@ Phase B verification (2026-12-22, uncommitted worktree): unit regression 65 of 6
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files: rtl/m_canfd_top.sv (u_mram PARA_CANFD_SAF_WDT_EN/RAM_EN from LPARA_CANFD_SAF_BUILD[1]/[0]). HDS: 18.3.3. Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | Files: rtl/m_canfd_top.sv (u_mram PARA_CANFD_SAF_WDT_EN/RAM_EN from LPARA_CANFD_SAF_BUILD[1]/[0]). HDS: 18.3.3. Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-219 Tx done/cancel-done/fail: a hardware set overwrites a simultaneous software write-1-to-clear
@@ -459,7 +459,7 @@ Phase B verification (2026-12-22, uncommitted worktree): unit regression 65 of 6
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
-| Resolution | Files: rtl/m_canfd_txh.sv (new outputs o_done_hw_set, o_cdone_hw_set, o_fail_hw_set, o_txb_sts_hw_clr; open in the top); CSR access by B4 (BUG-209/csr_change_for_B4.md). HDS: 10.11.5 note (same CSR access). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | Files: rtl/m_canfd_txh.sv (new outputs o_done_hw_set, o_cdone_hw_set, o_fail_hw_set, o_txb_sts_hw_clr; open in the top); CSR access by B4 (BUG-209/csr_change_for_B4.md). HDS: 10.11.5 note (same CSR access). Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ### BUG-220 A cancelled periodic Tx buffer keeps a stale request clear: later software requests of it are erased
@@ -471,18 +471,18 @@ Phase B verification (2026-12-22, uncommitted worktree): unit regression 65 of 6
 | Review ID | - (found by the similar-bug sweep of BUG-207, fix phase B 2026-12-22) |
 | Testcase | `b2_txh_220` (`tb_b2_txh.sv` CASE 220): buffer 1 with `cfd_ttb_per` = 1 and a request is cancelled; software then writes its request again; then clears `per` and permits transmission. |
 | Seed | 1 (directed) |
-| Reproduction | WSL Ubuntu-24.04, Verilator 5.054: `b2_txh_220` config `default_vl5054` seed 1, run BUG-220_before_1 FAIL on base 1853791 (`run_before_b2_txh_220_base1853791_vl5054.log`); same FAIL on the phase-B RTL before this fix (`run_before_b2_txh_220_phaseB_rtl_vl5054.log`) |
+| Reproduction | WSL Ubuntu-24.04, Verilator 5.054: `b2_txh_220` config `default_vl5054` seed 1, run BUG-220_before_1 FAIL on base ed45112 (`run_before_b2_txh_220_base1853791_vl5054.log`); same FAIL on the phase-B RTL before this fix (`run_before_b2_txh_220_phaseB_rtl_vl5054.log`) |
 | Symptom | After the cancel `reg_req_clear_pending[1]` stays 1 because the clean loop releases it only when `req` and `per` are both 0. `o_req_hw_we` stays 1 in every clock and `o_req_hw_wdata` clears bit 1: the new software request reads 0 one clock later (no transfer, no done/cdone), and it is not sent when `per` is cleared ("req after a new software request = 00000000, req_we = 1"). |
 | Expected | A request bit is cleared by hardware only for a completed, cancelled or failed transfer (HDS 10.12.9, 10.12.5); a periodic buffer keeps its request (REQ-TT-009). |
 | Root-cause analysis | `rtl/m_canfd_txh.sv` clean loop (`Clear local state after the request drops`): `reg_req_clear_pending` is cleared only inside `if (!req && !per)`, unlike `reg_cancel_clear_pending`/`reg_confirm_clear_pending`, which are released as soon as their CSR bit reads 0. Trigger: any path that sets `reg_req_clear_pending` for a buffer with `per` = 1 (cancel scan, late cancel, retry limit, RAM error). |
-| Evidence | before: `BUG-220_before_1` FAIL (base 1853791); after: `BUG-220_after_1` PASS (same test/config/seed). |
+| Evidence | before: `BUG-220_before_1` FAIL (base ed45112); after: `BUG-220_after_1` PASS (same test/config/seed). |
 | Classification | RTL defect |
 | Proposed action | Release `reg_req_clear_pending[i]` in the clean loop when `req[i]` reads 0, independent of `per` (2 lines). |
 | Engineer Confirmation | Fix RTL |
 | Engineer | Nguyen Quan |
 | Date | 2026-12-22 |
 | Note | Recorded per session goal 'auto fix bugs with less RTL changes' |
-| Resolution | Files: rtl/m_canfd_txh.sv (clean loop: `if (i_cfd_txb_req_req[i] == 1'b0) reg_req_clear_pending[i] <= 1'b0;`). HDS: none (RTL now matches 10.12.9 / REQ-TT-009). Commit c0261b7 on branch fix/impl-2026-12-21, merged into main by b1ea66d. |
+| Resolution | Files: rtl/m_canfd_txh.sv (clean loop: `if (i_cfd_txb_req_req[i] == 1'b0) reg_req_clear_pending[i] <= 1'b0;`). HDS: none (RTL now matches 10.12.9 / REQ-TT-009). Commit 43adf50 on branch fix/impl-2026-12-21, merged into main by 7c12957. |
 | Status | Closed |
 
 ## 4. Closing rules
@@ -491,4 +491,4 @@ A `Fix RTL` bug is Closed only when its Resolution names the commit and the fail
 
 ## Integration note (2026-12-24)
 
-All batches B1 to B6 are integrated and committed together on branch `fix/impl-2026-12-21`. The integrated regression passed: 208 of 208 unit runs and 65 of 65 system runs. Text above that says "awaiting B4", "awaiting regression" or "commit pending" describes the state before the integration. The fixes are commit c0261b7, merged into main by b1ea66d. `Fix RTL` bugs were closed after `close-check` passed; `Update document` bugs were closed because the revised document is in that commit.
+All batches B1 to B6 are integrated and committed together on branch `fix/impl-2026-12-21`. The integrated regression passed: 208 of 208 unit runs and 65 of 65 system runs. Text above that says "awaiting B4", "awaiting regression" or "commit pending" describes the state before the integration. The fixes are commit 43adf50, merged into main by 7c12957. `Fix RTL` bugs were closed after `close-check` passed; `Update document` bugs were closed because the revised document is in that commit.

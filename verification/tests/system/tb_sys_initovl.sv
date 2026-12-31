@@ -37,12 +37,13 @@ module tb_sys_initovl;
   // ---- observers
   int falls2 = 0;
   real t2f = 0, w2last = 0, gap2 = 0, t_rise = 0, t_first2 = 0;
-  typedef struct { real t, gap, width, nxt, full; } fl_t;      // full: time since the Rx path of N2 became full
-  real t_full = 0, full2 = 0; int n_full = 0;
+  typedef struct { real t, gap, width, nxt, full; } fl_t;      // full: time since the Rx path of N2 became full, or minus the time since it became free
+  real t_full = 0, t_free = 0, full2 = 0; int n_full = 0;
   always @(posedge n2.dut.w_rx_full_can) begin t_full = $realtime; n_full++; end
+  always @(negedge n2.dut.w_rx_full_can) t_free = $realtime;
   fl_t fl[$];
   bit fp = 0;
-  always @(negedge tx2) begin falls2++; t2f = $realtime; gap2 = $realtime - t_rise; full2 = n2.dut.w_rx_full_can ? $realtime - t_full : -1.0; if (falls2 == 1) t_first2 = $realtime; end
+  always @(negedge tx2) begin falls2++; t2f = $realtime; gap2 = $realtime - t_rise; full2 = n2.dut.w_rx_full_can ? $realtime - t_full : t_free - $realtime; if (falls2 == 1) t_first2 = $realtime; end
   always @(posedge tx2) begin
     w2last = $realtime - t2f;
     if (w2last > 3000.0) begin fl.push_back('{t: t2f, gap: gap2, width: w2last, nxt: 0.0, full: full2}); fp = 1; end
@@ -239,7 +240,12 @@ module tb_sys_initovl;
       foreach (fl[i]) chk(fl[i].full > 2000.0, $sformatf("%s flag %0d: the Rx path is full for %0.0f ns, expected more than one bit before the end of the frame", tag, i, fl[i].full));
       chk(lost > 0, {tag, ": set-up: no frame lost, the filling frame should cause no request"});
     end
-    foreach (fl[i]) chk(fl[i].full >= 0.0, $sformatf("%s flag %0d: overload requested with a free Rx path", tag, i));
+    // HDS 10.7.7: the full flag is tested between the sample point and the transmit point, so the path may become free in the
+    // PHASE_SEG2 before the flag; two CLK_CAN periods more for the output register and the pin
+    foreach (fl[i]) begin
+      if (fl[i].full < 0.0) $display("MEASURED %s flag %0d: the Rx path became free %0.0f ns before the flag", tag, i, -fl[i].full);
+      chk(fl[i].full >= -25.0 * (ps2 * m + 2), $sformatf("%s flag %0d: overload requested with a Rx path that is free since %0.0f ns", tag, i, -fl[i].full));
+    end
     chk(n_full > 0, {tag, ": set-up: the Rx path was not full"});
     chk(c[0] === (lost > 0), $sformatf("%s: %0d frames lost but ovr %b", tag, lost, c[0]));
     no_err(tag); drain_all(); next_frame(tag);

@@ -7,7 +7,7 @@
 | Document | `spec/VLSIT_CAN_FD_CONTROLLER_HDS.md` |
 | HDS sections | 3 (REQ-ERR-003); 1.4 (application table, FEAT-005); 9 (data representation table, bus-off recovery count); 10.3 (waveform note WF-009); 10.8.3 (counter rule 12) |
 | Other documents | DV spec and `spec/README.md` checked: they do not state the corrected fact; not changed |
-| RTL baseline | 1853791 (no RTL change) |
+| RTL baseline | ed45112 (no RTL change) |
 | Date / author | 2026-12-22 / Claude for Nguyen Quan |
 
 ## RTL evidence

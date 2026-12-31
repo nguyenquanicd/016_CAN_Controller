@@ -24,4 +24,4 @@ Engineer Nguyen Quan approved all recommendations on 2026-12-22 ("Duyệt tất 
 
 ## Sweep observation (phase B, not fixed - possible new bug)
 
-`reg_req_clear_pending[i]` is released by the clean loop only when both `req[i]` and `per[i]` (TT periodic) are 0. For a buffer with `per[i]=1` that was cancelled or completed, the pending clear therefore stays set and `w_req_eff` keeps masking (and the hw load keeps clearing) a later software request of the same buffer while `per[i]` remains 1. Reproduced by `b2_txh_220` on base 1853791 and on the phase-B RTL: recorded and fixed as BUG-220 (2-line release in the clean loop).
+`reg_req_clear_pending[i]` is released by the clean loop only when both `req[i]` and `per[i]` (TT periodic) are 0. For a buffer with `per[i]=1` that was cancelled or completed, the pending clear therefore stays set and `w_req_eff` keeps masking (and the hw load keeps clearing) a later software request of the same buffer while `per[i]` remains 1. Reproduced by `b2_txh_220` on base ed45112 and on the phase-B RTL: recorded and fixed as BUG-220 (2-line release in the clean loop).

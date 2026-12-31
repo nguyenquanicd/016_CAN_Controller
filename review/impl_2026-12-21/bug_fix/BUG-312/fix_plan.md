@@ -6,7 +6,7 @@ commit change was made. Evidence files in this folder: `intake.txt`, `runs.json`
 
 | Item | Value |
 |---|---|
-| Reproduction | Reproduced on RTL 1853791 with Verilator 5.054: `tt_b3_cache_ct` (TT_EN=1, PARA_CANFD_TRIG_NUM 32, RAM latency 8 clocks per word, seed 1) FAIL, run ID `BUG-312_before_v54` (checker: "first trigger at mark 2 after a 32-word load: 105 cfe (expected 0)"); the Verilator 5.020 run `BUG-312_before_1` (same checker messages) is superseded. |
+| Reproduction | Reproduced on RTL ed45112 with Verilator 5.054: `tt_b3_cache_ct` (TT_EN=1, PARA_CANFD_TRIG_NUM 32, RAM latency 8 clocks per word, seed 1) FAIL, run ID `BUG-312_before_v54` (checker: "first trigger at mark 2 after a 32-word load: 105 cfe (expected 0)"); the Verilator 5.020 run `BUG-312_before_1` (same checker messages) is superseded. |
 | Root cause | `m_canfd_tt.sv:752-761` increments `reg_cycle_time` from the INIT exit while the cache is loading (`:772-821`, valid only at the end); the sequencer starts with `reg_cache_valid` and sees a cycle time above the first marks (branch `3'b001`, `cfe`). |
 | Requirement clauses | HDS 10.13.6 "every node starts with cycle time 0 at the beginning of its list" - broken; HDS 10.13.4 "the cache is not used until the complete list has loaded" - right; local time free-running (Sync_Mark, global time, 10.13.2) - must stay (audit correction); SVA-023 (cycle time restarts only at a reference) - the hold at start-up must be stated. |
 | Similar-bug sweep | `similar` `reg_cycle_time <=|reg_cache_valid <= 1` (similar.txt): :758 = this bug; :868/:1041 restart at a reference - right; :813 cache valid - start point. |
