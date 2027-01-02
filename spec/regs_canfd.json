@@ -3037,7 +3037,7 @@
           "bits": "[7:0]",
           "type": "rw",
           "reset": "0x20",
-          "description": "Dominant timeout limit. The number of consecutive dominant bit times at the sample point after which the bus is reported as stuck dominant (flag dom_stk of cfd_sts and the interrupt dom_to).\n\nUsage: software writes it at any time; the controller does not change its transmit behavior when the flag is set.\n\nValues:\n0x00 detection off;\n0x01 to 0x0F treated as 0x10;\n0x10 to 0xFF number of bit times (reset value 0x20 = 32).\n\nUnit: bit times.\n\nLimits: A legal frame has at most 14 consecutive dominant bits (6 flag bits, the superposed flags and the delimiter wait), so values below 16 are raised to 16.."
+          "description": "Dominant timeout limit. The number of consecutive dominant bit times at the sample point after which the bus is reported as stuck dominant (flag dom_stk of cfd_sts and the interrupt dom_to).\n\nUsage: Software can write with INIT = 0 or 1 and CCE = 0 or 1. APB reads return the new value immediately. The CAN domain takes the latest value only on the next synchronized INIT edge (rising or falling). After changing cfd_ctrl.init, wait for cfd_sts.init_ack to match before writing this field (CDC-003, DEC-142). The flag does not change transmit behavior.\n\nValues:\n0x00 detection off;\n0x01 to 0x0F treated as 0x10;\n0x10 to 0xFF number of bit times (reset value 0x20 = 32).\n\nUnit: bit times.\n\nLimits: A legal frame has at most 14 consecutive dominant bits (6 flag bits, the superposed flags and the delimiter wait), so values below 16 are raised to 16.."
         }
       ]
     },
@@ -3520,14 +3520,14 @@
           "bits": "[15:0]",
           "type": "rw",
           "reset": "0x0",
-          "description": "Time mark. The time at which the interrupt tmi is raised; it is also the time at which a gap ends when tmg of cfd_tt_gap is set.\n\nUsage: software writes it at any time.\n\nValues:\n0x0000 to 0xFFFF time mark.\n\nUnit: NTU.\n\nLimits: none."
+          "description": "Time mark. The time at which the interrupt tmi is raised; it is also the time at which a gap ends when tmg of cfd_tt_gap is set.\n\nUsage: Software can write with INIT = 0 or 1 and CCE = 0 or 1. APB reads return the new value immediately. The CAN domain takes the latest value only on the next synchronized INIT edge (rising or falling). After changing cfd_ctrl.init, wait for cfd_sts.init_ack to match before writing this field (CDC-003, DEC-142).\n\nValues:\n0x0000 to 0xFFFF time mark.\n\nUnit: NTU.\n\nLimits: none."
         },
         {
           "name": "tm_src",
           "bits": "[17:16]",
           "type": "rw",
           "reset": "0x0",
-          "description": "Time mark source. Selects the time that is compared with the time mark.\n\nUsage: software writes it at any time; the global time needs level 2.\n\nValues:\n0x0 local time;\n0x1 cycle time;\n0x2 global time (level 2);\n0x3 reserved (local time).\n\nUnit: none.\n\nLimits: none."
+          "description": "Time mark source. Selects the time that is compared with the time mark.\n\nUsage: Software can write with INIT = 0 or 1 and CCE = 0 or 1. APB reads return the new value immediately. The CAN domain takes the latest value only on the next synchronized INIT edge (rising or falling). After changing cfd_ctrl.init, wait for cfd_sts.init_ack to match before writing this field (CDC-003, DEC-142). Global time requires level 2.\n\nValues:\n0x0 local time;\n0x1 cycle time;\n0x2 global time (level 2);\n0x3 reserved (local time).\n\nUnit: none.\n\nLimits: none."
         }
       ]
     },

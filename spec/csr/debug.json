@@ -7377,7 +7377,7 @@ Read-as-zero and write-ignored."
                 "Reset Value": "0x20",
                 "Description": "Dominant timeout limit. The number of consecutive dominant bit times at the sample point after which the bus is reported as stuck dominant (flag dom_stk of cfd_sts and the interrupt dom_to).
 
-Usage: software writes it at any time; the controller does not change its transmit behavior when the flag is set.
+Usage: Software can write with INIT = 0 or 1 and CCE = 0 or 1. APB reads return the new value immediately. The CAN domain takes the latest value only on the next synchronized INIT edge (rising or falling). After changing cfd_ctrl.init, wait for cfd_sts.init_ack to match before writing this field (CDC-003, DEC-142). The flag does not change transmit behavior.
 
 Values:
 0x00 detection off;
@@ -8421,7 +8421,7 @@ Read-as-zero and write-ignored."
                 "Reset Value": "0x0",
                 "Description": "Time mark source. Selects the time that is compared with the time mark.
 
-Usage: software writes it at any time; the global time needs level 2.
+Usage: Software can write with INIT = 0 or 1 and CCE = 0 or 1. APB reads return the new value immediately. The CAN domain takes the latest value only on the next synchronized INIT edge (rising or falling). After changing cfd_ctrl.init, wait for cfd_sts.init_ack to match before writing this field (CDC-003, DEC-142). Global time requires level 2.
 
 Values:
 0x0 local time;
@@ -8440,7 +8440,7 @@ Limits: none."
                 "Reset Value": "0x0",
                 "Description": "Time mark. The time at which the interrupt tmi is raised; it is also the time at which a gap ends when tmg of cfd_tt_gap is set.
 
-Usage: software writes it at any time.
+Usage: Software can write with INIT = 0 or 1 and CCE = 0 or 1. APB reads return the new value immediately. The CAN domain takes the latest value only on the next synchronized INIT edge (rising or falling). After changing cfd_ctrl.init, wait for cfd_sts.init_ack to match before writing this field (CDC-003, DEC-142).
 
 Values:
 0x0000 to 0xFFFF time mark.
